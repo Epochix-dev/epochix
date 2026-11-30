@@ -159,15 +159,42 @@ the order of two warnings. That is the sentences, not the pipeline: the
 sniffing, fallbacks and warm-up are still ported by hand, and a log the
 corpus lacks is still unchecked.
 
-A spike, with a written answer rather than a merge: (a) can the Python engine
-run inside the extension through Pyodide — bundle size, start-up time on a
-cold panel, whether `pydantic-core` loads, whether it works in a web
-extension host; (b) failing that, can the pipeline's decisions be recorded as
-a golden the way parser calls are (`parsers.golden.json`): every prefix of
-every corpus log, the parser chosen and the frames told, replayed by the
-extension. (b) would have caught both bugs above in the port without a
-hand-written mirror test. Measure before deciding; the extension working with
-no Python installed is a feature and stays.
+**The spike is answered** in
+[design/one-engine-spike.md](design/one-engine-spike.md), with the scripts
+that measured it.
+
+- **(a) Pyodide: it runs, and it should not ship.** The Python pipeline runs
+  under Pyodide in Node and in Chromium, offline, pydantic-core included, and
+  tells all 63 corpus logs as `corpus_truth.json` does. Against the
+  TypeScript engine it costs:
+  - a .vsix 8.4 MB larger (21 times today's 407 KB);
+  - 2.1–2.7 s to the first frame of the demo, against 20–29 ms;
+  - about 118 MB of memory, against 3 MB;
+  - an asynchronous engine, where `CommandReading`, `persistLog` and the panel
+    call it synchronously.
+- **(b) A golden of the pipeline's decisions works.** It records every corpus
+  log gone quiet after each line of the sniff window: the parser the idle
+  sniff chose, the frames told by then, and the story at the end. It fails
+  the extension as it was before #150 (428 pauses) and before #152 (62), and
+  passes #152's port. It also showed that #150's own port told one frame
+  fewer than its Python on those pauses, in 0.7.40.
+
+Left to do, in this order:
+
+1. **Fix the live LoRA runs told after a pause.** This needs a fix in both
+   engines; the idle sniff is the same kind of bug as #150 and #152. In Python
+   too:
+   - `diffusers_lora_real.log` gone quiet after line 34 chooses the universal
+     parser for good, and tells 242 frames, the first ones named `index`.
+   - `kohya_lora_real.log` gone quiet after line 120 or 121 tells 284 frames
+     of a metric named `py`. Without the pause each is told as `train_loss` by
+     `step_bar`: 120 frames and 113.
+   - On those same pauses the extension tells one frame fewer than Python, the
+     drift #150 shipped.
+2. **Land the golden.** Generate it in `scripts/gen_ts_engine_tables.py` and
+   replay it in an extension test (about 5.5 s). Its check runs the pipeline
+   3,841 times, about 60 s on four processes, so it gets a CI step of its own
+   rather than a place in every pytest run.
 
 ### 6. Code no test executes
 
