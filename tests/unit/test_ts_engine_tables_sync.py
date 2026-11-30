@@ -183,3 +183,49 @@ def test_format_golden_is_current() -> None:
     assert _committed(gen.FORMAT_GOLDEN) == gen.render_format_golden(), (
         "format.golden.json is stale: run `make gen-ts-tables`"
     )
+
+
+def test_pauses_golden_covers_the_corpus_and_the_pauses_that_went_wrong() -> None:
+    """What the pipeline tells when a live stream goes quiet (pauses.golden.json).
+
+    Recording it runs the pipeline thousands of times, so whether it is current
+    is checked by a CI step of its own (`python scripts/pause_recorder.py
+    --check`). This holds its shape: every corpus log, every line of the sniff
+    window, and the pauses #150, #152 and the LoRA fix were about, choosing
+    nothing.
+    """
+    from epochix.parsers.registry import SNIFF_SAMPLE_LINES
+
+    gen = _generator()
+    golden = json.loads(_committed(gen.PAUSES_GOLDEN))
+    truth = json.loads((REPO / "tests" / "fixtures" / "corpus_truth.json").read_text("utf-8"))
+    assert sorted(golden) == sorted(truth)
+    checked = 0
+    for name, entry in golden.items():
+        rows = (REPO / truth[name]["path"]).read_bytes().decode("utf-8", "replace").split("\n")
+        lines = len(rows) - (rows[-1] == "")
+        covered = [k for first, last, *_ in entry["pauses"] for k in range(first, last + 1)]
+        assert covered == list(range(1, min(lines, SNIFF_SAMPLE_LINES - 1) + 1)), name
+        checked += len(covered)
+    # Guards: an emptied golden would pass the extension's replay.
+    assert checked > 3500
+    assert sum(len(entry["story"]) for entry in golden.values()) > 1000
+
+    def at(name: str, k: int) -> list[object]:
+        return next(row for row in golden[name]["pauses"] if row[0] <= k <= row[1])
+
+    for name, k in (
+        ("catboost_real_flat_auc.log", 1),  # #150
+        ("pytorch_lightning.log", 3),  # #152
+        ("yolo_real_ultralytics.log", 35),
+        ("yolo_real_ultralytics.log", 49),
+        ("diffusers_lora_real.log", 34),  # a counter set by an earlier line
+        ("kohya_lora_real.log", 120),
+        ("kohya_lora_real.log", 121),
+    ):
+        assert at(name, k)[2:] == [None, 0], f"{name}, quiet after line {k}"
+    # And one pause that changes the story, so the extension's replay of that
+    # branch is exercised: a hand-written sample whose first lines look like
+    # Hugging Face's.
+    assert at("mixed_frameworks.log", 5)[2] == "huggingface"
+    assert len(at("mixed_frameworks.log", 5)) == 6

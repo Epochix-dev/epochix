@@ -1,7 +1,7 @@
 # One engine, or a cheaper second one — spike
 
-Status: **answered** · ROADMAP "Open" item 5 · measured 2026-11-30 on `main`
-at `cee4b30`
+Status: **answered; (b) landed** · was ROADMAP "Open" item 5 · measured
+2026-11-30 on `main` at `cee4b30`
 
 Every engine change is written twice: in `src/epochix/pipeline.py` and by hand
 in `epochix-vscode/src/webview/StandaloneEngine.ts` (1,293 lines). Parsers,
@@ -35,12 +35,19 @@ It passes #152's port exactly. It also found three things no test had:
 2. The same one-frame drift still exists today.
 3. Two live runs in the corpus are told wrongly by Python itself after a pause.
 
-It is **not landed in this PR**, because on today's code it fails three pauses
-(finding 2). The right fix for those three is finding 3's fix, in both engines,
-not a port of Python's extra frame. Fix that first, then land the golden.
+**Landed.** Both findings 2 and 3 are fixed (see "What it found"), and the
+golden now holds the engines together on all 3,778 pauses:
+
+- [`scripts/pause_recorder.py`](../scripts/pause_recorder.py) records it
+  into `epochix-vscode/src/test/fixtures/pauses.golden.json`;
+- `make gen-ts-tables` writes it;
+- `pausesGolden.test.ts` replays it;
+- the `pause-golden` CI job fails when it is stale.
 
 The measurement scripts are in [`one-engine-spike/`](one-engine-spike/), so
-the numbers below can be measured again.
+the numbers below can be measured again. `gen_pauses.py` there is the
+recorder's first form; it can record any checkout, which is how the old
+commits were measured.
 
 ## Machine
 
@@ -177,7 +184,7 @@ parent (the port not yet written) and at the commit itself.
 |---|---|---|---|
 | Logs / pauses checked | 57 / 2,799 | 57 / 2,799 | 63 / 3,778 |
 | Extension before the port | **fails**: 428 pauses in 34 logs | **fails**: 62 pauses in 7 logs | — |
-| Extension with the port | **fails**: 45 pauses in 3 logs | **passes** | **fails**: 3 pauses in 2 logs |
+| Extension with the port | **fails**: 45 pauses in 3 logs | **passes** | **fails**: 3 pauses in 2 logs; 0 after the fixes below |
 | Rows / size | 1,181 / 93 KB | 1,170 / 87 KB | 1,242 / 128 KB (18.5 KB gzipped) |
 | Generation, one process | 139 s | 138 s | 245 s; 62 s on 4 processes, 19–21 s on 16; the output is the same |
 | Replay in Node | 1.8 s | 1.9–2.0 s | 5.5 s |
@@ -200,8 +207,21 @@ writing a mirror test.
 2. **The same drift today.** `diffusers_lora_real.log` paused after line 34,
    and `kohya_lora_real.log` after line 120 or 121. Both engines choose the
    universal parser, and Python tells one frame more. Kohya's first frame is
-   `py` 29 in Python and `py` 63 in the extension. The cause was not
-   investigated.
+   `py` 29 in Python and `py` 63 in the extension.
+
+   **Cause:** the universal parser holds a name it does not know until it is
+   seen again, then returns the held reading with the current one, so a line
+   can carry the story's metric twice: the earlier line's reading and its
+   own. Python builds a frame per reading, each under its own line's `seq`.
+   The extension built one frame per line, from the last reading, under the
+   current line's `seq`. So a loop printing its own score with no epoch lost
+   its first reading in VS Code and took its baseline from the second. And
+   frames replayed after warm-up shared one `seq`, which the dashboard's store
+   drops as repeats.
+
+   **Fixed** in the extension, to Python's behaviour. With only that change,
+   the extension replays the golden recorded *before* the finding 3 fix with
+   0 differences: the drift was exactly this.
 3. **Python tells two recorded live runs wrongly after a pause.** These are
    the same kind of bug as #150 and #152, in logs recorded since then.
    - The diffusers LoRA run paused after line 34 tells 242 frames, the first
@@ -210,26 +230,33 @@ writing a mirror test.
    - The kohya run paused after line 120 or 121 tells 284 frames of a metric
      named `py` (29, 63, 847, …) instead of 113 frames of `train_loss`.
 
-   Both engines do it. `mixed_frameworks.log` paused after line 5 still
-   chooses `huggingface`. That one is known (#152 measured it), and both
-   engines agree on it.
+   Both engines did it.
 
-### Landing it
+   **Cause:** the idle sniff counts a universal reading when it is tied to an
+   epoch or step, and the epoch came from an earlier line. kohya's
+   `epoch 1/10` was followed by `train_util.py:693`, read as `py` at epoch 1.
+   The diffusers script's "Num batches each epoch = 12" set epoch 12.
 
-Landing it needs three pieces:
+   **Fixed** in both engines: a reading counts only when its own line, read
+   alone by a fresh parser, prints the counter. Across the corpus that changes
+   exactly these three pauses, which now choose nothing, and no story told
+   without a pause.
 
-- `render_pauses_golden()` in `scripts/gen_ts_engine_tables.py`, with a
-  process pool;
-- a check in `tests/unit/test_ts_engine_tables_sync.py`;
-- `pausesGolden.test.ts` in the extension, which takes about 5.5 s.
+   `mixed_frameworks.log` paused after line 5 still chooses `huggingface`.
+   That one is known (#152 measured it), and both engines agree on it.
 
-The cost is the check. It has to run the pipeline 3,841 times, about 60 s on a
-4-process runner, where `stories.golden.json`'s check runs it 756 times. That
-belongs in a CI step of its own, not in every pytest run. The replay itself is
-cheap.
+### How it landed
 
-Finding 3 comes first: with the LoRA pauses fixed in both engines, findings 2
-and 3 go away, and the golden lands green.
+- **Recording.** `scripts/pause_recorder.py` records the golden with a
+  process pool: 18 s on this machine. `make gen-ts-tables` calls it.
+- **Shape check.** `test_ts_engine_tables_sync.py` holds the golden's shape:
+  every corpus log, every line of the sniff window, and the pauses #150,
+  #152 and finding 3 were about, choosing nothing.
+- **Staleness check.** Whether the golden is current needs the pipeline run
+  3,841 times, about a minute on a 4-process runner, where
+  `stories.golden.json`'s check runs it 756 times. So that check is the CI
+  job `pause-golden` (`pause_recorder.py --check`), not pytest.
+- **Replay.** `pausesGolden.test.ts` replays every pause, about 5.5 s.
 
 ## What is not known
 
@@ -251,5 +278,3 @@ and 3 go away, and the golden lands green.
   including Python's bugs. Finding 3 showed only because a row carried a
   changed parser and story. A reviewer still has to read what changed when
   the golden is regenerated.
-- **Why the engines differ by one frame** after a universal choice on a pause
-  (findings 1 and 2).

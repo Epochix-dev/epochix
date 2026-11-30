@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **What a quiet live stream is told is held the same in both engines.**
+  `pauses.golden.json` records the Python pipeline gone quiet once after each
+  line of every corpus log's sniff window, 3,778 pauses in all. Each pause
+  records:
+  - the parser the idle sniff chose;
+  - the frames told by then;
+  - the story at the end.
+
+  The extension replays every pause (`pausesGolden.test.ts`). Recorded from
+  the Python of #150 and #152, it fails the extension before either was
+  ported, and fails #150's own port (`design/one-engine-spike.md`). Recording
+  it runs the pipeline thousands of times, so whether it is current is a CI
+  job of its own (`pause-golden`).
+
 - **A Stable-Baselines3 run is told, as reinforcement learning.** Two real
   runs on CartPole (`tests/fixtures/logs/sb3_ppo_real.log`, PPO, and
   `sb3_dqn_real.log`, DQN with the RL Zoo's settings) were read as nothing:
@@ -37,6 +51,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A live LoRA run that pauses in its setup is still told as LoRA training.**
+  When a live stream goes quiet before the sniff window fills, the parser is
+  chosen on what has arrived. Since #152 the universal parser is chosen only
+  for a known name or a reading tied to an epoch or step. The epoch could
+  come from an earlier line:
+  - kohya prints "epoch 1/10", then log lines ending in their source file, so
+    "… train_util.py:693" read as `py` 693 at epoch 1. A recorded run gone
+    quiet there was told as 284 frames of a metric named `py`, where there
+    are 113 of `train_loss`.
+  - A diffusers script's "Num batches each epoch = 12" set epoch 12, and its
+    "Total optimization steps = 120" then read as `steps` at that epoch: 242
+    frames, the first named `index`, where there are 120.
+
+  A reading now counts only when its own line prints the counter. Both
+  engines.
+- **VS Code tells every reading of the story's metric, each under its own
+  line.** The universal parser holds a name it does not know until it is
+  seen again, then returns the held reading with the current one. The
+  extension built one frame per line, from the last reading, so a loop
+  printing its own score with no epoch lost its first reading and took its
+  baseline from the second. Python tells both. Every frame was also given the
+  seq of the line being read, so frames replayed after warm-up shared one seq,
+  and the dashboard's store drops a repeated seq. A frame now takes its
+  reading's own line, as in Python. This is why #150's port told one frame
+  fewer than its Python on a paused Lightning preamble.
 - **A run's first reading is not told how it changed.** It has no reading
   before it, and was given a change of 0: "Epoch 0: accuracy 20.4%, a change
   of 0 points since the previous reading." So were the first readings of a
