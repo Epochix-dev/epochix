@@ -36,6 +36,12 @@ const CASES: [string, string, number, string][] = [
   ["lightning setup", "demo/pytorch_lightning.log", 3, "pytorch_lightning"],
   ["yolo setup", "tests/fixtures/logs/yolo_real_ultralytics.log", 35, "ultralytics_yolo"],
   ["yolo first epoch", "tests/fixtures/logs/yolo_real_ultralytics.log", 49, "ultralytics_yolo"],
+  // "Num batches each epoch = 12" set epoch 12; "Total optimization steps =
+  // 120" then read as `steps` at that epoch.
+  ["diffusers setup", "tests/fixtures/logs/diffusers_lora_real.log", 34, "step_bar"],
+  // "epoch 1/10", then "… train_util.py:693" read as `py` 693 at epoch 1.
+  ["kohya epoch banner", "tests/fixtures/logs/kohya_lora_real.log", 120, "step_bar"],
+  ["kohya epoch line", "tests/fixtures/logs/kohya_lora_real.log", 121, "step_bar"],
 ];
 
 suite("A quiet terminal in a preamble chooses no parser", () => {

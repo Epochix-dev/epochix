@@ -29,13 +29,17 @@ The engine is sound on what it reads; the gap is what it does not read. Two of
 the audit's items shipped in 0.7.41 (2026-11-22) and are not listed: runs that
 count steps (nanoGPT, the PyTorch ImageNet example, a diffusers LoRA bar), and
 a notice when a watched terminal's command is seen and not told. So did
-everything the first coverage run found unexecuted (item 6). 0.7.42
+everything the first coverage run found unexecuted (item 5). 0.7.42
 (2026-11-23) shipped two of the three parts left in item 3: a kohya-ss run,
 and a step bar read as it is drawn over a pipe or SSH. 0.7.43, the same day,
 shipped one fix that was on no list here: a run is told it is past its best
 only after three readings in a row more than 1% off it (#197). Reinforcement
 learning (Stable-Baselines3, PPO and DQN recorded) is done and not yet
 released; it is in CHANGELOG.md under Unreleased.
+So is the one-engine spike: running the Python engine in the extension
+through Pyodide was measured and rejected, and a golden of what a quiet live
+stream is told now holds the two engines' pipelines together
+([design/one-engine-spike.md](design/one-engine-spike.md)).
 
 Two kinds of evidence appear below, and they are not the same:
 
@@ -120,56 +124,7 @@ leave the browser, and make that true (no network calls; assert it). Start
 with grade, phase, story sentence and the learning curve; the full dashboard
 is a separate question.
 
-### 5. One engine, or a cheaper second one — a spike
-
-Every engine change is written twice. #150 and #152 were each a Python change
-and a hand port to `StandaloneEngine.ts` (1,194 lines in 0.7.41, 1,229 in
-0.7.42, 1,243 in 0.7.43); the parsers, tables and thresholds are generated or
-replayed from goldens, but the pipeline — sniffing, fallbacks, warm-up,
-frames, milestones — is ported by hand and checked only by the corpus and the
-tests someone remembers to mirror. 0.7.41 measured what that costs: the
-extension's milestones had drifted into a different set altogether, and 58 of
-the 60 corpus logs gave different milestones in VS Code than everywhere else.
-Nothing compared them until `corpus_truth.json` recorded milestones (#175).
-
-0.7.42's counter (#194) was ported the same way, and checked once by hand:
-the extension's engine was bundled from `main` and from the branch, and every
-corpus log was told through both in three languages. 150 of 180 outputs were
-the same; the other 30 differed in 1,538 lines, each only in the counter's
-name. That is (b) below, run once from a script that is not in the
-repository and checks nothing the next time.
-
-0.7.43's past-its-best rule (#197) shows the gap from the other side. The
-rule is a count kept between readings, written twice. In Python a test
-holds it over every corpus log: no reading more than 1% off its best is
-told it is within 1%, and none is told it slipped before three such
-readings in a row. The extension's copy is tested on three synthetic runs
-of five to seven readings. `corpusParity.test.ts` compares each log's
-metrics, final grade and phase, and milestones, but not the sentence any
-frame tells.
-
-The sentences are now compared: `stories.golden.json` is every corpus log
-told by Python in three languages, under run ids that between them pick
-every variant, and `storiesGolden.test.ts` holds the extension to it word
-for word. Measured first, the engines told 4,194 of 4,206 frames
-differently. Most of that was the variant each picked from a run id, but
-under one pick they still differed in an exact half's rounding, a first
-reading's change, the learning-rate warning (never raised in VS Code) and
-the order of two warnings. That is the sentences, not the pipeline: the
-sniffing, fallbacks and warm-up are still ported by hand, and a log the
-corpus lacks is still unchecked.
-
-A spike, with a written answer rather than a merge: (a) can the Python engine
-run inside the extension through Pyodide — bundle size, start-up time on a
-cold panel, whether `pydantic-core` loads, whether it works in a web
-extension host; (b) failing that, can the pipeline's decisions be recorded as
-a golden the way parser calls are (`parsers.golden.json`): every prefix of
-every corpus log, the parser chosen and the frames told, replayed by the
-extension. (b) would have caught both bugs above in the port without a
-hand-written mirror test. Measure before deciding; the extension working with
-no Python installed is a feature and stays.
-
-### 6. Code no test executes
+### 5. Code no test executes
 
 **Measured.** Coverage ran for the first time on 2026-11-10 (CI job
 `coverage`: `tests/unit` and `tests/integration` on ubuntu and Python 3.12,
@@ -208,7 +163,7 @@ CI.
 What each takes is written in the pull request that added the `coverage`
 job.
 
-### 7. The parser docs leave out four libraries
+### 6. The parser docs leave out four libraries
 
 **Measured.** `docs/parsers.md` ("Supported Frameworks") has no section for
 XGBoost, LightGBM, CatBoost or scikit-learn's `GridSearchCV`; none of the four
@@ -218,7 +173,7 @@ example lines copied from those recordings, not typed, and a test that fails
 when a parser in the registry has no section, so the next one cannot be left
 out the same way.
 
-### 8. The PDF report has no milestones
+### 7. The PDF report has no milestones
 
 **Measured.** Since 0.7.41 a run's milestones are stored and read back, and
 the HTML and Markdown reports list them with their epochs. The PDF lists

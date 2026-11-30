@@ -82,6 +82,16 @@ npm --prefix epochix-vscode test    # launches a real VS Code host
   "val loss" until the pipeline wrote the real values as soon as they were
   known. The dashboard names the story's metric from the frames
   (`latestPrimaryKey`), never from `run.primary_metric`.
+- **A quiet stream is recorded too.** When a live run goes quiet inside the
+  sniff window, both engines choose a parser on what has arrived (the idle
+  sniff). `pauses.golden.json` is the real Python pipeline gone quiet once
+  after each line of every corpus log's sniff window
+  (`scripts/pause_recorder.py`), and `pausesGolden.test.ts` replays every
+  pause through the extension. Each of #150 and #152 was ported by hand and
+  checked by a mirror test; #150's port told one frame fewer than its Python
+  and shipped. `make gen-ts-tables` writes the golden. Recording it runs the
+  pipeline thousands of times, so its staleness check is the `pause-golden`
+  CI job (`python scripts/pause_recorder.py --check`), not pytest.
 - **One truth for two engines.** `tests/fixtures/corpus_truth.json` (every
   log in `demo/` and `tests/fixtures/logs/`: task, story metric, frames, last
   value, metric names, where the story's metric starts, the final grade, phase

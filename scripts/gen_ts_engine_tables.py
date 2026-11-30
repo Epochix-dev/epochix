@@ -1191,6 +1191,21 @@ def render_format_golden() -> str:
     return json.dumps(golden, indent=0, ensure_ascii=False) + "\n"
 
 
+# What the pipeline tells when a live stream goes quiet after each line of the
+# sniff window (scripts/pause_recorder.py); the extension replays every pause.
+# Its staleness check is a CI step of its own: recording it runs the pipeline
+# thousands of times.
+PAUSES_GOLDEN = REPO / "epochix-vscode" / "src" / "test" / "fixtures" / "pauses.golden.json"
+
+
+def render_pauses_golden() -> str:
+    sys.path.insert(0, str(REPO / "scripts"))
+    import pause_recorder
+
+    assert pause_recorder.GOLDEN == PAUSES_GOLDEN
+    return pause_recorder.render(pause_recorder.record())
+
+
 def main() -> int:
     outputs = {
         TARGET: render(),
@@ -1204,6 +1219,7 @@ def main() -> int:
         PARSERS_GOLDEN: render_parsers_golden(),
         STORIES_GOLDEN: render_stories_golden(),
         FORMAT_GOLDEN: render_format_golden(),
+        PAUSES_GOLDEN: render_pauses_golden(),
     }
     if "--check" in sys.argv:
         stale = [

@@ -174,6 +174,22 @@ def _fallback_metrics(
     return []
 
 
+def _counted_on_the_line(candidate: BaseParser, text: str) -> bool:
+    """Whether the line itself prints an epoch or a step.
+
+    Read alone, by a fresh parser on an empty context, so a counter an earlier
+    line set does not count. It did, and a pause chose the universal parser on
+    setup lines. kohya prints "epoch 1/10" and then log lines ending in their
+    source location, so "… train_util.py:693" read as `py` 693 at epoch 1. A
+    diffusers script's "Num batches each epoch = 12" set epoch 12, and its
+    "Total optimization steps = 120" then read as `steps` at that epoch. A
+    hand-written loop's `epoch=2 widget_score=0.7` still counts.
+    """
+    alone = ParserContext(run_id="")
+    type(candidate)().parse_line(text, alone)
+    return alone.current_epoch is not None or alone.current_step is not None
+
+
 def _would_tell(candidate: BaseParser, lines: list[str]) -> bool:
     """Whether a run read by `candidate` would tell anything from these lines.
 
@@ -184,11 +200,11 @@ def _would_tell(candidate: BaseParser, lines: list[str]) -> bool:
     A framework parser was chosen because it recognised the format, so what it
     and the fallbacks read counts. The universal parser is chosen when nothing
     did, so only what it reads itself counts, and only a known name or a
-    reading tied to an epoch or step: Lightning's "IPU available: False, using:
-    0 IPU cores" read as `using`, and Ultralytics' "Fast image access (ping:
-    0.1 ms …" as `ping`. A framework's own rows, read by a fallback, mean its
-    sniff has not seen enough of them yet: YOLO's first epoch reads as
-    `box_loss` before its parser is chosen.
+    reading printed with its epoch or step (_counted_on_the_line): Lightning's
+    "IPU available: False, using: 0 IPU cores" read as `using`, and
+    Ultralytics' "Fast image access (ping: 0.1 ms …" as `ping`. A framework's
+    own rows, read by a fallback, mean its sniff has not seen enough of them
+    yet: YOLO's first epoch reads as `box_loss` before its parser is chosen.
     """
     framework = candidate.name != "universal"
     reader = type(candidate)()
@@ -198,8 +214,10 @@ def _would_tell(candidate: BaseParser, lines: list[str]) -> bool:
         own = reader.parse_line(text, scratch)
         claimed = bool(scratch.extra.pop(LINE_CLAIMED, False))
         if own:
-            if framework or any(
-                is_recognised(m.key) or m.epoch is not None or m.step is not None for m in own
+            if (
+                framework
+                or any(is_recognised(m.key) for m in own)
+                or _counted_on_the_line(candidate, text)
             ):
                 return True
         elif fallbacks and not claimed and _fallback_metrics(fallbacks, text, scratch):

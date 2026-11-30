@@ -247,6 +247,22 @@ function fallbackMetrics(
 }
 
 /**
+ * Whether the line itself prints an epoch or a step — Python's
+ * _counted_on_the_line. Read alone, by a fresh parser on an empty context, so
+ * a counter an earlier line set does not count. It did, and a pause chose the
+ * universal parser on setup lines: kohya's "epoch 1/10", then "…
+ * train_util.py:693" read as `py` 693 at epoch 1; a diffusers script's "Num
+ * batches each epoch = 12", then "Total optimization steps = 120" read as
+ * `steps` at that epoch. A hand-written loop's `epoch=2 widget_score=0.7`
+ * still counts.
+ */
+function countedOnTheLine(candidate: Parser, line: string): boolean {
+  const alone = makeContext();
+  makeParsers().find((p) => p.name === candidate.name)!.parseLine(line, alone);
+  return alone.currentEpoch !== null || alone.currentStep !== null;
+}
+
+/**
  * Whether a run read by `candidate` would tell anything from these lines —
  * Python's _would_tell. Read as the run reads them, the candidate first and
  * then the fallbacks, on fresh instances and a scratch context.
@@ -254,10 +270,10 @@ function fallbackMetrics(
  * A framework parser was chosen because it recognised the format, so what it
  * and the fallbacks read counts. The universal parser is chosen when nothing
  * did, so only what it reads itself counts, and only a known name or a
- * reading tied to an epoch or step: Lightning's "IPU available: False, using:
- * 0 IPU cores" read as `using`, and Ultralytics' "Fast image access (ping:
- * 0.1 ms …" as `ping`. A framework's own rows, read by a fallback, mean its
- * sniff has not seen enough of them yet.
+ * reading printed with its epoch or step (countedOnTheLine): Lightning's "IPU
+ * available: False, using: 0 IPU cores" read as `using`, and Ultralytics'
+ * "Fast image access (ping: 0.1 ms …" as `ping`. A framework's own rows, read
+ * by a fallback, mean its sniff has not seen enough of them yet.
  */
 function wouldTell(candidate: Parser, lines: readonly string[]): boolean {
   const framework = candidate.name !== "universal";
@@ -272,7 +288,8 @@ function wouldTell(candidate: Parser, lines: readonly string[]): boolean {
     if (own.length > 0) {
       if (
         framework ||
-        own.some((m) => isRecognised(m.key) || m.epoch !== null || m.step !== null)
+        own.some((m) => isRecognised(m.key)) ||
+        countedOnTheLine(candidate, line)
       ) {
         return true;
       }
@@ -770,8 +787,7 @@ export class StandaloneEngine {
 
     if (metrics.length === 0) return [];
     this._primaryMetric = primaryMetricFrom(this._task, this._seenKeys);
-    const frame = this._buildFrame(metrics, epoch, this._ctx.totalEpochs, this._counter);
-    return frame ? [this._emit(frame)] : [];
+    return this._framesFor(metrics, epoch, this._ctx.totalEpochs, this._counter);
   }
 
   /**
@@ -808,8 +824,7 @@ export class StandaloneEngine {
 
     const out: StoryFrameMsg[] = [];
     for (const held of this._warmup) {
-      const frame = this._buildFrame(held.metrics, held.epoch, held.totalEpochs, held.counter);
-      if (frame) out.push(this._emit(frame));
+      out.push(...this._framesFor(held.metrics, held.epoch, held.totalEpochs, held.counter));
     }
     this._warmup = [];
     return out;
@@ -829,21 +844,39 @@ export class StandaloneEngine {
     return [chosen];
   }
 
-  private _buildFrame(
+  /**
+   * A frame for every reading of the story's metric in these metrics, in
+   * order — Python's _advance, which builds one per event. A line can carry
+   * two: the universal parser holds a name it does not know until it is seen
+   * again, then returns the held reading with the current one. Lightning's
+   * "IPU available: False, using: 0 IPU cores" twice gives `using` twice on
+   * the second line, the first from the line before. Built as one frame from
+   * the last reading, a loop that printed its own score without an epoch lost
+   * its first reading, and its baseline was the second.
+   */
+  private _framesFor(
     metrics: RawMetric[],
     epoch: number | null,
     totalEpochs: number | null,
     countedBy: Counter,
-  ): StoryFrameMsg | null {
+  ): StoryFrameMsg[] {
+    const out: StoryFrameMsg[] = [];
+    for (const primary of metrics) {
+      if (canonicalise(primary.key) !== this._primaryMetric) continue;
+      out.push(this._emit(this._buildFrame(primary, epoch, totalEpochs, countedBy)));
+    }
+    return out;
+  }
+
+  private _buildFrame(
+    primary: RawMetric,
+    epoch: number | null,
+    totalEpochs: number | null,
+    countedBy: Counter,
+  ): StoryFrameMsg {
     // Nothing in the slot, nothing counted: a script that fits once and
     // prints a score has no counter to name.
     const counter: Counter | null = epoch !== null ? countedBy : null;
-    const primaryMetrics = metrics.filter(
-      (m) => canonicalise(m.key) === this._primaryMetric,
-    );
-    if (primaryMetrics.length === 0) return null;
-
-    const primary = primaryMetrics[primaryMetrics.length - 1];
     const value = primary.value;
     const key = this._primaryMetric;
 
@@ -1005,7 +1038,11 @@ export class StandaloneEngine {
 
     return {
       runId: this._runId,
-      seq: this._ctx.seq,
+      // The reading's own line, as Python's frame takes its event's: a held
+      // reading, or a warm-up line built into a frame later, was given the
+      // line being read, and frames sharing a seq are dropped by the
+      // dashboard's store as repeats.
+      seq: primary.seq,
       epoch,
       counter,
       progress,
