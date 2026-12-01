@@ -5,8 +5,7 @@
  * corpus logs report, it read 10 the wrong way up: box_loss, cls_loss and
  * dfl_loss (every YOLO run), log_loss, val_log_loss, error_rate,
  * val_error_rate, eval0_loss, val_MAE and val_MSE. A falling YOLO loss was
- * carded red as worse and its meter emptied as it improved. None of the panels
- * below had a test.
+ * carded red as worse. None of the panels below had a test.
  *
  * The tables are generated from Python (direction.generated.js), and the
  * engine's own answers — the golden the extension replays — are replayed here.
@@ -19,7 +18,6 @@ import { fileURLToPath } from 'node:url';
 import { createStore } from '../store.js';
 import { isLowerBetter, metricLowerBetter } from '../viz-util.js';
 import { ConfidenceBars } from '../visualizations/ConfidenceBars.js';
-import { LearningMeter } from '../visualizations/LearningMeter.js';
 import { Distributions } from '../visualizations/Distributions.js';
 import { SkillsPanel } from '../panels/SkillsPanel.js';
 
@@ -97,32 +95,6 @@ describe('the metric cards', () => {
   });
 });
 
-describe('the learning meter', () => {
-  const frame = (primary_metric, primary_metric_value) => ({ primary_metric, primary_metric_value });
-
-  function fill(frames) {
-    const el = document.createElement('div');
-    new LearningMeter(el).mount(storeWith({ frames, currentFrame: frames.at(-1) }));
-    const rects = el.querySelectorAll('rect');
-    const fillRect = [...rects].find((r) => r.getAttribute('clip-path'));
-    return { height: Number(fillRect.getAttribute('height')), text: el.querySelector('text').textContent };
-  }
-
-  it('fills up as a YOLO loss falls, and empties as an error grows', () => {
-    const falling = fill([frame('box_loss', 1.2), frame('box_loss', 0.9), frame('box_loss', 0.6)]);
-    const rising = fill([frame('val_MAE', 2.0), frame('val_MAE', 2.5), frame('val_MAE', 3.0)]);
-    expect(falling.height).toBeGreaterThan(0);
-    expect(rising.height).toBe(0);
-    expect(falling.height).toBe(172); // the tube's full height: the best reading so far
-  });
-
-  it('shows no reading as empty, not as a value', () => {
-    const el = document.createElement('div');
-    new LearningMeter(el).mount(storeWith({}));
-    expect(el.querySelector('text').textContent).toBe('—');
-  });
-});
-
 describe('the metric spread', () => {
   it('marks which way is better only where the name says', () => {
     const el = document.createElement('div');
@@ -141,13 +113,15 @@ describe('the metric spread', () => {
 });
 
 describe('the skills panel', () => {
-  it('mounts its radar, meter and cards where the page has room for them', () => {
-    document.body.innerHTML = `
-      <div id="skill-radar"></div><div id="learning-meter"></div><div id="confidence-bars"></div>`;
+  it('mounts its radar and cards on the dashboard page itself', () => {
+    // The page's own markup, not elements the test makes: a test that built
+    // #learning-meter passed while the page had no such element.
+    const page = fs.readFileSync(path.join(REPO, 'frontend/index.html'), 'utf8');
+    document.body.innerHTML = page.slice(page.indexOf('<body>') + 6, page.indexOf('</body>'));
     const s = storeWith({ metrics: [ev('val_loss', 1, 0.5), ev('val_loss', 2, 0.4)] });
     const panel = new SkillsPanel(s);
     panel.mount();
-    expect(document.querySelector('#learning-meter svg')).not.toBeNull();
+    expect(document.querySelector('#skill-radar').children.length).toBeGreaterThan(0);
     expect(document.querySelector('#confidence-bars .mc')).not.toBeNull();
     panel.unmount();
     document.body.innerHTML = '';

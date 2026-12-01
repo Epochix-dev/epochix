@@ -59,6 +59,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   first table. An `EvalCallback`'s `eval/` section has not been recorded,
   and the story is not told by it.
 
+### Removed
+
+- **The learning meter, which was never on the dashboard.** `SkillsPanel`
+  mounted it on `#learning-meter`, and no page has had that element since the
+  dashboard's first commit. Earlier entries here announced it and fixed it;
+  no user could have seen it. Its reading is already shown by the live
+  metrics card and the grade card, and its fill, for anything but an
+  accuracy, was the reading's place in the range seen so far: a full tube
+  for a run that had barely moved. A test now fails on any element the
+  dashboard's code looks up by id that the page does not have.
+
 ### Fixed
 
 - **A live LoRA run that pauses in its setup is still told as LoRA training.**

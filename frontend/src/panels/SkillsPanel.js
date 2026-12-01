@@ -1,9 +1,8 @@
 /**
- * SkillsPanel.js — skill radar + confidence bars + learning meter.
+ * SkillsPanel.js — skill radar + confidence bars.
  */
 
 import { SkillRadar }      from '../visualizations/SkillRadar.js';
-import { LearningMeter }   from '../visualizations/LearningMeter.js';
 import { ConfidenceBars }  from '../visualizations/ConfidenceBars.js';
 
 export class SkillsPanel {
@@ -11,7 +10,6 @@ export class SkillsPanel {
   constructor(store) {
     this._store  = store;
     this._radar  = null;
-    this._meter  = null;
     this._bars   = null;
   }
 
@@ -21,13 +19,6 @@ export class SkillsPanel {
     if (radarEl) {
       this._radar = new SkillRadar(radarEl);
       this._radar.mount(this._store);
-    }
-
-    // Learning meter
-    const meterEl = document.getElementById('learning-meter');
-    if (meterEl) {
-      this._meter = new LearningMeter(meterEl);
-      this._meter.mount(this._store);
     }
 
     // Confidence bars
@@ -40,7 +31,6 @@ export class SkillsPanel {
 
   unmount() {
     if (this._radar) this._radar.unmount();
-    if (this._meter) this._meter.unmount();
     if (this._bars)  this._bars.unmount();
   }
 }
