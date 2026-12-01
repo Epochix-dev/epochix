@@ -7,7 +7,7 @@
  * x-axis toggle.
  */
 import {
-  emaSmooth, isLowerBetter, latestPrimaryKey, metricDisplayLabel, metricLabel,
+  emaSmooth, latestPrimaryKey, metricDisplayLabel, metricLabel, metricLowerBetter,
 } from '../viz-util.js';
 import { escapeHtml as _esc } from '../escape.js';
 import { counterWord, latestCounter } from '../counter.js';
@@ -295,7 +295,7 @@ export class TechPanel {
       trainAcc  = frames.map(() => null);
       accLabels = { train: null, val: key != null ? metricLabel(key) : 'story metric' };
       accTitle  = key != null ? metricDisplayLabel(key) : 'Story metric';
-      accBest   = isLowerBetter(key) ? 'min' : 'max';
+      accBest   = _bestMode(key);
     }
 
     // Overfitting gap — fall back to (precision − recall) when train/val loss
@@ -316,7 +316,7 @@ export class TechPanel {
     const smValLoss = sm(valLoss);
     const smValAcc  = sm(valAcc);
     const bestValLossMarker = _bestMarker(smValLoss, 'min');
-    const bestValAccMarker  = _bestMarker(smValAcc,  accBest);
+    const bestValAccMarker  = accBest ? _bestMarker(smValAcc, accBest) : smValAcc.map(() => null);
 
     // Cool family for quality metrics, warm family for losses — matches the
     // dashboard's purple→cyan / pink→orange gradient system. Multi-loss
@@ -374,14 +374,17 @@ export class TechPanel {
 
     const rows = [...byKey.entries()].map(([key, pts]) => {
       const latest = pts[pts.length - 1].value;
-      const lower = isLowerBetter(key);
-      const best = pts.reduce((b, p) => (lower ? p.value < b.value : p.value > b.value) ? p : b, pts[0]);
+      // "Best" only where the name says which way is better: the highest
+      // learning rate or CatBoost's unnamed eval metric was called best.
+      const mode = _bestMode(key);
+      const best = mode && pts.reduce(
+        (b, p) => ((mode === 'min' ? p.value < b.value : p.value > b.value) ? p : b), pts[0]);
       return `
         <tr>
           <td class="ts-key">${_esc(metricLabel(key))}</td>
           <td>${_num(latest)}</td>
-          <td class="ts-best">${_num(best.value)}</td>
-          <td class="ts-ep">ep ${best.epoch}</td>
+          <td class="ts-best">${best ? _num(best.value) : '—'}</td>
+          <td class="ts-ep">${best ? `ep ${best.epoch}` : '—'}</td>
         </tr>`;
     }).join('');
 
@@ -480,6 +483,18 @@ function _num(v) {
  * @param {object} frame
  * @param {string} key
  */
+/**
+ * Which reading of a metric is its best: 'min', 'max', or null where the name
+ * does not say which way is better (metricLowerBetter, the engine's reading).
+ * @param {string|null} key
+ * @returns {'min'|'max'|null}
+ */
+function _bestMode(key) {
+  const lower = metricLowerBetter(key);
+  if (lower === undefined) return null;
+  return lower ? 'min' : 'max';
+}
+
 /**
  * Single-point dataset that highlights the argmin/argmax of a series so the
  * best checkpoint is visible on the curve itself (not just in the table).
