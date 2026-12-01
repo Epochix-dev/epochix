@@ -11,6 +11,7 @@ export const CANONICAL_MAP: ReadonlyMap<string, string> = new Map([
   ["train_loss", "train_loss"],
   ["training_loss", "train_loss"],
   ["trn_loss", "train_loss"],
+  ["avr_loss", "train_loss"],
   ["val_loss", "val_loss"],
   ["valid_loss", "val_loss"],
   ["validation_loss", "val_loss"],
@@ -27,6 +28,9 @@ export const CANONICAL_MAP: ReadonlyMap<string, string> = new Map([
   ["eval_accuracy", "val_accuracy"],
   ["test_accuracy", "val_accuracy"],
   ["top1", "accuracy"],
+  ["acc@1", "accuracy"],
+  ["val_acc@1", "val_accuracy"],
+  ["acc@5", "top5_accuracy"],
   ["top_1", "accuracy"],
   ["top1_accuracy", "accuracy"],
   ["lr", "lr"],
@@ -60,6 +64,10 @@ export const CANONICAL_MAP: ReadonlyMap<string, string> = new Map([
   ["far", "FAR"],
   ["tar_at_far_0001", "TAR_at_FAR_0_001"],
   ["tar_at_far_0.001", "TAR_at_FAR_0_001"],
+  ["rollout/ep_rew_mean", "ep_rew_mean"],
+  ["ep_rew_mean", "ep_rew_mean"],
+  ["rollout/ep_len_mean", "ep_len_mean"],
+  ["ep_len_mean", "ep_len_mean"],
   ["fid", "fid"],
   ["is", "is_score"],
   ["is_score", "is_score"],
@@ -200,6 +208,7 @@ export const UNIT_SUFFIXES: readonly string[] = ["_cm", "_mm", "_deg", "_rad", "
 
 /** First match wins; a run matching none is "custom". */
 export const TASK_SIGNALS: ReadonlyArray<readonly [TaskType, ReadonlySet<string>]> = [
+  ["reinforcement", new Set(["ep_rew_mean"])],
   ["biometric", new Set(["EER", "FAR", "TAR", "TAR_at_FAR_0_001"])],
   ["segmentation", new Set(["Dice", "IoU", "mIoU", "pixel_accuracy"])],
   ["detection", new Set(["box_loss", "cls_loss", "mAP", "mAP50"])],
@@ -220,6 +229,7 @@ export const PREFERRED_KEYS: Readonly<Record<TaskType, readonly string[]>> = {
   gaze: ["val_MAE", "val_RMSE", "MAE", "RMSE"],
   nlp: ["perplexity", "bleu", "rouge", "WER", "CER", "BPC", "val_loss", "loss", "train_loss"],
   generative: ["fid", "is_score", "PSNR", "SSIM", "LPIPS", "val_loss", "loss", "train_loss"],
+  reinforcement: ["ep_rew_mean"],
   custom: ["val_loss", "train_loss", "custom"],
 };
 
@@ -234,12 +244,13 @@ export const ON_SCALE: Readonly<Record<TaskType, ReadonlySet<string>>> = {
   gaze: new Set(["MAE", "val_MAE"]),
   nlp: new Set(["perplexity"]),
   generative: new Set([]),
+  reinforcement: new Set([]),
   custom: new Set([]),
 };
 
 /** Names that are never a metric: run config, model-summary totals, units
  *  (parsers/_never_metrics.py). */
-export const NEVER_METRICS: ReadonlySet<string> = new Set(["accumulate_grad_batches", "batch_size", "batchsize", "bs", "devices", "epochs", "eval_runtime", "eval_samples_per_second", "eval_steps_per_second", "flops", "gpus", "img_size", "imgsz", "log_every_n_steps", "macs", "max_epochs", "ms", "node", "non_trainable_params", "ns", "num_epochs", "num_workers", "params", "patience", "pid", "port", "rank", "runtime", "s", "samples_per_second", "save_top_k", "seed", "steps_per_second", "test_runtime", "test_samples_per_second", "test_steps_per_second", "total_epochs", "total_flos", "total_params", "train_runtime", "train_samples_per_second", "train_steps_per_second", "trainable_params", "us", "verbose", "workers", "world_size"]);
+export const NEVER_METRICS: ReadonlySet<string> = new Set(["accumulate_grad_batches", "batch_size", "batchsize", "bs", "devices", "epochs", "eval_runtime", "eval_samples_per_second", "eval_steps_per_second", "flops", "gpus", "img_size", "imgsz", "log_every_n_steps", "macs", "max_epochs", "ms", "node", "non_trainable_params", "ns", "num_epochs", "num_workers", "params", "patience", "pid", "port", "rank", "runtime", "s", "samples_per_second", "save_top_k", "seed", "steps_per_second", "tensors", "test_runtime", "test_samples_per_second", "test_steps_per_second", "total_epochs", "total_flos", "total_params", "train_runtime", "train_samples_per_second", "train_steps_per_second", "trainable_params", "us", "verbose", "workers", "world_size"]);
 
 /** Names that are a setting or a metric depending on the value (is_setting). */
 export const VALUE_DECIDES: ReadonlySet<string> = new Set(["precision"]);

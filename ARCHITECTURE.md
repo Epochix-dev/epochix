@@ -478,6 +478,7 @@ class TaskType(str, Enum):
     GAZE = "gaze"
     NLP = "nlp"
     GENERATIVE = "generative"
+    REINFORCEMENT = "reinforcement"
     CUSTOM = "custom"
 ```
 
@@ -544,7 +545,7 @@ CREATE TABLE story_frames (
   primary_key     TEXT,             -- the metric primary_value was read from
   task_type       TEXT,             -- the task the frame was told under
   confidence      REAL,
-  grade_note      TEXT,             -- "few_readings" | "still_improving" | NULL
+  grade_note      TEXT,             -- "few_readings" | "still_improving" | "unsteady" | NULL
   narrative       TEXT,
   metaphor_json   TEXT,
   skill_json      TEXT,
@@ -703,6 +704,7 @@ Fires *once per run* when ≥3 metric events have arrived. Decision table:
 | `perplexity` / `bleu`   | nlp                   |
 | `accuracy` only         | classification        |
 | `fid` / `is_score`      | generative            |
+| `ep_rew_mean`           | reinforcement         |
 | (nothing matches)       | custom                |
 
 Override: `epochix --task biometric`, or `LiveReporter(task="biometric")`.
@@ -1076,9 +1078,11 @@ diff.show()
 | Group                       | Purpose                            |
 |-----------------------------|-------------------------------------|
 | `epochix.parsers`       | Custom parser classes               |
-| `epochix.metaphor_packs`| Domain-specific narrative templates |
 | `epochix.exporters`     | Additional export formats           |
-| `epochix.tasks`         | Custom task types (define grading)  |
+
+`epochix.metaphor_packs` and `epochix.tasks` were listed here and removed on
+2026-11-18: nothing had ever loaded either. Task thresholds live in the
+project's `.epochix.yaml`.
 
 ### 16.2 Example Plugin Package
 
@@ -1097,20 +1101,6 @@ class FairseqParser(BaseParser):
     priority = 50
     def sniff(self, lines): ...
     def parse_line(self, line, ctx): ...
-```
-
-### 16.3 Metaphor Pack Example
-
-```yaml
-# medical_imaging.yaml
-name: medical_imaging
-task_aliases: [medical, radiology, segmentation]
-phases:
-  awakening:
-    template: |
-      The model is just being shown its first scans. Like a first-year
-      radiology resident, it's overwhelmed by what it sees.
-  mastering: ...
 ```
 
 ---

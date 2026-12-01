@@ -10,6 +10,11 @@ CANONICAL_MAP: dict[str, str] = {
     "train_loss": "train_loss",
     "training_loss": "train_loss",
     "trn_loss": "train_loss",
+    # kohya-ss sd-scripts' bar: the training loss averaged over the last
+    # epoch's worth of batches (tests/fixtures/logs/kohya_lora_real.log), as
+    # Keras's `loss` is averaged over the epoch so far. Left unrecognised, it
+    # was a custom metric whose direction nothing pinned.
+    "avr_loss": "train_loss",
     "val_loss": "val_loss",
     "valid_loss": "val_loss",
     "validation_loss": "val_loss",
@@ -27,6 +32,10 @@ CANONICAL_MAP: dict[str, str] = {
     "eval_accuracy": "val_accuracy",
     "test_accuracy": "val_accuracy",
     "top1": "accuracy",
+    # The PyTorch ImageNet example's meters (parsers/progress_meter.py).
+    "acc@1": "accuracy",
+    "val_acc@1": "val_accuracy",
+    "acc@5": "top5_accuracy",
     "top_1": "accuracy",
     "top1_accuracy": "accuracy",
     # Learning rate
@@ -65,6 +74,14 @@ CANONICAL_MAP: dict[str, str] = {
     "far": "FAR",
     "tar_at_far_0001": "TAR_at_FAR_0_001",
     "tar_at_far_0.001": "TAR_at_FAR_0_001",
+    # Reinforcement learning: Stable-Baselines3 records the mean reward and
+    # length of its last 100 episodes under `rollout/`. The mean reward is the
+    # story; the length is kept under its own name and given no direction —
+    # longer is better in CartPole and worse in MountainCar.
+    "rollout/ep_rew_mean": "ep_rew_mean",
+    "ep_rew_mean": "ep_rew_mean",
+    "rollout/ep_len_mean": "ep_len_mean",
+    "ep_len_mean": "ep_len_mean",
     # Generative
     "fid": "fid",
     "is": "is_score",

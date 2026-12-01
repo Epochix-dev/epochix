@@ -147,8 +147,23 @@ def _story(store: RunStore) -> list[tuple[float | None, str | None, float, str]]
         # The first epoch's validation row: the YOLO parser reads the epoch,
         # but YOLO's sniff has not seen enough rows to be chosen.
         (LOGS / "yolo_real_ultralytics.log", 49, "ultralytics_yolo"),
+        # "Num batches each epoch = 12" set epoch 12, and "Total optimization
+        # steps = 120" then read as `steps` at that epoch: 242 frames, the
+        # first named `index`, where there are 120 of train_loss.
+        (LOGS / "diffusers_lora_real.log", 34, "step_bar"),
+        # "epoch 1/10", then "… train_util.py:693" read as `py` 693 at epoch 1:
+        # 284 frames of `py` where there are 113 of train_loss.
+        (LOGS / "kohya_lora_real.log", 120, "step_bar"),
+        (LOGS / "kohya_lora_real.log", 121, "step_bar"),
     ],
-    ids=["lightning-setup", "yolo-setup", "yolo-first-epoch"],
+    ids=[
+        "lightning-setup",
+        "yolo-setup",
+        "yolo-first-epoch",
+        "diffusers-setup",
+        "kohya-epoch-banner",
+        "kohya-epoch-line",
+    ],
 )
 async def test_a_pause_in_a_framework_preamble_tells_the_same_story(
     path: Path, pause_after: int, parser: str, monkeypatch: pytest.MonkeyPatch

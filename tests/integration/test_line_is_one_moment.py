@@ -60,3 +60,35 @@ def test_each_lr_drop_is_reported_at_the_epoch_it_happened() -> None:
     ]
     # The last line's drop (epoch 30) used to reach no frame at all.
     assert reported[-1][0] == 30.0
+
+
+DEMO_LIGHTNING = Path(__file__).resolve().parents[2] / "demo" / "pytorch_lightning.log"
+
+
+def test_a_held_reading_is_a_frame_of_its_own_line(tmp_path: Path) -> None:
+    """Every reading of the story's metric is a frame, numbered with its line.
+
+    The universal parser holds a name it does not know until it is seen again,
+    then returns the held reading with the current one: Lightning's "IPU
+    available: False, using: 0 IPU cores" three times reads nothing, then
+    `using` twice (lines 0 and 1), then once. This engine told three frames;
+    the extension's told the second line as one frame from its last reading,
+    so a loop printing its own score with no epoch lost its first reading
+    there and started its baseline from the second. Its twin is
+    lineIsOneMoment.test.ts.
+    """
+    line = next(
+        text
+        for text in DEMO_LIGHTNING.read_text(encoding="utf-8").splitlines()
+        if text.startswith("IPU available")
+    )
+    log = tmp_path / "ipu.log"
+    log.write_text(f"{line}\n" * 3, encoding="utf-8")
+
+    store = RunStore(":memory:")
+    asyncio.run(
+        run_pipeline(ingester=FileBatchIngester("u", str(log)), run_id="u", store=store, hub=Hub())
+    )
+
+    frames = store.get_story_frames("u")
+    assert [(f.seq, f.primary_metric) for f in frames] == [(0, "using"), (1, "using"), (2, "using")]
