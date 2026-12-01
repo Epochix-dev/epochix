@@ -112,6 +112,21 @@ describe("the Engineer panel's metric chart", () => {
     expect(chart.data.datasets.map((d) => d.label).join(' ')).not.toMatch(/accuracy|primary/i);
   });
 
+  it('marks no best reading where the name does not say which way is better', async () => {
+    // `val_metric` says nothing about its direction: the highest reading was
+    // starred "best" all the same.
+    await mount(stateOf(catboostScores('catboost_real_flat_auc.log'), 'val_metric'));
+    expect(metricChart().data.datasets.map((d) => d.label)).toEqual(['val metric']);
+  });
+
+  it('stars the best reading of a metric the engine pins (score: higher)', async () => {
+    await mount(stateOf(catboostScores('catboost_real_classifier.log'), 'val_score'));
+    const star = metricChart().data.datasets.find((d) => d.label === 'best val score ★');
+    const at = star.data.findIndex((v) => v != null);
+    const smoothed = metricChart().data.datasets[0].data;
+    expect(star.data[at]).toBe(Math.max(...smoothed));
+  });
+
   it('keeps Accuracy for a run told on validation accuracy', async () => {
     const points = [0.61, 0.7, 0.78].map((value, epoch) => ({ epoch, value }));
     const train = [0.65, 0.76, 0.85].map((value, epoch) => ({ canonical_key: 'accuracy', epoch, value }));
@@ -146,5 +161,18 @@ describe("the Engineer panel's stats table", () => {
       .find((tr) => tr.querySelector('.ts-key').textContent === 'EER');
     expect(row.querySelector('.ts-best').textContent).toBe('0.2000');
     expect(row.querySelector('.ts-ep').textContent).toBe('ep 1');
+  });
+
+  it('names no best reading for a metric whose name does not say which way is better', async () => {
+    const lr = [1e-3, 5e-4, 1e-4].map((value, epoch) => ({ canonical_key: 'lr', epoch, value }));
+    await mount(stateOf(catboostScores('catboost_real_flat_auc.log'), 'val_metric', lr));
+    const rows = Object.fromEntries([...document.querySelectorAll('#tech-stats tbody tr')]
+      .map((tr) => [tr.querySelector('.ts-key').textContent, tr]));
+    for (const name of ['val metric', 'learning rate']) {
+      expect(rows[name].querySelector('.ts-best').textContent, name).toBe('—');
+      expect(rows[name].querySelector('.ts-ep').textContent, name).toBe('—');
+    }
+    // The latest reading is a measurement, and stays.
+    expect(rows['learning rate'].children[1].textContent).toBe('0.0001');
   });
 });
