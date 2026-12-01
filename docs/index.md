@@ -11,6 +11,10 @@ Turn raw terminal output from any ML framework into an animated, plain-English n
 click the **E** icon in the sidebar, and hit **▶ Try a Demo Run**. Training you
 run in the integrated terminal is detected automatically.
 
+**Or nothing to install:** [paste a log into the try-it page](try/index.html)
+and see its grade, phase, story and learning curve, worked out in your browser.
+The log never leaves it.
+
 **Or from a terminal:**
 
 ```bash

@@ -14,11 +14,37 @@ on:
       - "mkdocs.yml"
       - "src/epochix/**/*.py" # mkdocstrings renders API docs from source
       - ".github/workflows/docs.yml"
+      # The try-it page (docs/try/) is the extension's engine, bundled, so a
+      # change to the engine, its tables, the demos or the corpus it is held
+      # to rebuilds and retests it.
+      - "epochix-vscode/src/**"
+      - "epochix-vscode/web/**"
+      - "epochix-vscode/esbuild.try.mjs"
+      - "epochix-vscode/tsconfig*.json"
+      - "epochix-vscode/package*.json"
+      - "demo/*.log"
+      - "frontend/src/i18n/en.json"
+      - "frontend/src/viz-util.js"
+      - "tests/fixtures/**"
   pull_request:
     paths:
       - "docs/**"
       - "overrides/**"
       - "mkdocs.yml"
+      - "src/epochix/check_advice.py"
+      - ".github/workflows/docs.yml"
+      # The try-it page (docs/try/) is the extension's engine, bundled, so a
+      # change to the engine, its tables, the demos or the corpus it is held
+      # to rebuilds and retests it.
+      - "epochix-vscode/src/**"
+      - "epochix-vscode/web/**"
+      - "epochix-vscode/esbuild.try.mjs"
+      - "epochix-vscode/tsconfig*.json"
+      - "epochix-vscode/package*.json"
+      - "demo/*.log"
+      - "frontend/src/i18n/en.json"
+      - "frontend/src/viz-util.js"
+      - "tests/fixtures/**"
   workflow_dispatch:
 
 permissions:
@@ -44,8 +70,35 @@ jobs:
       - name: Install docs toolchain
         run: pip install -e ".[docs]"
 
+      # The try-it page's script: StandaloneEngine and everything it imports,
+      # bundled from epochix-vscode/src into docs/try/try.js, which mkdocs
+      # then copies into site/ like any other file.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: epochix-vscode/package-lock.json
+      - name: Build the try-it page's engine
+        working-directory: epochix-vscode
+        run: |
+          npm ci
+          npm run typecheck:try
+          npm run build:try
+
       - name: Build (strict — broken links/nav fail the job)
         run: mkdocs build --strict
+
+      # Test what is deployed: the bundle inside site/, through every log in
+      # the corpus, against tests/fixtures/corpus_truth.json. A missing
+      # bundle fails rather than skips.
+      - name: The deployed page tells the corpus as corpus_truth.json says
+        working-directory: epochix-vscode
+        env:
+          TRY_BUNDLE: site/try/try.js
+        run: |
+          test -s ../site/try/index.html
+          test -s ../site/try/try.js
+          npm run test:try
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         if: github.event_name != 'pull_request'

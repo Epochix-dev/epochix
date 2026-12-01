@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No connection of any kind is allowed: the log cannot be sent anywhere
+     from this page, and nothing is fetched after it loads. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Try Epochix in your browser</title>
+<meta name="description" content="Paste a training log and see its grade, phase, story and learning curve, computed in your browser. The log never leaves it.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="try.css">
+</head>
+<body>
+<header>
+  <a class="home" href="../">Epochix</a>
+  <h1>Tell a training log's story</h1>
+  <p class="lede">Paste a training log, or open one, and see the grade, the phase,
+    the story and the learning curve Epochix gives it.</p>
+  <p class="private" data-testid="private"><strong>Your log never leaves your browser.</strong>
+    It is read by the script on this page, which is the engine of the Epochix
+    VS Code extension built for the browser. The page makes no network request
+    after it loads, has no analytics and loads no third-party scripts or fonts;
+    its security policy forbids it from connecting anywhere.</p>
+</header>
+
+<main>
+  <section class="input">
+    <label for="log">Training log</label>
+    <textarea id="log" spellcheck="false" placeholder="Epoch 1/20 ... loss: 0.69 - accuracy: 0.52 - val_loss: 0.64 - val_accuracy: 0.61"></textarea>
+    <div class="actions">
+      <button id="tell" type="button" class="primary">Tell its story</button>
+      <label class="file">Open a log file… <input id="file" type="file" accept=".log,.txt,.out,text/*"></label>
+    </div>
+    <p class="demos-label">Or try a recorded run:</p>
+    <div id="demos" class="demos"></div>
+  </section>
+
+  <section id="result" class="result" aria-live="polite" hidden></section>
+
+  <section class="about">
+    <p>This page shows the start of the story only. The full dashboard, run
+      history and exports come with
+      <a href="../quickstart/"><code>pip install epochix</code></a> or the VS Code
+      extension. If a log gives nothing here, <code>epochix check your.log</code>
+      explains what it could and could not read.</p>
+  </section>
+</main>
+
+<script src="try.js"></script>
+</body>
+</html>

@@ -34,6 +34,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 import epochix.story_engine as engine  # noqa: E402
+from epochix import check_advice  # noqa: E402
 from epochix.enums import Grade, Phase, TaskType  # noqa: E402
 from epochix.normalizer import canonical_keys as ck  # noqa: E402
 from epochix.parsers import architecture_parser as arch  # noqa: E402
@@ -205,6 +206,15 @@ def render() -> str:
         f"export const CONFIG_DUMP_MIN_PAIRS = {universal_parser.CONFIG_DUMP_MIN_PAIRS};",
         "export const CONFIG_DUMP_NON_NUMERIC_SHARE = "
         f"{universal_parser.CONFIG_DUMP_NON_NUMERIC_SHARE};",
+        "",
+        "/** What `epochix check` says when a log tells no story (check_advice.py).",
+        " *  The try-it page on epochix.dev shows it instead of a story. */",
+        "export const CHECK_ADVICE = {",
+        f"  emptyFile: {_js(check_advice.EMPTY_FILE)},",
+        f"  example: {_js(check_advice.EXAMPLE)},",
+        f"  nothingRecognised: {_js(list(check_advice.NOTHING_RECOGNISED))},",
+        f"  notAScore: {_js(list(check_advice.NOT_A_SCORE))},",
+        "} as const;",
         "",
     ]
     return "\n".join(lines)

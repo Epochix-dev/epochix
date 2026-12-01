@@ -46,6 +46,7 @@ plugins:
 nav:
   - Home: index.md
   - Quickstart: quickstart.md
+  - Try it in your browser: try/index.html
   - Your own training loop: training-loop.md
   - Coming from W&B / TensorBoard: existing-runs.md
   - CLI reference: cli.md

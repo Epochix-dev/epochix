@@ -360,3 +360,12 @@ export const ARCH_MAX_LAYERS = 24;
  *  settings dump and carries no metric (parsers/universal.py). */
 export const CONFIG_DUMP_MIN_PAIRS = 12;
 export const CONFIG_DUMP_NON_NUMERIC_SHARE = 0.25;
+
+/** What `epochix check` says when a log tells no story (check_advice.py).
+ *  The try-it page on epochix.dev shows it instead of a story. */
+export const CHECK_ADVICE = {
+  emptyFile: "The file is empty - nothing to parse.",
+  example: "print(f\"Epoch {epoch}/{total} train_loss={loss:.4f} val_accuracy={acc:.4f}\")",
+  nothingRecognised: ["No metrics were recognised at all.", "Print one line per epoch containing key=value pairs, e.g."],
+  notAScore: ["Nothing in this log can carry a story: {names} {verb} not a score.", "Log a loss or a metric once per epoch, e.g."],
+} as const;
