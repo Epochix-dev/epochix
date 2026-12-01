@@ -232,6 +232,10 @@ disable_error_code = ["attr-defined"]
 asyncio_mode = "auto"
 testpaths    = ["tests"]
 addopts      = "-q --tb=short"
+# A test still running after this many seconds has every thread's stack
+# printed (it is not stopped). The slowest test takes about 45 s. A test that
+# hung in CI ran for six hours and left a row of dots, and no clue where.
+faulthandler_timeout = 300
 markers      = [
   # Needs what the wheel vendors (the dashboard bundle, the brand mark).
   # Skips in a source checkout; CI's `packaged-assets` job runs these with

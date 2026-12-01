@@ -183,6 +183,22 @@ section needs a layout of its own and the Farsi shaping the rest of the PDF
 already does, in all three languages, and a test that every stored milestone
 appears in the PDF of a corpus run.
 
+### 8. A `%%epochix` cell test hung once on Windows
+
+**Measured.** On `main` at 89d6d6f (2026-11-30), `test (windows-latest,
+3.10)` ran 1,783 tests and then nothing until GitHub cancelled it at six
+hours. The next test was
+`test_jupyter_magic.py::test_a_cell_that_prints_no_metric_says_so`, a cell
+that runs `print('hello')`. A re-run of the same commit passed in 7½ minutes,
+as had every earlier run. In the cell magic every wait has a timeout except
+reading the cell's own process to its end (`_run_commands`,
+`integrations/jupyter.py`), so a child that never closes its output would
+hang there; that is where to look, not yet what happened. CI now stops the
+job at 30 minutes and pytest prints every thread's stack after 300 s
+(`faulthandler_timeout`), so the next occurrence says where it waited. That
+stack decides the fix. Bounding the read itself is not one: a real training
+cell runs for hours.
+
 ---
 
 ## Decided — not doing
