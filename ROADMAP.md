@@ -29,7 +29,7 @@ The engine is sound on what it reads; the gap is what it does not read. Two of
 the audit's items shipped in 0.7.41 (2026-11-22) and are not listed: runs that
 count steps (nanoGPT, the PyTorch ImageNet example, a diffusers LoRA bar), and
 a notice when a watched terminal's command is seen and not told. So did
-everything the first coverage run found unexecuted (item 5). 0.7.42
+everything the first coverage run found unexecuted (item 4). 0.7.42
 (2026-11-23) shipped two of the three parts left in item 3: a kohya-ss run,
 and a step bar read as it is drawn over a pipe or SSH. 0.7.43, the same day,
 shipped one fix that was on no list here: a run is told it is past its best
@@ -40,6 +40,13 @@ So is the one-engine spike: running the Python engine in the extension
 through Pyodide was measured and rejected, and a golden of what a quiet live
 stream is told now holds the two engines' pipelines together
 ([design/one-engine-spike.md](design/one-engine-spike.md)).
+So is a page that tells a pasted log's story in the browser
+([docs/try/](docs/try/index.html), at epochix.dev/try/): the extension's
+engine bundled from its own sources, its bundle held to `corpus_truth.json`
+over the whole corpus, and a browser test that fails on any request after
+load. It shows the grade, phase, story sentence and learning curve; the full
+dashboard in a browser is a separate question, and #214 says what it would
+take.
 
 Two kinds of evidence appear below, and they are not the same:
 
@@ -106,25 +113,7 @@ tailed over SSH (#195), as it already was from a file. Not done, as
   …, Val took …s`) has not been recorded: it needs Apple silicon. Record it on
   a Mac or leave it out.
 
-### 4. A page that tells a pasted log's story
-
-The extension's engine (`StandaloneEngine.ts`, `parsers/`, `story/`) imports
-nothing from `vscode`; it is plain TypeScript that turns text into frames. A
-static page on the docs site (epochix.dev, deployed to GitHub Pages by
-`docs.yml`)
-could take a pasted log and show its grade and story in the browser, with no
-install and no upload. Today the only ways to try Epochix are `pip install`
-and the VS Code extension.
-
-The page must be built from the same sources, not a copy — the Claude
-artifact under "Decided — not doing" was a third engine and drifted. It needs
-a test that the page's bundle tells the corpus the same as
-`corpus_truth.json`, and it must state on the page that the log does not
-leave the browser, and make that true (no network calls; assert it). Start
-with grade, phase, story sentence and the learning curve; the full dashboard
-is a separate question.
-
-### 5. Code no test executes
+### 4. Code no test executes
 
 **Measured.** Coverage ran for the first time on 2026-11-10 (CI job
 `coverage`: `tests/unit` and `tests/integration` on ubuntu and Python 3.12,
@@ -163,7 +152,7 @@ CI.
 What each takes is written in the pull request that added the `coverage`
 job.
 
-### 6. The parser docs leave out four libraries
+### 5. The parser docs leave out four libraries
 
 **Measured.** `docs/parsers.md` ("Supported Frameworks") has no section for
 XGBoost, LightGBM, CatBoost or scikit-learn's `GridSearchCV`; none of the four
@@ -173,7 +162,7 @@ example lines copied from those recordings, not typed, and a test that fails
 when a parser in the registry has no section, so the next one cannot be left
 out the same way.
 
-### 7. The PDF report has no milestones
+### 6. The PDF report has no milestones
 
 **Measured.** Since 0.7.41 a run's milestones are stored and read back, and
 the HTML and Markdown reports list them with their epochs. The PDF lists
@@ -183,7 +172,7 @@ section needs a layout of its own and the Farsi shaping the rest of the PDF
 already does, in all three languages, and a test that every stored milestone
 appears in the PDF of a corpus run.
 
-### 8. A `%%epochix` cell test hung once on Windows
+### 7. A `%%epochix` cell test hung once on Windows
 
 **Measured.** On `main` at 89d6d6f (2026-11-30), `test (windows-latest,
 3.10)` ran 1,783 tests and then nothing until GitHub cancelled it at six
