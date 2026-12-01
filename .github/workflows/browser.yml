@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p src/epochix/_frontend/dist
           cp -r frontend/dist/. src/epochix/_frontend/dist/
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - name: Set up Python and the dev dependencies
         run: uv run --extra dev playwright --version
       # tests/browser/test_try_page.py drives the docs site's try-it page as
