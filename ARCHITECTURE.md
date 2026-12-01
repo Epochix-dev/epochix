@@ -1420,7 +1420,6 @@ model-learning-story/
 │   │   │   └── TechPanel.js
 │   │   ├── visualizations/
 │   │   │   ├── BrainCanvas.js
-│   │   │   ├── LearningMeter.js
 │   │   │   ├── ConfidenceBars.js
 │   │   │   ├── SkillRadar.js
 │   │   │   ├── TimelineStory.js
