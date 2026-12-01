@@ -72,6 +72,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The Engineer panel calls no reading best where the metric's name does not
+  say which way is better.** Its chart starred the highest reading of the
+  story's metric and its stats table named a best reading for every metric:
+  CatBoost's unnamed eval metric (`val_metric`), the learning rate, `eta` and
+  `epoch_time` all had their highest value called best. Both now read the
+  direction as the engine does, and where the name says nothing the chart
+  draws no star and the table's best and epoch read "—". A metric the engine
+  pins keeps its star: `val_score` reads as a score, higher is better.
+
 - **A live LoRA run that pauses in its setup is still told as LoRA training.**
   When a live stream goes quiet before the sniff window fills, the parser is
   chosen on what has arrived. Since #152 the universal parser is chosen only
