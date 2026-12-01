@@ -157,3 +157,7 @@ site/
 # force-include in pyproject). Copied here for local dev runs; not tracked,
 # so the PNG lives in exactly one place in the repo.
 src/epochix/_brand/
+
+# The try-it page's bundle, built from epochix-vscode/ by `npm run build:try`
+# (docs.yml builds it before mkdocs). The page and its stylesheet are tracked.
+docs/try/try.js

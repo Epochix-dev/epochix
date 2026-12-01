@@ -45,6 +45,14 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
       - name: Set up Python and the dev dependencies
         run: uv run --extra dev playwright --version
+      # tests/browser/test_try_page.py drives the docs site's try-it page as
+      # docs.yml builds and deploys it — the bundle, then mkdocs — not a dev
+      # build.
+      - name: Build the docs site with its try-it page
+        run: |
+          (cd epochix-vscode && npm ci && npm run build:try)
+          uv run --extra docs mkdocs build --strict
+          test -s site/try/try.js
       - name: Install the browsers' system packages
         if: runner.os == 'Linux'
         # The browsers need ~120-140 MB of system packages, which the runner's

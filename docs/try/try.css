@@ -1,0 +1,128 @@
+/* The try-it page. System fonts only: a web font would be a request. */
+:root {
+  --bg: #eef1f8;
+  --surface: #ffffff;
+  --text: #131726;
+  --muted: #4a5170;
+  --border: #d9deec;
+  --accent: #5b4cff;
+  --line: #5b4cff;
+  --grid: #e3e7f2;
+  --good: #00a854;
+  --ok: #1677ff;
+  --fair: #fa8c16;
+  --bad: #ff4d4f;
+  --none: #8c8c8c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1220;
+    --surface: #171b2e;
+    --text: #e6e8f2;
+    --muted: #a2a8c3;
+    --border: #2a3050;
+    --accent: #8f84ff;
+    --line: #8f84ff;
+    --grid: #252a44;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px 48px;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+header, main { max-width: 760px; margin: 0 auto; }
+a { color: var(--accent); }
+.home { font-weight: 600; text-decoration: none; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0.5rem 0; }
+.lede { color: var(--muted); margin: 0 0 0.75rem; }
+.private {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--good);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.93rem;
+}
+
+section { margin-top: 20px; }
+label[for="log"] { font-weight: 600; display: block; margin-bottom: 6px; }
+textarea {
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 13px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+button, .file {
+  font: inherit;
+  font-size: 0.93rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.file input { display: none; }
+.demos-label { margin: 16px 0 6px; color: var(--muted); font-size: 0.93rem; }
+.demos { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.result {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+}
+.card { display: flex; gap: 18px; align-items: center; }
+.grade {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--none);
+}
+.grade-a-plus, .grade-a, .grade-a-minus { background: var(--good); }
+.grade-b-plus, .grade-b, .grade-b-minus { background: var(--ok); }
+.grade-c-plus, .grade-c, .grade-c-minus, .grade-d { background: var(--fair); }
+.grade-f { background: var(--bad); }
+.facts p { margin: 0; }
+.phase { font-size: 1.25rem; font-weight: 600; }
+.metric { color: var(--muted); }
+.story { font-size: 1.05rem; margin: 16px 0; }
+.caveats { color: var(--muted); font-size: 0.88rem; }
+.caveats p { margin: 0.4rem 0 0; }
+
+.curve { margin: 0; }
+.curve-svg { width: 100%; height: auto; display: block; }
+.curve figcaption { color: var(--muted); font-size: 0.85rem; }
+.grid { stroke: var(--grid); stroke-width: 1; }
+.tick { fill: var(--muted); font-size: 11px; font-family: inherit; }
+.line { fill: none; stroke: var(--line); stroke-width: 2; }
+.dot { fill: var(--line); }
+
+.nothing p { margin: 0 0 0.5rem; }
+.nothing p:first-child { font-weight: 600; }
+pre {
+  overflow-x: auto;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 10px;
+  font: 13px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.about { color: var(--muted); font-size: 0.93rem; }

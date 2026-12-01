@@ -142,6 +142,16 @@ jobs:
         run: xvfb-run -a npm test
         working-directory: epochix-vscode
 
+      # The try-it page on epochix.dev is this engine, bundled for the
+      # browser (web/tryit.ts). Its bundle reads the whole corpus as
+      # corpus_truth.json says; docs.yml runs the same on the deployed copy.
+      - name: Build and replay the try-it page's bundle
+        run: |
+          npm run typecheck:try
+          npm run build:try
+          npm run test:try
+        working-directory: epochix-vscode
+
       # vsce only ran at RELEASE time, so a bump to it (Dependabot #49 proposed
       # 3 -> 4) could pass every check here and first execute while shipping.
       # Package with the locked vsce, exactly as the release does, and confirm

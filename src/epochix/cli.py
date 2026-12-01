@@ -1002,6 +1002,7 @@ def cmd_check(
         typer.echo(f"No such file: {log_file}", err=True)
         raise typer.Exit(1)
 
+    from epochix import check_advice
     from epochix.models import Counter
     from epochix.normalizer import normalize
     from epochix.parsers.architecture_parser import parse_architecture
@@ -1020,7 +1021,7 @@ def cmd_check(
     raw_lines = log_file.read_text(encoding="utf-8", errors="replace").splitlines()
     lines = [_clean_line(ln) for ln in raw_lines]
     if not lines:
-        typer.echo("The file is empty - nothing to parse.")
+        typer.echo(check_advice.EMPTY_FILE)
         raise typer.Exit(1)
 
     parser = detect_parser(lines[:SNIFF_SAMPLE_LINES])
@@ -1162,12 +1163,7 @@ def cmd_check(
     problems: list[str] = []
 
     if not found:
-        problems.append(
-            "No metrics were recognised at all.\n"
-            "      Print one line per epoch containing key=value pairs, e.g.\n"
-            '        print(f"Epoch {epoch}/{total} train_loss={loss:.4f} '
-            'val_accuracy={acc:.4f}")'
-        )
+        problems.append(check_advice.for_cli(check_advice.NOTHING_RECOGNISED))
     elif task is TaskType.CUSTOM:
         # Name what the run is actually told by. This said "graded on how much
         # its loss improved" to a log with no loss in it, and listed F1 and
@@ -1177,10 +1173,11 @@ def cmd_check(
         )
         if told_by is None:
             problems.append(
-                "Nothing in this log can carry a story: "
-                f"{', '.join(sorted(found))} "
-                f"{'is' if len(found) == 1 else 'are'} not a score.\n"
-                "      Log a loss or a metric once per epoch, e.g.\n" + example
+                check_advice.for_cli(
+                    check_advice.NOT_A_SCORE,
+                    names=", ".join(sorted(found)),
+                    verb="is" if len(found) == 1 else "are",
+                )
             )
         else:
             problems.append(

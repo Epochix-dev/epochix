@@ -34,3 +34,8 @@ Thumbs.db
 
 # CI
 .github/**
+
+# The try-it page on epochix.dev (docs/try/): its source and build, not the extension
+web/**
+esbuild.try.mjs
+tsconfig.web.json

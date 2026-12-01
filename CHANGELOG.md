@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Try Epochix in a browser, with nothing to install.** epochix.dev/try/
+  takes a pasted or opened log, or one of the three recorded demos, and shows
+  its grade, phase, story sentence and learning curve. The page runs the VS
+  Code extension's own engine, bundled from its sources when the docs are
+  built, and its bundle is tested against every log in the corpus. The log
+  never leaves the browser: the page's security policy allows no connection
+  and a browser test fails on any request after load. A log that tells nothing
+  gets the explanation `epochix check` gives, which now comes from one table
+  (`check_advice.py`) for both.
+
 - **What a quiet live stream is told is held the same in both engines.**
   `pauses.golden.json` records the Python pipeline gone quiet once after each
   line of every corpus log's sniff window, 3,778 pauses in all. Each pause
