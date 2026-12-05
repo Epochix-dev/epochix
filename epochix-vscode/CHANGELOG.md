@@ -14,10 +14,27 @@ which covers the extension too; entries here resume with 0.7.16.
 
 ---
 
-## [Unreleased]
+## [0.7.44] — 2026-12-05
+
+### Added
+
+- **A Stable-Baselines3 run is told, as reinforcement learning,** by its mean
+  episode reward, graded on its rise from the first reading. A PPO run in a
+  watched terminal opens the dashboard at its first table.
 
 ### Fixed
 
+- **The Engineer panel calls no reading best where the metric's name does not
+  say which way is better.** The chart draws no star and the table's best
+  reads "—" for a metric such as the learning rate or CatBoost's
+  `val_metric`.
+- **A live LoRA run that pauses in its setup is still told as LoRA
+  training,** not as a metric named `py` read off a kohya log line.
+- **Every reading of the story's metric is told, each under its own line.**
+  A loop printing its own score with no epoch lost its first reading, and
+  frames replayed after warm-up shared one seq.
+- **A rising PSNR or inception score is no longer told it made no
+  progress.** Its phase is measured from the first reading.
 - **A run's first reading is not told how it changed** ("a change of 0
   points since the previous reading"), as in the dashboard and the reports.
 - **A run reads in VS Code in the sentences the dashboard and the reports
