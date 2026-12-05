@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **A GitHub release carries one SBOM.** The SBOM action also uploaded its
+  own copy, `sbom-vX.cyclonedx.json`, whenever the release already existed
+  because the VS Code workflow had attached the `.vsix` first: 0.7.40 and
+  0.7.44 carry two SBOMs, 0.7.41–0.7.43 one. Only `sbom.cyclonedx.json`, the
+  file checked for components, is attached now.
+
 ## [0.7.44] — 2026-12-05
 
 ### Added

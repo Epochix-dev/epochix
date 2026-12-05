@@ -117,6 +117,11 @@ jobs:
           /tmp/sbomenv/bin/pip install --quiet dist/*.whl
           /tmp/sbomenv/bin/pip list
 
+      # The action uploads its own copy, under artifact-name, to the tag's
+      # GitHub Release when the release already exists: when
+      # vscode-release.yml attached the .vsix first. 0.7.40 and 0.7.44 so
+      # shipped two SBOMs and 0.7.41-0.7.43 one. The step below attaches the
+      # checked file, so the action attaches nothing.
       - name: Generate CycloneDX SBOM
         uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
         with:
@@ -124,6 +129,7 @@ jobs:
           format: cyclonedx-json
           artifact-name: sbom-${{ github.ref_name }}.cyclonedx.json
           output-file: sbom.cyclonedx.json
+          upload-release-assets: false
 
       # A green scan step proves syft ran, not that it found anything — the
       # empty SBOM above was produced by a step that "succeeded".
