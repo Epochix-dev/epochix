@@ -315,7 +315,7 @@ Both release workflows run in parallel:
 
 | Workflow | Publishes |
 |---|---|
-| `release.yml` | wheel + sdist → **PyPI** (via the trusted publisher), SBOM → GitHub Release |
+| `release.yml` | wheel → **PyPI** (via the trusted publisher; no sdist, which built a wheel without the dashboard in 0.3.0–0.3.2), SBOM → GitHub Release |
 | `vscode-release.yml` | `.vsix` → **VS Code Marketplace** + **Open VSX**, `.vsix` → GitHub Release asset |
 
 Marketplace listings take ~5–15 min to appear after the workflow finishes
