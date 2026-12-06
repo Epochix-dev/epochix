@@ -73,7 +73,7 @@ jobs:
       # The try-it page's script: StandaloneEngine and everything it imports,
       # bundled from epochix-vscode/src into docs/try/try.js, which mkdocs
       # then copies into site/ like any other file.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
           cache: npm

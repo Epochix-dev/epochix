@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
           cache: "npm"
@@ -42,7 +42,7 @@ jobs:
         with:
           name: frontend-dist
           path: frontend/dist/
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv build --wheel
       - name: Verify the frontend bundle is inside the wheel
         run: |
@@ -123,7 +123,7 @@ jobs:
       # shipped two SBOMs and 0.7.41-0.7.43 one. The step below attaches the
       # checked file, so the action attaches nothing.
       - name: Generate CycloneDX SBOM
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: /tmp/sbomenv
           format: cyclonedx-json
@@ -153,7 +153,7 @@ jobs:
         run: python scripts/release_notes.py "${GITHUB_REF_NAME}" > release-notes.md
 
       - name: Attach SBOM and notes to GitHub Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           files: sbom.cyclonedx.json
           body_path: release-notes.md
@@ -171,7 +171,7 @@ jobs:
         with:
           name: frontend-dist
           path: epochix-vscode/webview-dist/
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "22"
       # vsce package's prepublish hook rebuilds the webview via vite in
