@@ -100,10 +100,14 @@ step. An empty cell is no reading, not a zero.
 
 **What is not:** the `epoch` and `step` columns and `time`, the seconds elapsed.
 
-**Recorded:** Ultralytics 8.4 (detection). Lightning's and Keras's `CSVLogger`
-files have not been recorded: a file of theirs with an `epoch` column is read
-the same way, but nothing here was checked against one. The Hugging Face
-Trainer's `trainer_state.json` is JSON, and is not read.
+**Recorded:** Ultralytics 8.4 (detection), Keras 2.15's `CSVLogger` and
+PyTorch Lightning 1.9's `CSVLogger` (`metrics.csv`), each with the console
+output of the same run. Keras's file counts epochs from 0 where its console
+counts from 1, so the same run is told one epoch lower from the file.
+Lightning's file writes validation and training on separate rows, each
+leaving the other's cells empty; read as no reading, the rows make one epoch's
+readings. The Hugging Face Trainer's `trainer_state.json` is JSON, and is not
+read.
 
 ---
 

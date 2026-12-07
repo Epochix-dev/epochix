@@ -28,7 +28,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the 3-epoch run is in Awakening from its file and Learning from its console.
   Both engines; in VS Code a file named `results.csv` has **Open with
   Epochix** in the explorer, and the open dialog lists CSV files.
-  Lightning's and Keras's `CSVLogger` files have not been recorded.
+
+- **Keras's and PyTorch Lightning's `CSVLogger` files are read, and
+  recorded.** A Keras 2.15 run and a Lightning 1.9 run were each recorded with
+  their `CSVLogger` beside the console, and the same test holds each file to
+  its console: 60 readings for Keras to its four decimals, and Lightning's
+  validation loss and accuracy to its three digits. Each run ends on the same
+  metric, value, grade and phase from either. Keras's file counts epochs from
+  0 where its console counts from 1, so a run is told one epoch lower from its
+  file; and it keeps the float32 the console rounds, so a validation accuracy
+  of 0.89999998 printed as 0.9000 crosses 90% one reading later. Lightning's
+  file writes validation and training on separate rows with the other half
+  empty, and reads as its console does.
 
 ### Fixed
 

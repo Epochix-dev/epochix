@@ -200,6 +200,7 @@ suite("A watched command that was not told", () => {
       "gridsearch_real.log",
       "gridsearch_real_multimetric.log",
       "gridsearch_real_train_score.log",
+      "lightning_csvlogger_real.csv",
       "yolo_real_ultralytics_results.csv",
       "yolov8_detection_results.csv",
     ]);

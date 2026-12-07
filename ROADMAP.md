@@ -70,13 +70,12 @@ Unreleased): a reader that takes a file by its header, a first row naming an
 runs' files sit beside their console logs in the corpus, and a test holds each
 to its console, reading for reading, and the 30-epoch run to the same story.
 
-Left, each recorded and added one at a time: PyTorch Lightning's `CSVLogger`
-(`metrics.csv`; expect rows that leave some columns empty, and a `step`
-column), Keras's `CSVLogger`, and the Hugging Face `Trainer`'s
-`trainer_state.json` (`log_history`, JSON rather than CSV, which the reader
-does not take). The first two have an `epoch` column and would be read by the
-same reader, but neither has been recorded or checked. As with Ultralytics,
-record the file and the console output from one run and assert they agree.
+Keras's and PyTorch Lightning's `CSVLogger` files are read too, each
+recorded with its console and held to it the same way (not yet released).
+
+Left: the Hugging Face `Trainer`'s `trainer_state.json` (`log_history`, JSON
+rather than CSV, which the reader does not take). As with the others, record
+the file and the console output from one run and assert they agree.
 
 ### 2. timm and MMEngine
 

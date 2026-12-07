@@ -13728,6 +13728,678 @@
     "warnings": []
    }
   },
+  "keras2_csvlogger_real.csv": {
+   "en": {
+    "frames": [
+     [
+      0.0,
+      [
+       "The run is taking shape: accuracy 50.9% at epoch 0, at or within 1% of its best so far.",
+       "Understanding: accuracy 50.9% at epoch 0 — holding at, or within 1% of, the best this run has reached.",
+       "Understanding: accuracy 50.9% at epoch 0 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 50.9% at epoch 0, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      1.0,
+      [
+       "The run is taking shape: accuracy 76.9% at epoch 1, at or within 1% of its best so far.",
+       "Epoch 1: accuracy 76.9%, a change of +26.0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 76.9% at epoch 1 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 76.9% at epoch 1, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "The run is taking shape: accuracy 84.9% at epoch 2, at or within 1% of its best so far.",
+       "Epoch 2: accuracy 84.9%, a change of +8.0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 84.9% at epoch 2 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 84.9% at epoch 2, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "The run is taking shape: accuracy 87.1% at epoch 3, at or within 1% of its best so far.",
+       "Epoch 3: accuracy 87.1%, a change of +2.2 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 87.1% at epoch 3 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 87.1% at epoch 3, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "Mastering: accuracy 90.0% at epoch 4 — three quarters of the way to a perfect score, or more.",
+       "Epoch 4: accuracy 90.0%, a change of +2.9 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 90.0% at epoch 4, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 90.0% at epoch 4 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "Epoch 5: 0.8889, more than 1% off the best of 0.9000 at epoch 4.",
+       "0.8889 at epoch 5, more than 1% off the best of 0.9000 (epoch 4).",
+       "Epoch 5: 0.8889, more than 1% off the best of 0.9000 at epoch 4.",
+       "0.8889 at epoch 5, more than 1% off the best of 0.9000 (epoch 4)."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "Mastering: accuracy 92.0% at epoch 6 — three quarters of the way to a perfect score, or more.",
+       "Epoch 6: accuracy 92.0%, a change of +3.1 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 92.0% at epoch 6, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 92.0% at epoch 6 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "Epoch 7: 0.9089, more than 1% off the best of 0.9200 at epoch 6.",
+       "0.9089 at epoch 7, more than 1% off the best of 0.9200 (epoch 6).",
+       "Epoch 7: 0.9089, more than 1% off the best of 0.9200 at epoch 6.",
+       "0.9089 at epoch 7, more than 1% off the best of 0.9200 (epoch 6)."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "Mastering: accuracy 92.7% at epoch 8 — three quarters of the way to a perfect score, or more.",
+       "Epoch 8: accuracy 92.7%, a change of +1.8 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 92.7% at epoch 8, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 92.7% at epoch 8 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "Mastering: accuracy 92.9% at epoch 9 — three quarters of the way to a perfect score, or more.",
+       "Epoch 9: accuracy 92.9%, a change of +0.2 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 92.9% at epoch 9, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 92.9% at epoch 9 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "Mastering: accuracy 93.3% at epoch 10 — three quarters of the way to a perfect score, or more.",
+       "Epoch 10: accuracy 93.3%, a change of +0.4 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 93.3% at epoch 10, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 93.3% at epoch 10 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "Mastering: accuracy 94.2% at epoch 11 — three quarters of the way to a perfect score, or more.",
+       "Epoch 11: accuracy 94.2%, a change of +0.9 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 94.2% at epoch 11, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 94.2% at epoch 11 — three quarters of the way to a perfect score, or more."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fa": {
+    "frames": [
+     [
+      0.0,
+      "آموزش شکل می‌گیرد: دقت 50.9% در دوره 0؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن."
+     ],
+     [
+      1.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 76.9% در دوره 1؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 1: دقت 76.9%، با تغییر +26.0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 76.9% در دوره 1؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 1: دقت 76.9%، با تغییر +26.0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 84.9% در دوره 2؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 2: دقت 84.9%، با تغییر +8.0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 84.9% در دوره 2؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 2: دقت 84.9%، با تغییر +8.0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 87.1% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 87.1%، با تغییر +2.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 87.1% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 87.1%، با تغییر +2.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "تسلط: دقت 90.0% در دوره 4 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 4: دقت 90.0%، با تغییر +2.9 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 90.0% در دوره 4 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 4: دقت 90.0%، با تغییر +2.9 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "دوره 5: 0.8889، بیش از ۱٪ دور از بهترین مقدار 0.9000 در دوره 4.",
+       "0.8889 در دوره 5، بیش از ۱٪ دور از بهترین مقدار 0.9000 (دوره 4).",
+       "دوره 5: 0.8889، بیش از ۱٪ دور از بهترین مقدار 0.9000 در دوره 4.",
+       "0.8889 در دوره 5، بیش از ۱٪ دور از بهترین مقدار 0.9000 (دوره 4)."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "تسلط: دقت 92.0% در دوره 6 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 6: دقت 92.0%، با تغییر +3.1 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 92.0% در دوره 6 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 6: دقت 92.0%، با تغییر +3.1 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "دوره 7: 0.9089، بیش از ۱٪ دور از بهترین مقدار 0.9200 در دوره 6.",
+       "0.9089 در دوره 7، بیش از ۱٪ دور از بهترین مقدار 0.9200 (دوره 6).",
+       "دوره 7: 0.9089، بیش از ۱٪ دور از بهترین مقدار 0.9200 در دوره 6.",
+       "0.9089 در دوره 7، بیش از ۱٪ دور از بهترین مقدار 0.9200 (دوره 6)."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "تسلط: دقت 92.7% در دوره 8 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 8: دقت 92.7%، با تغییر +1.8 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 92.7% در دوره 8 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 8: دقت 92.7%، با تغییر +1.8 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "تسلط: دقت 92.9% در دوره 9 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 9: دقت 92.9%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 92.9% در دوره 9 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 9: دقت 92.9%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "تسلط: دقت 93.3% در دوره 10 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 10: دقت 93.3%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 93.3% در دوره 10 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 10: دقت 93.3%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "تسلط: دقت 94.2% در دوره 11 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 11: دقت 94.2%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 94.2% در دوره 11 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 11: دقت 94.2%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fr": {
+    "frames": [
+     [
+      0.0,
+      "L'entraînement prend forme : précision 50.9% à l'époque 0, à 1 % près de son meilleur niveau jusqu'ici."
+     ],
+     [
+      1.0,
+      [
+       "L'entraînement prend forme : précision 76.9% à l'époque 1, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 1 : précision 76.9%, soit +26.0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 76.9% à l'époque 1, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 1 : précision 76.9%, soit +26.0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "L'entraînement prend forme : précision 84.9% à l'époque 2, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 2 : précision 84.9%, soit +8.0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 84.9% à l'époque 2, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 2 : précision 84.9%, soit +8.0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "L'entraînement prend forme : précision 87.1% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 87.1%, soit +2.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 87.1% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 87.1%, soit +2.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "Maîtrise : précision 90.0% à l'époque 4 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 4 : précision 90.0%, soit +2.9 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 90.0% à l'époque 4 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 4 : précision 90.0%, soit +2.9 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "Époque 5 : 0.8889, à plus de 1 % du meilleur score de 0.9000 à l'époque 4.",
+       "0.8889 à l'époque 5, à plus de 1 % du meilleur score de 0.9000 (époque 4).",
+       "Époque 5 : 0.8889, à plus de 1 % du meilleur score de 0.9000 à l'époque 4.",
+       "0.8889 à l'époque 5, à plus de 1 % du meilleur score de 0.9000 (époque 4)."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "Maîtrise : précision 92.0% à l'époque 6 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 6 : précision 92.0%, soit +3.1 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 92.0% à l'époque 6 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 6 : précision 92.0%, soit +3.1 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "Époque 7 : 0.9089, à plus de 1 % du meilleur score de 0.9200 à l'époque 6.",
+       "0.9089 à l'époque 7, à plus de 1 % du meilleur score de 0.9200 (époque 6).",
+       "Époque 7 : 0.9089, à plus de 1 % du meilleur score de 0.9200 à l'époque 6.",
+       "0.9089 à l'époque 7, à plus de 1 % du meilleur score de 0.9200 (époque 6)."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "Maîtrise : précision 92.7% à l'époque 8 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 8 : précision 92.7%, soit +1.8 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 92.7% à l'époque 8 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 8 : précision 92.7%, soit +1.8 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "Maîtrise : précision 92.9% à l'époque 9 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 9 : précision 92.9%, soit +0.2 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 92.9% à l'époque 9 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 9 : précision 92.9%, soit +0.2 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "Maîtrise : précision 93.3% à l'époque 10 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 10 : précision 93.3%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 93.3% à l'époque 10 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 10 : précision 93.3%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "Maîtrise : précision 94.2% à l'époque 11 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 11 : précision 94.2%, soit +0.9 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 94.2% à l'époque 11 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 11 : précision 94.2%, soit +0.9 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ]
+    ],
+    "warnings": []
+   }
+  },
+  "keras2_csvlogger_real.log": {
+   "en": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Awakening: accuracy 50.9% at epoch 1.",
+       "Epoch 1: accuracy 50.9%, in the Awakening phase.",
+       "Awakening: accuracy 50.9% at epoch 1.",
+       "Epoch 1: accuracy 50.9%, in the Awakening phase."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "The run is under way: accuracy 76.9% at epoch 2, at or within 1% of its best so far.",
+       "Epoch 2: accuracy 76.9%, a change of +26.0 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 76.9% at epoch 2 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 76.9% at epoch 2, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "The run is under way: accuracy 84.9% at epoch 3, at or within 1% of its best so far.",
+       "Epoch 3: accuracy 84.9%, a change of +8.0 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 84.9% at epoch 3 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 84.9% at epoch 3, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "The run is under way: accuracy 87.1% at epoch 4, at or within 1% of its best so far.",
+       "Epoch 4: accuracy 87.1%, a change of +2.2 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 87.1% at epoch 4 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 87.1% at epoch 4, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "The run is taking shape: accuracy 90.0% at epoch 5, at or within 1% of its best so far.",
+       "Epoch 5: accuracy 90.0%, a change of +2.9 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 90.0% at epoch 5 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 90.0% at epoch 5, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "Epoch 6: 0.8889, more than 1% off the best of 0.9000 at epoch 5.",
+       "0.8889 at epoch 6, more than 1% off the best of 0.9000 (epoch 5).",
+       "Epoch 6: 0.8889, more than 1% off the best of 0.9000 at epoch 5.",
+       "0.8889 at epoch 6, more than 1% off the best of 0.9000 (epoch 5)."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "The run is taking shape: accuracy 92.0% at epoch 7, at or within 1% of its best so far.",
+       "Epoch 7: accuracy 92.0%, a change of +3.1 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 92.0% at epoch 7 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 92.0% at epoch 7, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "Epoch 8: 0.9089, more than 1% off the best of 0.9200 at epoch 7.",
+       "0.9089 at epoch 8, more than 1% off the best of 0.9200 (epoch 7).",
+       "Epoch 8: 0.9089, more than 1% off the best of 0.9200 at epoch 7.",
+       "0.9089 at epoch 8, more than 1% off the best of 0.9200 (epoch 7)."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "Mastering: accuracy 92.7% at epoch 9 — three quarters of the way to a perfect score, or more.",
+       "Epoch 9: accuracy 92.7%, a change of +1.8 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 92.7% at epoch 9, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 92.7% at epoch 9 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "Mastering: accuracy 92.9% at epoch 10 — three quarters of the way to a perfect score, or more.",
+       "Epoch 10: accuracy 92.9%, a change of +0.2 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 92.9% at epoch 10, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 92.9% at epoch 10 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "Mastering: accuracy 93.3% at epoch 11 — three quarters of the way to a perfect score, or more.",
+       "Epoch 11: accuracy 93.3%, a change of +0.4 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 93.3% at epoch 11, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 93.3% at epoch 11 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "Mastering: accuracy 94.2% at epoch 12 — three quarters of the way to a perfect score, or more.",
+       "Epoch 12: accuracy 94.2%, a change of +0.9 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 94.2% at epoch 12, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 94.2% at epoch 12 — three quarters of the way to a perfect score, or more."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fa": {
+    "frames": [
+     [
+      1.0,
+      [
+       "بیداری: دقت 50.9% در دوره 1.",
+       "دوره 1: دقت 50.9%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 50.9% در دوره 1.",
+       "دوره 1: دقت 50.9%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "آموزش در جریان است: دقت 76.9% در دوره 2؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 2: دقت 76.9%، با تغییر +26.0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 76.9% در دوره 2؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 2: دقت 76.9%، با تغییر +26.0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "آموزش در جریان است: دقت 84.9% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 84.9%، با تغییر +8.0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 84.9% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 84.9%، با تغییر +8.0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "آموزش در جریان است: دقت 87.1% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 87.1%، با تغییر +2.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 87.1% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 87.1%، با تغییر +2.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 90.0% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 90.0%، با تغییر +2.9 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 90.0% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 90.0%، با تغییر +2.9 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "دوره 6: 0.8889، بیش از ۱٪ دور از بهترین مقدار 0.9000 در دوره 5.",
+       "0.8889 در دوره 6، بیش از ۱٪ دور از بهترین مقدار 0.9000 (دوره 5).",
+       "دوره 6: 0.8889، بیش از ۱٪ دور از بهترین مقدار 0.9000 در دوره 5.",
+       "0.8889 در دوره 6، بیش از ۱٪ دور از بهترین مقدار 0.9000 (دوره 5)."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 92.0% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 92.0%، با تغییر +3.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 92.0% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 92.0%، با تغییر +3.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "دوره 8: 0.9089، بیش از ۱٪ دور از بهترین مقدار 0.9200 در دوره 7.",
+       "0.9089 در دوره 8، بیش از ۱٪ دور از بهترین مقدار 0.9200 (دوره 7).",
+       "دوره 8: 0.9089، بیش از ۱٪ دور از بهترین مقدار 0.9200 در دوره 7.",
+       "0.9089 در دوره 8، بیش از ۱٪ دور از بهترین مقدار 0.9200 (دوره 7)."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "تسلط: دقت 92.7% در دوره 9 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 9: دقت 92.7%، با تغییر +1.8 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 92.7% در دوره 9 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 9: دقت 92.7%، با تغییر +1.8 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "تسلط: دقت 92.9% در دوره 10 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 10: دقت 92.9%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 92.9% در دوره 10 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 10: دقت 92.9%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "تسلط: دقت 93.3% در دوره 11 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 11: دقت 93.3%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 93.3% در دوره 11 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 11: دقت 93.3%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "تسلط: دقت 94.2% در دوره 12 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 12: دقت 94.2%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 94.2% در دوره 12 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 12: دقت 94.2%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fr": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Éveil : précision 50.9% à l'époque 1.",
+       "Époque 1 : précision 50.9%, en phase d'éveil.",
+       "Éveil : précision 50.9% à l'époque 1.",
+       "Époque 1 : précision 50.9%, en phase d'éveil."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "L'entraînement est en cours : précision 76.9% à l'époque 2, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 2 : précision 76.9%, soit +26.0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 76.9% à l'époque 2, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 2 : précision 76.9%, soit +26.0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "L'entraînement est en cours : précision 84.9% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 84.9%, soit +8.0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 84.9% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 84.9%, soit +8.0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "L'entraînement est en cours : précision 87.1% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 87.1%, soit +2.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 87.1% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 87.1%, soit +2.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "L'entraînement prend forme : précision 90.0% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 90.0%, soit +2.9 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 90.0% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 90.0%, soit +2.9 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "Époque 6 : 0.8889, à plus de 1 % du meilleur score de 0.9000 à l'époque 5.",
+       "0.8889 à l'époque 6, à plus de 1 % du meilleur score de 0.9000 (époque 5).",
+       "Époque 6 : 0.8889, à plus de 1 % du meilleur score de 0.9000 à l'époque 5.",
+       "0.8889 à l'époque 6, à plus de 1 % du meilleur score de 0.9000 (époque 5)."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "L'entraînement prend forme : précision 92.0% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 92.0%, soit +3.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 92.0% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 92.0%, soit +3.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "Époque 8 : 0.9089, à plus de 1 % du meilleur score de 0.9200 à l'époque 7.",
+       "0.9089 à l'époque 8, à plus de 1 % du meilleur score de 0.9200 (époque 7).",
+       "Époque 8 : 0.9089, à plus de 1 % du meilleur score de 0.9200 à l'époque 7.",
+       "0.9089 à l'époque 8, à plus de 1 % du meilleur score de 0.9200 (époque 7)."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "Maîtrise : précision 92.7% à l'époque 9 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 9 : précision 92.7%, soit +1.8 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 92.7% à l'époque 9 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 9 : précision 92.7%, soit +1.8 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "Maîtrise : précision 92.9% à l'époque 10 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 10 : précision 92.9%, soit +0.2 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 92.9% à l'époque 10 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 10 : précision 92.9%, soit +0.2 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "Maîtrise : précision 93.3% à l'époque 11 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 11 : précision 93.3%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 93.3% à l'époque 11 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 11 : précision 93.3%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "Maîtrise : précision 94.2% à l'époque 12 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 12 : précision 94.2%, soit +0.9 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 94.2% à l'époque 12 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 12 : précision 94.2%, soit +0.9 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ]
+    ],
+    "warnings": []
+   }
+  },
   "keras2_real_verbose1.log": {
    "en": {
     "frames": [
@@ -25568,6 +26240,518 @@
       "plateau",
       29.0,
       "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres tours à ce taux risquent d'apporter peu."
+     ]
+    ]
+   }
+  },
+  "lightning_csvlogger_real.csv": {
+   "en": {
+    "frames": [
+     [
+      0.0,
+      [
+       "Mastering: accuracy 81.8% at epoch 0 — three quarters of the way to a perfect score, or more.",
+       "Far along: accuracy 81.8% at epoch 0, at or within 1% of the best this run has reached.",
+       "Far along: accuracy 81.8% at epoch 0, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 81.8% at epoch 0 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      1.0,
+      [
+       "Awakening: accuracy 83.2% at epoch 1.",
+       "Epoch 1: accuracy 83.2%, in the Awakening phase.",
+       "Awakening: accuracy 83.2% at epoch 1.",
+       "Epoch 1: accuracy 83.2%, in the Awakening phase."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Awakening: accuracy 83.2% at epoch 2.",
+       "Epoch 2: accuracy 83.2%, in the Awakening phase.",
+       "Awakening: accuracy 83.2% at epoch 2.",
+       "Epoch 2: accuracy 83.2%, in the Awakening phase."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "Awakening: accuracy 83.6% at epoch 3.",
+       "Epoch 3: accuracy 83.6%, in the Awakening phase.",
+       "Awakening: accuracy 83.6% at epoch 3.",
+       "Epoch 3: accuracy 83.6%, in the Awakening phase."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "Awakening: accuracy 82.8% at epoch 4.",
+       "Epoch 4: accuracy 82.8%, in the Awakening phase.",
+       "Awakening: accuracy 82.8% at epoch 4.",
+       "Epoch 4: accuracy 82.8%, in the Awakening phase."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "Awakening: accuracy 83.4% at epoch 5.",
+       "Epoch 5: accuracy 83.4%, in the Awakening phase.",
+       "Awakening: accuracy 83.4% at epoch 5.",
+       "Epoch 5: accuracy 83.4%, in the Awakening phase."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "The run is under way: accuracy 83.8% at epoch 6, at or within 1% of its best so far.",
+       "Epoch 6: accuracy 83.8%, a change of +0.4 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 83.8% at epoch 6 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 83.8% at epoch 6, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "Awakening: accuracy 83.6% at epoch 7.",
+       "Epoch 7: accuracy 83.6%, in the Awakening phase.",
+       "Awakening: accuracy 83.6% at epoch 7.",
+       "Epoch 7: accuracy 83.6%, in the Awakening phase."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      5.0,
+      "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+     ],
+     [
+      "plateau_cleared",
+      6.0,
+      "The metric is moving again: at least 1% over the last 5 readings."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      0.0,
+      "تسلط: دقت 81.8% در دوره 0 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است."
+     ],
+     [
+      1.0,
+      [
+       "بیداری: دقت 83.2% در دوره 1.",
+       "دوره 1: دقت 83.2%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.2% در دوره 1.",
+       "دوره 1: دقت 83.2%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "بیداری: دقت 83.2% در دوره 2.",
+       "دوره 2: دقت 83.2%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.2% در دوره 2.",
+       "دوره 2: دقت 83.2%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "بیداری: دقت 83.6% در دوره 3.",
+       "دوره 3: دقت 83.6%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.6% در دوره 3.",
+       "دوره 3: دقت 83.6%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "بیداری: دقت 82.8% در دوره 4.",
+       "دوره 4: دقت 82.8%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 82.8% در دوره 4.",
+       "دوره 4: دقت 82.8%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "بیداری: دقت 83.4% در دوره 5.",
+       "دوره 5: دقت 83.4%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.4% در دوره 5.",
+       "دوره 5: دقت 83.4%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "آموزش در جریان است: دقت 83.8% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 83.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 83.8% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 83.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "بیداری: دقت 83.6% در دوره 7.",
+       "دوره 7: دقت 83.6%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.6% در دوره 7.",
+       "دوره 7: دقت 83.6%، در مرحلهٔ بیداری."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      5.0,
+      "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
+     ],
+     [
+      "plateau_cleared",
+      6.0,
+      "سنجه دوباره در حال تغییر است: دست‌کم ۱٪ در ۵ اندازه‌گیری اخیر."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      0.0,
+      "Maîtrise : précision 81.8% à l'époque 0 — au moins les trois quarts du chemin vers un score parfait."
+     ],
+     [
+      1.0,
+      [
+       "Éveil : précision 83.2% à l'époque 1.",
+       "Époque 1 : précision 83.2%, en phase d'éveil.",
+       "Éveil : précision 83.2% à l'époque 1.",
+       "Époque 1 : précision 83.2%, en phase d'éveil."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Éveil : précision 83.2% à l'époque 2.",
+       "Époque 2 : précision 83.2%, en phase d'éveil.",
+       "Éveil : précision 83.2% à l'époque 2.",
+       "Époque 2 : précision 83.2%, en phase d'éveil."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "Éveil : précision 83.6% à l'époque 3.",
+       "Époque 3 : précision 83.6%, en phase d'éveil.",
+       "Éveil : précision 83.6% à l'époque 3.",
+       "Époque 3 : précision 83.6%, en phase d'éveil."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "Éveil : précision 82.8% à l'époque 4.",
+       "Époque 4 : précision 82.8%, en phase d'éveil.",
+       "Éveil : précision 82.8% à l'époque 4.",
+       "Époque 4 : précision 82.8%, en phase d'éveil."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "Éveil : précision 83.4% à l'époque 5.",
+       "Époque 5 : précision 83.4%, en phase d'éveil.",
+       "Éveil : précision 83.4% à l'époque 5.",
+       "Époque 5 : précision 83.4%, en phase d'éveil."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "L'entraînement est en cours : précision 83.8% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 83.8%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 83.8% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 83.8%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "Éveil : précision 83.6% à l'époque 7.",
+       "Époque 7 : précision 83.6%, en phase d'éveil.",
+       "Éveil : précision 83.6% à l'époque 7.",
+       "Époque 7 : précision 83.6%, en phase d'éveil."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      5.0,
+      "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
+     ],
+     [
+      "plateau_cleared",
+      6.0,
+      "La métrique évolue de nouveau : au moins 1 % sur les 5 dernières mesures."
+     ]
+    ]
+   }
+  },
+  "lightning_csvlogger_real.log": {
+   "en": {
+    "frames": [
+     [
+      0.0,
+      [
+       "Mastering: accuracy 81.8% at epoch 0 — three quarters of the way to a perfect score, or more.",
+       "Far along: accuracy 81.8% at epoch 0, at or within 1% of the best this run has reached.",
+       "Far along: accuracy 81.8% at epoch 0, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 81.8% at epoch 0 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      1.0,
+      [
+       "Awakening: accuracy 83.2% at epoch 1.",
+       "Epoch 1: accuracy 83.2%, in the Awakening phase.",
+       "Awakening: accuracy 83.2% at epoch 1.",
+       "Epoch 1: accuracy 83.2%, in the Awakening phase."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Awakening: accuracy 83.2% at epoch 2.",
+       "Epoch 2: accuracy 83.2%, in the Awakening phase.",
+       "Awakening: accuracy 83.2% at epoch 2.",
+       "Epoch 2: accuracy 83.2%, in the Awakening phase."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "Awakening: accuracy 83.6% at epoch 3.",
+       "Epoch 3: accuracy 83.6%, in the Awakening phase.",
+       "Awakening: accuracy 83.6% at epoch 3.",
+       "Epoch 3: accuracy 83.6%, in the Awakening phase."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "Awakening: accuracy 82.8% at epoch 4.",
+       "Epoch 4: accuracy 82.8%, in the Awakening phase.",
+       "Awakening: accuracy 82.8% at epoch 4.",
+       "Epoch 4: accuracy 82.8%, in the Awakening phase."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "Awakening: accuracy 83.4% at epoch 5.",
+       "Epoch 5: accuracy 83.4%, in the Awakening phase.",
+       "Awakening: accuracy 83.4% at epoch 5.",
+       "Epoch 5: accuracy 83.4%, in the Awakening phase."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "The run is under way: accuracy 83.8% at epoch 6, at or within 1% of its best so far.",
+       "Epoch 6: accuracy 83.8%, a change of +0.4 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 83.8% at epoch 6 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 83.8% at epoch 6, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "Awakening: accuracy 83.6% at epoch 7.",
+       "Epoch 7: accuracy 83.6%, in the Awakening phase.",
+       "Awakening: accuracy 83.6% at epoch 7.",
+       "Epoch 7: accuracy 83.6%, in the Awakening phase."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      5.0,
+      "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+     ],
+     [
+      "plateau_cleared",
+      6.0,
+      "The metric is moving again: at least 1% over the last 5 readings."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      0.0,
+      "تسلط: دقت 81.8% در دوره 0 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است."
+     ],
+     [
+      1.0,
+      [
+       "بیداری: دقت 83.2% در دوره 1.",
+       "دوره 1: دقت 83.2%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.2% در دوره 1.",
+       "دوره 1: دقت 83.2%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "بیداری: دقت 83.2% در دوره 2.",
+       "دوره 2: دقت 83.2%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.2% در دوره 2.",
+       "دوره 2: دقت 83.2%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "بیداری: دقت 83.6% در دوره 3.",
+       "دوره 3: دقت 83.6%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.6% در دوره 3.",
+       "دوره 3: دقت 83.6%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "بیداری: دقت 82.8% در دوره 4.",
+       "دوره 4: دقت 82.8%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 82.8% در دوره 4.",
+       "دوره 4: دقت 82.8%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "بیداری: دقت 83.4% در دوره 5.",
+       "دوره 5: دقت 83.4%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.4% در دوره 5.",
+       "دوره 5: دقت 83.4%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "آموزش در جریان است: دقت 83.8% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 83.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 83.8% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 83.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "بیداری: دقت 83.6% در دوره 7.",
+       "دوره 7: دقت 83.6%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.6% در دوره 7.",
+       "دوره 7: دقت 83.6%، در مرحلهٔ بیداری."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      5.0,
+      "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
+     ],
+     [
+      "plateau_cleared",
+      6.0,
+      "سنجه دوباره در حال تغییر است: دست‌کم ۱٪ در ۵ اندازه‌گیری اخیر."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      0.0,
+      "Maîtrise : précision 81.8% à l'époque 0 — au moins les trois quarts du chemin vers un score parfait."
+     ],
+     [
+      1.0,
+      [
+       "Éveil : précision 83.2% à l'époque 1.",
+       "Époque 1 : précision 83.2%, en phase d'éveil.",
+       "Éveil : précision 83.2% à l'époque 1.",
+       "Époque 1 : précision 83.2%, en phase d'éveil."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Éveil : précision 83.2% à l'époque 2.",
+       "Époque 2 : précision 83.2%, en phase d'éveil.",
+       "Éveil : précision 83.2% à l'époque 2.",
+       "Époque 2 : précision 83.2%, en phase d'éveil."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "Éveil : précision 83.6% à l'époque 3.",
+       "Époque 3 : précision 83.6%, en phase d'éveil.",
+       "Éveil : précision 83.6% à l'époque 3.",
+       "Époque 3 : précision 83.6%, en phase d'éveil."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "Éveil : précision 82.8% à l'époque 4.",
+       "Époque 4 : précision 82.8%, en phase d'éveil.",
+       "Éveil : précision 82.8% à l'époque 4.",
+       "Époque 4 : précision 82.8%, en phase d'éveil."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "Éveil : précision 83.4% à l'époque 5.",
+       "Époque 5 : précision 83.4%, en phase d'éveil.",
+       "Éveil : précision 83.4% à l'époque 5.",
+       "Époque 5 : précision 83.4%, en phase d'éveil."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "L'entraînement est en cours : précision 83.8% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 83.8%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 83.8% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 83.8%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "Éveil : précision 83.6% à l'époque 7.",
+       "Époque 7 : précision 83.6%, en phase d'éveil.",
+       "Éveil : précision 83.6% à l'époque 7.",
+       "Époque 7 : précision 83.6%, en phase d'éveil."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      5.0,
+      "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
+     ],
+     [
+      "plateau_cleared",
+      6.0,
+      "La métrique évolue de nouveau : au moins 1 % sur les 5 dernières mesures."
      ]
     ]
    }
