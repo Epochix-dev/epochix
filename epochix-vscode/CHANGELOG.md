@@ -21,6 +21,9 @@ which covers the extension too; entries here resume with 0.7.16.
 - **Ultralytics' `results.csv` is read**, and told as the console output of
   the same run is. A file named `results.csv` has **Open with Epochix** in the
   explorer, and the open dialog lists CSV files.
+- **Keras's and PyTorch Lightning's `CSVLogger` files are read**, each
+  recorded with the console output of the same run and told as it is (from
+  Keras's file, one epoch lower: it counts from 0).
 
 ## [0.7.44] — 2026-12-05
 

@@ -1437,6 +1437,136 @@
    }
   ]
  },
+ "keras2_csvlogger_real.csv": {
+  "path": "tests/fixtures/logs/keras2_csvlogger_real.csv",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 12,
+  "last_value": 0.9422,
+  "keys": [
+   "accuracy",
+   "lr",
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 0.0,
+  "counter": "epoch",
+  "grade_note": "still_improving",
+  "cross_validation": null,
+  "final_grade": "A",
+  "final_grade_basis": "thresholds",
+  "final_phase": "mastering",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 0.0,
+    "value": 0.5089,
+    "message": "New best: 0.5089"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 0.0,
+    "value": 0.5089,
+    "message": "Crossed 25%: 0.5089"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 0.0,
+    "value": 0.5089,
+    "message": "Crossed 50%: 0.5089"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 1.0,
+    "value": 0.7689,
+    "message": "Crossed 75%: 0.7689"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 1.0,
+    "value": 0.26,
+    "message": "Biggest single-epoch improvement: 0.2600"
+   },
+   {
+    "kind": "first_above_90",
+    "epoch": 6.0,
+    "value": 0.92,
+    "message": "Crossed 90%: 0.9200"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 11.0,
+    "value": 0.9422,
+    "message": "Training completed."
+   }
+  ]
+ },
+ "keras2_csvlogger_real.log": {
+  "path": "tests/fixtures/logs/keras2_csvlogger_real.log",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 12,
+  "last_value": 0.9422,
+  "keys": [
+   "accuracy",
+   "lr",
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "epoch",
+  "grade_note": "still_improving",
+  "cross_validation": null,
+  "final_grade": "A",
+  "final_grade_basis": "thresholds",
+  "final_phase": "mastering",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 1.0,
+    "value": 0.5089,
+    "message": "New best: 0.5089"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 1.0,
+    "value": 0.5089,
+    "message": "Crossed 25%: 0.5089"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 1.0,
+    "value": 0.5089,
+    "message": "Crossed 50%: 0.5089"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 2.0,
+    "value": 0.7689,
+    "message": "Crossed 75%: 0.7689"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 2.0,
+    "value": 0.26,
+    "message": "Biggest single-epoch improvement: 0.2600"
+   },
+   {
+    "kind": "first_above_90",
+    "epoch": 5.0,
+    "value": 0.9,
+    "message": "Crossed 90%: 0.9000"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 12.0,
+    "value": 0.9422,
+    "message": "Training completed."
+   }
+  ]
+ },
  "keras2_real_verbose1.log": {
   "path": "tests/fixtures/logs/keras2_real_verbose1.log",
   "task": "classification",
@@ -1982,6 +2112,120 @@
     "kind": "training_complete",
     "epoch": 29.0,
     "value": 44.9725,
+    "message": "Training completed."
+   }
+  ]
+ },
+ "lightning_csvlogger_real.csv": {
+  "path": "tests/fixtures/logs/lightning_csvlogger_real.csv",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 8,
+  "last_value": 0.836,
+  "keys": [
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 0.0,
+  "counter": "epoch",
+  "grade_note": null,
+  "cross_validation": null,
+  "final_grade": "B+",
+  "final_grade_basis": "thresholds",
+  "final_phase": "awakening",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 0.0,
+    "value": 0.818,
+    "message": "New best: 0.8180"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 0.0,
+    "value": 0.818,
+    "message": "Crossed 25%: 0.8180"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 0.0,
+    "value": 0.818,
+    "message": "Crossed 50%: 0.8180"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 0.0,
+    "value": 0.818,
+    "message": "Crossed 75%: 0.8180"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 1.0,
+    "value": 0.014,
+    "message": "Biggest single-epoch improvement: 0.0140"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 7.0,
+    "value": 0.838,
+    "message": "Training completed."
+   }
+  ]
+ },
+ "lightning_csvlogger_real.log": {
+  "path": "tests/fixtures/logs/lightning_csvlogger_real.log",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 8,
+  "last_value": 0.836,
+  "keys": [
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 0.0,
+  "counter": "epoch",
+  "grade_note": null,
+  "cross_validation": null,
+  "final_grade": "B+",
+  "final_grade_basis": "thresholds",
+  "final_phase": "awakening",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 0.0,
+    "value": 0.818,
+    "message": "New best: 0.8180"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 0.0,
+    "value": 0.818,
+    "message": "Crossed 25%: 0.8180"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 0.0,
+    "value": 0.818,
+    "message": "Crossed 50%: 0.8180"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 0.0,
+    "value": 0.818,
+    "message": "Crossed 75%: 0.8180"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 1.0,
+    "value": 0.014,
+    "message": "Biggest single-epoch improvement: 0.0140"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 7.0,
+    "value": 0.838,
     "message": "Training completed."
    }
   ]
