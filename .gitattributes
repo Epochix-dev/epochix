@@ -5,6 +5,7 @@
 tests/fixtures/logs/*.log -text
 # Metrics files written by a library, held to the same: captured, not typed.
 tests/fixtures/logs/*.csv -text
+tests/fixtures/logs/*.json -text
 src/epochix/_demos/*.log  -text
 demo/*.log                -text
 epochix-vscode/media/*.log -text

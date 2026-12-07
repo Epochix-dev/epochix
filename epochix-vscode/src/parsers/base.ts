@@ -84,6 +84,10 @@ export interface ParserContext {
   /** Metrics file: the header's column names once read, null before
    *  (Python's extra["metrics_file_header"]). */
   metricsFileHeader: string[] | null;
+  /** trainer_state.json: inside log_history, and the entry being read
+   *  (Python's extra["trainer_state_in_history"], ["trainer_state_entry"]). */
+  trainerStateInHistory: boolean;
+  trainerStateEntry: Record<string, unknown> | null;
   /** Set by a parser that puts something other than an epoch in
    *  `currentEpoch` — a boosting round, an iteration, a step — naming what it
    *  is. Cleared after every line: it says what THIS line counted by, so the
@@ -136,6 +140,8 @@ export function makeContext(): ParserContext {
     sb3Table: null,
     sb3Section: null,
     metricsFileHeader: null,
+    trainerStateInHistory: false,
+    trainerStateEntry: null,
     countedBy: null,
     pytestReport: false,
     lineClaimed: false,

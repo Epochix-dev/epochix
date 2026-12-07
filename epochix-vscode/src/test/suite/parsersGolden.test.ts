@@ -28,6 +28,7 @@ import { KerasParser } from "../../parsers/keras";
 import { ProgressMeterParser } from "../../parsers/progressMeter";
 import { StableBaselines3Parser } from "../../parsers/stableBaselines3";
 import { MetricsFileParser } from "../../parsers/metricsFile";
+import { TrainerStateParser } from "../../parsers/trainerState";
 import { PytorchLightningParser } from "../../parsers/pytorchLightning";
 import { StepBarParser } from "../../parsers/stepBar";
 import { UniversalParser } from "../../parsers/universal";
@@ -59,6 +60,7 @@ const PARSERS: Record<string, () => Parser> = {
   huggingface: () => new HuggingFaceParser(),
   keras_tensorflow: () => new KerasParser(),
   metrics_file: () => new MetricsFileParser(),
+  trainer_state: () => new TrainerStateParser(),
   progress_meter: () => new ProgressMeterParser(),
   stable_baselines3: () => new StableBaselines3Parser(),
   step_bar: () => new StepBarParser(),

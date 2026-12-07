@@ -67,37 +67,47 @@ class HFParser:
         if not isinstance(data, dict):
             return []
 
-        epoch = _number(data.pop("epoch", None))
-        if epoch is not None:
-            ctx.current_epoch = epoch
+        return read_logged(data, ctx, self.name)
 
-        # `step` is training progress, not a metric. Without popping it, the HF
-        # parser (which also matches Accelerate's `accelerator.print({...})`
-        # dicts) emitted the step count as a bogus `custom` metric on the
-        # dashboard and never set the step context.
-        step = _number(data.pop("step", None))
-        if step is not None:
-            ctx.current_step = int(step)
 
-        if _SUMMARY_KEY in data:
-            return claim(ctx)
+def read_logged(data: dict[str, object], ctx: ParserContext, parser_name: str) -> list[RawMetric]:
+    """The readings of one dict the Trainer logged, printed or kept.
 
-        metrics: list[RawMetric] = []
-        for key, val in data.items():
-            if key.lower() in NEVER_METRICS:
-                continue
-            number = _number(val)
-            if number is None or is_setting(key.lower(), number):
-                continue
-            metrics.append(
-                RawMetric(
-                    seq=ctx.seq,
-                    epoch=ctx.current_epoch,
-                    step=ctx.current_step,
-                    key=key,
-                    value=number,
-                    parser_name=self.name,
-                    confidence=0.91,
-                )
+    The console prints each logged dict; `trainer_state.json` keeps the same
+    dicts in its `log_history`. Both are read here, so the two cannot come to
+    read one run differently.
+    """
+    epoch = _number(data.pop("epoch", None))
+    if epoch is not None:
+        ctx.current_epoch = epoch
+
+    # `step` is training progress, not a metric. Without popping it, the HF
+    # parser (which also matches Accelerate's `accelerator.print({...})`
+    # dicts) emitted the step count as a bogus `custom` metric on the
+    # dashboard and never set the step context.
+    step = _number(data.pop("step", None))
+    if step is not None:
+        ctx.current_step = int(step)
+
+    if _SUMMARY_KEY in data:
+        return claim(ctx)
+
+    metrics: list[RawMetric] = []
+    for key, val in data.items():
+        if key.lower() in NEVER_METRICS:
+            continue
+        number = _number(val)
+        if number is None or is_setting(key.lower(), number):
+            continue
+        metrics.append(
+            RawMetric(
+                seq=ctx.seq,
+                epoch=ctx.current_epoch,
+                step=ctx.current_step,
+                key=key,
+                value=number,
+                parser_name=parser_name,
+                confidence=0.91,
             )
-        return metrics
+        )
+    return metrics

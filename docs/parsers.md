@@ -66,6 +66,43 @@ Epoch 5/50
 
 **Detected metrics:** All numeric values in the dict.
 
+### The Trainer's `trainer_state.json`
+
+The Trainer keeps its own record of a run, `trainer_state.json`, in every
+checkpoint folder, and `trainer.save_state()` writes it into the output
+folder: `epochix trainer_output/trainer_state.json`. In VS Code a file of
+that name has **Open with Epochix** in the explorer.
+
+**Auto-detection:** the file opens with `{` and holds a `"log_history": [`
+line, as the Trainer writes it (indented, one key a line).
+
+**Sample:**
+
+```
+  "log_history": [
+    {
+      "epoch": 1.0,
+      "eval_accuracy": 0.8177777777777778,
+      "eval_loss": 1.3678773641586304,
+      "eval_runtime": 0.0446,
+      "step": 43
+    },
+```
+
+**What is read:** each entry of `log_history`, the same dict the console
+prints, read as the console's is: `eval_loss` is the validation loss, the
+timings are not readings, and the closing summary (`train_runtime`, whose
+`train_loss` averages the whole run) is not one either. A value written as
+`NaN` is no reading.
+
+**What is not:** the rest of the file (`global_step`, `num_train_epochs`,
+the callbacks' state): how the run was set up and where it stopped.
+
+**Recorded:** transformers 5, with the console output of the same run. Every
+reading the console printed is in the file, to the four significant digits
+it prints, and the run ends on the same metric, grade, phase, milestones and
+sentence from either.
+
 ---
 
 ## Ultralytics YOLO
@@ -119,8 +156,8 @@ output of the same run. Keras's file counts epochs from 0 where its console
 counts from 1, so the same run is told one epoch lower from the file.
 Lightning's file writes validation and training on separate rows, each
 leaving the other's cells empty; read as no reading, the rows make one epoch's
-readings. The Hugging Face Trainer's `trainer_state.json` is JSON, and is not
-read.
+readings. The Hugging Face Trainer's `trainer_state.json` is JSON, and is read
+by its own parser (see [HuggingFace Transformers](#huggingface-transformers)).
 
 ---
 

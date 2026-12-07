@@ -18,6 +18,7 @@ from epochix.parsers.metrics_file import MetricsFileParser
 from epochix.parsers.progress_meter import ProgressMeterParser
 from epochix.parsers.pytorch_lightning import PLParser
 from epochix.parsers.step_bar import StepBarParser
+from epochix.parsers.trainer_state import TrainerStateParser
 from epochix.parsers.universal import UniversalParser
 
 _PARSERS = [
@@ -27,6 +28,7 @@ _PARSERS = [
     ProgressMeterParser,
     StepBarParser,
     MetricsFileParser,
+    TrainerStateParser,
 ]
 
 
@@ -54,6 +56,9 @@ _LINES = {
     # A metrics file's header: one long name, then many short ones.
     "csv_name": lambda n: "epoch," + "x" * (25_000 * n),
     "csv_columns": lambda n: "epoch" + ",loss" * (5_000 * n),
+    # A trainer_state.json key: a long name, or a value with no end.
+    "json_name": lambda n: '  "' + "x" * (25_000 * n) + '": 1,',
+    "json_value": lambda n: '  "loss": ' + "9" * (25_000 * n) + " ,",
 }
 
 

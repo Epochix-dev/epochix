@@ -13630,6 +13630,710 @@
     ]
    }
   },
+  "huggingface_trainer_state_real.json": {
+   "en": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Awakening: training loss 1.9246 at epoch 1.",
+       "Epoch 1: training loss 1.9246, in the Awakening phase.",
+       "Awakening: training loss 1.9246 at epoch 1.",
+       "Epoch 1: training loss 1.9246, in the Awakening phase."
+      ]
+     ],
+     [
+      1.0,
+      [
+       "Mastering: accuracy 81.8% at epoch 1 — three quarters of the way to a perfect score, or more.",
+       "Far along: accuracy 81.8% at epoch 1, at or within 1% of the best this run has reached.",
+       "Far along: accuracy 81.8% at epoch 1, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 81.8% at epoch 1 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "The run is taking shape: accuracy 89.3% at epoch 2, at or within 1% of its best so far.",
+       "Epoch 2: accuracy 89.3%, a change of +7.6 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 89.3% at epoch 2 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 89.3% at epoch 2, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "The run is taking shape: accuracy 92.4% at epoch 3, at or within 1% of its best so far.",
+       "Epoch 3: accuracy 92.4%, a change of +3.1 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 92.4% at epoch 3 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 92.4% at epoch 3, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "The run is taking shape: accuracy 92.4% at epoch 4, at or within 1% of its best so far.",
+       "Epoch 4: accuracy 92.4%, a change of 0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 92.4% at epoch 4 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 92.4% at epoch 4, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "The run is taking shape: accuracy 93.8% at epoch 5, at or within 1% of its best so far.",
+       "Epoch 5: accuracy 93.8%, a change of +1.3 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 93.8% at epoch 5 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 93.8% at epoch 5, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "The run is taking shape: accuracy 94.7% at epoch 6, at or within 1% of its best so far.",
+       "Epoch 6: accuracy 94.7%, a change of +0.9 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.7% at epoch 6 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.7% at epoch 6, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "The run is taking shape: accuracy 94.0% at epoch 7, at or within 1% of its best so far.",
+       "Epoch 7: accuracy 94.0%, a change of -0.7 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.0% at epoch 7 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.0% at epoch 7, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "The run is taking shape: accuracy 94.4% at epoch 8, at or within 1% of its best so far.",
+       "Epoch 8: accuracy 94.4%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.4% at epoch 8 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.4% at epoch 8, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "The run is taking shape: accuracy 94.4% at epoch 9, at or within 1% of its best so far.",
+       "Epoch 9: accuracy 94.4%, a change of 0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.4% at epoch 9 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.4% at epoch 9, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "The run is taking shape: accuracy 94.4% at epoch 10, at or within 1% of its best so far.",
+       "Epoch 10: accuracy 94.4%, a change of 0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.4% at epoch 10 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.4% at epoch 10, at or within 1% of its best so far."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      9.0,
+      "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+     ],
+     [
+      "lr_drop",
+      9.0,
+      "Learning rate decreased from 6.07e-04 to 3.07e-04."
+     ],
+     [
+      "lr_drop",
+      10.0,
+      "Learning rate decreased from 3.07e-04 to 6.98e-06."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      1.0,
+      [
+       "بیداری: loss آموزشی 1.9246 در دوره 1.",
+       "دوره 1: loss آموزشی 1.9246، در مرحلهٔ بیداری.",
+       "بیداری: loss آموزشی 1.9246 در دوره 1.",
+       "دوره 1: loss آموزشی 1.9246، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      1.0,
+      "تسلط: دقت 81.8% در دوره 1 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است."
+     ],
+     [
+      2.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 89.3% در دوره 2؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 2: دقت 89.3%، با تغییر +7.6 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 89.3% در دوره 2؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 2: دقت 89.3%، با تغییر +7.6 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 92.4% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 92.4%، با تغییر +3.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 92.4% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 92.4%، با تغییر +3.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 92.4% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 92.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 92.4% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 92.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 93.8% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 93.8%، با تغییر +1.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 93.8% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 93.8%، با تغییر +1.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.7% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 94.7%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.7% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 94.7%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.0% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 94.0%، با تغییر -0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.0% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 94.0%، با تغییر -0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: دقت 94.4%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: دقت 94.4%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: دقت 94.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: دقت 94.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: دقت 94.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: دقت 94.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      9.0,
+      "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
+     ],
+     [
+      "lr_drop",
+      9.0,
+      "نرخ یادگیری از 6.07e-04 به 3.07e-04 کاهش یافت."
+     ],
+     [
+      "lr_drop",
+      10.0,
+      "نرخ یادگیری از 3.07e-04 به 6.98e-06 کاهش یافت."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Éveil : loss d'entraînement 1.9246 à l'époque 1.",
+       "Époque 1 : loss d'entraînement 1.9246, en phase d'éveil.",
+       "Éveil : loss d'entraînement 1.9246 à l'époque 1.",
+       "Époque 1 : loss d'entraînement 1.9246, en phase d'éveil."
+      ]
+     ],
+     [
+      1.0,
+      "Maîtrise : précision 81.8% à l'époque 1 — au moins les trois quarts du chemin vers un score parfait."
+     ],
+     [
+      2.0,
+      [
+       "L'entraînement prend forme : précision 89.3% à l'époque 2, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 2 : précision 89.3%, soit +7.6 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 89.3% à l'époque 2, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 2 : précision 89.3%, soit +7.6 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "L'entraînement prend forme : précision 92.4% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 92.4%, soit +3.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 92.4% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 92.4%, soit +3.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "L'entraînement prend forme : précision 92.4% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 92.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 92.4% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 92.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "L'entraînement prend forme : précision 93.8% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 93.8%, soit +1.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 93.8% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 93.8%, soit +1.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "L'entraînement prend forme : précision 94.7% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 94.7%, soit +0.9 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.7% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 94.7%, soit +0.9 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "L'entraînement prend forme : précision 94.0% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 94.0%, soit -0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.0% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 94.0%, soit -0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "L'entraînement prend forme : précision 94.4% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : précision 94.4%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.4% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : précision 94.4%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "L'entraînement prend forme : précision 94.4% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : précision 94.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.4% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : précision 94.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "L'entraînement prend forme : précision 94.4% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : précision 94.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.4% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : précision 94.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      9.0,
+      "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
+     ],
+     [
+      "lr_drop",
+      9.0,
+      "Le taux d'apprentissage est passé de 6.07e-04 à 3.07e-04."
+     ],
+     [
+      "lr_drop",
+      10.0,
+      "Le taux d'apprentissage est passé de 3.07e-04 à 6.98e-06."
+     ]
+    ]
+   }
+  },
+  "huggingface_trainer_state_real.log": {
+   "en": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Awakening: training loss 1.9250 at epoch 1.",
+       "Epoch 1: training loss 1.9250, in the Awakening phase.",
+       "Awakening: training loss 1.9250 at epoch 1.",
+       "Epoch 1: training loss 1.9250, in the Awakening phase."
+      ]
+     ],
+     [
+      1.0,
+      [
+       "Mastering: accuracy 81.8% at epoch 1 — three quarters of the way to a perfect score, or more.",
+       "Far along: accuracy 81.8% at epoch 1, at or within 1% of the best this run has reached.",
+       "Far along: accuracy 81.8% at epoch 1, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 81.8% at epoch 1 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "The run is taking shape: accuracy 89.3% at epoch 2, at or within 1% of its best so far.",
+       "Epoch 2: accuracy 89.3%, a change of +7.6 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 89.3% at epoch 2 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 89.3% at epoch 2, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "The run is taking shape: accuracy 92.4% at epoch 3, at or within 1% of its best so far.",
+       "Epoch 3: accuracy 92.4%, a change of +3.1 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 92.4% at epoch 3 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 92.4% at epoch 3, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "The run is taking shape: accuracy 92.4% at epoch 4, at or within 1% of its best so far.",
+       "Epoch 4: accuracy 92.4%, a change of 0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 92.4% at epoch 4 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 92.4% at epoch 4, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "The run is taking shape: accuracy 93.8% at epoch 5, at or within 1% of its best so far.",
+       "Epoch 5: accuracy 93.8%, a change of +1.3 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 93.8% at epoch 5 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 93.8% at epoch 5, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "The run is taking shape: accuracy 94.7% at epoch 6, at or within 1% of its best so far.",
+       "Epoch 6: accuracy 94.7%, a change of +0.9 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.7% at epoch 6 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.7% at epoch 6, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "The run is taking shape: accuracy 94.0% at epoch 7, at or within 1% of its best so far.",
+       "Epoch 7: accuracy 94.0%, a change of -0.7 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.0% at epoch 7 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.0% at epoch 7, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "The run is taking shape: accuracy 94.4% at epoch 8, at or within 1% of its best so far.",
+       "Epoch 8: accuracy 94.4%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.4% at epoch 8 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.4% at epoch 8, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "The run is taking shape: accuracy 94.4% at epoch 9, at or within 1% of its best so far.",
+       "Epoch 9: accuracy 94.4%, a change of 0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.4% at epoch 9 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.4% at epoch 9, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "The run is taking shape: accuracy 94.4% at epoch 10, at or within 1% of its best so far.",
+       "Epoch 10: accuracy 94.4%, a change of 0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.4% at epoch 10 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.4% at epoch 10, at or within 1% of its best so far."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      9.0,
+      "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+     ],
+     [
+      "lr_drop",
+      9.0,
+      "Learning rate decreased from 6.07e-04 to 3.07e-04."
+     ],
+     [
+      "lr_drop",
+      10.0,
+      "Learning rate decreased from 3.07e-04 to 6.98e-06."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      1.0,
+      [
+       "بیداری: loss آموزشی 1.9250 در دوره 1.",
+       "دوره 1: loss آموزشی 1.9250، در مرحلهٔ بیداری.",
+       "بیداری: loss آموزشی 1.9250 در دوره 1.",
+       "دوره 1: loss آموزشی 1.9250، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      1.0,
+      "تسلط: دقت 81.8% در دوره 1 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است."
+     ],
+     [
+      2.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 89.3% در دوره 2؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 2: دقت 89.3%، با تغییر +7.6 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 89.3% در دوره 2؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 2: دقت 89.3%، با تغییر +7.6 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 92.4% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 92.4%، با تغییر +3.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 92.4% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 92.4%، با تغییر +3.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 92.4% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 92.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 92.4% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 92.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 93.8% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 93.8%، با تغییر +1.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 93.8% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 93.8%، با تغییر +1.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.7% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 94.7%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.7% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 94.7%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.0% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 94.0%، با تغییر -0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.0% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 94.0%، با تغییر -0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: دقت 94.4%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: دقت 94.4%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: دقت 94.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: دقت 94.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: دقت 94.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.4% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: دقت 94.4%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      9.0,
+      "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
+     ],
+     [
+      "lr_drop",
+      9.0,
+      "نرخ یادگیری از 6.07e-04 به 3.07e-04 کاهش یافت."
+     ],
+     [
+      "lr_drop",
+      10.0,
+      "نرخ یادگیری از 3.07e-04 به 6.98e-06 کاهش یافت."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Éveil : loss d'entraînement 1.9250 à l'époque 1.",
+       "Époque 1 : loss d'entraînement 1.9250, en phase d'éveil.",
+       "Éveil : loss d'entraînement 1.9250 à l'époque 1.",
+       "Époque 1 : loss d'entraînement 1.9250, en phase d'éveil."
+      ]
+     ],
+     [
+      1.0,
+      "Maîtrise : précision 81.8% à l'époque 1 — au moins les trois quarts du chemin vers un score parfait."
+     ],
+     [
+      2.0,
+      [
+       "L'entraînement prend forme : précision 89.3% à l'époque 2, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 2 : précision 89.3%, soit +7.6 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 89.3% à l'époque 2, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 2 : précision 89.3%, soit +7.6 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "L'entraînement prend forme : précision 92.4% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 92.4%, soit +3.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 92.4% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 92.4%, soit +3.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "L'entraînement prend forme : précision 92.4% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 92.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 92.4% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 92.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "L'entraînement prend forme : précision 93.8% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 93.8%, soit +1.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 93.8% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 93.8%, soit +1.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "L'entraînement prend forme : précision 94.7% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 94.7%, soit +0.9 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.7% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 94.7%, soit +0.9 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "L'entraînement prend forme : précision 94.0% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 94.0%, soit -0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.0% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 94.0%, soit -0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "L'entraînement prend forme : précision 94.4% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : précision 94.4%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.4% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : précision 94.4%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "L'entraînement prend forme : précision 94.4% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : précision 94.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.4% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : précision 94.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "L'entraînement prend forme : précision 94.4% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : précision 94.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.4% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : précision 94.4%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      9.0,
+      "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
+     ],
+     [
+      "lr_drop",
+      9.0,
+      "Le taux d'apprentissage est passé de 6.07e-04 à 3.07e-04."
+     ],
+     [
+      "lr_drop",
+      10.0,
+      "Le taux d'apprentissage est passé de 3.07e-04 à 6.98e-06."
+     ]
+    ]
+   }
+  },
   "interrupted.log": {
    "en": {
     "frames": [

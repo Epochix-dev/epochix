@@ -41,6 +41,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   file writes validation and training on separate rows with the other half
   empty, and reads as its console does.
 
+- **The Hugging Face Trainer's `trainer_state.json` is read.** The Trainer
+  keeps its own record of a run in every checkpoint, and
+  `trainer.save_state()` writes it beside the output; its `log_history` holds
+  the dicts the console prints. It was read as nothing: parser `universal`,
+  task `custom`, no reading and no story. A new parser reads each entry of `log_history` as the Hugging Face
+  parser reads a printed dict (the same code), and claims the rest of the
+  file: how the run was set up, not how it went. A transformers 5 run was
+  recorded with its console: every reading the console printed is in the
+  file, to the four significant digits it prints, and the run ends on the
+  same metric, grade, phase, milestones and sentence from either. Both
+  engines; in VS Code a file named `trainer_state.json` has **Open with
+  Epochix** in the explorer, and the open dialog lists JSON files.
+
 ### Fixed
 
 - **Lightning's console is read for the training loss the run logged, not

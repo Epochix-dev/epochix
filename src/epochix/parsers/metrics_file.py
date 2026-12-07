@@ -1,7 +1,7 @@
 """A metrics file: a header row naming the columns, then one row per reading.
 
 Ultralytics writes ``results.csv`` beside its weights, one row per epoch
-(tests/fixtures/logs/ultralytics_coco8_results.csv, from the same run as
+(tests/fixtures/logs/yolo_real_ultralytics_results.csv, from the same run as
 yolo_real_ultralytics.log):
 
     epoch,time,train/box_loss,train/cls_loss,...,metrics/mAP50(B),...,lr/pg0

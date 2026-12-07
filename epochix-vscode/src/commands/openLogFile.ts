@@ -19,7 +19,7 @@ export function registerOpenLogFile(
         const chosen = await vscode.window.showOpenDialog({
           canSelectMany: false,
           canSelectFolders: false,
-          filters: { "Log files": ["log", "txt", "out"], "Metrics files": ["csv"] },
+          filters: { "Log files": ["log", "txt", "out"], "Metrics files": ["csv", "json"] },
           openLabel: "Open with Epochix",
         });
         fileUri = chosen?.[0];

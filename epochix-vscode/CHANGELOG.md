@@ -24,6 +24,9 @@ which covers the extension too; entries here resume with 0.7.16.
 - **Keras's and PyTorch Lightning's `CSVLogger` files are read**, each
   recorded with the console output of the same run and told as it is (from
   Keras's file, one epoch lower: it counts from 0).
+- **The Hugging Face Trainer's `trainer_state.json` is read**, and told as
+  the console output of the same run is. A file of that name has **Open with
+  Epochix** in the explorer, and the open dialog lists JSON files.
 
 ### Fixed
 

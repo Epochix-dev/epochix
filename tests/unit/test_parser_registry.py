@@ -35,6 +35,7 @@ def test_the_built_ins_are_all_there() -> None:
         "keras_tensorflow",
         "metrics_file",
         "pytorch_lightning",
+        "trainer_state",
         "ultralytics_yolo",
         "universal",
     }

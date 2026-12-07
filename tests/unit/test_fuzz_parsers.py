@@ -33,6 +33,7 @@ from epochix.parsers.metrics_file import MetricsFileParser
 from epochix.parsers.progress_meter import ProgressMeterParser
 from epochix.parsers.pytorch_lightning import PLParser
 from epochix.parsers.step_bar import StepBarParser
+from epochix.parsers.trainer_state import TrainerStateParser
 from epochix.parsers.ultralytics_yolo import YOLOParser
 from epochix.parsers.universal import UniversalParser
 
@@ -140,6 +141,7 @@ _ALL_PARSERS = [
     StepBarParser(),
     UniversalParser(),
     MetricsFileParser(),
+    TrainerStateParser(),
 ]
 
 

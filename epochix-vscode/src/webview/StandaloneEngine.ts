@@ -87,6 +87,7 @@ import { AccelerateParser } from "../parsers/accelerate";
 import { ProgressMeterParser } from "../parsers/progressMeter";
 import { StableBaselines3Parser } from "../parsers/stableBaselines3";
 import { MetricsFileParser } from "../parsers/metricsFile";
+import { TrainerStateParser } from "../parsers/trainerState";
 import { isStepBar, StepBarParser, stepBarRedraws } from "../parsers/stepBar";
 
 // Metric names are canonicalised by story/canonical.ts — Python's
@@ -246,6 +247,9 @@ function fallbackMetrics(
       meterEpoch: null,
       meterTrainAccuracy: null,
       stepBarValues: null,
+      metricsFileHeader: null,
+      trainerStateInHistory: false,
+      trainerStateEntry: null,
       countedBy: null,
       pytestReport: false,
       lineClaimed: false,
@@ -329,6 +333,7 @@ function makeParsers(): Parser[] {
     new ProgressMeterParser(),
     new StableBaselines3Parser(),
     new MetricsFileParser(),
+    new TrainerStateParser(),
     new StepBarParser(),
     new UniversalParser(),
   ].sort((a, b) => b.priority - a.priority);
