@@ -54,6 +54,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   engines; in VS Code a file named `trainer_state.json` has **Open with
   Epochix** in the explorer, and the open dialog lists JSON files.
 
+- **The parser docs cover gradient boosting and scikit-learn's searches.**
+  XGBoost, LightGBM, CatBoost and `GridSearchCV` were read with no word in
+  `docs/parsers.md`. Each now has a section, its samples quoted from the
+  recordings in the tests: how a split is told from an eval set's name, how
+  CatBoost's unnamed metric is named, and which candidate a search is told
+  by. Every section names its parser, and a test fails when a registered
+  parser has none, or when a sample is not a line of the recording its
+  section names.
+
 ### Fixed
 
 - **Lightning's console is read for the training loss the run logged, not
