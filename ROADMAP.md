@@ -73,9 +73,9 @@ to its console, reading for reading, and the 30-epoch run to the same story.
 Keras's and PyTorch Lightning's `CSVLogger` files are read too, each
 recorded with its console and held to it the same way (not yet released).
 
-Left: the Hugging Face `Trainer`'s `trainer_state.json` (`log_history`, JSON
-rather than CSV, which the reader does not take). As with the others, record
-the file and the console output from one run and assert they agree.
+The Hugging Face `Trainer`'s `trainer_state.json` is read by a parser of its
+own (JSON, not CSV), recorded with the console output of the same run and
+held to it the same way (not yet released). Nothing of this item is left.
 
 ### 2. timm and MMEngine
 

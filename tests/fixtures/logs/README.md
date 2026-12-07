@@ -25,6 +25,8 @@ paths they use); never edit a capture by hand.
 | `gridsearch_real_train_score.log` | The same with `return_train_score`: `score=(train=…, test=…)`. | `gridsearch_real_source.py` (`train`) |
 | `huggingface_real_trainer.log` | A small MLP trained with `transformers.Trainer` (transformers 5). | `huggingface_real_source.py` |
 | `huggingface_real_trainer_v4.log` | The same script on transformers 4.57: bare numbers, and the bar on the same line as the dict. | `huggingface_real_source.py` |
+| `huggingface_trainer_state_real.json` | The `trainer_state.json` that `trainer.save_state()` wrote at the end of the run below: the Trainer's own record, its `log_history` holding the dicts the console printed. | `huggingface_trainer_state_real_source.py` |
+| `huggingface_trainer_state_real.log` | The `huggingface_real_source.py` run (transformers 5), 10 epochs, saving its state at the end. | `huggingface_trainer_state_real_source.py` |
 | `keras2_real_verbose1.log` | A small MLP with Keras 2 (TensorFlow 2.15), `verbose=1`, redirected to a file. | `keras2_real_source.py` (`1`) |
 | `keras2_real_verbose2.log` | The same, `verbose=2`. | `keras2_real_source.py` (`2`) |
 | `keras2_csvlogger_real.csv` | The `CSVLogger` file of the run below: `epoch,accuracy,loss,lr,val_accuracy,val_loss`, epochs counted from 0. | `keras2_csvlogger_real_source.py` |

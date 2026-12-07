@@ -2,7 +2,8 @@
 
 Each metrics file here was written by the same run as a console log in the
 corpus (tests/fixtures/logs/README.md): two Ultralytics runs' results.csv, a
-Keras 2 CSVLogger's file and a PyTorch Lightning CSVLogger's metrics.csv.
+Keras 2 CSVLogger's file, a PyTorch Lightning CSVLogger's metrics.csv and the
+Hugging Face Trainer's trainer_state.json.
 Both go through the whole pipeline: every reading the console printed is in
 the file, to the digits the console prints, and each run's story ends the
 same from either, except where the two files say different things.
@@ -26,6 +27,8 @@ Where they differ, and why:
   But the console's training loss is still one epoch behind its validation:
   the bar redrawn after validation, the first on its line, still carries
   the epoch before's ``train_loss``. It is not compared epoch by epoch.
+- The Trainer's console prints each logged dict with its numbers to four
+  significant digits; trainer_state.json keeps the same dicts whole.
 """
 
 from __future__ import annotations
@@ -60,6 +63,7 @@ class Pair:
     epoch_offset: float = 0.0  # the console's epoch less the file's
     not_compared: frozenset[str] = field(default_factory=frozenset)
     least: int = 1  # readings the console must have told
+    parser: str = "metrics_file"  # the parser that reads the file
 
 
 PAIRS = [
@@ -89,6 +93,13 @@ PAIRS = [
         not_compared=frozenset({"train_loss"}),
         least=16,
     ),
+    Pair(
+        LOGS / "huggingface_trainer_state_real.json",
+        LOGS / "huggingface_trainer_state_real.log",
+        lambda _key: ".4g",
+        least=50,
+        parser="trainer_state",
+    ),
 ]
 
 
@@ -116,7 +127,7 @@ def _last_per_epoch(events: list[MetricEvent]) -> dict[tuple[str, float | None],
 def test_every_reading_the_console_printed_is_in_the_file(pair: Pair) -> None:
     parser, _, file_events, _ = _tell(pair.file)
     _, _, console_events, _ = _tell(pair.console)
-    assert parser == "metrics_file"
+    assert parser == pair.parser
     in_file = _last_per_epoch(file_events)
     printed = {
         (key, epoch): value
@@ -215,3 +226,16 @@ def test_keras_file_tells_the_story_its_console_tells_counted_from_zero() -> Non
     assert (crossed.epoch, printed.epoch) == (6.0, 5.0)
     events = _last_per_epoch(_tell(pair.file)[2])
     assert events["val_accuracy", 4.0] < 0.9 <= round(events["val_accuracy", 4.0], 4)
+
+
+def test_trainer_state_tells_the_story_its_console_tells() -> None:
+    pair = PAIRS[4]
+    a, from_file, file_milestones = _ends(pair.file)
+    b, from_console, console_milestones = _ends(pair.console)
+    _same_ending(a, b, ".4g")
+    assert a.epoch == b.epoch
+    assert a.narrative == b.narrative
+    assert [f.epoch for f in from_file] == [f.epoch for f in from_console]
+    assert [(m.kind, m.epoch) for m in file_milestones] == [
+        (m.kind, m.epoch) for m in console_milestones
+    ]

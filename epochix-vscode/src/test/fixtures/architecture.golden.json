@@ -297,6 +297,7 @@
   "tests/fixtures/logs/huggingface_nlp_10ep.log": [],
   "tests/fixtures/logs/huggingface_real_trainer.log": [],
   "tests/fixtures/logs/huggingface_real_trainer_v4.log": [],
+  "tests/fixtures/logs/huggingface_trainer_state_real.log": [],
   "tests/fixtures/logs/interrupted.log": [],
   "tests/fixtures/logs/keras2_csvlogger_real.log": [],
   "tests/fixtures/logs/keras2_real_verbose1.log": [],

@@ -1387,6 +1387,136 @@
    }
   ]
  },
+ "huggingface_trainer_state_real.json": {
+  "path": "tests/fixtures/logs/huggingface_trainer_state_real.json",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 11,
+  "last_value": 0.9444,
+  "keys": [
+   "grad_norm",
+   "lr",
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "epoch",
+  "grade_note": null,
+  "cross_validation": null,
+  "final_grade": "A",
+  "final_grade_basis": "thresholds",
+  "final_phase": "understanding",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 1.0,
+    "value": 1.9246,
+    "message": "New best: 1.9246"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 1.0,
+    "value": 0.8178,
+    "message": "Crossed 25%: 0.8178"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 1.0,
+    "value": 0.8178,
+    "message": "Crossed 50%: 0.8178"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 1.0,
+    "value": 0.8178,
+    "message": "Crossed 75%: 0.8178"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 2.0,
+    "value": 0.0756,
+    "message": "Biggest single-epoch improvement: 0.0756"
+   },
+   {
+    "kind": "first_above_90",
+    "epoch": 3.0,
+    "value": 0.9244,
+    "message": "Crossed 90%: 0.9244"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 10.0,
+    "value": 0.9467,
+    "message": "Training completed."
+   }
+  ]
+ },
+ "huggingface_trainer_state_real.log": {
+  "path": "tests/fixtures/logs/huggingface_trainer_state_real.log",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 11,
+  "last_value": 0.9444,
+  "keys": [
+   "grad_norm",
+   "lr",
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "epoch",
+  "grade_note": null,
+  "cross_validation": null,
+  "final_grade": "A",
+  "final_grade_basis": "thresholds",
+  "final_phase": "understanding",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 1.0,
+    "value": 1.925,
+    "message": "New best: 1.9250"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 1.0,
+    "value": 0.8178,
+    "message": "Crossed 25%: 0.8178"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 1.0,
+    "value": 0.8178,
+    "message": "Crossed 50%: 0.8178"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 1.0,
+    "value": 0.8178,
+    "message": "Crossed 75%: 0.8178"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 2.0,
+    "value": 0.0755,
+    "message": "Biggest single-epoch improvement: 0.0755"
+   },
+   {
+    "kind": "first_above_90",
+    "epoch": 3.0,
+    "value": 0.9244,
+    "message": "Crossed 90%: 0.9244"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 10.0,
+    "value": 0.9467,
+    "message": "Training completed."
+   }
+  ]
+ },
  "interrupted.log": {
   "path": "tests/fixtures/logs/interrupted.log",
   "task": "classification",

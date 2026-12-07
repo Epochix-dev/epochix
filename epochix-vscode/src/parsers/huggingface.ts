@@ -58,31 +58,40 @@ export class HuggingFaceParser implements Parser {
       return [];
     }
 
-    const epoch = numberOf(data["epoch"]);
-    if (epoch !== null) ctx.currentEpoch = epoch;
-    delete data["epoch"];
-    // `step` is progress, not a metric (Accelerate prints the same dicts).
-    const step = numberOf(data["step"]);
-    if (step !== null) ctx.currentStep = Math.trunc(step);
-    delete data["step"];
-
-    if (SUMMARY_KEY in data) return claim(ctx);
-
-    const metrics: RawMetric[] = [];
-    for (const [key, val] of Object.entries(data)) {
-      if (NEVER_METRICS.has(key.toLowerCase())) continue;
-      const value = numberOf(val);
-      if (value === null || isSetting(key.toLowerCase(), value)) continue;
-      metrics.push({
-        seq: ctx.seq,
-        epoch: ctx.currentEpoch,
-        step: ctx.currentStep,
-        key,
-        value,
-        parserName: this.name,
-        confidence: 0.91,
-      });
-    }
-    return metrics;
+    return readLogged(data, ctx, this.name);
   }
+}
+
+/**
+ * Python's read_logged: the readings of one dict the Trainer logged, printed
+ * or kept. The console prints each logged dict; trainer_state.json keeps the
+ * same dicts in its log_history. Both are read here.
+ */
+export function readLogged(data: Record<string, unknown>, ctx: ParserContext, parserName: string): RawMetric[] {
+  const epoch = numberOf(data["epoch"]);
+  if (epoch !== null) ctx.currentEpoch = epoch;
+  delete data["epoch"];
+  // `step` is progress, not a metric (Accelerate prints the same dicts).
+  const step = numberOf(data["step"]);
+  if (step !== null) ctx.currentStep = Math.trunc(step);
+  delete data["step"];
+
+  if (SUMMARY_KEY in data) return claim(ctx);
+
+  const metrics: RawMetric[] = [];
+  for (const [key, val] of Object.entries(data)) {
+    if (NEVER_METRICS.has(key.toLowerCase())) continue;
+    const value = numberOf(val);
+    if (value === null || isSetting(key.toLowerCase(), value)) continue;
+    metrics.push({
+      seq: ctx.seq,
+      epoch: ctx.currentEpoch,
+      step: ctx.currentStep,
+      key,
+      value,
+      parserName,
+      confidence: 0.91,
+    });
+  }
+  return metrics;
 }

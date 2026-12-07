@@ -109,14 +109,14 @@
       "explorer/context": [
         {
           "command": "epochix.openLogFile",
-          "when": "resourceExtname == .log || resourceFilename == results.csv",
+          "when": "resourceExtname == .log || resourceFilename == results.csv || resourceFilename == trainer_state.json",
           "group": "navigation"
         }
       ],
       "editor/title": [
         {
           "command": "epochix.openLogFile",
-          "when": "resourceExtname == .log || resourceFilename == results.csv",
+          "when": "resourceExtname == .log || resourceFilename == results.csv || resourceFilename == trainer_state.json",
           "group": "navigation"
         }
       ],

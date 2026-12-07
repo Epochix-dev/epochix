@@ -125,6 +125,7 @@ def test_parsers_golden_reaches_every_port() -> None:
         "pytorch_lightning",
         "stable_baselines3",
         "step_bar",
+        "trainer_state",
         "ultralytics_yolo",
         "universal",
     }

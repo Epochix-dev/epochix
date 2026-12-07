@@ -43,6 +43,7 @@ from epochix.parsers.progress_meter import ProgressMeterParser
 from epochix.parsers.pytorch_lightning import PLParser
 from epochix.parsers.stable_baselines3 import StableBaselines3Parser
 from epochix.parsers.step_bar import StepBarParser
+from epochix.parsers.trainer_state import TrainerStateParser
 from epochix.parsers.ultralytics_yolo import YOLOParser
 from epochix.parsers.universal import UniversalParser
 
@@ -58,6 +59,7 @@ PORTED = (
     ProgressMeterParser,
     StableBaselines3Parser,
     StepBarParser,
+    TrainerStateParser,
     UniversalParser,
     YOLOParser,
 )
