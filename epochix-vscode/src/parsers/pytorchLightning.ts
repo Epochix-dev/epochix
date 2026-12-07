@@ -11,6 +11,7 @@
  * skips progress bars by design: no metric, no frame, no story.
  *   Epoch 3/10: 100%|████| 250/250 [00:12<00:00, loss=0.432, acc=0.867]
  */
+import { canonicalise } from "../story/canonical";
 import { claim, type Parser, type ParserContext, type RawMetric } from "./base";
 
 const EPOCH_HEADER = /Epoch\s+(\d{1,7})(?:\/(\d{1,7})|(?=:))/;
@@ -63,7 +64,7 @@ export class PytorchLightningParser implements Parser {
     // Metrics live in the bar's bracket; anything after it is other output
     // that landed on the same line.
     const text = postfix ? postfix[1] : line;
-    const pairs: Array<[string, string]> = [];
+    let pairs: Array<[string, string]> = [];
     KV_PAIR.lastIndex = 0;
     let kv: RegExpExecArray | null;
     while ((kv = KV_PAIR.exec(text)) !== null) {
@@ -92,6 +93,13 @@ export class PytorchLightningParser implements Parser {
       ctx.plValues = values;
       const stopped = MAX_EPOCHS.exec(line);
       if (stopped) ctx.totalEpochs = parseInt(stopped[1], 10);
+      // Lightning 1.x puts its own `loss=` on the bar: a running mean of the
+      // last batches' losses, which nobody logged. Beside a logged training
+      // loss (`train_loss=`) it is not the training loss. With nothing else
+      // naming the training loss it is the only one.
+      if (pairs.some(([k]) => k !== "loss" && canonicalise(k) === "train_loss")) {
+        pairs = pairs.filter(([k]) => k !== "loss");
+      }
     }
     ctx.currentEpoch = epoch;
 

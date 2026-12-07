@@ -43,6 +43,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Lightning's console is read for the training loss the run logged, not
+  its progress bar's running one.** Lightning 1.x puts its own `loss=` on the
+  bar, a mean of the last batches' losses, and a recorded run's bar carried
+  it before the logged `train_loss=`. Both mean the training loss, the first
+  was kept, and every epoch after the first was told with a training loss
+  its `CSVLogger` file did not hold (0.495 at the last epoch, where the run
+  logged 0.503). Beside a logged training loss the bar's own is now left
+  out; alone, it is still read. The console's training loss is still one
+  epoch behind its validation (the bar redrawn after validation, which is
+  read, carries the epoch before's); that is not fixed here. Both engines.
+
 - **A GitHub release carries one SBOM.** The SBOM action also uploaded its
   own copy, `sbom-vX.cyclonedx.json`, whenever the release already existed
   because the VS Code workflow had attached the `.vsix` first: 0.7.40 and

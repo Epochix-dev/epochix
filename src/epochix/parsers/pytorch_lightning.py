@@ -4,6 +4,7 @@ import contextlib
 import re
 
 from epochix.models import RawMetric
+from epochix.normalizer.canonical_keys import canonicalize_key
 from epochix.parsers.base import ParserContext, claim
 from epochix.parsers.registry import register_parser
 
@@ -98,6 +99,14 @@ class PLParser:
             stopped = _MAX_EPOCHS.search(line)
             if stopped:
                 ctx.total_epochs = int(stopped.group(1))
+            # Lightning 1.x puts its own `loss=` on the bar: a running mean of
+            # the last batches' losses, which nobody logged. Beside a logged
+            # training loss (`train_loss=`) it is not the training loss, and
+            # read first it was kept as one: every epoch's training loss in a
+            # recorded run was the running mean, not what its CSVLogger wrote.
+            # With nothing else naming the training loss it is the only one.
+            if any(k != "loss" and canonicalize_key(k) == "train_loss" for k, _ in pairs):
+                pairs = [(k, v) for k, v in pairs if k != "loss"]
         ctx.current_epoch = epoch
 
         metrics: list[RawMetric] = []

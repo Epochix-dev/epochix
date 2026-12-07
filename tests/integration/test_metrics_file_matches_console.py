@@ -20,9 +20,12 @@ Where they differ, and why:
   file's epoch is the console's less one. And the file keeps the float32 the
   console rounds: epoch 5's validation accuracy is 0.8999999761581421 in the
   file and 0.9000 on the console, so the file crosses 90% one reading later.
-- Lightning's console bar carries ``loss=``, a running mean over recent
-  batches, beside the logged ``train_loss=``, and the console reading keeps
-  the running one under ``train_loss``. Its training loss is not compared.
+- Lightning 1.x's console bar carries ``loss=``, a running mean over recent
+  batches, beside the logged ``train_loss=``. The file has only the logged
+  one, and it is the one the console is read for; it was the running mean.
+  But the console's training loss is still one epoch behind its validation:
+  the bar redrawn after validation, the first on its line, still carries
+  the epoch before's ``train_loss``. It is not compared epoch by epoch.
 """
 
 from __future__ import annotations
@@ -170,6 +173,25 @@ def test_lightning_file_tells_the_story_its_console_tells() -> None:
     assert [(m.kind, m.epoch) for m in file_milestones] == [
         (m.kind, m.epoch) for m in console_milestones
     ]
+
+
+def test_lightning_console_reads_the_logged_training_loss() -> None:
+    pair = PAIRS[3]
+    logged = {
+        float(format(e.value, ".3g"))
+        for e in _tell(pair.file)[2]
+        if e.canonical_key == "train_loss"
+    }
+    told = [e for e in _tell(pair.console)[2] if e.canonical_key == "train_loss"]
+    # The first epoch's bar names no training loss but its own running one.
+    first = min(e.epoch or 0 for e in told)
+    later = [e for e in told if e.epoch != first]
+    assert {e.raw_key for e in told if e.epoch == first} == {"loss"}
+    assert len(later) >= 7
+    assert {e.raw_key for e in later} == {"train_loss"}
+    assert {e.value for e in later} <= logged
+    # What it used to read: the running mean, which the run never logged.
+    assert 0.495 not in logged
 
 
 def test_keras_file_tells_the_story_its_console_tells_counted_from_zero() -> None:

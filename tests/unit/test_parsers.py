@@ -91,6 +91,30 @@ class TestPLParserParse:
         assert ctx.current_epoch == 5.0
         assert ctx.total_epochs == 30
 
+    def test_the_logged_training_loss_not_the_bars_running_loss(self) -> None:
+        # Lightning 1.9's bar, as recorded (lightning_csvlogger_real.log): its
+        # own running `loss=` beside the logged `train_loss=`. The CSVLogger
+        # of that run wrote 0.5026952 for epoch 7's train_loss.
+        line = (
+            "Epoch 7: 100%|##########| 34/34 [00:00<00:00, 724.84it/s, loss=0.495,"
+            " v_num=0, val_loss=0.478, val_acc=0.836, train_loss=0.503]"
+        )
+        ctx = ParserContext(run_id="test", seq=1)
+        read = {m.key: m.value for m in PLParser().parse_line(line, ctx)}
+        assert read == {"val_loss": 0.478, "val_acc": 0.836, "train_loss": 0.503}
+
+    def test_the_running_loss_when_nothing_else_names_one(self) -> None:
+        line = "Epoch 2: 100%|##########| 34/34 [00:00<00:00, 724.84it/s, loss=0.62, v_num=0]"
+        ctx = ParserContext(run_id="test", seq=1)
+        read = {m.key: m.value for m in PLParser().parse_line(line, ctx)}
+        assert read == {"loss": 0.62}
+
+    def test_a_hand_written_loop_keeps_both(self) -> None:
+        # Not Lightning's bar: nothing says what a loop's `loss=` is.
+        line = "Epoch 5/30: 100%|####| 250/250 [00:13<00:00, loss=0.821, train_loss=0.8]"
+        ctx = ParserContext(run_id="test", seq=1)
+        assert [m.key for m in PLParser().parse_line(line, ctx)] == ["loss", "train_loss"]
+
     def test_full_fixture_coverage(self) -> None:
         lines = _load_lines("pytorch_lightning.log")
         parser = PLParser()
