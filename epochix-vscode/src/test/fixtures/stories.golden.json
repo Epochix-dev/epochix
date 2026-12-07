@@ -42110,6 +42110,94 @@
     "warnings": []
    }
   },
+  "yolo_real_ultralytics_results.csv": {
+   "en": {
+    "frames": [
+     [
+      1.0,
+      [
+       "The run is taking shape: mAP50 62.0% at epoch 1, at or within 1% of its best so far.",
+       "Understanding: mAP50 62.0% at epoch 1 — holding at, or within 1% of, the best this run has reached.",
+       "Understanding: mAP50 62.0% at epoch 1 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 62.0% at epoch 1, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Awakening: mAP50 62.0% at epoch 2.",
+       "Epoch 2: mAP50 62.0%, in the Awakening phase.",
+       "Awakening: mAP50 62.0% at epoch 2.",
+       "Epoch 2: mAP50 62.0%, in the Awakening phase."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "Epoch 3: the metric has barely moved — 0.6196 to 0.6204 over 3 epochs. The model is not learning yet. Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "After 3 epochs the metric sits at 0.6204, essentially where it started (0.6196). Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "No meaningful progress yet: 0.6196 to 0.6204 across 3 epochs. This usually points to a setup problem rather than a model that needs more time. Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "Epoch 3: the metric has barely moved — 0.6196 to 0.6204 over 3 epochs. The model is not learning yet. Next step: check the learning rate first, then the data pipeline and the label mapping."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fa": {
+    "frames": [
+     [
+      1.0,
+      "آموزش شکل می‌گیرد: mAP50 62.0% در دوره 1؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن."
+     ],
+     [
+      2.0,
+      [
+       "بیداری: mAP50 62.0% در دوره 2.",
+       "دوره 2: mAP50 62.0%، در مرحلهٔ بیداری.",
+       "بیداری: mAP50 62.0% در دوره 2.",
+       "دوره 2: mAP50 62.0%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "دوره 3: سنجه تقریباً تغییری نکرده — از 0.6196 به 0.6204 در 3 دوره. مدل هنوز چیزی یاد نگرفته است. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "پس از 3 دوره، سنجه روی 0.6204 مانده؛ تقریباً همان‌جا که شروع شد (0.6196). گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "هنوز پیشرفت معناداری دیده نمی‌شود: از 0.6196 به 0.6204 در 3 دوره. این معمولاً نشانهٔ اشکال در تنظیمات است، نه نیاز مدل به زمان بیشتر. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "دوره 3: سنجه تقریباً تغییری نکرده — از 0.6196 به 0.6204 در 3 دوره. مدل هنوز چیزی یاد نگرفته است. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fr": {
+    "frames": [
+     [
+      1.0,
+      "L'entraînement prend forme : mAP50 62.0% à l'époque 1, à 1 % près de son meilleur niveau jusqu'ici."
+     ],
+     [
+      2.0,
+      [
+       "Éveil : mAP50 62.0% à l'époque 2.",
+       "Époque 2 : mAP50 62.0%, en phase d'éveil.",
+       "Éveil : mAP50 62.0% à l'époque 2.",
+       "Époque 2 : mAP50 62.0%, en phase d'éveil."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "Époque 3 : la métrique a à peine bougé — de 0.6196 à 0.6204 en 3 époques. Le modèle n'apprend pas encore. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Après 3 époques, la métrique reste à 0.6204, quasiment son point de départ (0.6196). Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Aucun progrès significatif : de 0.6196 à 0.6204 sur 3 époques. Cela indique généralement un problème de configuration plutôt qu'un modèle ayant besoin de plus de temps. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Époque 3 : la métrique a à peine bougé — de 0.6196 à 0.6204 en 3 époques. Le modèle n'apprend pas encore. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes."
+      ]
+     ]
+    ],
+    "warnings": []
+   }
+  },
   "yolo_short.log": {
    "en": {
     "frames": [
@@ -43147,6 +43235,841 @@
        "Époque 29 : mAP50 81.4%, soit -0.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
        "L'entraînement prend forme : mAP50 81.4% à l'époque 29, à 1 % près de son meilleur niveau jusqu'ici.",
        "Époque 29 : mAP50 81.4%, soit -0.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "L'entraînement prend forme : mAP50 81.6% à l'époque 30, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 30 : mAP50 81.6%, soit +0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 81.6% à l'époque 30, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 30 : mAP50 81.6%, soit +0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      23.0,
+      "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
+     ]
+    ]
+   }
+  },
+  "yolov8_detection_results.csv": {
+   "en": {
+    "frames": [
+     [
+      1.0,
+      [
+       "The run is taking shape: mAP50 61.9% at epoch 1, at or within 1% of its best so far.",
+       "Understanding: mAP50 61.9% at epoch 1 — holding at, or within 1% of, the best this run has reached.",
+       "Understanding: mAP50 61.9% at epoch 1 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 61.9% at epoch 1, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Awakening: mAP50 64.7% at epoch 2.",
+       "Epoch 2: mAP50 64.7%, in the Awakening phase.",
+       "Awakening: mAP50 64.7% at epoch 2.",
+       "Epoch 2: mAP50 64.7%, in the Awakening phase."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "Awakening: mAP50 65.3% at epoch 3.",
+       "Epoch 3: mAP50 65.3%, in the Awakening phase.",
+       "Awakening: mAP50 65.3% at epoch 3.",
+       "Epoch 3: mAP50 65.3%, in the Awakening phase."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "The run is under way: mAP50 67.2% at epoch 4, at or within 1% of its best so far.",
+       "Epoch 4: mAP50 67.2%, a change of +1.8 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 67.2% at epoch 4 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 67.2% at epoch 4, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "The run is under way: mAP50 68.5% at epoch 5, at or within 1% of its best so far.",
+       "Epoch 5: mAP50 68.5%, a change of +1.3 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 68.5% at epoch 5 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 68.5% at epoch 5, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "The run is under way: mAP50 70.3% at epoch 6, at or within 1% of its best so far.",
+       "Epoch 6: mAP50 70.3%, a change of +1.8 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 70.3% at epoch 6 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 70.3% at epoch 6, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "The run is under way: mAP50 71.5% at epoch 7, at or within 1% of its best so far.",
+       "Epoch 7: mAP50 71.5%, a change of +1.2 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 71.5% at epoch 7 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 71.5% at epoch 7, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "The run is under way: mAP50 73.7% at epoch 8, at or within 1% of its best so far.",
+       "Epoch 8: mAP50 73.7%, a change of +2.2 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 73.7% at epoch 8 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 73.7% at epoch 8, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "The run is under way: mAP50 74.8% at epoch 9, at or within 1% of its best so far.",
+       "Epoch 9: mAP50 74.8%, a change of +1.2 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 74.8% at epoch 9 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 74.8% at epoch 9, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "The run is under way: mAP50 75.8% at epoch 10, at or within 1% of its best so far.",
+       "Epoch 10: mAP50 75.8%, a change of +0.9 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 75.8% at epoch 10 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 75.8% at epoch 10, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "The run is under way: mAP50 76.3% at epoch 11, at or within 1% of its best so far.",
+       "Epoch 11: mAP50 76.3%, a change of +0.5 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 76.3% at epoch 11 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 76.3% at epoch 11, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "The run is under way: mAP50 76.6% at epoch 12, at or within 1% of its best so far.",
+       "Epoch 12: mAP50 76.6%, a change of +0.3 points since the previous reading. The learning phase continues.",
+       "Learning: mAP50 76.6% at epoch 12 — the best this run has reached, or within 1% of it.",
+       "The run is under way: mAP50 76.6% at epoch 12, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "The run is taking shape: mAP50 78.2% at epoch 13, at or within 1% of its best so far.",
+       "Epoch 13: mAP50 78.2%, a change of +1.6 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 78.2% at epoch 13 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 78.2% at epoch 13, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "The run is taking shape: mAP50 78.5% at epoch 14, at or within 1% of its best so far.",
+       "Epoch 14: mAP50 78.5%, a change of +0.3 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 78.5% at epoch 14 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 78.5% at epoch 14, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "The run is taking shape: mAP50 79.2% at epoch 15, at or within 1% of its best so far.",
+       "Epoch 15: mAP50 79.2%, a change of +0.7 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 79.2% at epoch 15 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 79.2% at epoch 15, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "The run is taking shape: mAP50 79.7% at epoch 16, at or within 1% of its best so far.",
+       "Epoch 16: mAP50 79.7%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 79.7% at epoch 16 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 79.7% at epoch 16, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "The run is taking shape: mAP50 80.0% at epoch 17, at or within 1% of its best so far.",
+       "Epoch 17: mAP50 80.0%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 80.0% at epoch 17 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 80.0% at epoch 17, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "The run is taking shape: mAP50 80.2% at epoch 18, at or within 1% of its best so far.",
+       "Epoch 18: mAP50 80.2%, a change of +0.1 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 80.2% at epoch 18 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 80.2% at epoch 18, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "The run is taking shape: mAP50 80.6% at epoch 19, at or within 1% of its best so far.",
+       "Epoch 19: mAP50 80.6%, a change of +0.5 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 80.6% at epoch 19 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 80.6% at epoch 19, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "The run is taking shape: mAP50 80.8% at epoch 20, at or within 1% of its best so far.",
+       "Epoch 20: mAP50 80.8%, a change of +0.2 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 80.8% at epoch 20 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 80.8% at epoch 20, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "The run is taking shape: mAP50 80.9% at epoch 21, at or within 1% of its best so far.",
+       "Epoch 21: mAP50 80.9%, a change of +0.0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 80.9% at epoch 21 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 80.9% at epoch 21, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "The run is taking shape: mAP50 81.2% at epoch 22, at or within 1% of its best so far.",
+       "Epoch 22: mAP50 81.2%, a change of +0.3 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 81.2% at epoch 22 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 81.2% at epoch 22, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "The run is taking shape: mAP50 81.3% at epoch 23, at or within 1% of its best so far.",
+       "Epoch 23: mAP50 81.3%, a change of +0.1 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 81.3% at epoch 23 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 81.3% at epoch 23, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "The run is taking shape: mAP50 81.2% at epoch 24, at or within 1% of its best so far.",
+       "Epoch 24: mAP50 81.2%, a change of -0.1 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 81.2% at epoch 24 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 81.2% at epoch 24, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "The run is taking shape: mAP50 81.0% at epoch 25, at or within 1% of its best so far.",
+       "Epoch 25: mAP50 81.0%, a change of -0.3 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 81.0% at epoch 25 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 81.0% at epoch 25, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "The run is taking shape: mAP50 80.9% at epoch 26, at or within 1% of its best so far.",
+       "Epoch 26: mAP50 80.9%, a change of -0.0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 80.9% at epoch 26 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 80.9% at epoch 26, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "The run is taking shape: mAP50 81.3% at epoch 27, at or within 1% of its best so far.",
+       "Epoch 27: mAP50 81.3%, a change of +0.3 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 81.3% at epoch 27 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 81.3% at epoch 27, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "The run is taking shape: mAP50 81.5% at epoch 28, at or within 1% of its best so far.",
+       "Epoch 28: mAP50 81.5%, a change of +0.3 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 81.5% at epoch 28 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 81.5% at epoch 28, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "The run is taking shape: mAP50 81.4% at epoch 29, at or within 1% of its best so far.",
+       "Epoch 29: mAP50 81.4%, a change of -0.2 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 81.4% at epoch 29 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 81.4% at epoch 29, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "The run is taking shape: mAP50 81.6% at epoch 30, at or within 1% of its best so far.",
+       "Epoch 30: mAP50 81.6%, a change of +0.2 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: mAP50 81.6% at epoch 30 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: mAP50 81.6% at epoch 30, at or within 1% of its best so far."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      23.0,
+      "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      1.0,
+      "آموزش شکل می‌گیرد: mAP50 61.9% در دوره 1؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن."
+     ],
+     [
+      2.0,
+      [
+       "بیداری: mAP50 64.7% در دوره 2.",
+       "دوره 2: mAP50 64.7%، در مرحلهٔ بیداری.",
+       "بیداری: mAP50 64.7% در دوره 2.",
+       "دوره 2: mAP50 64.7%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "بیداری: mAP50 65.3% در دوره 3.",
+       "دوره 3: mAP50 65.3%، در مرحلهٔ بیداری.",
+       "بیداری: mAP50 65.3% در دوره 3.",
+       "دوره 3: mAP50 65.3%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "آموزش در جریان است: mAP50 67.2% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: mAP50 67.2%، با تغییر +1.8 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 67.2% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: mAP50 67.2%، با تغییر +1.8 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "آموزش در جریان است: mAP50 68.5% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: mAP50 68.5%، با تغییر +1.3 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 68.5% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: mAP50 68.5%، با تغییر +1.3 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "آموزش در جریان است: mAP50 70.3% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: mAP50 70.3%، با تغییر +1.8 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 70.3% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: mAP50 70.3%، با تغییر +1.8 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "آموزش در جریان است: mAP50 71.5% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: mAP50 71.5%، با تغییر +1.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 71.5% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: mAP50 71.5%، با تغییر +1.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "آموزش در جریان است: mAP50 73.7% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: mAP50 73.7%، با تغییر +2.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 73.7% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: mAP50 73.7%، با تغییر +2.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "آموزش در جریان است: mAP50 74.8% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: mAP50 74.8%، با تغییر +1.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 74.8% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: mAP50 74.8%، با تغییر +1.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "آموزش در جریان است: mAP50 75.8% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: mAP50 75.8%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 75.8% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: mAP50 75.8%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "آموزش در جریان است: mAP50 76.3% در دوره 11؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 11: mAP50 76.3%، با تغییر +0.5 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 76.3% در دوره 11؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 11: mAP50 76.3%، با تغییر +0.5 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "آموزش در جریان است: mAP50 76.6% در دوره 12؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 12: mAP50 76.6%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: mAP50 76.6% در دوره 12؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 12: mAP50 76.6%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 78.2% در دوره 13؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 13: mAP50 78.2%، با تغییر +1.6 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 78.2% در دوره 13؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 13: mAP50 78.2%، با تغییر +1.6 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 78.5% در دوره 14؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 14: mAP50 78.5%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 78.5% در دوره 14؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 14: mAP50 78.5%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 79.2% در دوره 15؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 15: mAP50 79.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 79.2% در دوره 15؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 15: mAP50 79.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 79.7% در دوره 16؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 16: mAP50 79.7%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 79.7% در دوره 16؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 16: mAP50 79.7%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 80.0% در دوره 17؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 17: mAP50 80.0%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 80.0% در دوره 17؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 17: mAP50 80.0%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 80.2% در دوره 18؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 18: mAP50 80.2%، با تغییر +0.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 80.2% در دوره 18؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 18: mAP50 80.2%، با تغییر +0.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 80.6% در دوره 19؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 19: mAP50 80.6%، با تغییر +0.5 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 80.6% در دوره 19؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 19: mAP50 80.6%، با تغییر +0.5 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 80.8% در دوره 20؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 20: mAP50 80.8%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 80.8% در دوره 20؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 20: mAP50 80.8%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 80.9% در دوره 21؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 21: mAP50 80.9%، با تغییر +0.0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 80.9% در دوره 21؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 21: mAP50 80.9%، با تغییر +0.0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 81.2% در دوره 22؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 22: mAP50 81.2%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 81.2% در دوره 22؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 22: mAP50 81.2%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 81.3% در دوره 23؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 23: mAP50 81.3%، با تغییر +0.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 81.3% در دوره 23؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 23: mAP50 81.3%، با تغییر +0.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 81.2% در دوره 24؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 24: mAP50 81.2%، با تغییر -0.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 81.2% در دوره 24؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 24: mAP50 81.2%، با تغییر -0.1 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 81.0% در دوره 25؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 25: mAP50 81.0%، با تغییر -0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 81.0% در دوره 25؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 25: mAP50 81.0%، با تغییر -0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 80.9% در دوره 26؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 26: mAP50 80.9%، با تغییر -0.0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 80.9% در دوره 26؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 26: mAP50 80.9%، با تغییر -0.0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 81.3% در دوره 27؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 27: mAP50 81.3%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 81.3% در دوره 27؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 27: mAP50 81.3%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 81.5% در دوره 28؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 28: mAP50 81.5%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 81.5% در دوره 28؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 28: mAP50 81.5%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 81.4% در دوره 29؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 29: mAP50 81.4%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 81.4% در دوره 29؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 29: mAP50 81.4%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "آموزش شکل می‌گیرد: mAP50 81.6% در دوره 30؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 30: mAP50 81.6%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: mAP50 81.6% در دوره 30؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 30: mAP50 81.6%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      23.0,
+      "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      1.0,
+      "L'entraînement prend forme : mAP50 61.9% à l'époque 1, à 1 % près de son meilleur niveau jusqu'ici."
+     ],
+     [
+      2.0,
+      [
+       "Éveil : mAP50 64.7% à l'époque 2.",
+       "Époque 2 : mAP50 64.7%, en phase d'éveil.",
+       "Éveil : mAP50 64.7% à l'époque 2.",
+       "Époque 2 : mAP50 64.7%, en phase d'éveil."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "Éveil : mAP50 65.3% à l'époque 3.",
+       "Époque 3 : mAP50 65.3%, en phase d'éveil.",
+       "Éveil : mAP50 65.3% à l'époque 3.",
+       "Époque 3 : mAP50 65.3%, en phase d'éveil."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "L'entraînement est en cours : mAP50 67.2% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : mAP50 67.2%, soit +1.8 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 67.2% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : mAP50 67.2%, soit +1.8 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "L'entraînement est en cours : mAP50 68.5% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : mAP50 68.5%, soit +1.3 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 68.5% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : mAP50 68.5%, soit +1.3 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "L'entraînement est en cours : mAP50 70.3% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : mAP50 70.3%, soit +1.8 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 70.3% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : mAP50 70.3%, soit +1.8 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "L'entraînement est en cours : mAP50 71.5% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : mAP50 71.5%, soit +1.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 71.5% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : mAP50 71.5%, soit +1.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "L'entraînement est en cours : mAP50 73.7% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : mAP50 73.7%, soit +2.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 73.7% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : mAP50 73.7%, soit +2.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "L'entraînement est en cours : mAP50 74.8% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : mAP50 74.8%, soit +1.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 74.8% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : mAP50 74.8%, soit +1.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "L'entraînement est en cours : mAP50 75.8% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : mAP50 75.8%, soit +0.9 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 75.8% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : mAP50 75.8%, soit +0.9 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "L'entraînement est en cours : mAP50 76.3% à l'époque 11, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 11 : mAP50 76.3%, soit +0.5 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 76.3% à l'époque 11, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 11 : mAP50 76.3%, soit +0.5 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "L'entraînement est en cours : mAP50 76.6% à l'époque 12, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 12 : mAP50 76.6%, soit +0.3 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : mAP50 76.6% à l'époque 12, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 12 : mAP50 76.6%, soit +0.3 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "L'entraînement prend forme : mAP50 78.2% à l'époque 13, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 13 : mAP50 78.2%, soit +1.6 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 78.2% à l'époque 13, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 13 : mAP50 78.2%, soit +1.6 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "L'entraînement prend forme : mAP50 78.5% à l'époque 14, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 14 : mAP50 78.5%, soit +0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 78.5% à l'époque 14, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 14 : mAP50 78.5%, soit +0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "L'entraînement prend forme : mAP50 79.2% à l'époque 15, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 15 : mAP50 79.2%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 79.2% à l'époque 15, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 15 : mAP50 79.2%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "L'entraînement prend forme : mAP50 79.7% à l'époque 16, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 16 : mAP50 79.7%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 79.7% à l'époque 16, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 16 : mAP50 79.7%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "L'entraînement prend forme : mAP50 80.0% à l'époque 17, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 17 : mAP50 80.0%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 80.0% à l'époque 17, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 17 : mAP50 80.0%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "L'entraînement prend forme : mAP50 80.2% à l'époque 18, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 18 : mAP50 80.2%, soit +0.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 80.2% à l'époque 18, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 18 : mAP50 80.2%, soit +0.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "L'entraînement prend forme : mAP50 80.6% à l'époque 19, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 19 : mAP50 80.6%, soit +0.5 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 80.6% à l'époque 19, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 19 : mAP50 80.6%, soit +0.5 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "L'entraînement prend forme : mAP50 80.8% à l'époque 20, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 20 : mAP50 80.8%, soit +0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 80.8% à l'époque 20, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 20 : mAP50 80.8%, soit +0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "L'entraînement prend forme : mAP50 80.9% à l'époque 21, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 21 : mAP50 80.9%, soit +0.0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 80.9% à l'époque 21, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 21 : mAP50 80.9%, soit +0.0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "L'entraînement prend forme : mAP50 81.2% à l'époque 22, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 22 : mAP50 81.2%, soit +0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 81.2% à l'époque 22, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 22 : mAP50 81.2%, soit +0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "L'entraînement prend forme : mAP50 81.3% à l'époque 23, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 23 : mAP50 81.3%, soit +0.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 81.3% à l'époque 23, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 23 : mAP50 81.3%, soit +0.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "L'entraînement prend forme : mAP50 81.2% à l'époque 24, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 24 : mAP50 81.2%, soit -0.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 81.2% à l'époque 24, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 24 : mAP50 81.2%, soit -0.1 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "L'entraînement prend forme : mAP50 81.0% à l'époque 25, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 25 : mAP50 81.0%, soit -0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 81.0% à l'époque 25, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 25 : mAP50 81.0%, soit -0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "L'entraînement prend forme : mAP50 80.9% à l'époque 26, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 26 : mAP50 80.9%, soit -0.0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 80.9% à l'époque 26, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 26 : mAP50 80.9%, soit -0.0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "L'entraînement prend forme : mAP50 81.3% à l'époque 27, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 27 : mAP50 81.3%, soit +0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 81.3% à l'époque 27, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 27 : mAP50 81.3%, soit +0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "L'entraînement prend forme : mAP50 81.5% à l'époque 28, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 28 : mAP50 81.5%, soit +0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 81.5% à l'époque 28, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 28 : mAP50 81.5%, soit +0.3 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "L'entraînement prend forme : mAP50 81.4% à l'époque 29, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 29 : mAP50 81.4%, soit -0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : mAP50 81.4% à l'époque 29, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 29 : mAP50 81.4%, soit -0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
       ]
      ],
      [

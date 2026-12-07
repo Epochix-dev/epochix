@@ -27,12 +27,12 @@ from epochix.pipeline import run_pipeline
 from epochix.server.app import create_app
 from epochix.server.hub import Hub
 from epochix.store.sqlite_store import RunStore
+from tests.corpus import corpus_files
 
 ROOT = Path(__file__).resolve().parents[2]
 KERAS = ROOT / "tests" / "fixtures" / "logs" / "keras_50ep.log"
 LOGS = {
-    **{p.name: p for p in (ROOT / "demo").glob("*.log")},
-    **{p.name: p for p in (ROOT / "tests" / "fixtures" / "logs").glob("*.log")},
+    **{p.name: p for p in corpus_files()},
 }
 
 

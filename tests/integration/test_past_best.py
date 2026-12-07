@@ -30,10 +30,11 @@ from epochix.server.hub import Hub
 from epochix.store.sqlite_store import RunStore
 from epochix.story_engine.grade import metric_lower_better
 from epochix.story_engine.narrator import _load_special
+from tests.corpus import corpus_files
 
 REPO = Path(__file__).resolve().parents[2]
 LOGS = REPO / "tests" / "fixtures" / "logs"
-CORPUS = sorted((REPO / "demo").glob("*.log")) + sorted(LOGS.glob("*.log"))
+CORPUS = corpus_files()
 
 PAST = ("slipped", "Past its best", "below its best")
 OFF = "off the best"

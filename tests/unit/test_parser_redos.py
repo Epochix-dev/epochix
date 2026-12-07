@@ -14,12 +14,20 @@ import pytest
 
 from epochix.parsers.base import ParserContext
 from epochix.parsers.keras_tensorflow import KerasParser
+from epochix.parsers.metrics_file import MetricsFileParser
 from epochix.parsers.progress_meter import ProgressMeterParser
 from epochix.parsers.pytorch_lightning import PLParser
 from epochix.parsers.step_bar import StepBarParser
 from epochix.parsers.universal import UniversalParser
 
-_PARSERS = [UniversalParser, KerasParser, PLParser, ProgressMeterParser, StepBarParser]
+_PARSERS = [
+    UniversalParser,
+    KerasParser,
+    PLParser,
+    ProgressMeterParser,
+    StepBarParser,
+    MetricsFileParser,
+]
 
 
 def _time_parse(factory: type, line: str) -> float:
@@ -43,6 +51,9 @@ _LINES = {
     "leader_pairs": lambda n: "step 1: " + "train x " * (5_000 * n),
     "meter_row": lambda n: "Epoch: [0][1/2]" + chr(9) + "Loss 1.0 " * (5_000 * n),
     "step_bar": lambda n: "Steps:  10%|" + "#" * (25_000 * n) + "| 1/2 [",
+    # A metrics file's header: one long name, then many short ones.
+    "csv_name": lambda n: "epoch," + "x" * (25_000 * n),
+    "csv_columns": lambda n: "epoch" + ",loss" * (5_000 * n),
 }
 
 

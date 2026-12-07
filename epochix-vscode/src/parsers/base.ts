@@ -72,6 +72,9 @@ export interface ParserContext {
    *  extra["sb3_table"], extra["sb3_section"]). */
   sb3Table: Map<string, number> | null;
   sb3Section: string | null;
+  /** Metrics file: the header's column names once read, null before
+   *  (Python's extra["metrics_file_header"]). */
+  metricsFileHeader: string[] | null;
   /** Set by a parser that puts something other than an epoch in
    *  `currentEpoch` — a boosting round, an iteration, a step — naming what it
    *  is. Cleared after every line: it says what THIS line counted by, so the
@@ -118,6 +121,7 @@ export function makeContext(): ParserContext {
     stepBarValues: null,
     sb3Table: null,
     sb3Section: null,
+    metricsFileHeader: null,
     countedBy: null,
     pytestReport: false,
     lineClaimed: false,

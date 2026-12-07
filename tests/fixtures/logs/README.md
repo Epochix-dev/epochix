@@ -39,6 +39,8 @@ paths they use); never edit a capture by hand.
 | `tqdm_loop_real.log` | A hand-written PyTorch loop with a tqdm bar over the training and the validation batches, `set_postfix` carrying the numbers. | `tqdm_loop_real_source.py` |
 | `xgboost_real_classifier.log` | XGBoost classifier, two eval sets, two metrics. | `boosting_real_source.py` (`xgb_clf`) |
 | `yolo_real_ultralytics.log` | Ultralytics 8.4 on coco8, 3 epochs on CPU. | `../../../demo/yolov8_detection_source.py` (`3 coco8 320 cpu`) |
+| `yolo_real_ultralytics_results.csv` | The `results.csv` Ultralytics wrote in that run's folder (`runs/coco8_3ep/`): one row per epoch, every metric it logged, the validation losses the console does not print. | `../../../demo/yolov8_detection_source.py` (`3 coco8 320 cpu`) |
+| `yolov8_detection_results.csv` | The `results.csv` of the run that recorded `../../../demo/yolov8_detection.log` (COCO128, 30 epochs on a GPU), from its folder `runs/coco128_30ep/`. | `../../../demo/yolov8_detection_source.py` |
 
 ## Format samples
 

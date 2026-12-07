@@ -64,21 +64,19 @@ pipeline.
 
 ### 1. Read the metrics files libraries write
 
-**Measured.** A real Ultralytics `results.csv` (a header row, then one row per
-epoch for 20 epochs: `epoch,time,train/box_loss,…,metrics/mAP50(B),…`) gives
-parser `universal`, task `custom`, "No metrics were recognised at all". The
-console log of the same kind of run is told as detection on mAP50.
+Ultralytics' `results.csv` is read (not yet released; CHANGELOG.md, under
+Unreleased): a reader that takes a file by its header, a first row naming an
+`epoch` column, and maps each later row through the normaliser. Two recorded
+runs' files sit beside their console logs in the corpus, and a test holds each
+to its console, reading for reading, and the 30-epoch run to the same story.
 
-A metrics file is the easiest input there is: the column names are exact, the
-epoch is a column, nothing is redrawn. Start with a header-driven reader — a
-first row naming `epoch` or `step`, every later row mapped through the
-normaliser — and prove it on Ultralytics' file. Then record and add, one at a
-time: PyTorch Lightning's `CSVLogger` (`metrics.csv`; expect rows that leave
-some columns empty),
-Keras's `CSVLogger`, and the Hugging Face `Trainer`'s `trainer_state.json`
-(`log_history`, JSON rather than CSV). An empty cell is no reading, not a
-zero. The story told from the file should equal the story told from that
-run's console output; record both from one run and assert it.
+Left, each recorded and added one at a time: PyTorch Lightning's `CSVLogger`
+(`metrics.csv`; expect rows that leave some columns empty, and a `step`
+column), Keras's `CSVLogger`, and the Hugging Face `Trainer`'s
+`trainer_state.json` (`log_history`, JSON rather than CSV, which the reader
+does not take). The first two have an `epoch` column and would be read by the
+same reader, but neither has been recorded or checked. As with Ultralytics,
+record the file and the console output from one run and assert they agree.
 
 ### 2. timm and MMEngine
 

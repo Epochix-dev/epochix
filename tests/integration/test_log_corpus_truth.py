@@ -35,11 +35,11 @@ from epochix.ingester.file_batch import FileBatchIngester
 from epochix.pipeline import run_pipeline
 from epochix.server.hub import Hub
 from epochix.store.sqlite_store import RunStore
+from tests.corpus import corpus_files
 
 ROOT = Path(__file__).resolve().parents[2]
 LOGS = {
-    **{p.name: p for p in (ROOT / "demo").glob("*.log")},
-    **{p.name: p for p in (ROOT / "tests" / "fixtures" / "logs").glob("*.log")},
+    **{p.name: p for p in corpus_files()},
     "vscode-demo.log": ROOT / "epochix-vscode" / "media" / "demo.log",
 }
 
