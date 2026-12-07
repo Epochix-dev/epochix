@@ -9,6 +9,8 @@ else matches.
 
 ## PyTorch Lightning
 
+**Parser:** `pytorch_lightning`
+
 **Auto-detection regex:**
 
 ```
@@ -40,6 +42,8 @@ once.
 
 ## Keras / TensorFlow
 
+**Parser:** `keras_tensorflow`
+
 **Auto-detection:** `Epoch N/N` header + progress bar `[====>]`
 
 **Sample:**
@@ -55,6 +59,8 @@ Epoch 5/50
 
 ## HuggingFace Transformers
 
+**Parser:** `huggingface`
+
 **Auto-detection:** JSON-like dict with `'loss'` key.
 
 **Sample:**
@@ -67,6 +73,8 @@ Epoch 5/50
 **Detected metrics:** All numeric values in the dict.
 
 ### The Trainer's `trainer_state.json`
+
+**Parser:** `trainer_state`
 
 The Trainer keeps its own record of a run, `trainer_state.json`, in every
 checkpoint folder, and `trainer.save_state()` writes it into the output
@@ -107,6 +115,8 @@ sentence from either.
 
 ## Ultralytics YOLO
 
+**Parser:** `ultralytics_yolo`
+
 **Auto-detection:** Training row `epoch/total GPU_mem box_loss cls_loss dfl_loss`
 and validation row `all N N precision recall mAP50 mAP50-95`.
 
@@ -122,6 +132,8 @@ and validation row `all N N precision recall mAP50 mAP50-95`.
 ---
 
 ## Metrics files
+
+**Parser:** `metrics_file`
 
 A file a library writes beside its run, a header row naming the columns and
 then a row per epoch: `epochix runs/detect/train/results.csv`. In VS Code a
@@ -163,6 +175,8 @@ by its own parser (see [HuggingFace Transformers](#huggingface-transformers)).
 
 ## FastAI
 
+**Parser:** `fastai`
+
 **Auto-detection:** Tabular header `train_loss  valid_loss  metric  time`.
 
 **Sample:**
@@ -177,11 +191,15 @@ epoch  train_loss  valid_loss  accuracy   time
 
 ## Accelerate
 
+**Parser:** `accelerate`
+
 **Auto-detection:** JSON-like dict (same format as HuggingFace).
 
 ---
 
 ## PyTorch example meters
+
+**Parser:** `progress_meter`
 
 The `AverageMeter` / `ProgressMeter` rows of the PyTorch ImageNet example
 (`pytorch/examples`, `imagenet/main.py`), which a great deal of research code
@@ -245,6 +263,8 @@ d90ea08 (`tests/fixtures/logs/timm_real.log`).
 
 ## Stable-Baselines3
 
+**Parser:** `stable_baselines3`
+
 The table Stable-Baselines3 prints at `verbose=1`: every rollout for PPO and
 A2C, every `log_interval` episodes for DQN, SAC and TD3.
 
@@ -286,6 +306,8 @@ recorded, and the story is not told by it.
 ---
 
 ## A run-long step bar
+
+**Parser:** `step_bar`
 
 One tqdm bar for the whole training, described `Steps`, as the diffusers
 training scripts draw (`train_dreambooth_lora_sdxl.py` and its siblings), or
@@ -329,7 +351,61 @@ stays the x-axis.
 
 ---
 
+## Gradient boosting: XGBoost, LightGBM, CatBoost
+
+**Parser:** `boosting`
+
+The row each library prints for a boosting round.
+
+**Auto-detection:** rows that open with the round — `[N]`, or CatBoost's
+`N:` — and carry a `name: value` pair; three of them settle it.
+
+**Samples** (XGBoost, LightGBM, CatBoost; the columns are tab separated):
+
+```
+[0]  validation_0-logloss:0.58058  validation_0-error:0.37324  validation_1-logloss:0.58252  validation_1-error:0.37063
+[1]  training's binary_logloss: 0.58005  training's auc: 0.99066  valid_1's binary_logloss: 0.583386  valid_1's auc: 0.963103
+0:  learn: 75.1450310  test: 69.8618753  best: 69.8618753 (0)  total: 136ms  remaining: 40.7s
+```
+
+**What is read:** every `name: value` pair on a round's row, at that round.
+The round is the x-axis; there is no epoch.
+
+- The eval set a name opens with says its split: `validation`, `valid`,
+  `eval`, `test`, `holdout` and `dev` are validation; `training`, `train`,
+  `learn` and `fit` are training. `valid_1's auc` is the validation AUC.
+- XGBoost's scikit-learn API numbers its eval sets (`validation_0`,
+  `validation_1`) and does not say which is which. With two or more on a
+  row, the first is read as training and the last as validation, the order
+  `eval_set=[(X_train, y_train), (X_test, y_test)]` has in XGBoost's
+  documentation; one alone is validation. A set between them keeps its
+  number. LightGBM's and CatBoost's names are taken at their word.
+- CatBoost names the split and not the metric. Its running best (`best:`)
+  says which way the metric runs: following the maximum, it is a score
+  (`val_score`); following the minimum, a loss (`val_loss`). Rows are held
+  until one shows which, at most ten; a metric that has not moved by then is
+  told as `val_metric`, which claims no direction (a recorded run whose AUC
+  was 1.0 every round is not given a letter). With no eval set the only split is `learn`, the objective being
+  minimised (`train_loss`). With several eval sets (`test`, `test1`, …) the
+  running best follows the last, so that one is the validation curve and the
+  others keep their position (`eval0_loss`).
+
+**What is not:** CatBoost's `best`, `total` and `remaining`; the best round
+reprinted when training stops (LightGBM's `Early stopping, best iteration
+is:` and the row after it); CatBoost's closing `bestTest =` and
+`bestIteration =`.
+
+**Recorded:** XGBoost, LightGBM and CatBoost on scikit-learn's bundled data
+(`tests/fixtures/logs/xgboost_real_classifier.log`,
+`tests/fixtures/logs/lightgbm_real_classifier.log`,
+`tests/fixtures/logs/catboost_real_regressor.log`; all eight runs are made
+by `boosting_real_source.py`).
+
+---
+
 ## Universal fallback
+
+**Parser:** `universal`
 
 Matches any log that contains at least one of:
 
@@ -364,6 +440,43 @@ step counts within it.
 Python source echoed to the console is settings, not results: an assignment
 followed by a `#` comment (`learning_rate = 1e-3 # ...`), and the lines
 nanoGPT's configurator opens with `Overriding`.
+
+### scikit-learn's searches and cross-validation
+
+The row `GridSearchCV` prints for each fit at `verbose=3`.
+
+**Samples** (a search; with `return_train_score`; with two `scoring` names):
+
+```
+Fitting 3 folds for each of 6 candidates, totalling 18 fits
+[CV 1/3] END ................C=0.1, gamma=0.001;, score=0.292 total time=   0.1s
+[CV 1/3] END C=0.1, gamma=0.001;, score=(train=0.282, test=0.292) total time=   0.1s
+[CV 1/3] END C=0.1, gamma=0.001; accuracy: (train=0.282, test=0.292) f1_macro: (train=0.134, test=0.141) total time=   0.2s
+```
+
+**What is read:** a fold is a repeat, not a step, so a row's score is
+collected, and the folds are told as one reading when the log ends: their
+mean. A search's folds are grouped by the parameters between `END` and `;`,
+and the reading is the mean of the candidate that scored highest
+(scikit-learn's scorers are higher-is-better; a loss arrives negated, as
+`neg_mean_squared_error`). Each `scoring` name is a metric of its own, and of
+a `(train=…, test=…)` pair the test score is read.
+
+**What is not:** the parameters, which are settings and not results, and the
+time each fit took.
+
+A bare `score` names no metric, so nothing says what scale it is on, and one
+reading has no movement to measure: such a search is not given a letter.
+`accuracy` is graded on its thresholds. `epochix check` lists every
+candidate's mean and spread, and which one is charted.
+
+**Recorded:** scikit-learn 1.9, an SVC on the bundled digits
+(`tests/fixtures/logs/gridsearch_real.log`,
+`tests/fixtures/logs/gridsearch_real_train_score.log`,
+`tests/fixtures/logs/gridsearch_real_multimetric.log`; made by
+`gridsearch_real_source.py`). `RandomizedSearchCV` and `cross_val_score`
+have not been recorded; a `[CV] END` row with no parameters is read as one
+candidate, every fold in its mean.
 
 ---
 

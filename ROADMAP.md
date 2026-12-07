@@ -162,6 +162,12 @@ example lines copied from those recordings, not typed, and a test that fails
 when a parser in the registry has no section, so the next one cannot be left
 out the same way.
 
+Done (not yet released): a gradient boosting section and a scikit-learn one,
+their samples quoted from the recordings. Each section names its parser, and
+`test_parser_docs.py` fails on a registered parser with no section and on a
+sample line that is not in the recording its section names. Nothing of this
+item is left.
+
 ### 6. The PDF report has no milestones
 
 **Measured.** Since 0.7.41 a run's milestones are stored and read back, and
