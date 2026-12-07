@@ -33,14 +33,14 @@ everything the first coverage run found unexecuted (item 4). 0.7.42
 (2026-11-23) shipped two of the three parts left in item 3: a kohya-ss run,
 and a step bar read as it is drawn over a pipe or SSH. 0.7.43, the same day,
 shipped one fix that was on no list here: a run is told it is past its best
-only after three readings in a row more than 1% off it (#197). Reinforcement
-learning (Stable-Baselines3, PPO and DQN recorded) is done and not yet
-released; it is in CHANGELOG.md under Unreleased.
-So is the one-engine spike: running the Python engine in the extension
-through Pyodide was measured and rejected, and a golden of what a quiet live
-stream is told now holds the two engines' pipelines together
+only after three readings in a row more than 1% off it (#197). 0.7.44
+(2026-12-05) shipped three more, which are not listed. Reinforcement
+learning: Stable-Baselines3, with PPO and DQN runs recorded. The one-engine
+spike: running the Python engine in the extension through Pyodide was
+measured and rejected, and a golden of what a quiet live stream is told now
+holds the two engines' pipelines together
 ([design/one-engine-spike.md](design/one-engine-spike.md)).
-So is a page that tells a pasted log's story in the browser
+And a page that tells a pasted log's story in the browser
 ([docs/try/](docs/try/index.html), at epochix.dev/try/): the extension's
 engine bundled from its own sources, its bundle held to `corpus_truth.json`
 over the whole corpus, and a browser test that fails on any request after
