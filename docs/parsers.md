@@ -245,6 +245,8 @@ d90ea08 (`tests/fixtures/logs/timm_real.log`).
 
 ## MMEngine
 
+**Parser:** `mmengine`
+
 The training loop under OpenMMLab's libraries (MMPretrain, MMDetection, …),
 which prints through one logger.
 
