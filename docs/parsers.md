@@ -27,6 +27,15 @@ the bar's own `loss=` when the bar also carries a logged training loss
 losses there, which the run never logged. Alone, it is read as the training
 loss.
 
+Lightning's bar for epoch N (counted from 0) shows epoch N-1's results, and
+is told as epoch N, counted from 1. A finished epoch's bar is drawn three
+times on one line: when training is done, after validation (this epoch's
+validation beside the epoch before's training metrics), and once the
+epoch's training metrics are logged. Each drawing is read, and the
+validation bar between them: the validation run under epoch N's bar is told
+as epoch N+1, the training metrics when the bar shows them changed, each
+once.
+
 ---
 
 ## Keras / TensorFlow

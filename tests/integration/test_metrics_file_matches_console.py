@@ -20,12 +20,16 @@ Where they differ, and why:
   file's epoch is the console's less one. And the file keeps the float32 the
   console rounds: epoch 5's validation accuracy is 0.8999999761581421 in the
   file and 0.9000 on the console, so the file crosses 90% one reading later.
-- Lightning 1.x's console bar carries ``loss=``, a running mean over recent
-  batches, beside the logged ``train_loss=``. The file has only the logged
-  one, and it is the one the console is read for; it was the running mean.
-  But the console's training loss is still one epoch behind its validation:
-  the bar redrawn after validation, the first on its line, still carries
-  the epoch before's ``train_loss``. It is not compared epoch by epoch.
+- Lightning counts epochs on its bar as the file does, from 0, but the bar
+  of epoch N shows epoch N-1's results; Epochix tells them as epoch N, from
+  1, so the console's epoch is the file's plus one. Before anything is
+  logged the bar carries only ``loss=``, its running mean over recent
+  batches: epoch 0 of the console, which the file has no row for. Beside a
+  logged ``train_loss=`` that running mean is not read. And the file holds
+  each epoch's training loss once; the bar redrawn after validation still
+  shows the epoch before's, and that drawing ends every line of the
+  recording, so read in its final state the console told every training
+  loss one epoch late.
 """
 
 from __future__ import annotations
@@ -58,6 +62,7 @@ class Pair:
     console: Path
     digits: Callable[[str], str]  # how the console prints a key's value
     epoch_offset: float = 0.0  # the console's epoch less the file's
+    unfiled: frozenset[float] = field(default_factory=frozenset)  # console epochs with no row
     not_compared: frozenset[str] = field(default_factory=frozenset)
     least: int = 1  # readings the console must have told
 
@@ -86,8 +91,9 @@ PAIRS = [
         LOGS / "lightning_csvlogger_real.csv",
         LOGS / "lightning_csvlogger_real.log",
         lambda _key: ".3g",
-        not_compared=frozenset({"train_loss"}),
-        least=16,
+        epoch_offset=1.0,
+        unfiled=frozenset({0.0}),
+        least=23,
     ),
 ]
 
@@ -121,7 +127,7 @@ def test_every_reading_the_console_printed_is_in_the_file(pair: Pair) -> None:
     printed = {
         (key, epoch): value
         for (key, epoch), value in _last_per_epoch(console_events).items()
-        if key not in pair.not_compared
+        if key not in pair.not_compared and epoch not in pair.unfiled
     }
     assert len(printed) >= pair.least, "the console told less than it did when recorded"
     for (key, epoch), value in printed.items():
@@ -167,11 +173,13 @@ def test_lightning_file_tells_the_story_its_console_tells() -> None:
     a, from_file, file_milestones = _ends(pair.file)
     b, from_console, console_milestones = _ends(pair.console)
     _same_ending(a, b, ".3g")
-    assert a.epoch == b.epoch
-    assert a.narrative == b.narrative
-    assert len(from_file) == len(from_console)
+    # One frame an epoch from either, the console's an epoch higher.
+    assert [f.epoch for f in from_file] == [(f.epoch or 0) - 1 for f in from_console]
+    assert b.epoch is not None and a.narrative == b.narrative.replace(
+        f"epoch {b.epoch:g}", f"epoch {b.epoch - 1:g}"
+    )
     assert [(m.kind, m.epoch) for m in file_milestones] == [
-        (m.kind, m.epoch) for m in console_milestones
+        (m.kind, (m.epoch or 0) - 1) for m in console_milestones
     ]
 
 

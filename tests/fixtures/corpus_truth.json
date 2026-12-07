@@ -2184,7 +2184,7 @@
    "val_accuracy",
    "val_loss"
   ],
-  "metric_from_epoch": 0.0,
+  "metric_from_epoch": 1.0,
   "counter": "epoch",
   "grade_note": null,
   "cross_validation": null,
@@ -2194,37 +2194,37 @@
   "milestones": [
    {
     "kind": "best_so_far",
-    "epoch": 0.0,
+    "epoch": 1.0,
     "value": 0.818,
     "message": "New best: 0.8180"
    },
    {
     "kind": "first_above_25",
-    "epoch": 0.0,
+    "epoch": 1.0,
     "value": 0.818,
     "message": "Crossed 25%: 0.8180"
    },
    {
     "kind": "first_above_50",
-    "epoch": 0.0,
+    "epoch": 1.0,
     "value": 0.818,
     "message": "Crossed 50%: 0.8180"
    },
    {
     "kind": "first_above_75",
-    "epoch": 0.0,
+    "epoch": 1.0,
     "value": 0.818,
     "message": "Crossed 75%: 0.8180"
    },
    {
     "kind": "biggest_jump",
-    "epoch": 1.0,
+    "epoch": 2.0,
     "value": 0.014,
     "message": "Biggest single-epoch improvement: 0.0140"
    },
    {
     "kind": "training_complete",
-    "epoch": 7.0,
+    "epoch": 8.0,
     "value": 0.838,
     "message": "Training completed."
    }
