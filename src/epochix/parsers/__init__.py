@@ -17,6 +17,7 @@ from epochix.parsers import (  # noqa: E402, F401
     huggingface,
     keras_tensorflow,
     metrics_file,
+    mmengine,
     progress_meter,
     pytorch_lightning,
     stable_baselines3,

@@ -34,6 +34,7 @@ def test_the_built_ins_are_all_there() -> None:
         "huggingface",
         "keras_tensorflow",
         "metrics_file",
+        "mmengine",
         "pytorch_lightning",
         "trainer_state",
         "ultralytics_yolo",

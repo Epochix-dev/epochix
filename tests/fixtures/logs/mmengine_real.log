@@ -1,0 +1,165 @@
+W1207 11:41:16.599000 45252 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+12/07 11:41:23 - mmengine - INFO - 
+------------------------------------------------------------
+System environment:
+    sys.platform: win32
+    Python: 3.12.13 (main, Apr 14 2026, 14:31:26) [MSC v.1944 64 bit (AMD64)]
+    CUDA available: True
+    MUSA available: False
+    numpy_random_seed: 3
+    GPU 0: NVIDIA GeForce RTX 5080 Laptop GPU
+    CUDA_HOME: None
+    MSVC: Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36248 for x64
+    GCC: n/a
+    PyTorch: 2.11.0+cu128
+    PyTorch compiling details: PyTorch built with:
+  - C++ Version: 201703
+  - MSVC 194234444
+  - Intel(R) oneAPI Math Kernel Library Version 2025.3-Product Build 20251007 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)
+  - OpenMP 2019
+  - LAPACK is enabled (usually provided by MKL)
+  - CPU capability usage: AVX2
+  - CUDA Runtime 12.8
+  - NVCC architecture flags: -gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90;-gencode;arch=compute_100,code=sm_100;-gencode;arch=compute_120,code=sm_120
+  - CuDNN 91.9  (built against CUDA 12.9)
+  - Magma 2.5.4
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CUDA_VERSION=12.8, CUDNN_VERSION=9.19.0, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/pytorch/.ci/pytorch/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /Zc:__cplusplus /bigobj /FS /utf-8 -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.11.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, 
+
+    TorchVision: 0.26.0+cu128
+    OpenCV: 5.1.0
+    MMEngine: 0.10.7
+
+Runtime environment:
+    dist_cfg: {'backend': 'nccl'}
+    seed: 3
+    Distributed launcher: none
+    Distributed training: False
+    GPU number: 1
+------------------------------------------------------------
+
+12/07 11:41:24 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+12/07 11:41:24 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+12/07 11:41:24 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in visualizer will be None.
+12/07 11:41:24 - mmengine - WARNING - The prefix is not set in metric class Accuracy.
+12/07 11:41:24 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in evaluator, metric and visualizer will be None.
+12/07 11:41:24 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+12/07 11:41:24 - mmengine - WARNING - "HardDiskBackend" is the alias of "LocalBackend" and the former will be deprecated in future.
+12/07 11:41:24 - mmengine - INFO - Checkpoints will be saved to C:\tmp\epochix_demos\mmengine\work_dir.
+12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917
+12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][20/32]  lr: 1.0000e-03  eta: 0:00:11  time: 0.0230  data_time: 0.0130  memory: 159  loss: 1.2726
+12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][30/32]  lr: 1.0000e-03  eta: 0:00:07  time: 0.0194  data_time: 0.0103  memory: 159  loss: 0.6101
+12/07 11:41:26 - mmengine - INFO - Exp name: 20261207_114120
+12/07 11:41:26 - mmengine - INFO - Saving checkpoint at 1 epochs
+12/07 11:41:26 - mmengine - WARNING - `save_param_scheduler` is True but `self.param_schedulers` is None, so skip saving parameter schedulers
+12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0269  data_time: 0.0104  memory: 159  
+12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269
+12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][10/32]  lr: 1.0000e-03  eta: 0:00:05  time: 0.0211  data_time: 0.0124  memory: 159  loss: 0.2157
+12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][20/32]  lr: 1.0000e-03  eta: 0:00:04  time: 0.0203  data_time: 0.0118  memory: 159  loss: 0.1815
+12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][30/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0200  data_time: 0.0107  memory: 159  loss: 0.1098
+12/07 11:41:27 - mmengine - INFO - Exp name: 20261207_114120
+12/07 11:41:27 - mmengine - INFO - Saving checkpoint at 2 epochs
+12/07 11:41:28 - mmengine - INFO - Epoch(val) [2][10/10]    eta: 0:00:00  time: 0.0133  data_time: 0.0101  memory: 159  
+12/07 11:41:28 - mmengine - INFO - Epoch(val) [2][10/10]    accuracy: 94.3333  data_time: 0.0098  time: 0.0134
+12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][10/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0195  data_time: 0.0104  memory: 159  loss: 0.0613
+12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][20/32]  lr: 1.0000e-03  eta: 0:00:02  time: 0.0213  data_time: 0.0124  memory: 159  loss: 0.0557
+12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][30/32]  lr: 1.0000e-03  eta: 0:00:02  time: 0.0183  data_time: 0.0100  memory: 159  loss: 0.0396
+12/07 11:41:28 - mmengine - INFO - Exp name: 20261207_114120
+12/07 11:41:28 - mmengine - INFO - Saving checkpoint at 3 epochs
+12/07 11:41:29 - mmengine - INFO - Epoch(val) [3][10/10]    eta: 0:00:00  time: 0.0122  data_time: 0.0093  memory: 159  
+12/07 11:41:29 - mmengine - INFO - Epoch(val) [3][10/10]    accuracy: 94.3333  data_time: 0.0088  time: 0.0119
+12/07 11:41:29 - mmengine - INFO - Epoch(train) [4][10/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0183  data_time: 0.0095  memory: 159  loss: 0.0239
+12/07 11:41:29 - mmengine - INFO - Epoch(train) [4][20/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0220  data_time: 0.0124  memory: 159  loss: 0.0294
+12/07 11:41:30 - mmengine - INFO - Epoch(train) [4][30/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0214  data_time: 0.0122  memory: 159  loss: 0.0257
+12/07 11:41:30 - mmengine - INFO - Exp name: 20261207_114120
+12/07 11:41:30 - mmengine - INFO - Saving checkpoint at 4 epochs
+12/07 11:41:30 - mmengine - INFO - Epoch(val) [4][10/10]    eta: 0:00:00  time: 0.0144  data_time: 0.0112  memory: 159  
+12/07 11:41:30 - mmengine - INFO - Epoch(val) [4][10/10]    accuracy: 96.0000  data_time: 0.0104  time: 0.0136
+12/07 11:41:30 - mmengine - INFO - Epoch(train) [5][10/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0193  data_time: 0.0105  memory: 159  loss: 0.0173
+12/07 11:41:30 - mmengine - INFO - Epoch(train) [5][20/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0188  data_time: 0.0096  memory: 159  loss: 0.0199
+12/07 11:41:31 - mmengine - INFO - Epoch(train) [5][30/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0224  data_time: 0.0123  memory: 159  loss: 0.0189
+12/07 11:41:31 - mmengine - INFO - Exp name: 20261207_114120
+12/07 11:41:31 - mmengine - INFO - Saving checkpoint at 5 epochs
+12/07 11:41:31 - mmengine - INFO - Epoch(val) [5][10/10]    eta: 0:00:00  time: 0.0119  data_time: 0.0092  memory: 159  
+12/07 11:41:31 - mmengine - INFO - Epoch(val) [5][10/10]    accuracy: 96.6667  data_time: 0.0086  time: 0.0114
