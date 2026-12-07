@@ -308,6 +308,11 @@ def canonicalize_key(raw_key: str) -> str:
          (``val_mae_cm`` → ``mae``). A held-out prefix keeps its split when
          the metric has one (``validation_accuracy`` → ``val_accuracy``,
          ``val_mae_cm`` → ``val_MAE``); otherwise the base metric is used.
+         The split is the base metric's, not the spelling's: ``val_top1``
+         is ``val_accuracy`` because ``top1`` is ``accuracy`` and accuracy
+         has a ``val_accuracy``, though no table lists ``val_top1``. Read
+         by the spelling, timm's validation top-1 was told as training
+         accuracy, and ``val_roc_auc`` as training ``AUC``.
     """
     key = raw_key.lower().strip()
 
@@ -321,10 +326,14 @@ def canonicalize_key(raw_key: str) -> str:
     for pre in _SPLIT_PREFIXES:
         if key.startswith(pre):
             rest = _strip_units(key[len(pre) :])
-            if pre in _VALIDATION_PREFIXES and f"val_{rest}" in CANONICAL_MAP:
+            held = pre in _VALIDATION_PREFIXES
+            if held and f"val_{rest}" in CANONICAL_MAP:
                 return CANONICAL_MAP[f"val_{rest}"]
             if rest in CANONICAL_MAP:
-                return CANONICAL_MAP[rest]
+                base_metric = CANONICAL_MAP[rest]
+                if held and f"val_{base_metric}" in CANONICAL_SET:
+                    return f"val_{base_metric}"
+                return base_metric
             break
 
     return "custom"

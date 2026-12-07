@@ -41,6 +41,10 @@ const STRONG_PATTERNS: RegExp[] = [
   // Its rows name no epoch and put no loss beside a colon, so a PPO run in a
   // terminal reached no signal here and never opened the dashboard.
   /^\| {4}ep_rew_mean {1,40}\| {0,4}[-+]?\d/m,
+  // timm's train.py: "Train: 0 [  10/31 ( 35%)]  Loss: 2.52 (2.55)  …"
+  // (parsers/progressMeter.ts). No "epoch" anywhere, and only a loss and a
+  // learning rate to go on: a timm run scored 0.30 and never opened.
+  /^Train: \d{1,7} \[[ \t]{0,9}\d{1,9}\/\d{1,9} \([ \t]{0,3}\d{1,3}%\)\][ \t]{1,8}Loss:[ \t]/m,
 ];
 
 // Supporting signals — need several of these

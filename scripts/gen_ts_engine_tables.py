@@ -38,6 +38,7 @@ import epochix.story_engine as engine  # noqa: E402
 from epochix import check_advice  # noqa: E402
 from epochix.enums import Grade, Phase, TaskType  # noqa: E402
 from epochix.normalizer import canonical_keys as ck  # noqa: E402
+from epochix.normalizer.units import UNIT_MAP  # noqa: E402
 from epochix.parsers import architecture_parser as arch  # noqa: E402
 from epochix.parsers._never_metrics import NEVER_METRICS, VALUE_DECIDES  # noqa: E402
 from epochix.parsers.base import COUNTED_BY, LINE_CLAIMED, ParserContext  # noqa: E402
@@ -156,6 +157,11 @@ def render() -> str:
         f"{_js(sorted(ck._VALIDATION_PREFIXES))});",
         "",
         f"export const UNIT_SUFFIXES: readonly string[] = {_js(list(ck._UNIT_SUFFIXES))};",
+        "",
+        "/** Canonical names whose unit is % (normalizer/units.py UNIT_MAP): a",
+        " *  reading above 1 is a percentage, stored as a fraction. */",
+        "export const PERCENT_METRICS: ReadonlySet<string> = new Set("
+        f"{_js(sorted(k for k, u in UNIT_MAP.items() if u == '%'))});",
         "",
         "/** First match wins; a run matching none is \"custom\". */",
         "export const TASK_SIGNALS: ReadonlyArray<readonly [TaskType, ReadonlySet<string>]> = [",
@@ -465,7 +471,10 @@ def render_narratives() -> str:
 
 
 def render_golden() -> str:
-    names = sorted(set(ck.CANONICAL_MAP) | {p + b for p in _PREFIXES for b in _BASES})
+    # Every name in the table under every prefix: a held-out prefix keeps the
+    # split of the metric a name spells (`val_top1`), not of the spelling.
+    bases = set(_BASES) | set(ck.CANONICAL_MAP)
+    names = sorted(set(ck.CANONICAL_MAP) | {p + b for p in _PREFIXES for b in bases})
     # Python files unknown names under "custom"; the extension keeps the name.
     golden = {}
     for name in names:

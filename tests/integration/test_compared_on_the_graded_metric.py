@@ -51,8 +51,11 @@ LATE = "pytorch_lightning.log"
 STEADY = "keras_image_classifier.log"
 # Graded on mAP50; `box_loss` has as many frames, or more.
 DETECTION = ("yolo_short.log", "detection_coco.log")
+# Four rows of training loss before the first validation, then four results
+# of `val_accuracy`: the tie went to the loss.
+TIMM = "timm_real.log"
 # The logs where the majority metric is not the graded one.
-MAJORITY_WAS_WRONG = {LATE, *DETECTION}
+MAJORITY_WAS_WRONG = {LATE, TIMM, *DETECTION}
 
 
 def _path(name: str) -> Path:

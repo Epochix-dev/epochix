@@ -213,6 +213,10 @@ export const VALIDATION_PREFIXES: ReadonlySet<string> = new Set(["eval_", "test_
 
 export const UNIT_SUFFIXES: readonly string[] = ["_cm", "_mm", "_deg", "_rad", "_px", "_percent", "_pct", "_m"];
 
+/** Canonical names whose unit is % (normalizer/units.py UNIT_MAP): a
+ *  reading above 1 is a percentage, stored as a fraction. */
+export const PERCENT_METRICS: ReadonlySet<string> = new Set(["EER", "FAR", "TAR", "TAR_at_FAR_0_001", "accuracy", "bleu", "f1", "mAP", "mAP50", "precision", "recall", "rouge", "val_accuracy"]);
+
 /** First match wins; a run matching none is "custom". */
 export const TASK_SIGNALS: ReadonlyArray<readonly [TaskType, ReadonlySet<string>]> = [
   ["reinforcement", new Set(["ep_rew_mean"])],

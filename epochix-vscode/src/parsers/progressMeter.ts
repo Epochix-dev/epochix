@@ -13,6 +13,14 @@
  * running average on that epoch's last row). `Acc@k` is a percentage by
  * construction and is read as a fraction here. The rationale for each choice
  * is in the Python file.
+ *
+ * timm's train.py keeps the same meters with a colon after each name:
+ *
+ *   Train: 0 [  10/31 ( 35%)]  Loss: 2.52 (2.55)  Time: 0.052s, …  LR: 5.000e-02  Data: 0.040 (0.185)
+ *   Test: loss: 1.8044  top1: 33.6667  top5: 90.0000
+ *
+ * Its row is read as the example's, its learning rate with it; `Test: loss:`
+ * is the pass's result, as the ` *` line is; `top1`/`top5` are percentages.
  */
 import { claim, type Parser, type ParserContext, type RawMetric } from "./base";
 
@@ -21,11 +29,21 @@ const NUM = String.raw`[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?`;
 const TRAIN_ROW = /^Epoch: \[(\d{1,7})\]\[\s*(\d{1,9})\/\s*(\d{1,9})\]\s/;
 const TEST_ROW = /^Test: {0,2}\[\s*\d{1,9}\/\s*\d{1,9}\]\s/;
 const SUMMARY = /^ \*\s/;
-// "Loss 7.1568e+00 (7.1568e+00)" — a meter: name, value, (running average).
-const METER = new RegExp(String.raw`(?<=\s)([A-Za-z][\w@]{0,31})\s+(${NUM})\s+\(\s*(${NUM})\)`, "g");
+// timm: "Train: 0 [  10/31 ( 35%)]" — the epoch counted from 0, the batch, the
+// batches; and "Test: loss: 1.8044  top1: 33.6667", a validation pass's result.
+const TIMM_TRAIN_ROW = /^Train: (\d{1,7}) \[\s{0,9}(\d{1,9})\/(\d{1,9}) \(\s{0,3}\d{1,3}%\)\]\s/;
+const TIMM_SUMMARY = /^Test:\s{1,4}[A-Za-z]/;
+// The run's closing lines: "*** Best metric: 73.33 (epoch 3)", then "--result"
+// and the results again as JSON.
+const TIMM_CLOSING = /^(?:\*\*\* Best metric: |--result$)/;
+// "Loss 7.1568e+00 (7.1568e+00)", or timm's "Loss: 2.52 (2.55)" — a meter:
+// name, value, (running average).
+const METER = new RegExp(String.raw`(?<=\s)([A-Za-z][\w@]{0,31}):?\s+(${NUM})\s+\(\s*(${NUM})\)`, "g");
 // "Acc@1 10.333" on the summary line — a meter's average alone.
 const AVERAGE = new RegExp(String.raw`(?<=\s)([A-Za-z][\w@]{0,31})\s+(${NUM})(?=\s|$)`, "g");
-const ACC_AT = /^acc@(\d{1,3})$/i;
+// "top1: 33.6667" on timm's result line, and "LR: 5.000e-02" on its rows.
+const LABELLED = new RegExp(String.raw`(?<=\s)([A-Za-z][\w@]{0,31}):\s{1,8}(${NUM})(?=\s|$)`, "g");
+const ACC_AT = /^(?:acc@|top)(\d{1,3})$/i;
 
 // How long a batch took and how long its data took to load.
 const TIMERS = new Set(["time", "data"]);
@@ -47,12 +65,13 @@ export class ProgressMeterParser implements Parser {
   readonly priority = 80;
 
   sniff(sampleLines: readonly string[]): number {
-    const rows = sampleLines.filter((l) => TRAIN_ROW.test(l) || TEST_ROW.test(l)).length;
+    const rows = sampleLines.filter((l) => TRAIN_ROW.test(l) || TEST_ROW.test(l) || TIMM_TRAIN_ROW.test(l)).length;
     return rows >= 2 ? 0.9 : 0.0;
   }
 
   parseLine(line: string, ctx: ParserContext): RawMetric[] {
-    const row = TRAIN_ROW.exec(line);
+    const timm = TIMM_TRAIN_ROW.exec(line);
+    const row = timm ?? TRAIN_ROW.exec(line);
     if (row !== null) {
       const epoch = parseInt(row[1], 10);
       const batch = parseInt(row[2], 10);
@@ -71,15 +90,19 @@ export class ProgressMeterParser implements Parser {
         // The epoch so far; told with the validation result.
         else if (top === "1") ctx.meterTrainAccuracy = [name, value(name, m[3])];
       }
+      if (timm !== null) {
+        for (const m of line.matchAll(LABELLED)) if (m[1] === "LR") readings.push([m[1], parseFloat(m[2])]);
+      }
       return readings.length > 0 ? this._metrics(readings, ctx) : claim(ctx);
     }
 
     if (TEST_ROW.test(line)) return claim(ctx); // a validation pass caught part-way through
 
-    if (SUMMARY.test(line)) {
+    const timmResult = TIMM_SUMMARY.test(line);
+    if (timmResult || SUMMARY.test(line)) {
       if (ctx.meterEpoch !== null) ctx.currentEpoch = ctx.meterEpoch + 1;
       const readings: Array<[string, number]> = [];
-      for (const m of line.matchAll(AVERAGE)) {
+      for (const m of line.matchAll(timmResult ? LABELLED : AVERAGE)) {
         if (!TIMERS.has(m[1].toLowerCase())) readings.push([`val_${m[1]}`, value(m[1], m[2])]);
       }
       const kept = ctx.meterTrainAccuracy;
@@ -87,6 +110,8 @@ export class ProgressMeterParser implements Parser {
       if (readings.length > 0 && kept !== null) readings.push(kept);
       return readings.length > 0 ? this._metrics(readings, ctx) : claim(ctx);
     }
+
+    if (TIMM_CLOSING.test(line)) return claim(ctx); // the run's results again, already told
 
     return [];
   }

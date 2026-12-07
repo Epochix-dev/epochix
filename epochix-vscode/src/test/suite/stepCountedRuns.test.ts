@@ -126,6 +126,41 @@ suite("Runs that count steps", () => {
     assert.ok(accuracies.every((m) => m.value >= 0 && m.value <= 1));
   });
 
+  test("timm is told by its validation accuracy, epoch by epoch", () => {
+    const { engine, frames } = told(fixture("timm_real.log"));
+    const results = frames.filter((f) => f.primaryMetric === "val_accuracy");
+    assert.deepStrictEqual(results.map((f) => f.epoch), range(1, 4));
+    assert.deepStrictEqual(
+      results.map((f) => Math.round(f.primaryMetricValue * 1e6) / 1e6),
+      [0.1, 0.336667, 0.703333, 0.733333],
+    );
+    assert.ok(frames.every((f) => !f.narrative.includes("epoch ?")));
+    // `loss: 1.8044` on the result line is the validation loss.
+    const losses = engine.metrics().filter((m) => m.canonical_key === "val_loss");
+    assert.deepStrictEqual(losses.map((m) => [m.epoch, m.value]), [
+      [1, 3.0771], [2, 1.8044], [3, 1.0758], [4, 0.9261],
+    ]);
+  });
+
+  test("timm's training row opens the dashboard", () => {
+    const row = "Train: 0 [  10/31 ( 35%)]  Loss: 2.52 (2.55)  Time: 0.052s,  615.58/s  (2.209s,   14.49/s)  LR: 5.000e-02";
+    assert.ok(isTraining(row));
+    assert.ok(!isTraining("Train: 0 [  10/31 ( 35%)]  Time: 0.052s"));
+  });
+
+  test("an accuracy printed as a percentage is stored as a fraction, as Python stores it", () => {
+    // Read by the universal parser, as a log is before its own parser is
+    // chosen: `top1: 10.0000` is 10%, not 10 (graded A+ when it was).
+    const { engine, frames } = told(
+      ["Epoch 1/2 - loss: 1.2 - val_accuracy: 10.0", "Epoch 2/2 - loss: 0.9 - val_accuracy: 33.5"].join("\n") + "\n",
+    );
+    assert.deepStrictEqual(
+      engine.metrics().filter((m) => m.canonical_key === "val_accuracy").map((m) => m.value),
+      [0.1, 0.335],
+    );
+    assert.ok(frames.every((f) => f.grade !== "A+"), frames.map((f) => f.grade).join(" "));
+  });
+
   test("a LoRA run is told step by step from the redraws of its one bar", () => {
     const text = fixture("diffusers_lora_real.log");
     // Read in their final state, as every other line is, five readings.

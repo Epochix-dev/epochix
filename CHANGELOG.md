@@ -84,6 +84,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   told, and Lightning's stop notice, which states the run's length, is read
   before the last epoch's readings on its line. Both engines.
 
+- **timm's `train.py` is read with its epochs, and its validation as
+  validation.** A recorded run (timm 1.0.31, ResNet-18 on scikit-learn's
+  digits, 4 epochs) was told with no epoch at all, "accuracy 73.3% at epoch
+  ?" in every sentence, its validation loss filed as the training loss and
+  its validation top-1 as training accuracy. timm's script grew out of the
+  PyTorch ImageNet example and keeps its meters with a colon after each
+  name, and the parser that reads the example now reads timm's rows too: the
+  epoch and batch from `Train: 0 [ 10/31 ( 35%)]`, the batch loss and the
+  learning rate, and each `Test: loss: … top1: … top5: …` as the validation
+  result at the number of epochs finished, `top1` and `top5` as the
+  percentages they are. The run is told epoch by epoch on validation
+  accuracy, 10% to 73.3%, graded B-. Both engines.
+
+- **A validation metric spelt with a prefix no table lists stays a
+  validation metric.** `val_top1` was training accuracy, and `val_roc_auc`,
+  `test_r2_score` and `eval_mean_absolute_error` training AUC, R² and MAE:
+  a held-out prefix kept its split only when the table listed that exact
+  spelling with it, and 90 spellings of split metrics were missing. The split
+  is now the metric's: a held-out prefix on any name of a metric that has a
+  validation form lands on that form. No log in the corpus was told
+  differently. Both engines.
+
+- **VS Code stores an accuracy printed as a percentage as a fraction, as
+  Python does.** Python's normalizer keeps a reading of a metric measured in
+  percent (accuracy, precision, mAP, …) above 1 as a fraction: `top1:
+  10.0000` is 0.10. The extension's engine had no such step, so the same
+  reading was 10, graded A+ and called "polishing", where Python graded it
+  F; `val_accuracy: 55.0` never crossed a threshold in VS Code. Found when a
+  timm log went quiet before its parser was chosen and both engines read it
+  with the universal parser. The percentage metrics are generated from
+  Python's table.
+
 - **A GitHub release carries one SBOM.** The SBOM action also uploaded its
   own copy, `sbom-vX.cyclonedx.json`, whenever the release already existed
   because the VS Code workflow had attached the `.vsix` first: 0.7.40 and

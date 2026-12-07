@@ -88,7 +88,10 @@ accuracy/top1: …`): accuracy read, but no epochs seen, and `eta` and `memory`
 listed as metrics. Detectron2's layout (`eta: …  iter: 19  total_loss: …
 max_mem: 3000M`) fared the same: no iteration read, `eta` a metric.
 
-Record timm's `train.py` and one MMEngine trainer (mmpretrain is the
+timm is done (not yet released): its `train.py` was recorded
+(`timm_real.log`; the current script prints `Test: loss: … top1: … top5: …`,
+not `Acc@1`) and is read by the PyTorch example's meter parser, the same
+meters with a colon. Left: record one MMEngine trainer (mmpretrain is the
 smallest) on CPU. Then: the epoch from the line, `Acc@1` told as accuracy, and
 `eta`, `memory`, `max_mem` and a counter never told as metrics
 (`parsers/_never_metrics.py`; `VALUE_DECIDES` for a name that is a setting in
