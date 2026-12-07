@@ -340,6 +340,7 @@
   "tests/fixtures/logs/lightgbm_real_early_stopping.log": [],
   "tests/fixtures/logs/lightning_csvlogger_real.log": [],
   "tests/fixtures/logs/mixed_frameworks.log": [],
+  "tests/fixtures/logs/mmengine_real.log": [],
   "tests/fixtures/logs/multiline_json.log": [],
   "tests/fixtures/logs/nanogpt_real.log": [],
   "tests/fixtures/logs/no_val_metrics.log": [],

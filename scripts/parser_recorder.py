@@ -39,6 +39,7 @@ from epochix.parsers.fastai import FastAIParser
 from epochix.parsers.huggingface import HFParser
 from epochix.parsers.keras_tensorflow import KerasParser
 from epochix.parsers.metrics_file import MetricsFileParser
+from epochix.parsers.mmengine import MMEngineParser
 from epochix.parsers.progress_meter import ProgressMeterParser
 from epochix.parsers.pytorch_lightning import PLParser
 from epochix.parsers.stable_baselines3 import StableBaselines3Parser
@@ -55,6 +56,7 @@ PORTED = (
     HFParser,
     KerasParser,
     MetricsFileParser,
+    MMEngineParser,
     PLParser,
     ProgressMeterParser,
     StableBaselines3Parser,

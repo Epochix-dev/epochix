@@ -41,6 +41,8 @@ which covers the extension too; entries here resume with 0.7.16.
   validation loss as the training loss.
 - **An accuracy printed as a percentage is stored as a fraction**, as the
   Python engine stores it: `top1: 10.0000` was graded A+.
+- **MMEngine is told epoch by epoch**, by a parser of its own: its timers
+  and memory are no longer metrics.
 - **A held-out prefix keeps its split on any spelling of a metric**:
   `val_top1` is validation accuracy, `val_roc_auc` validation AUC.
 

@@ -97,6 +97,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   percentages they are. The run is told epoch by epoch on validation
   accuracy, 10% to 73.3%, graded B-. Both engines.
 
+- **MMEngine is read, with its epochs.** A recorded run of MMEngine 0.10.7's
+  own getting-started example was told with no epoch ("at epoch ?" in every
+  sentence), with `eta`, `memory`, `time` and `data_time` as metrics, and
+  with the date in `Exp name: 20261207_…` as a metric called `name`. A new
+  parser, `mmengine`, reads the lines its logger stamps: each
+  `Epoch(train) [1][10/32]` row's loss and learning rate at its place in the
+  epoch, and each `Epoch(val)` result as validation at the number of epochs
+  finished; the timers and memory are not read, and the rest of what the
+  logger stamps is claimed. The run is told epoch by epoch on validation
+  accuracy, 92.0% to 96.7%. Iteration-counted loops (`Iter(train)`) and test
+  passes are not recorded and are read as before. Both engines.
+
 - **A validation metric spelt with a prefix no table lists stays a
   validation metric.** `val_top1` was training accuracy, and `val_roc_auc`,
   `test_r2_score` and `eval_mean_absolute_error` training AUC, R² and MAE:

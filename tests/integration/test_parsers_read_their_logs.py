@@ -21,6 +21,7 @@ from typing import Any
 import pytest
 
 from epochix.ingester.file_batch import FileBatchIngester
+from epochix.normalizer import normalize
 from epochix.normalizer.canonical_keys import canonicalize_key
 from epochix.parsers.base import LINE_CLAIMED, ParserContext
 from epochix.parsers.registry import get_registry
@@ -80,7 +81,10 @@ def test_the_chosen_parser_reads_the_log_alone(name: str) -> None:
     if flush is not None:
         read += flush(ctx)
 
-    story = [m.value for m in read if truth["metric"] in (m.key, canonicalize_key(m.key))]
+    # As stored: MMEngine's `accuracy: 96.6667` is the 0.9667 the truth holds.
+    story = [
+        normalize(m, "p").value for m in read if truth["metric"] in (m.key, canonicalize_key(m.key))
+    ]
     if name in TOLD_BY_THE_FALLBACKS:
         assert story == [], f"{chosen} now reads {truth['metric']}: update this test"
     else:

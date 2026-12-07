@@ -243,6 +243,39 @@ d90ea08 (`tests/fixtures/logs/timm_real.log`).
 
 ---
 
+## MMEngine
+
+The training loop under OpenMMLab's libraries (MMPretrain, MMDetection, …),
+which prints through one logger.
+
+**Auto-detection:** two or more lines stamped `MM/DD HH:MM:SS - mmengine -
+LEVEL - `.
+
+**Sample:**
+
+```
+12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917
+12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0269  data_time: 0.0104  memory: 159
+12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269
+```
+
+**What is read:** from an `Epoch(train)` row, every named value (the loss, its
+parts, the learning rate) at its place in the epoch: `[1][10/32]` is 10/32 of
+the first epoch. From an `Epoch(val)` row that carries a metric, the
+evaluator's values as validation metrics (`accuracy` is validation accuracy),
+at the number of epochs finished. A percentage is stored as a fraction.
+
+**What is not:** `time`, `data_time` and `memory`; `eta`, a clock; a
+validation row with only those; and every other line the logger stamps
+(`Exp name: …`, `Saving checkpoint …`). An iteration-counted loop's
+`Iter(train)` rows and `Epoch(test)` have not been recorded, and are left to
+the other parsers.
+
+**Recorded:** MMEngine 0.10.7's getting-started example
+(`tests/fixtures/logs/mmengine_real.log`).
+
+---
+
 ## Stable-Baselines3
 
 The table Stable-Baselines3 prints at `verbose=1`: every rollout for PPO and

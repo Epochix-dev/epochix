@@ -88,16 +88,17 @@ accuracy/top1: …`): accuracy read, but no epochs seen, and `eta` and `memory`
 listed as metrics. Detectron2's layout (`eta: …  iter: 19  total_loss: …
 max_mem: 3000M`) fared the same: no iteration read, `eta` a metric.
 
-timm is done (not yet released): its `train.py` was recorded
-(`timm_real.log`; the current script prints `Test: loss: … top1: … top5: …`,
-not `Acc@1`) and is read by the PyTorch example's meter parser, the same
-meters with a colon. Left: record one MMEngine trainer (mmpretrain is the
-smallest) on CPU. Then: the epoch from the line, `Acc@1` told as accuracy, and
-`eta`, `memory`, `max_mem` and a counter never told as metrics
-(`parsers/_never_metrics.py`; `VALUE_DECIDES` for a name that is a setting in
-one log and a metric in another). Whether each gets its own parser or a rule
-in the universal one is for the recording to decide. Detectron2 is hard to
-install on Windows; record it on Linux or leave it out and say so.
+timm and MMEngine are done (not yet released). timm's `train.py` was
+recorded (`timm_real.log`; the current script prints `Test: loss: … top1: …
+top5: …`, not `Acc@1`) and is read by the PyTorch example's meter parser, the
+same meters with a colon. MMEngine's own getting-started example was recorded
+(`mmengine_real.log`; mmpretrain needs `mmcv`, which the recording
+environment does not have) and has a parser of its own, `mmengine`: every line is stamped by
+one logger, so the stamp decides; `time`, `data_time` and `memory` are not
+read, and `eta` is a clock. Left: MMEngine's iteration-counted loop
+(`Iter(train)`) and `Epoch(test)` are not recorded and are left to the other
+parsers; Detectron2 is hard to install on Windows, so record it on Linux or
+leave it out and say so.
 
 ### 3. What is left of the step-counted runs
 
