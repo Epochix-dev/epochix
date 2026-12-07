@@ -115,6 +115,141 @@ class TestPLParserParse:
         ctx = ParserContext(run_id="test", seq=1)
         assert [m.key for m in PLParser().parse_line(line, ctx)] == ["loss", "train_loss"]
 
+    @staticmethod
+    def _told(lines: list[str]) -> list[list[tuple[str, float, float | None]]]:
+        ctx = ParserContext(run_id="test")
+        parser = PLParser()
+        out = []
+        for seq, line in enumerate(lines):
+            ctx.seq = seq
+            out.append([(m.key, m.value, m.epoch) for m in parser.parse_line(line, ctx)])
+        return out
+
+    _VALIDATION = "Validation DataLoader 0: 100%|##########| 2/2 [00:00<00:00, 995.68it/s]"
+
+    @staticmethod
+    def _bar(printed: int, readings: str) -> str:
+        return f"Epoch {printed}: 100%|##########| 34/34 [00:00<00:00, 724.84it/s, {readings}]"
+
+    def test_each_set_of_readings_once_an_epoch(self) -> None:
+        # Lightning 1.9's drawings of two epochs' bars, as recorded
+        # (lightning_csvlogger_real.log): done training, validation, the
+        # bar after validation, the bar once train_loss is logged.
+        told = self._told(
+            [
+                self._bar(0, "loss=0.652, v_num=0"),
+                self._VALIDATION,
+                self._bar(0, "loss=0.652, v_num=0, val_loss=0.560, val_acc=0.818"),
+                self._bar(
+                    0, "loss=0.652, v_num=0, val_loss=0.560, val_acc=0.818, train_loss=0.775"
+                ),
+                self._bar(
+                    1, "loss=0.528, v_num=0, val_loss=0.560, val_acc=0.818, train_loss=0.775"
+                ),
+                self._VALIDATION,
+                self._bar(
+                    1, "loss=0.528, v_num=0, val_loss=0.500, val_acc=0.832, train_loss=0.775"
+                ),
+                self._bar(
+                    1, "loss=0.528, v_num=0, val_loss=0.500, val_acc=0.832, train_loss=0.547"
+                ),
+            ]
+        )
+        assert told == [
+            [("loss", 0.652, 0.0)],
+            [],
+            [("val_loss", 0.56, 1.0), ("val_acc", 0.818, 1.0)],
+            [("train_loss", 0.775, 1.0)],
+            [],  # the epoch before's results, all told
+            [],
+            # The epoch before's train_loss, still on the bar, is not this one's.
+            [("val_loss", 0.5, 2.0), ("val_acc", 0.832, 2.0)],
+            [("train_loss", 0.547, 2.0)],
+        ]
+
+    def test_a_validation_that_repeats_its_values_is_told(self) -> None:
+        # Seq2seq demo, epochs 12 and 13: 1.050 and 0.822 both times. The
+        # drawing after validation is the one before it, drawn again.
+        same = "val_loss=1.050, val_acc=0.822, train_loss=0.203"
+        told = self._told(
+            [
+                self._bar(13, same),
+                self._VALIDATION,
+                self._bar(13, same),
+                self._bar(13, "val_loss=1.050, val_acc=0.822, train_loss=0.165"),
+            ]
+        )
+        assert told == [
+            [("val_loss", 1.05, 13.0), ("val_acc", 0.822, 13.0), ("train_loss", 0.203, 13.0)],
+            [],
+            [],
+            [("val_loss", 1.05, 14.0), ("val_acc", 0.822, 14.0), ("train_loss", 0.165, 14.0)],
+        ]
+
+    def test_a_first_drawing_after_the_validation_bar_shows_the_epoch_before(self) -> None:
+        # The last epoch of the recorded run: its bar reached 100% only once
+        # validation had begun, still showing epoch 6's validation.
+        told = self._told(
+            [
+                self._bar(6, "v_num=0, val_loss=0.472, val_acc=0.834, train_loss=0.504"),
+                self._VALIDATION,
+                self._bar(6, "v_num=0, val_loss=0.480, val_acc=0.838, train_loss=0.504"),
+                self._bar(6, "v_num=0, val_loss=0.480, val_acc=0.838, train_loss=0.503"),
+                "Epoch 7:  97%|#########7| 33/34 [00:00<00:00, 735.01it/s, v_num=0,"
+                " val_loss=0.480, val_acc=0.838, train_loss=0.503]",
+                self._VALIDATION,
+                self._bar(7, "v_num=0, val_loss=0.480, val_acc=0.838, train_loss=0.503"),
+                self._bar(7, "v_num=0, val_loss=0.478, val_acc=0.836, train_loss=0.503"),
+            ]
+        )
+        assert told[2:] == [
+            [("val_loss", 0.48, 7.0), ("val_acc", 0.838, 7.0)],
+            [("train_loss", 0.503, 7.0)],
+            [],  # epoch 7's bar, not finished
+            [],  # validating epoch 7: its results are epoch 8's
+            [],  # epoch 7, told already
+            [("val_loss", 0.478, 8.0), ("val_acc", 0.836, 8.0)],
+        ]
+
+    def test_a_line_in_its_final_state_alone_tells_each_set_at_its_epoch(self) -> None:
+        # The recording reduced to what a terminal shows: one drawing an
+        # epoch, the one after validation, the epoch before's train_loss.
+        told = self._told(
+            [
+                "Epoch 1:  97%|#########7| 33/34 [00:00<00:00, 735.01it/s, v_num=0,"
+                " val_loss=0.560, val_acc=0.818, train_loss=0.775]",
+                self._VALIDATION,
+                self._bar(1, "v_num=0, val_loss=0.500, val_acc=0.832, train_loss=0.775"),
+            ]
+        )
+        assert told[2] == [
+            ("val_loss", 0.5, 2.0),
+            ("val_acc", 0.832, 2.0),
+            ("train_loss", 0.775, 1.0),
+        ]
+
+    def test_the_stop_notice_states_the_runs_length(self) -> None:
+        ctx = ParserContext(run_id="test")
+        line = "`Trainer.fit` stopped: `max_epochs=20` reached."
+        assert PLParser().parse_line(line, ctx) == []
+        assert ctx.total_epochs == 20
+
+    def test_a_hidden_validation_bar_tells_validation_when_it_changes(self) -> None:
+        told = self._told(
+            [
+                self._bar(0, "val_loss=0.900, train_loss=1.200"),
+                self._bar(0, "val_loss=0.800, train_loss=1.200"),
+                self._bar(0, "val_loss=0.800, train_loss=1.100"),
+                self._bar(1, "val_loss=0.800, train_loss=1.100"),
+            ]
+        )
+        assert told == [
+            [("val_loss", 0.9, 0.0), ("train_loss", 1.2, 0.0)],
+            [("val_loss", 0.8, 1.0)],
+            [("train_loss", 1.1, 1.0)],
+            [],
+        ]
+
     def test_full_fixture_coverage(self) -> None:
         lines = _load_lines("pytorch_lightning.log")
         parser = PLParser()

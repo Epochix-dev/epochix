@@ -6,7 +6,7 @@
  */
 import type { Parser, ParserContext, RawMetric } from "../parsers/base";
 import { counterAfter, makeContext, type Counter } from "../parsers/base";
-import { PytorchLightningParser } from "../parsers/pytorchLightning";
+import { doneBarRedraws, PytorchLightningParser } from "../parsers/pytorchLightning";
 import { KerasParser } from "../parsers/keras";
 import { HuggingFaceParser } from "../parsers/huggingface";
 import { YoloParser } from "../parsers/yolo";
@@ -156,16 +156,26 @@ function cleanLine(text: string): string {
 
 /**
  * What to read from one line — Python's _line_states: its final state, and
- * with one exception nothing before it. The exception is a bar that runs for
- * the whole training and counts its steps (a LoRA trainer's): its redraws are
- * the run's only readings, so they are returned in order, the line's final
- * state last. The length cap then applies to each redraw, not to the line.
+ * with two exceptions nothing before it. One is a bar that runs for the whole
+ * training and counts its steps (a LoRA trainer's): its redraws are the run's
+ * only readings, so they are returned in order, the line's final state last.
+ * The length cap then applies to each redraw, not to the line. The other is
+ * Lightning's finished epoch bar, whose drawings are returned the same way
+ * (doneBarRedraws).
  */
 function lineStates(text: string): string[] {
   if (text.includes("\r") && (text.includes("teps:") || text.includes("TEPS:"))) {
     let whole = text.replace(ANSI, "").replace(ORPHAN_SGR, "");
     if (whole.endsWith("\r")) whole = whole.slice(0, -1);
     const redraws = stepBarRedraws(whole);
+    if (redraws !== null) return redraws.map(cleanLine);
+  }
+  if (text.includes("\r") && text.includes("Epoch")) {
+    // Lightning's finished epoch bar: each drawing, for the state a line ends
+    // on can be half way through an epoch's end (doneBarRedraws).
+    let whole = text.replace(ANSI, "").replace(ORPHAN_SGR, "");
+    if (whole.endsWith("\r")) whole = whole.slice(0, -1);
+    const redraws = doneBarRedraws(whole);
     if (redraws !== null) return redraws.map(cleanLine);
   }
   return [cleanLine(text)];
@@ -224,6 +234,11 @@ function fallbackMetrics(
       cvCandidates: new Map(),
       plPrinted: null,
       plValues: null,
+      plOnScreen: null,
+      plValidating: null,
+      plSawValidation: false,
+      plTold: new Map(),
+      plShown: new Map(),
       yoloFinalValidation: false,
       boostingReprintNext: false,
       kerasTold: new Map(),
