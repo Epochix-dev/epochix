@@ -1971,43 +1971,43 @@
 ["pytorch_lightning",10,"Validation:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[0.0,null,null]],
 ["pytorch_lightning",11,"Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[0.0,null,null]],
 ["pytorch_lightning",12,"Epoch 1:  97%|#########7| 33/34 [00:00<00:00, 833.44it/s, loss=0.528, v_num=0, val_loss=0.560, val_acc=0.818, train_loss=0.775]",[],true,[0.0,null,null]],
-["pytorch_lightning",13,"Epoch 1: 100%|##########| 34/34 [00:00<00:00, 837.54it/s, loss=0.528, v_num=0, val_loss=0.500, val_acc=0.832, train_loss=0.775]",[["loss",0.528,1.0,null,13],["val_loss",0.5,1.0,null,13],["val_acc",0.832,1.0,null,13],["train_loss",0.775,1.0,null,13]],false,[1.0,null,null]],
+["pytorch_lightning",13,"Epoch 1: 100%|##########| 34/34 [00:00<00:00, 837.54it/s, loss=0.528, v_num=0, val_loss=0.500, val_acc=0.832, train_loss=0.775]",[["val_loss",0.5,1.0,null,13],["val_acc",0.832,1.0,null,13],["train_loss",0.775,1.0,null,13]],false,[1.0,null,null]],
 ["pytorch_lightning",14,"Epoch 2:  94%|#########4| 32/34 [00:00<00:00, 820.00it/s, loss=0.5, v_num=0, val_loss=0.500, val_acc=0.832, train_loss=0.547]  ",[],true,[1.0,null,null]],
 ["pytorch_lightning",15,"Validation: 0it [00:00, ?it/s]",[],false,[1.0,null,null]],
 ["pytorch_lightning",16,"Validation:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[1.0,null,null]],
 ["pytorch_lightning",17,"Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[1.0,null,null]],
 ["pytorch_lightning",18,"Epoch 2:  97%|#########7| 33/34 [00:00<00:00, 804.38it/s, loss=0.5, v_num=0, val_loss=0.500, val_acc=0.832, train_loss=0.547]",[],true,[1.0,null,null]],
-["pytorch_lightning",19,"Epoch 2: 100%|##########| 34/34 [00:00<00:00, 790.24it/s, loss=0.5, v_num=0, val_loss=0.485, val_acc=0.832, train_loss=0.547]",[["loss",0.5,2.0,null,19],["val_loss",0.485,2.0,null,19],["val_acc",0.832,2.0,null,19],["train_loss",0.547,2.0,null,19]],false,[2.0,null,null]],
+["pytorch_lightning",19,"Epoch 2: 100%|##########| 34/34 [00:00<00:00, 790.24it/s, loss=0.5, v_num=0, val_loss=0.485, val_acc=0.832, train_loss=0.547]",[["val_loss",0.485,2.0,null,19],["val_acc",0.832,2.0,null,19],["train_loss",0.547,2.0,null,19]],false,[2.0,null,null]],
 ["pytorch_lightning",20,"Epoch 3:  94%|#########4| 32/34 [00:00<00:00, 863.96it/s, loss=0.528, v_num=0, val_loss=0.485, val_acc=0.832, train_loss=0.517]",[],true,[2.0,null,null]],
 ["pytorch_lightning",21,"Validation: 0it [00:00, ?it/s]",[],false,[2.0,null,null]],
 ["pytorch_lightning",22,"Validation:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[2.0,null,null]],
 ["pytorch_lightning",23,"Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[2.0,null,null]],
 ["pytorch_lightning",24,"Epoch 3:  97%|#########7| 33/34 [00:00<00:00, 834.50it/s, loss=0.528, v_num=0, val_loss=0.485, val_acc=0.832, train_loss=0.517]",[],true,[2.0,null,null]],
-["pytorch_lightning",25,"Epoch 3: 100%|##########| 34/34 [00:00<00:00, 818.41it/s, loss=0.528, v_num=0, val_loss=0.486, val_acc=0.836, train_loss=0.517]",[["loss",0.528,3.0,null,25],["val_loss",0.486,3.0,null,25],["val_acc",0.836,3.0,null,25],["train_loss",0.517,3.0,null,25]],false,[3.0,null,null]],
+["pytorch_lightning",25,"Epoch 3: 100%|##########| 34/34 [00:00<00:00, 818.41it/s, loss=0.528, v_num=0, val_loss=0.486, val_acc=0.836, train_loss=0.517]",[["val_loss",0.486,3.0,null,25],["val_acc",0.836,3.0,null,25],["train_loss",0.517,3.0,null,25]],false,[3.0,null,null]],
 ["pytorch_lightning",26,"Epoch 4:  94%|#########4| 32/34 [00:00<00:00, 866.03it/s, loss=0.522, v_num=0, val_loss=0.486, val_acc=0.836, train_loss=0.509]",[],true,[3.0,null,null]],
 ["pytorch_lightning",27,"Validation: 0it [00:00, ?it/s]",[],false,[3.0,null,null]],
 ["pytorch_lightning",28,"Validation:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[3.0,null,null]],
 ["pytorch_lightning",29,"Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[3.0,null,null]],
 ["pytorch_lightning",30,"Epoch 4:  97%|#########7| 33/34 [00:00<00:00, 847.25it/s, loss=0.522, v_num=0, val_loss=0.486, val_acc=0.836, train_loss=0.509]",[],true,[3.0,null,null]],
-["pytorch_lightning",31,"Epoch 4: 100%|##########| 34/34 [00:00<00:00, 851.03it/s, loss=0.522, v_num=0, val_loss=0.473, val_acc=0.828, train_loss=0.509]",[["loss",0.522,4.0,null,31],["val_loss",0.473,4.0,null,31],["val_acc",0.828,4.0,null,31],["train_loss",0.509,4.0,null,31]],false,[4.0,null,null]],
+["pytorch_lightning",31,"Epoch 4: 100%|##########| 34/34 [00:00<00:00, 851.03it/s, loss=0.522, v_num=0, val_loss=0.473, val_acc=0.828, train_loss=0.509]",[["val_loss",0.473,4.0,null,31],["val_acc",0.828,4.0,null,31],["train_loss",0.509,4.0,null,31]],false,[4.0,null,null]],
 ["pytorch_lightning",32,"Epoch 5:  94%|#########4| 32/34 [00:00<00:00, 854.78it/s, loss=0.494, v_num=0, val_loss=0.473, val_acc=0.828, train_loss=0.506]",[],true,[4.0,null,null]],
 ["pytorch_lightning",33,"Validation: 0it [00:00, ?it/s]",[],false,[4.0,null,null]],
 ["pytorch_lightning",34,"Validation:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[4.0,null,null]],
 ["pytorch_lightning",35,"Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[4.0,null,null]],
 ["pytorch_lightning",36,"Epoch 5:  97%|#########7| 33/34 [00:00<00:00, 858.56it/s, loss=0.494, v_num=0, val_loss=0.473, val_acc=0.828, train_loss=0.506]",[],true,[4.0,null,null]],
-["pytorch_lightning",37,"Epoch 5: 100%|##########| 34/34 [00:00<00:00, 820.54it/s, loss=0.494, v_num=0, val_loss=0.472, val_acc=0.834, train_loss=0.506]",[["loss",0.494,5.0,null,37],["val_loss",0.472,5.0,null,37],["val_acc",0.834,5.0,null,37],["train_loss",0.506,5.0,null,37]],false,[5.0,null,null]],
+["pytorch_lightning",37,"Epoch 5: 100%|##########| 34/34 [00:00<00:00, 820.54it/s, loss=0.494, v_num=0, val_loss=0.472, val_acc=0.834, train_loss=0.506]",[["val_loss",0.472,5.0,null,37],["val_acc",0.834,5.0,null,37],["train_loss",0.506,5.0,null,37]],false,[5.0,null,null]],
 ["pytorch_lightning",38,"Epoch 6:  94%|#########4| 32/34 [00:00<00:00, 849.89it/s, loss=0.52, v_num=0, val_loss=0.472, val_acc=0.834, train_loss=0.504] ",[],true,[5.0,null,null]],
 ["pytorch_lightning",39,"Validation: 0it [00:00, ?it/s]",[],false,[5.0,null,null]],
 ["pytorch_lightning",40,"Validation:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[5.0,null,null]],
 ["pytorch_lightning",41,"Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[5.0,null,null]],
 ["pytorch_lightning",42,"Epoch 6:  97%|#########7| 33/34 [00:00<00:00, 821.64it/s, loss=0.52, v_num=0, val_loss=0.472, val_acc=0.834, train_loss=0.504]",[],true,[5.0,null,null]],
-["pytorch_lightning",43,"Epoch 6: 100%|##########| 34/34 [00:00<00:00, 806.33it/s, loss=0.52, v_num=0, val_loss=0.480, val_acc=0.838, train_loss=0.504]",[["loss",0.52,6.0,null,43],["val_loss",0.48,6.0,null,43],["val_acc",0.838,6.0,null,43],["train_loss",0.504,6.0,null,43]],false,[6.0,null,null]],
+["pytorch_lightning",43,"Epoch 6: 100%|##########| 34/34 [00:00<00:00, 806.33it/s, loss=0.52, v_num=0, val_loss=0.480, val_acc=0.838, train_loss=0.504]",[["val_loss",0.48,6.0,null,43],["val_acc",0.838,6.0,null,43],["train_loss",0.504,6.0,null,43]],false,[6.0,null,null]],
 ["pytorch_lightning",44,"Epoch 7:  94%|#########4| 32/34 [00:00<00:00, 773.10it/s, loss=0.495, v_num=0, val_loss=0.480, val_acc=0.838, train_loss=0.503]",[],true,[6.0,null,null]],
 ["pytorch_lightning",45,"Validation: 0it [00:00, ?it/s]",[],false,[6.0,null,null]],
 ["pytorch_lightning",46,"Validation:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[6.0,null,null]],
 ["pytorch_lightning",47,"Validation DataLoader 0:   0%|          | 0/2 [00:00<?, ?it/s]",[],false,[6.0,null,null]],
 ["pytorch_lightning",48,"Epoch 7:  97%|#########7| 33/34 [00:00<00:00, 735.01it/s, loss=0.495, v_num=0, val_loss=0.480, val_acc=0.838, train_loss=0.503]",[],true,[6.0,null,null]],
-["pytorch_lightning",49,"Epoch 7: 100%|##########| 34/34 [00:00<00:00, 724.84it/s, loss=0.495, v_num=0, val_loss=0.478, val_acc=0.836, train_loss=0.503]",[["loss",0.495,7.0,null,49],["val_loss",0.478,7.0,null,49],["val_acc",0.836,7.0,null,49],["train_loss",0.503,7.0,null,49]],false,[7.0,null,null]],
+["pytorch_lightning",49,"Epoch 7: 100%|##########| 34/34 [00:00<00:00, 724.84it/s, loss=0.495, v_num=0, val_loss=0.478, val_acc=0.836, train_loss=0.503]",[["val_loss",0.478,7.0,null,49],["val_acc",0.836,7.0,null,49],["train_loss",0.503,7.0,null,49]],false,[7.0,null,null]],
 ["pytorch_lightning",50,"Epoch 7: 100%|##########| 34/34 [00:00<00:00, 709.71it/s, loss=0.495, v_num=0, val_loss=0.478, val_acc=0.836, train_loss=0.503]",[],true,[7.0,null,null]],
 ["pytorch_lightning",51,"",[],false,[7.0,null,null]]
 ]}
@@ -6879,6 +6879,11 @@
 "tests/unit/test_parsers.py::TestKerasParserSniff::test_rejects_hf":[
 {"lines":["{'loss': 2.3456, 'learning_rate': 5e-05, 'epoch': 0.5}","{'loss': 2.1234, 'learning_rate': 5e-05, 'epoch': 1.0}","{'eval_loss': 2.0123, 'eval_accuracy': 0.3456, 'eval_f1': 0.3123, 'epoch': 1.0}","{'loss': 1.8976, 'learning_rate': 4.5e-05, 'epoch': 1.5}","{'loss': 1.7234, 'learning_rate': 4.5e-05, 'epoch': 2.0}","{'eval_loss': 1.6543, 'eval_accuracy': 0.4567, 'eval_f1': 0.4312, 'epoch': 2.0}","{'loss': 1.5678, 'learning_rate': 4e-05, 'epoch': 2.5}","{'loss': 1.4321, 'learning_rate': 4e-05, 'epoch': 3.0}","{'eval_loss': 1.3456, 'eval_accuracy': 0.5678, 'eval_f1': 0.5412, 'epoch': 3.0}","{'loss': 1.2876, 'learning_rate': 3.5e-05, 'epoch': 3.5}","{'loss': 1.1543, 'learning_rate': 3.5e-05, 'epoch': 4.0}","{'eval_loss': 1.0876, 'eval_accuracy': 0.6543, 'eval_f1': 0.6312, 'epoch': 4.0}","{'loss': 0.9876, 'learning_rate': 3e-05, 'epoch': 4.5}","{'loss': 0.8765, 'learning_rate': 3e-05, 'epoch': 5.0}","{'eval_loss': 0.8234, 'eval_accuracy': 0.7234, 'eval_f1': 0.7089, 'epoch': 5.0}","{'loss': 0.7654, 'learning_rate': 2.5e-05, 'epoch': 5.5}","{'loss': 0.6987, 'learning_rate': 2.5e-05, 'epoch': 6.0}","{'eval_loss': 0.6543, 'eval_accuracy': 0.7812, 'eval_f1': 0.7698, 'epoch': 6.0}","{'loss': 0.6123, 'learning_rate': 2e-05, 'epoch': 6.5}","{'loss': 0.5678, 'learning_rate': 2e-05, 'epoch': 7.0}","{'eval_loss': 0.5432, 'eval_accuracy': 0.8123, 'eval_f1': 0.8034, 'epoch': 7.0}","{'loss': 0.5123, 'learning_rate': 1.5e-05, 'epoch': 7.5}","{'loss': 0.4765, 'learning_rate': 1.5e-05, 'epoch': 8.0}","{'eval_loss': 0.4543, 'eval_accuracy': 0.8456, 'eval_f1': 0.8389, 'epoch': 8.0}","Training completed. Best model saved."],"score":0.0,"sniff":"keras_tensorflow"}
 ],
+"tests/unit/test_parsers.py::TestPLParserParse::test_a_hand_written_loop_keeps_both":[
+{"start":[null,null,null],"events":[
+["pytorch_lightning",1,"Epoch 5/30: 100%|####| 250/250 [00:13<00:00, loss=0.821, train_loss=0.8]",[["loss",0.821,5.0,null,1],["train_loss",0.8,5.0,null,1]],false,[5.0,null,30]]
+]}
+],
 "tests/unit/test_parsers.py::TestPLParserParse::test_epoch_tracked":[
 {"start":[null,null,null],"events":[
 ["pytorch_lightning",1,"Epoch 5/30: 100%|████| 250/250 [00:13<00:00, loss=0.821, acc=0.612]",[["loss",0.821,5.0,null,1],["acc",0.612,5.0,null,1]],false,[5.0,null,30]]
@@ -6937,6 +6942,16 @@
 ["pytorch_lightning",43,"Epoch 29/30: 100%|███████████████████████████████████| 250/250 [00:11<00:00, loss=0.206, acc=0.882]",[["loss",0.206,29.0,null,43],["acc",0.882,29.0,null,43]],false,[29.0,null,30]],
 ["pytorch_lightning",44,"Epoch 30/30: 100%|███████████████████████████████████| 250/250 [00:11<00:00, loss=0.202, acc=0.885, val_loss=0.248, val_acc=0.876]",[["loss",0.202,30.0,null,44],["acc",0.885,30.0,null,44],["val_loss",0.248,30.0,null,44],["val_acc",0.876,30.0,null,44]],false,[30.0,null,30]],
 ["pytorch_lightning",45,"`Trainer.fit` stopped: `max_epochs=30` reached.",[],false,[30.0,null,30]]
+]}
+],
+"tests/unit/test_parsers.py::TestPLParserParse::test_the_logged_training_loss_not_the_bars_running_loss":[
+{"start":[null,null,null],"events":[
+["pytorch_lightning",1,"Epoch 7: 100%|##########| 34/34 [00:00<00:00, 724.84it/s, loss=0.495, v_num=0, val_loss=0.478, val_acc=0.836, train_loss=0.503]",[["val_loss",0.478,7.0,null,1],["val_acc",0.836,7.0,null,1],["train_loss",0.503,7.0,null,1]],false,[7.0,null,null]]
+]}
+],
+"tests/unit/test_parsers.py::TestPLParserParse::test_the_running_loss_when_nothing_else_names_one":[
+{"start":[null,null,null],"events":[
+["pytorch_lightning",1,"Epoch 2: 100%|##########| 34/34 [00:00<00:00, 724.84it/s, loss=0.62, v_num=0]",[["loss",0.62,2.0,null,1]],false,[2.0,null,null]]
 ]}
 ],
 "tests/unit/test_parsers.py::TestPLParserSniff::test_detects_pl_log":[

@@ -21,7 +21,11 @@ Epoch \d+/\d+:.*\|
 Epoch 5/50: 100%|=====>| 250/250 [00:12<00:00, loss=0.432, val_acc=0.867]
 ```
 
-**Detected metrics:** Any `key=value` pair inside the progress bar line.
+**Detected metrics:** Any `key=value` pair inside the progress bar line, except
+the bar's own `loss=` when the bar also carries a logged training loss
+(`train_loss=`): Lightning 1.x puts a running mean of the last batches'
+losses there, which the run never logged. Alone, it is read as the training
+loss.
 
 ---
 
