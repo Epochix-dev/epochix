@@ -35871,6 +35871,10 @@ false,
 "median_absolute_error": false,
 "merror": false,
 "meteor": false,
+"metrics/map50(b)": false,
+"metrics/map50-95(b)": false,
+"metrics/precision(b)": false,
+"metrics/recall(b)": false,
 "miou": false,
 "mlogloss": false,
 "mrr": false,
@@ -35963,6 +35967,9 @@ false,
 "top_1_accuracy": false,
 "top_5_accuracy": false,
 "tpr": false,
+"train/box_loss": false,
+"train/cls_loss": false,
+"train/dfl_loss": false,
 "train_acc": false,
 "train_accuracy": false,
 "train_auc": false,
@@ -36793,6 +36800,10 @@ false,
 "median_absolute_error": true,
 "merror": true,
 "meteor": false,
+"metrics/map50(b)": false,
+"metrics/map50-95(b)": false,
+"metrics/precision(b)": false,
+"metrics/recall(b)": false,
 "miou": false,
 "mlogloss": true,
 "mrr": false,
@@ -36885,6 +36896,9 @@ false,
 "top_1_accuracy": false,
 "top_5_accuracy": false,
 "tpr": null,
+"train/box_loss": true,
+"train/cls_loss": true,
+"train/dfl_loss": true,
 "train_acc": false,
 "train_accuracy": false,
 "train_auc": false,
@@ -39155,6 +39169,22 @@ false
 false
 ],
 [
+"METRICS/MAP50(B)",
+false
+],
+[
+"METRICS/MAP50-95(B)",
+false
+],
+[
+"METRICS/PRECISION(B)",
+false
+],
+[
+"METRICS/RECALL(B)",
+false
+],
+[
 "MIOU",
 false
 ],
@@ -39376,6 +39406,18 @@ false
 ],
 [
 "TPR",
+false
+],
+[
+"TRAIN/BOX_LOSS",
+false
+],
+[
+"TRAIN/CLS_LOSS",
+false
+],
+[
+"TRAIN/DFL_LOSS",
 false
 ],
 [
@@ -39923,6 +39965,22 @@ false
 false
 ],
 [
+"metrics/map50(b)",
+false
+],
+[
+"metrics/map50-95(b)",
+false
+],
+[
+"metrics/precision(b)",
+false
+],
+[
+"metrics/recall(b)",
+false
+],
+[
 "miou",
 false
 ],
@@ -40144,6 +40202,18 @@ false
 ],
 [
 "tpr",
+false
+],
+[
+"train/box_loss",
+false
+],
+[
+"train/cls_loss",
+false
+],
+[
+"train/dfl_loss",
 false
 ],
 [

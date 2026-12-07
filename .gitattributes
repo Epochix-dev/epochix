@@ -3,6 +3,8 @@
 # parsers are tested precisely on how those collapse — so git must not touch
 # their line endings.
 tests/fixtures/logs/*.log -text
+# Metrics files written by a library, held to the same: captured, not typed.
+tests/fixtures/logs/*.csv -text
 src/epochix/_demos/*.log  -text
 demo/*.log                -text
 epochix-vscode/media/*.log -text

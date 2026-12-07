@@ -71,6 +71,42 @@ and validation row `all N N precision recall mAP50 mAP50-95`.
 
 ---
 
+## Metrics files
+
+A file a library writes beside its run, a header row naming the columns and
+then a row per epoch: `epochix runs/detect/train/results.csv`. In VS Code a
+file named `results.csv` has **Open with Epochix** in the explorer.
+
+**Auto-detection:** the file's first line is a comma-separated header that
+names an `epoch` column and nothing that is a number, and a row after it has
+as many cells and a number for the epoch.
+
+**Sample** (Ultralytics' `results.csv`):
+
+```
+epoch,time,train/box_loss,train/cls_loss,train/dfl_loss,metrics/precision(B),metrics/recall(B),metrics/mAP50(B),metrics/mAP50-95(B),val/box_loss,val/cls_loss,val/dfl_loss,lr/pg0,lr/pg1,lr/pg2
+1,0.327301,1.13497,2.61264,1.33303,0.64934,0.63333,0.61957,0.44761,1.63536,1.47444,1.28496,0,0,0
+```
+
+**What is read:** every cell, under its column's name. Ultralytics' columns are
+the console's metrics (`metrics/mAP50(B)` is `mAP50`, `train/box_loss` is
+`box_loss`), so the file is told as the console output of the same run is: the
+same task, metric, grade and story. Two things differ. The console prints the
+run's length (`1/30`) and the file does not, so a short run's phase is placed
+by its improvement alone. And the file holds what the console leaves out: the
+validation losses and the learning rate of each parameter group, read under
+their own names (`val/box_loss`, `lr/pg0`). A `step` column is the reading's
+step. An empty cell is no reading, not a zero.
+
+**What is not:** the `epoch` and `step` columns and `time`, the seconds elapsed.
+
+**Recorded:** Ultralytics 8.4 (detection). Lightning's and Keras's `CSVLogger`
+files have not been recorded: a file of theirs with an `epoch` column is read
+the same way, but nothing here was checked against one. The Hugging Face
+Trainer's `trainer_state.json` is JSON, and is not read.
+
+---
+
 ## FastAI
 
 **Auto-detection:** Tabular header `train_loss  valid_loss  metric  time`.

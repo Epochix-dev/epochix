@@ -191,7 +191,8 @@ suite("A watched command that was not told", () => {
       unopened.push(name);
     }
     // The runs the terminal feed does not recognise and the engine tells.
-    // A change to either shows up here.
+    // A change to either shows up here. A metrics file is written to disk,
+    // not printed; shown in a terminal (`cat results.csv`) it is offered.
     assert.deepStrictEqual(unopened.sort(), [
       "catboost_real_classifier.log",
       "catboost_real_flat_auc.log",
@@ -199,6 +200,8 @@ suite("A watched command that was not told", () => {
       "gridsearch_real.log",
       "gridsearch_real_multimetric.log",
       "gridsearch_real_train_score.log",
+      "yolo_real_ultralytics_results.csv",
+      "yolov8_detection_results.csv",
     ]);
   });
 

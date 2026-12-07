@@ -33,6 +33,7 @@ def test_the_built_ins_are_all_there() -> None:
         "fastai",
         "huggingface",
         "keras_tensorflow",
+        "metrics_file",
         "pytorch_lightning",
         "ultralytics_yolo",
         "universal",

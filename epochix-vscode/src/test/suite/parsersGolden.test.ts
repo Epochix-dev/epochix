@@ -27,6 +27,7 @@ import { HuggingFaceParser } from "../../parsers/huggingface";
 import { KerasParser } from "../../parsers/keras";
 import { ProgressMeterParser } from "../../parsers/progressMeter";
 import { StableBaselines3Parser } from "../../parsers/stableBaselines3";
+import { MetricsFileParser } from "../../parsers/metricsFile";
 import { PytorchLightningParser } from "../../parsers/pytorchLightning";
 import { StepBarParser } from "../../parsers/stepBar";
 import { UniversalParser } from "../../parsers/universal";
@@ -57,6 +58,7 @@ const PARSERS: Record<string, () => Parser> = {
   fastai: () => new FastAIParser(),
   huggingface: () => new HuggingFaceParser(),
   keras_tensorflow: () => new KerasParser(),
+  metrics_file: () => new MetricsFileParser(),
   progress_meter: () => new ProgressMeterParser(),
   stable_baselines3: () => new StableBaselines3Parser(),
   step_bar: () => new StepBarParser(),

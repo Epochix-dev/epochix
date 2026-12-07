@@ -118,6 +118,7 @@ epochix = "epochix.cli:main_entry"
 [project.entry-points."epochix.parsers"]
 pytorch_lightning = "epochix.parsers.pytorch_lightning:PLParser"
 keras_tensorflow  = "epochix.parsers.keras_tensorflow:KerasParser"
+metrics_file      = "epochix.parsers.metrics_file:MetricsFileParser"
 huggingface       = "epochix.parsers.huggingface:HFParser"
 ultralytics_yolo  = "epochix.parsers.ultralytics_yolo:YOLOParser"
 fastai            = "epochix.parsers.fastai:FastAIParser"

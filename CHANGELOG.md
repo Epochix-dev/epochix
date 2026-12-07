@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **A metrics file is read: Ultralytics' `results.csv`.** A real one (a
+  header row, then a row per epoch) was read as nothing: parser `universal`,
+  task `custom`, "No metrics were recognised at all". A new parser reads a
+  file by its header: the first line names an `epoch` column, and every cell
+  of a row is a reading under its column's name; an empty cell is no reading,
+  not a zero. Ultralytics' columns map to the names its console prints
+  (`metrics/mAP50(B)` is `mAP50`), and the file is told as the console output
+  of the same run is. Two runs' files were recorded with their console logs:
+  every reading the console printed is in the file, to the digits it prints
+  (21 readings over 3 epochs, 210 over 30), and the 30-epoch run ends on the
+  same grade, phase, milestones and sentence from either. The file also holds
+  what the console leaves out, the validation losses and each parameter
+  group's learning rate, read under their own names. It does not state the
+  run's length, so a short run's phase is placed by its improvement alone:
+  the 3-epoch run is in Awakening from its file and Learning from its console.
+  Both engines; in VS Code a file named `results.csv` has **Open with
+  Epochix** in the explorer, and the open dialog lists CSV files.
+  Lightning's and Keras's `CSVLogger` files have not been recorded.
+
 ### Fixed
 
 - **A GitHub release carries one SBOM.** The SBOM action also uploaded its

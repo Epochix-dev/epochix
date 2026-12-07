@@ -3351,6 +3351,67 @@
    }
   ]
  },
+ "yolo_real_ultralytics_results.csv": {
+  "path": "tests/fixtures/logs/yolo_real_ultralytics_results.csv",
+  "task": "detection",
+  "metric": "mAP50",
+  "frames": 3,
+  "last_value": 0.6204,
+  "keys": [
+   "box_loss",
+   "cls_loss",
+   "dfl_loss",
+   "lr/pg0",
+   "lr/pg1",
+   "lr/pg2",
+   "mAP",
+   "mAP50",
+   "precision",
+   "recall",
+   "val/box_loss",
+   "val/cls_loss",
+   "val/dfl_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "epoch",
+  "grade_note": "few_readings",
+  "cross_validation": null,
+  "final_grade": "A-",
+  "final_grade_basis": "thresholds",
+  "final_phase": "awakening",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 1.0,
+    "value": 0.6196,
+    "message": "New best: 0.6196"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 1.0,
+    "value": 0.6196,
+    "message": "Crossed 25%: 0.6196"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 1.0,
+    "value": 0.6196,
+    "message": "Crossed 50%: 0.6196"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 3.0,
+    "value": 0.0009,
+    "message": "Biggest single-epoch improvement: 0.0009"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 3.0,
+    "value": 0.6204,
+    "message": "Training completed."
+   }
+  ]
+ },
  "yolo_short.log": {
   "path": "tests/fixtures/logs/yolo_short.log",
   "task": "detection",
@@ -3469,6 +3530,73 @@
     "kind": "training_complete",
     "epoch": 30.0,
     "value": 0.816,
+    "message": "Training completed."
+   }
+  ]
+ },
+ "yolov8_detection_results.csv": {
+  "path": "tests/fixtures/logs/yolov8_detection_results.csv",
+  "task": "detection",
+  "metric": "mAP50",
+  "frames": 30,
+  "last_value": 0.8159,
+  "keys": [
+   "box_loss",
+   "cls_loss",
+   "dfl_loss",
+   "lr/pg0",
+   "lr/pg1",
+   "lr/pg2",
+   "mAP",
+   "mAP50",
+   "precision",
+   "recall",
+   "val/box_loss",
+   "val/cls_loss",
+   "val/dfl_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "epoch",
+  "grade_note": "still_improving",
+  "cross_validation": null,
+  "final_grade": "A+",
+  "final_grade_basis": "thresholds",
+  "final_phase": "understanding",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 1.0,
+    "value": 0.6188,
+    "message": "New best: 0.6188"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 1.0,
+    "value": 0.6188,
+    "message": "Crossed 25%: 0.6188"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 1.0,
+    "value": 0.6188,
+    "message": "Crossed 50%: 0.6188"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 2.0,
+    "value": 0.0279,
+    "message": "Biggest single-epoch improvement: 0.0279"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 10.0,
+    "value": 0.7578,
+    "message": "Crossed 75%: 0.7578"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 30.0,
+    "value": 0.8159,
     "message": "Training completed."
    }
   ]

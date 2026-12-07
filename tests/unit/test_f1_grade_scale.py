@@ -40,6 +40,7 @@ from epochix.story_engine.grade import (
     grade_by_trajectory,
     has_absolute_scale,
 )
+from tests.corpus import files_in
 
 REPO = Path(__file__).resolve().parents[2]
 LOGS = REPO / "tests" / "fixtures" / "logs"
@@ -134,7 +135,7 @@ class TestEveryFrameSaysHowItWasGraded:
     def test_the_basis_is_none_exactly_when_the_letter_is_i_or_a_divergence(self) -> None:
         """Across the whole corpus: no frame claims a basis it does not have."""
         checked = 0
-        for log in sorted(LOGS.glob("*.log")):
+        for log in files_in(LOGS):
             if log.stat().st_size == 0:
                 continue
             for frame in _told(log):

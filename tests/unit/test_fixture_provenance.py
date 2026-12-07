@@ -21,6 +21,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.corpus import files_in
+
 ROOT = Path(__file__).resolve().parents[2]
 FOLDERS = [
     ROOT / "demo",
@@ -58,7 +60,7 @@ def test_every_log_is_a_recording_or_a_sample(folder: Path) -> None:
     sections = _sections(folder / "README.md")
     recorded = _logs_named(sections["Recorded runs"])
     samples = _logs_named(sections["Format samples"])
-    logs = {p.name for p in folder.glob("*.log")}
+    logs = {p.name for p in files_in(folder)}
     assert len(logs) >= 5, f"{folder} lost its logs"
     # Only this folder's logs count; a row may point at a log elsewhere.
     recorded &= logs

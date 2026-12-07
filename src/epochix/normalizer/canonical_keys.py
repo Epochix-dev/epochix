@@ -51,6 +51,18 @@ CANONICAL_MAP: dict[str, str] = {
     "box_loss": "box_loss",
     "cls_loss": "cls_loss",
     "dfl_loss": "dfl_loss",
+    # Ultralytics' results.csv (parsers/metrics_file.py) names the columns its
+    # console prints: "(B)" is the box, and the console's rows are the
+    # training losses and the box metrics. Its val/ losses and the masks' (M)
+    # and keypoints' (P) columns of other tasks are not printed there, and
+    # keep their own names.
+    "train/box_loss": "box_loss",
+    "train/cls_loss": "cls_loss",
+    "train/dfl_loss": "dfl_loss",
+    "metrics/precision(b)": "precision",
+    "metrics/recall(b)": "recall",
+    "metrics/map50(b)": "mAP50",
+    "metrics/map50-95(b)": "mAP",
     "precision": "precision",
     "recall": "recall",
     "f1": "f1",

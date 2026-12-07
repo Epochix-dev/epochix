@@ -14,6 +14,14 @@ which covers the extension too; entries here resume with 0.7.16.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Ultralytics' `results.csv` is read**, and told as the console output of
+  the same run is. A file named `results.csv` has **Open with Epochix** in the
+  explorer, and the open dialog lists CSV files.
+
 ## [0.7.44] — 2026-12-05
 
 ### Added

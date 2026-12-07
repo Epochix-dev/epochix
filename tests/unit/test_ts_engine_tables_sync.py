@@ -120,6 +120,7 @@ def test_parsers_golden_reaches_every_port() -> None:
         "fastai",
         "huggingface",
         "keras_tensorflow",
+        "metrics_file",
         "progress_meter",
         "pytorch_lightning",
         "stable_baselines3",
