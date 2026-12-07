@@ -27,10 +27,36 @@ from epochix.normalizer.canonical_keys import canonicalize_key
         ("val_error_rate", "val_error_rate"),
         ("valid_error_rate", "val_error_rate"),
         ("equal_error_rate", "EER"),
+        # Spellings no table lists with a prefix: the split is the metric's.
+        ("val_top1", "val_accuracy"),
+        ("test_roc_auc", "val_AUC"),
+        ("val_r2_score", "val_R2"),
+        ("eval_mean_absolute_error", "val_MAE"),
     ],
 )
 def test_a_held_out_prefix_keeps_its_split(raw: str, canonical: str) -> None:
     assert canonicalize_key(raw) == canonical
+
+
+def test_every_spelling_of_a_split_metric_keeps_a_held_out_prefix() -> None:
+    """Each name in the table, under each held-out prefix, lands on the
+    held-out form of its metric whenever that metric has one. Spelt
+    `val_top1` (timm's validation top-1), it was training accuracy."""
+    from epochix.normalizer.canonical_keys import (
+        _SPLIT_PREFIXES,
+        _VALIDATION_PREFIXES,
+        CANONICAL_MAP,
+        CANONICAL_SET,
+    )
+
+    checked = 0
+    for raw, metric in CANONICAL_MAP.items():
+        if raw.startswith(tuple(_SPLIT_PREFIXES)) or f"val_{metric}" not in CANONICAL_SET:
+            continue
+        for prefix in _VALIDATION_PREFIXES:
+            assert canonicalize_key(prefix + raw) == f"val_{metric}", prefix + raw
+            checked += 1
+    assert checked >= 100, "the table no longer has split metrics to check"
 
 
 @pytest.mark.parametrize(

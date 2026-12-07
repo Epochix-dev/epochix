@@ -47,6 +47,7 @@ from epochix.story_engine.steadiness import running_mean
 LOGS = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "logs"
 NANOGPT = LOGS / "nanogpt_real.log"
 IMAGENET = LOGS / "pytorch_imagenet_real.log"
+TIMM = LOGS / "timm_real.log"
 LORA = LOGS / "diffusers_lora_real.log"
 KOHYA = LOGS / "kohya_lora_real.log"
 TEMPLATES = Path(__file__).resolve().parents[2] / "src" / "epochix" / "story_engine" / "templates"
@@ -76,10 +77,11 @@ def _read(parser: object, line: str, ctx: ParserContext) -> tuple[list[tuple[str
     [
         (NANOGPT, "nanogpt_real_source.py", "train.py"),
         (IMAGENET, "pytorch_imagenet_real_source.py", "main.py"),
+        (TIMM, "timm_real_source.py", "pytorch-image-models/train.py"),
         (LORA, "diffusers_lora_real_source.py", "train_dreambooth_lora_sdxl.py"),
         (KOHYA, "kohya_lora_real_source.py", "sdxl_train_network.py"),
     ],
-    ids=["nanogpt", "imagenet", "lora", "kohya"],
+    ids=["nanogpt", "imagenet", "timm", "lora", "kohya"],
 )
 def test_each_recording_ships_with_the_script_that_ran_it(
     log: Path, script: str, upstream: str
@@ -88,7 +90,7 @@ def test_each_recording_ships_with_the_script_that_ran_it(
     source = (LOGS / script).read_text(encoding="utf-8")
     # The trainer is the library's own script, run as shipped — not a loop
     # written here in its shape.
-    assert upstream in source and "subprocess.run" in source
+    assert upstream in source and re.search(r"subprocess\.(run|call)\(", source)
 
 
 # ── nanoGPT ──────────────────────────────────────────────────────────────────
@@ -277,6 +279,70 @@ def test_the_meter_parser_leaves_other_lines_alone() -> None:
         assert _read(parser, line, ctx)[0] == []
     assert parser.sniff(["=> creating model 'resnet18'", "Epoch 3/10: loss=0.5"]) == 0.0
     assert parser.sniff(IMAGENET.read_text(encoding="utf-8").split("\n")) == 0.9
+
+
+# ── timm's train.py, the same meters with a colon ────────────────────────────
+
+TIMM_ROW = (
+    "Train: 0 [  10/31 ( 35%)]  Loss: 2.52 (2.55)  Time: 0.052s,  615.58/s  "
+    "(2.209s,   14.49/s)  LR: 5.000e-02  Data: 0.040 (0.185)"
+)
+TIMM_TEST_ROW = "Test: [   9/9]  Time: 0.004 (0.016)  loss: 1.8044  top1: 33.6667  top5: 90.0000"
+TIMM_RESULT = "Test: loss: 1.8044  top1: 33.6667  top5: 90.0000"
+
+
+def test_timm_is_told_by_its_validation_accuracy_epoch_by_epoch() -> None:
+    """Its lines were left to the universal parser: no epoch on any line ("at
+    epoch ?" in every sentence), and the validation loss filed as training loss."""
+    run, frames, events = _told(TIMM)
+    assert run.parser_used == "progress_meter"
+    assert run.task_type is not None and run.task_type.value == "classification"
+    told = [f for f in frames if f.primary_metric == "val_accuracy"]
+    # One per `Test: loss: …` line, at the number of epochs finished.
+    assert [f.epoch for f in told] == [1.0, 2.0, 3.0, 4.0]
+    assert [round(f.primary_metric_value, 6) for f in told] == [0.1, 0.336667, 0.703333, 0.733333]
+    assert all("epoch ?" not in f.narrative for f in frames)
+    # Every reading of the run has its epoch but the optimizer's learning
+    # rate, printed once before the first row (`Created SGD … lr: 0.05`).
+    unplaced = [e for e in events if e.epoch is None]
+    assert [(e.canonical_key, e.value) for e in unplaced] == [("lr", 0.05)]
+    counts = Counter(e.canonical_key for e in events)
+    assert counts == {
+        "train_loss": 16,
+        "lr": 17,
+        "val_loss": 4,
+        "val_accuracy": 4,
+        "top5_accuracy": 4,
+    }
+    assert [e.value for e in events if e.canonical_key == "val_loss"] == [
+        3.0771,
+        1.8044,
+        1.0758,
+        0.9261,
+    ]
+
+
+def test_a_timm_row_is_read_as_the_examples_row_is() -> None:
+    ctx = ParserContext(run_id="t")
+    parser = ProgressMeterParser()
+    assert _read(parser, TIMM_ROW, ctx) == ([("Loss", 2.52), ("LR", 0.05)], False)
+    assert (ctx.current_epoch, ctx.current_step) == (10 / 31, 10)
+    assert _read(parser, TIMM_TEST_ROW, ctx) == ([], True)
+    # The pass's result, in percent, told at the number of epochs finished.
+    assert _read(parser, TIMM_RESULT, ctx) == (
+        [("val_loss", 1.8044), ("val_top1", 0.336667), ("val_top5", 0.9)],
+        False,
+    )
+    assert ctx.current_epoch == 1.0
+    # The run's closing lines say it again; they are not read again.
+    for line in ("*** Best metric: 73.33333333333333 (epoch 3)", "--result"):
+        assert _read(parser, line, ctx) == ([], True), line
+
+
+def test_the_meter_parser_knows_timms_log() -> None:
+    parser = ProgressMeterParser()
+    assert parser.sniff([TIMM_ROW, TIMM_ROW.replace("10/31 ( 35%)", "20/31 ( 68%)")]) == 0.9
+    assert parser.sniff([TIMM_ROW]) == 0.0
 
 
 # ── A run-long step bar (diffusers' LoRA script) ─────────────────────────────

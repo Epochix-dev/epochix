@@ -325,11 +325,19 @@ suite("Standalone engine — warnings and milestones do not lie", () => {
     assert.deepStrictEqual(crossed, [], `${r.last.primaryMetric} announced thresholds`);
   });
 
-  test("an accuracy logged as a percentage crosses no threshold early", () => {
+  test("an accuracy logged as a percentage crosses each threshold at the epoch it did", () => {
+    // Stored as a fraction, as Python's normalizer stores it (30.0 is 0.30),
+    // so 55.0 is not "above 90%" and 91.0 is. Python's own test of this
+    // drives its story engine past the normalizer, with the 0-100 values;
+    // its whole pipeline crosses these thresholds at these epochs.
     const r = drive([30, 55, 70, 80, 86, 91].map((a, i) =>
       `Epoch ${i + 1}/6 - loss: ${(1.2 - i * 0.1).toFixed(4)} - val_accuracy: ${a.toFixed(1)}`));
     assert.strictEqual(r.last.primaryMetric, "val_accuracy");
-    assert.ok(!r.engine.milestones().some((m) => m.kind.startsWith("first_above")));
+    const crossed = Object.fromEntries(r.engine.milestones()
+      .filter((m) => m.kind.startsWith("first_above")).map((m) => [m.kind, m.epoch]));
+    assert.deepStrictEqual(crossed, {
+      first_above_25: 1, first_above_50: 2, first_above_75: 4, first_above_90: 6,
+    });
   });
 
   test("an accuracy crosses each threshold at the epoch it did", () => {

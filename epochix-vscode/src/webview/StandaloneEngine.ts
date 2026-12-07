@@ -80,7 +80,7 @@ import {
   SNIFF_THRESHOLD,
   TASK_SIGNALS,
 } from "../story/engineTables.generated";
-import { canonicalise, isRecognised } from "../story/canonical";
+import { canonicalise, isRecognised, storedValue } from "../story/canonical";
 import { runningMean, stepText, unsteady } from "../story/steadiness";
 import { FastAIParser } from "../parsers/fastai";
 import { AccelerateParser } from "../parsers/accelerate";
@@ -765,7 +765,9 @@ export class StandaloneEngine {
    * shows); built as one frame, two rounds became one reading. Python's
    * events each carry their own epoch.
    */
-  private _handleRounds(metrics: RawMetric[]): StoryFrameMsg[] {
+  private _handleRounds(read: RawMetric[]): StoryFrameMsg[] {
+    // Stored as Python's normalizer stores them, before anything reads them.
+    const metrics = read.map((m) => ({ ...m, value: storedValue(m.key, m.value) }));
     const rounds: RawMetric[][] = [];
     for (const m of metrics) {
       const last = rounds[rounds.length - 1];

@@ -3267,6 +3267,59 @@
    }
   ]
  },
+ "timm_real.log": {
+  "path": "tests/fixtures/logs/timm_real.log",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 8,
+  "last_value": 0.7333,
+  "keys": [
+   "lr",
+   "top5_accuracy",
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "epoch",
+  "grade_note": "few_readings",
+  "cross_validation": null,
+  "final_grade": "B-",
+  "final_grade_basis": "thresholds",
+  "final_phase": "understanding",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 0.0,
+    "value": 2.36,
+    "message": "New best: 2.3600"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 2.0,
+    "value": 0.3367,
+    "message": "Crossed 25%: 0.3367"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 3.0,
+    "value": 0.7033,
+    "message": "Crossed 50%: 0.7033"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 3.0,
+    "value": 0.3667,
+    "message": "Biggest single-epoch improvement: 0.3667"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 4.0,
+    "value": 0.7333,
+    "message": "Training completed."
+   }
+  ]
+ },
  "tqdm_loop_real.log": {
   "path": "tests/fixtures/logs/tqdm_loop_real.log",
   "task": "classification",

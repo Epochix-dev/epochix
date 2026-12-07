@@ -36,6 +36,13 @@ which covers the extension too; entries here resume with 0.7.16.
   together.** Every drawing of a finished epoch's bar on a line is read, not
   only the last, which could show this epoch's validation beside the epoch
   before's training loss.
+- **timm's `train.py` is told epoch by epoch**, its `Test:` result as the
+  validation loss and accuracy; it was told with no epoch, and its
+  validation loss as the training loss.
+- **An accuracy printed as a percentage is stored as a fraction**, as the
+  Python engine stores it: `top1: 10.0000` was graded A+.
+- **A held-out prefix keeps its split on any spelling of a metric**:
+  `val_top1` is validation accuracy, `val_roc_auc` validation AUC.
 
 ## [0.7.44] — 2026-12-05
 

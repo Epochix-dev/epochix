@@ -41,6 +41,26 @@ would be told as 39% — and that is every early batch of a real ImageNet run.
 The training rows' `Acc@5` is not read: there is one top-5 series, and the
 validation result is the one that says how the model is doing. Nor are `Time`
 and `Data`, which time a batch and its loading.
+
+timm's `train.py` grew out of the same example and keeps its meters, a colon
+after each name (tests/fixtures/logs/timm_real.log):
+
+    Train: 0 [  10/31 ( 35%)]  Loss: 2.52 (2.55)  Time: 0.052s,  615.58/s
+            (2.209s,   14.49/s)  LR: 5.000e-02  Data: 0.040 (0.185)
+    Test: [   9/9]  Time: 0.004 (0.016)  loss: 1.8044  top1: 33.6667  top5: 90.0000
+    Test: loss: 1.8044  top1: 33.6667  top5: 90.0000
+
+(The training row is one line; wrapped here.)
+
+The training row is read as the example's is, and its learning rate with it;
+the `Test: [` rows are a pass part-way through; and `Test: loss: …` is the
+pass's result, the example's ` *` line, told at the number of epochs
+finished. Its `top1` and `top5` are percentages, as `Acc@1` and `Acc@5` are.
+This parser was chosen for it (its `Test: [` rows) but read none of its
+lines, and the universal parser that took them saw no epoch on any line and
+filed the validation loss as the training loss. The run's last lines restate
+it (`*** Best metric: …`, then the per-epoch results as JSON); they are
+claimed, not read again.
 """
 
 from __future__ import annotations
@@ -57,11 +77,23 @@ _NUM = r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
 _TRAIN_ROW = re.compile(r"^Epoch: \[(\d{1,7})\]\[\s*(\d{1,9})/\s*(\d{1,9})\]\s")
 _TEST_ROW = re.compile(r"^Test: {0,2}\[\s*\d{1,9}/\s*\d{1,9}\]\s")
 _SUMMARY = re.compile(r"^ \*\s")
-# "Loss 7.0228e+00 (7.0228e+00)" — a meter: name, value, (running average).
-_METER = re.compile(rf"(?<=\s)([A-Za-z][\w@]{{0,31}})\s+({_NUM})\s+\(\s*({_NUM})\)")
+# timm: "Train: 0 [  10/31 ( 35%)]" — the epoch counted from 0, the batch, the
+# batches; and "Test: loss: 1.8044  top1: 33.6667", a validation pass's result.
+_TIMM_TRAIN_ROW = re.compile(
+    r"^Train: (\d{1,7}) \[\s{0,9}(\d{1,9})/(\d{1,9}) \(\s{0,3}\d{1,3}%\)\]\s"
+)
+_TIMM_SUMMARY = re.compile(r"^Test:\s{1,4}[A-Za-z]")
+# The run's closing lines: "*** Best metric: 73.33 (epoch 3)", then "--result"
+# and the results again as JSON.
+_TIMM_CLOSING = re.compile(r"^(?:\*\*\* Best metric: |--result$)")
+# "Loss 7.0228e+00 (7.0228e+00)", or timm's "Loss: 2.52 (2.55)" — a meter:
+# name, value, (running average).
+_METER = re.compile(rf"(?<=\s)([A-Za-z][\w@]{{0,31}}):?\s+({_NUM})\s+\(\s*({_NUM})\)")
 # "Acc@1 11.000" on the summary line — a meter's average alone.
 _AVERAGE = re.compile(rf"(?<=\s)([A-Za-z][\w@]{{0,31}})\s+({_NUM})(?=\s|$)")
-_ACC_AT = re.compile(r"^acc@(\d{1,3})$", re.IGNORECASE)
+# "top1: 33.6667" on timm's result line, and "LR: 5.000e-02" on its rows.
+_LABELLED = re.compile(rf"(?<=\s)([A-Za-z][\w@]{{0,31}}):\s{{1,8}}({_NUM})(?=\s|$)")
+_ACC_AT = re.compile(r"^(?:acc@|top)(\d{1,3})$", re.IGNORECASE)
 
 # How long a batch took and how long its data took to load.
 _TIMERS = frozenset({"time", "data"})
@@ -87,11 +119,16 @@ class ProgressMeterParser:
     priority = 80
 
     def sniff(self, sample_lines: list[str]) -> float:
-        rows = sum(1 for line in sample_lines if _TRAIN_ROW.match(line) or _TEST_ROW.match(line))
+        rows = sum(
+            1
+            for line in sample_lines
+            if _TRAIN_ROW.match(line) or _TEST_ROW.match(line) or _TIMM_TRAIN_ROW.match(line)
+        )
         return 0.9 if rows >= 2 else 0.0
 
     def parse_line(self, line: str, ctx: ParserContext) -> list[RawMetric]:
-        row = _TRAIN_ROW.match(line)
+        timm = _TIMM_TRAIN_ROW.match(line)
+        row = timm or _TRAIN_ROW.match(line)
         if row is not None:
             epoch, batch, batches = int(row.group(1)), int(row.group(2)), int(row.group(3))
             ctx.extra["meter_epoch"] = epoch
@@ -108,24 +145,30 @@ class ProgressMeterParser:
                 elif top == "1":
                     # The epoch so far; told with the validation result.
                     ctx.extra["meter_train_accuracy"] = (name, _value(name, average))
+            if timm is not None:
+                readings += [(n, float(v)) for n, v in _LABELLED.findall(line) if n == "LR"]
             return self._metrics(readings, ctx) or claim(ctx)
 
         if _TEST_ROW.match(line):
             return claim(ctx)  # a validation pass caught part-way through
 
-        if _SUMMARY.match(line):
+        timm_result = _TIMM_SUMMARY.match(line) is not None
+        if timm_result or _SUMMARY.match(line):
             trained = ctx.extra.get("meter_epoch")
             if isinstance(trained, int):
                 ctx.current_epoch = float(trained + 1)
             readings = [
                 (f"val_{name}", _value(name, raw))
-                for name, raw in _AVERAGE.findall(line)
+                for name, raw in (_LABELLED if timm_result else _AVERAGE).findall(line)
                 if name.lower() not in _TIMERS
             ]
             kept = ctx.extra.pop("meter_train_accuracy", None)
             if readings and isinstance(kept, tuple):
                 readings.append(kept)
             return self._metrics(readings, ctx) or claim(ctx)
+
+        if _TIMM_CLOSING.match(line):
+            return claim(ctx)  # the run's results again, already told
 
         return []
 

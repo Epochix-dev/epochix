@@ -42,6 +42,7 @@ paths they use); never edit a capture by hand.
 | `resnet18_cifar10.log` | ResNet-18 on CIFAR-10, a hand-written PyTorch loop that prints its own lines. | `resnet18_cifar10_source.py` |
 | `sb3_dqn_real.log` | Stable-Baselines3 2.9's DQN on CartPole-v1 with the RL Zoo's settings, `verbose=1`, 50,000 steps on CPU: a table every four episodes, counted by `time/total_timesteps` (there are no iterations), reward 25.8 to 249 with a dip from 136 to 108 on the way. | `sb3_dqn_real_source.py` |
 | `sb3_ppo_real.log` | Stable-Baselines3 2.9's PPO on CartPole-v1, `verbose=1`, 25 iterations on CPU: a table every rollout, the first without a `train/` section, reward 21.2 to 395. | `sb3_ppo_real_source.py` |
+| `timm_real.log` | timm's `train.py` (pytorch-image-models at d90ea08, timm 1.0.31): ResNet-18 from scratch on the same digits folder, 4 epochs on a GPU. `Train: 0 [ 10/31 ( 35%)]` rows with `Loss: value (average)`, `Test:` rows, a `Test: loss: … top1: … top5: …` result per epoch, and the results again as JSON at the end. | `timm_real_source.py` |
 | `tqdm_loop_real.log` | A hand-written PyTorch loop with a tqdm bar over the training and the validation batches, `set_postfix` carrying the numbers. | `tqdm_loop_real_source.py` |
 | `xgboost_real_classifier.log` | XGBoost classifier, two eval sets, two metrics. | `boosting_real_source.py` (`xgb_clf`) |
 | `yolo_real_ultralytics.log` | Ultralytics 8.4 on coco8, 3 epochs on CPU. | `../../../demo/yolov8_detection_source.py` (`3 coco8 320 cpu`) |

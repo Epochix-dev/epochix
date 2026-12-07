@@ -7,6 +7,7 @@
  */
 import {
   CANONICAL_MAP,
+  PERCENT_METRICS,
   SPLIT_PREFIXES,
   UNIT_SUFFIXES,
   VALIDATION_PREFIXES,
@@ -31,12 +32,26 @@ export function knownCanonical(key: string): string | undefined {
   for (const pre of SPLIT_PREFIXES) {
     if (k.startsWith(pre)) {
       const rest = stripUnits(k.slice(pre.length));
-      const held = VALIDATION_PREFIXES.has(pre) ? CANONICAL_MAP.get(`val_${rest}`) : undefined;
+      const heldOut = VALIDATION_PREFIXES.has(pre);
+      const held = heldOut ? CANONICAL_MAP.get(`val_${rest}`) : undefined;
       if (held !== undefined) return held;
-      return CANONICAL_MAP.get(rest);
+      const base = CANONICAL_MAP.get(rest);
+      // The split is the base metric's, not the spelling's: `val_top1` is
+      // val_accuracy, as `top1` is accuracy (Python's canonicalize_key).
+      if (base !== undefined && heldOut && CANONICAL_NAMES.has(`val_${base}`)) return `val_${base}`;
+      return base;
     }
   }
   return undefined;
+}
+
+/**
+ * A reading as Python's normalizer stores it: a metric measured in % (its
+ * UNIT_MAP) above 1 was printed as a percentage and is kept as a fraction.
+ * The engine compares accuracy with fractions; `top1: 10.0000` was graded A+.
+ */
+export function storedValue(key: string, value: number): number {
+  return PERCENT_METRICS.has(canonicalise(key)) && value > 1.0 ? value / 100.0 : value;
 }
 
 /**

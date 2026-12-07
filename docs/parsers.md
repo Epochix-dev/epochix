@@ -213,6 +213,34 @@ the training rows' `Acc@5`, and the `Time` and `Data` timers.
 Until the first validation result the run has printed only a loss, so that is
 what the story is told by; from then on it is told by validation accuracy.
 
+### timm's `train.py`
+
+timm's training script grew out of the same example and keeps its meters,
+with a colon after each name.
+
+**Auto-detection:** two or more rows opening `Train: N [i/n (p%)]` or
+`Test: [i/n]`.
+
+**Sample:**
+
+```
+Train: 0 [  10/31 ( 35%)]  Loss: 2.52 (2.55)  Time: 0.052s,  615.58/s  (2.209s,   14.49/s)  LR: 5.000e-02  Data: 0.040 (0.185)
+Test: [   9/9]  Time: 0.004 (0.016)  loss: 1.8044  top1: 33.6667  top5: 90.0000
+Test: loss: 1.8044  top1: 33.6667  top5: 90.0000
+```
+
+**What is read:** from a training row, the loss of that batch and the
+learning rate, at the fraction of the epoch the row states; from the
+`Test: loss: …` line, the validation loss, `top1` as validation accuracy and
+`top5` as top-5 accuracy, at the number of epochs finished. `top1` and `top5`
+are percentages and are stored as fractions.
+
+**What is not:** the `Test: [` rows, the timers, and the run's closing lines
+(`*** Best metric: …` and the results again as JSON).
+
+**Recorded:** timm 1.0.31 with `train.py` from pytorch-image-models at
+d90ea08 (`tests/fixtures/logs/timm_real.log`).
+
 ---
 
 ## Stable-Baselines3

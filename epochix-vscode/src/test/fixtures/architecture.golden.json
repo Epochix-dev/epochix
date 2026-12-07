@@ -439,6 +439,7 @@
   "tests/fixtures/logs/sb3_ppo_real.log": [],
   "tests/fixtures/logs/scientific_notation.log": [],
   "tests/fixtures/logs/single_epoch.log": [],
+  "tests/fixtures/logs/timm_real.log": [],
   "tests/fixtures/logs/tqdm_loop_real.log": [],
   "tests/fixtures/logs/universal_20ep.log": [],
   "tests/fixtures/logs/universal_kv_colon.log": [],

@@ -1,0 +1,108 @@
+W1207 10:52:19.796000 53820 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Training with a single process on 1 device (cuda).
+Model resnet18 created, param count:11181642
+Data processing configuration for current model + dataset:
+	input_size: (3, 32, 32)
+	interpolation: bicubic
+	mean: (0.485, 0.456, 0.406)
+	std: (0.229, 0.224, 0.225)
+	crop_pct: 0.95
+	crop_mode: center
+AMP not enabled. Training in torch.float32.
+ClassificationTask: criterion=LabelSmoothingCrossEntropy
+Created SGD (sgd) optimizer: lr: 0.05, momentum: 0.9, dampening: 0, weight_decay: 2e-05, nesterov: True, maximize: False, foreach: None, differentiable: False, fused: None
+Scheduled epochs: 4 (epochs + cooldown_epochs). Warmup within epochs when warmup_prefix=False. LR stepped per epoch.
+Train: 0 [   0/31 (  3%)]  Loss: 2.36 (2.36)  Time: 23.753s,    1.35/s  (23.753s,    1.35/s)  LR: 5.000e-02  Data: 1.625 (1.625)
+Train: 0 [  10/31 ( 35%)]  Loss: 2.52 (2.55)  Time: 0.052s,  615.58/s  (2.209s,   14.49/s)  LR: 5.000e-02  Data: 0.040 (0.185)
+Train: 0 [  20/31 ( 68%)]  Loss: 3.14 (2.64)  Time: 0.047s,  675.91/s  (1.182s,   27.08/s)  LR: 5.000e-02  Data: 0.036 (0.116)
+Train: 0 [  30/31 (100%)]  Loss: 2.75 (2.69)  Time: 0.013s, 2458.30/s  (0.815s,   39.25/s)  LR: 5.000e-02  Data: 0.000 (0.089)
+Test: [   0/9]  Time: 0.386 (0.386)  loss: 5.3416  top1: 0.0000  top5: 0.0000
+Test: [   9/9]  Time: 6.240 (0.688)  loss: 3.0771  top1: 10.0000  top5: 51.0000
+Test: loss: 3.0771  top1: 10.0000  top5: 51.0000
+Current checkpoints:
+ ('out\\20261207-105221-resnet18-32\\checkpoint-0.pth.tar', 10.0)
+
+Train: 1 [   0/31 (  3%)]  Loss: 2.68 (2.68)  Time: 0.140s,  228.78/s  (0.140s,  228.78/s)  LR: 4.268e-02  Data: 0.035 (0.035)
+Train: 1 [  10/31 ( 35%)]  Loss: 2.45 (2.48)  Time: 0.035s,  904.51/s  (0.054s,  595.75/s)  LR: 4.268e-02  Data: 0.024 (0.024)
+Train: 1 [  20/31 ( 68%)]  Loss: 2.35 (2.45)  Time: 0.033s,  972.20/s  (0.046s,  702.85/s)  LR: 4.268e-02  Data: 0.022 (0.024)
+Train: 1 [  30/31 (100%)]  Loss: 2.06 (2.40)  Time: 0.012s, 2676.48/s  (0.041s,  784.17/s)  LR: 4.268e-02  Data: 0.000 (0.023)
+Test: [   0/9]  Time: 0.029 (0.029)  loss: 0.3906  top1: 93.7500  top5: 100.0000
+Test: [   9/9]  Time: 0.004 (0.016)  loss: 1.8044  top1: 33.6667  top5: 90.0000
+Test: loss: 1.8044  top1: 33.6667  top5: 90.0000
+Current checkpoints:
+ ('out\\20261207-105221-resnet18-32\\checkpoint-1.pth.tar', 33.666666666666664)
+ ('out\\20261207-105221-resnet18-32\\checkpoint-0.pth.tar', 10.0)
+
+Train: 2 [   0/31 (  3%)]  Loss: 2.22 (2.22)  Time: 0.055s,  577.64/s  (0.055s,  577.64/s)  LR: 2.500e-02  Data: 0.044 (0.044)
+Train: 2 [  10/31 ( 35%)]  Loss: 1.87 (2.21)  Time: 0.033s,  972.37/s  (0.036s,  888.29/s)  LR: 2.500e-02  Data: 0.022 (0.024)
+Train: 2 [  20/31 ( 68%)]  Loss: 1.94 (2.14)  Time: 0.037s,  876.40/s  (0.035s,  911.75/s)  LR: 2.500e-02  Data: 0.025 (0.024)
+Train: 2 [  30/31 (100%)]  Loss: 2.43 (2.13)  Time: 0.011s, 2921.07/s  (0.034s,  944.93/s)  LR: 2.500e-02  Data: 0.000 (0.022)
+Test: [   0/9]  Time: 0.033 (0.033)  loss: 0.4542  top1: 96.8750  top5: 100.0000
+Test: [   9/9]  Time: 0.004 (0.017)  loss: 1.0758  top1: 70.3333  top5: 99.0000
+Test: loss: 1.0758  top1: 70.3333  top5: 99.0000
+Current checkpoints:
+ ('out\\20261207-105221-resnet18-32\\checkpoint-2.pth.tar', 70.33333333333333)
+ ('out\\20261207-105221-resnet18-32\\checkpoint-1.pth.tar', 33.666666666666664)
+ ('out\\20261207-105221-resnet18-32\\checkpoint-0.pth.tar', 10.0)
+
+Train: 3 [   0/31 (  3%)]  Loss: 1.91 (1.91)  Time: 0.057s,  560.54/s  (0.057s,  560.54/s)  LR: 7.322e-03  Data: 0.044 (0.044)
+Train: 3 [  10/31 ( 35%)]  Loss: 2.06 (2.05)  Time: 0.034s,  951.55/s  (0.037s,  869.76/s)  LR: 7.322e-03  Data: 0.023 (0.025)
+Train: 3 [  20/31 ( 68%)]  Loss: 1.78 (2.01)  Time: 0.034s,  942.80/s  (0.036s,  889.07/s)  LR: 7.322e-03  Data: 0.023 (0.024)
+Train: 3 [  30/31 (100%)]  Loss: 2.28 (1.98)  Time: 0.011s, 2826.78/s  (0.035s,  925.53/s)  LR: 7.322e-03  Data: 0.000 (0.023)
+Test: [   0/9]  Time: 0.029 (0.029)  loss: 0.3382  top1: 96.8750  top5: 100.0000
+Test: [   9/9]  Time: 0.004 (0.017)  loss: 0.9261  top1: 73.3333  top5: 99.0000
+Test: loss: 0.9261  top1: 73.3333  top5: 99.0000
+Current checkpoints:
+ ('out\\20261207-105221-resnet18-32\\checkpoint-3.pth.tar', 73.33333333333333)
+ ('out\\20261207-105221-resnet18-32\\checkpoint-2.pth.tar', 70.33333333333333)
+ ('out\\20261207-105221-resnet18-32\\checkpoint-1.pth.tar', 33.666666666666664)
+ ('out\\20261207-105221-resnet18-32\\checkpoint-0.pth.tar', 10.0)
+
+*** Best metric: 73.33333333333333 (epoch 3)
+--result
+[
+    {
+        "epoch": 0,
+        "train": {
+            "loss": 2.688818839288527
+        },
+        "validation": {
+            "loss": 3.0770584901173907,
+            "top1": 10.0,
+            "top5": 51.0
+        }
+    },
+    {
+        "epoch": 1,
+        "train": {
+            "loss": 2.404595651934224
+        },
+        "validation": {
+            "loss": 1.8044461313883464,
+            "top1": 33.666666666666664,
+            "top5": 90.0
+        }
+    },
+    {
+        "epoch": 2,
+        "train": {
+            "loss": 2.1320966328344038
+        },
+        "validation": {
+            "loss": 1.0758273061116537,
+            "top1": 70.33333333333333,
+            "top5": 99.0
+        }
+    },
+    {
+        "epoch": 3,
+        "train": {
+            "loss": 1.9751371606703727
+        },
+        "validation": {
+            "loss": 0.9260606559117636,
+            "top1": 73.33333333333333,
+            "top5": 99.0
+        }
+    }
+]
