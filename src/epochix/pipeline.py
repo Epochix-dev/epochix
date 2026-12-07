@@ -30,6 +30,7 @@ from epochix.models import RawMetric, Run
 from epochix.normalizer import normalize
 from epochix.normalizer.canonical_keys import canonicalize_key, is_recognised
 from epochix.parsers.base import COUNTED_BY, LINE_CLAIMED, ParserContext, counter_after
+from epochix.parsers.pytorch_lightning import done_bar_redraws
 from epochix.parsers.registry import SNIFF_SAMPLE_LINES, detect_parser, get_registry
 from epochix.parsers.step_bar import step_bar_redraws
 from epochix.scrub import scrub_secrets
@@ -69,20 +70,32 @@ def _clean_line(text: str) -> str:
 
 
 def _line_states(text: str) -> list[str]:
-    """What to read from one line: its final state, and with one exception
+    """What to read from one line: its final state, and with two exceptions
     nothing before it.
 
-    The exception is a bar that runs for the whole training and counts its
+    The first is a bar that runs for the whole training and counts its
     steps. A LoRA trainer draws one and prints nothing else, so in a file the
     run is a handful of lines, each holding hundreds of redraws; read in its
     final state, a recorded 120-step run was four readings. That bar's redraws
     are returned in order, the line's final state last. The length cap is then
     applied to each redraw: a real run's bar line is far longer than any line
     of text, and capping the line would cut its later steps off.
+
+    The second is Lightning's bar at the end of an epoch, redrawn after
+    validation and again once the epoch's training metrics are logged: a line
+    can end between the two (`done_bar_redraws`). Its drawings are returned
+    in order, the line's final state last.
     """
     if "\r" in text and ("teps:" in text or "TEPS:" in text):
         whole = _ORPHAN_SGR_RE.sub("", _ANSI_RE.sub("", text))
         redraws = step_bar_redraws(whole[:-1] if whole.endswith("\r") else whole)
+        if redraws is not None:
+            return [_clean_line(redraw) for redraw in redraws]
+    if "\r" in text and "Epoch" in text:
+        # Lightning's finished epoch bar: each drawing, for the state a line
+        # ends on can be half way through an epoch's end (done_bar_redraws).
+        whole = _ORPHAN_SGR_RE.sub("", _ANSI_RE.sub("", text))
+        redraws = done_bar_redraws(whole[:-1] if whole.endswith("\r") else whole)
         if redraws is not None:
             return [_clean_line(redraw) for redraw in redraws]
     return [_clean_line(text)]

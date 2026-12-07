@@ -46,6 +46,15 @@ export interface ParserContext {
   /** Lightning: the last complete "Epoch N" bar read, and its values. */
   plPrinted: number | null;
   plValues: string | null;
+  /** Lightning: the printed epoch whose bar was last drawn, the one whose
+   *  validation has run and is not told yet, and whether one ever ran. */
+  plOnScreen: number | null;
+  plValidating: number | null;
+  plSawValidation: boolean;
+  /** Lightning: the epoch each set of readings was last told of, and the
+   *  readings the bar last showed. */
+  plTold: Map<string, number>;
+  plShown: Map<string, Map<string, string>>;
   /** Ultralytics: the post-training validation of best.pt has begun. */
   yoloFinalValidation: boolean;
   /** Boosting: the next round row reprints the best iteration. */
@@ -113,6 +122,11 @@ export function makeContext(): ParserContext {
     cvCandidates: new Map(),
     plPrinted: null,
     plValues: null,
+    plOnScreen: null,
+    plValidating: null,
+    plSawValidation: false,
+    plTold: new Map(),
+    plShown: new Map(),
     yoloFinalValidation: false,
     boostingReprintNext: false,
     catboostName: null,

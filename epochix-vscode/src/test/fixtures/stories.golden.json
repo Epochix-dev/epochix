@@ -27208,21 +27208,12 @@
    "en": {
     "frames": [
      [
-      0.0,
-      [
-       "Mastering: accuracy 81.8% at epoch 0 — three quarters of the way to a perfect score, or more.",
-       "Far along: accuracy 81.8% at epoch 0, at or within 1% of the best this run has reached.",
-       "Far along: accuracy 81.8% at epoch 0, at or within 1% of the best this run has reached.",
-       "Mastering: accuracy 81.8% at epoch 0 — three quarters of the way to a perfect score, or more."
-      ]
-     ],
-     [
       1.0,
       [
-       "Awakening: accuracy 83.2% at epoch 1.",
-       "Epoch 1: accuracy 83.2%, in the Awakening phase.",
-       "Awakening: accuracy 83.2% at epoch 1.",
-       "Epoch 1: accuracy 83.2%, in the Awakening phase."
+       "Mastering: accuracy 81.8% at epoch 1 — three quarters of the way to a perfect score, or more.",
+       "Far along: accuracy 81.8% at epoch 1, at or within 1% of the best this run has reached.",
+       "Far along: accuracy 81.8% at epoch 1, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 81.8% at epoch 1 — three quarters of the way to a perfect score, or more."
       ]
      ],
      [
@@ -27237,58 +27228,67 @@
      [
       3.0,
       [
-       "Awakening: accuracy 83.6% at epoch 3.",
-       "Epoch 3: accuracy 83.6%, in the Awakening phase.",
-       "Awakening: accuracy 83.6% at epoch 3.",
-       "Epoch 3: accuracy 83.6%, in the Awakening phase."
+       "Awakening: accuracy 83.2% at epoch 3.",
+       "Epoch 3: accuracy 83.2%, in the Awakening phase.",
+       "Awakening: accuracy 83.2% at epoch 3.",
+       "Epoch 3: accuracy 83.2%, in the Awakening phase."
       ]
      ],
      [
       4.0,
       [
-       "Awakening: accuracy 82.8% at epoch 4.",
-       "Epoch 4: accuracy 82.8%, in the Awakening phase.",
-       "Awakening: accuracy 82.8% at epoch 4.",
-       "Epoch 4: accuracy 82.8%, in the Awakening phase."
+       "Awakening: accuracy 83.6% at epoch 4.",
+       "Epoch 4: accuracy 83.6%, in the Awakening phase.",
+       "Awakening: accuracy 83.6% at epoch 4.",
+       "Epoch 4: accuracy 83.6%, in the Awakening phase."
       ]
      ],
      [
       5.0,
       [
-       "Awakening: accuracy 83.4% at epoch 5.",
-       "Epoch 5: accuracy 83.4%, in the Awakening phase.",
-       "Awakening: accuracy 83.4% at epoch 5.",
-       "Epoch 5: accuracy 83.4%, in the Awakening phase."
+       "Awakening: accuracy 82.8% at epoch 5.",
+       "Epoch 5: accuracy 82.8%, in the Awakening phase.",
+       "Awakening: accuracy 82.8% at epoch 5.",
+       "Epoch 5: accuracy 82.8%, in the Awakening phase."
       ]
      ],
      [
       6.0,
       [
-       "The run is under way: accuracy 83.8% at epoch 6, at or within 1% of its best so far.",
-       "Epoch 6: accuracy 83.8%, a change of +0.4 points since the previous reading. The learning phase continues.",
-       "Learning: accuracy 83.8% at epoch 6 — the best this run has reached, or within 1% of it.",
-       "The run is under way: accuracy 83.8% at epoch 6, at or within 1% of its best so far."
+       "Awakening: accuracy 83.4% at epoch 6.",
+       "Epoch 6: accuracy 83.4%, in the Awakening phase.",
+       "Awakening: accuracy 83.4% at epoch 6.",
+       "Epoch 6: accuracy 83.4%, in the Awakening phase."
       ]
      ],
      [
       7.0,
       [
-       "Awakening: accuracy 83.6% at epoch 7.",
-       "Epoch 7: accuracy 83.6%, in the Awakening phase.",
-       "Awakening: accuracy 83.6% at epoch 7.",
-       "Epoch 7: accuracy 83.6%, in the Awakening phase."
+       "The run is under way: accuracy 83.8% at epoch 7, at or within 1% of its best so far.",
+       "Epoch 7: accuracy 83.8%, a change of +0.4 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 83.8% at epoch 7 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 83.8% at epoch 7, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "Awakening: accuracy 83.6% at epoch 8.",
+       "Epoch 8: accuracy 83.6%, in the Awakening phase.",
+       "Awakening: accuracy 83.6% at epoch 8.",
+       "Epoch 8: accuracy 83.6%, in the Awakening phase."
       ]
      ]
     ],
     "warnings": [
      [
       "plateau",
-      5.0,
+      6.0,
       "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
      ],
      [
       "plateau_cleared",
-      6.0,
+      7.0,
       "The metric is moving again: at least 1% over the last 5 readings."
      ]
     ]
@@ -27296,17 +27296,8 @@
    "fa": {
     "frames": [
      [
-      0.0,
-      "تسلط: دقت 81.8% در دوره 0 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است."
-     ],
-     [
       1.0,
-      [
-       "بیداری: دقت 83.2% در دوره 1.",
-       "دوره 1: دقت 83.2%، در مرحلهٔ بیداری.",
-       "بیداری: دقت 83.2% در دوره 1.",
-       "دوره 1: دقت 83.2%، در مرحلهٔ بیداری."
-      ]
+      "تسلط: دقت 81.8% در دوره 1 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است."
      ],
      [
       2.0,
@@ -27320,58 +27311,67 @@
      [
       3.0,
       [
-       "بیداری: دقت 83.6% در دوره 3.",
-       "دوره 3: دقت 83.6%، در مرحلهٔ بیداری.",
-       "بیداری: دقت 83.6% در دوره 3.",
-       "دوره 3: دقت 83.6%، در مرحلهٔ بیداری."
+       "بیداری: دقت 83.2% در دوره 3.",
+       "دوره 3: دقت 83.2%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.2% در دوره 3.",
+       "دوره 3: دقت 83.2%، در مرحلهٔ بیداری."
       ]
      ],
      [
       4.0,
       [
-       "بیداری: دقت 82.8% در دوره 4.",
-       "دوره 4: دقت 82.8%، در مرحلهٔ بیداری.",
-       "بیداری: دقت 82.8% در دوره 4.",
-       "دوره 4: دقت 82.8%، در مرحلهٔ بیداری."
+       "بیداری: دقت 83.6% در دوره 4.",
+       "دوره 4: دقت 83.6%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.6% در دوره 4.",
+       "دوره 4: دقت 83.6%، در مرحلهٔ بیداری."
       ]
      ],
      [
       5.0,
       [
-       "بیداری: دقت 83.4% در دوره 5.",
-       "دوره 5: دقت 83.4%، در مرحلهٔ بیداری.",
-       "بیداری: دقت 83.4% در دوره 5.",
-       "دوره 5: دقت 83.4%، در مرحلهٔ بیداری."
+       "بیداری: دقت 82.8% در دوره 5.",
+       "دوره 5: دقت 82.8%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 82.8% در دوره 5.",
+       "دوره 5: دقت 82.8%، در مرحلهٔ بیداری."
       ]
      ],
      [
       6.0,
       [
-       "آموزش در جریان است: دقت 83.8% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
-       "دوره 6: دقت 83.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
-       "آموزش در جریان است: دقت 83.8% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
-       "دوره 6: دقت 83.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+       "بیداری: دقت 83.4% در دوره 6.",
+       "دوره 6: دقت 83.4%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.4% در دوره 6.",
+       "دوره 6: دقت 83.4%، در مرحلهٔ بیداری."
       ]
      ],
      [
       7.0,
       [
-       "بیداری: دقت 83.6% در دوره 7.",
-       "دوره 7: دقت 83.6%، در مرحلهٔ بیداری.",
-       "بیداری: دقت 83.6% در دوره 7.",
-       "دوره 7: دقت 83.6%، در مرحلهٔ بیداری."
+       "آموزش در جریان است: دقت 83.8% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 83.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 83.8% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 83.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "بیداری: دقت 83.6% در دوره 8.",
+       "دوره 8: دقت 83.6%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 83.6% در دوره 8.",
+       "دوره 8: دقت 83.6%، در مرحلهٔ بیداری."
       ]
      ]
     ],
     "warnings": [
      [
       "plateau",
-      5.0,
+      6.0,
       "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
      ],
      [
       "plateau_cleared",
-      6.0,
+      7.0,
       "سنجه دوباره در حال تغییر است: دست‌کم ۱٪ در ۵ اندازه‌گیری اخیر."
      ]
     ]
@@ -27379,17 +27379,8 @@
    "fr": {
     "frames": [
      [
-      0.0,
-      "Maîtrise : précision 81.8% à l'époque 0 — au moins les trois quarts du chemin vers un score parfait."
-     ],
-     [
       1.0,
-      [
-       "Éveil : précision 83.2% à l'époque 1.",
-       "Époque 1 : précision 83.2%, en phase d'éveil.",
-       "Éveil : précision 83.2% à l'époque 1.",
-       "Époque 1 : précision 83.2%, en phase d'éveil."
-      ]
+      "Maîtrise : précision 81.8% à l'époque 1 — au moins les trois quarts du chemin vers un score parfait."
      ],
      [
       2.0,
@@ -27403,58 +27394,67 @@
      [
       3.0,
       [
-       "Éveil : précision 83.6% à l'époque 3.",
-       "Époque 3 : précision 83.6%, en phase d'éveil.",
-       "Éveil : précision 83.6% à l'époque 3.",
-       "Époque 3 : précision 83.6%, en phase d'éveil."
+       "Éveil : précision 83.2% à l'époque 3.",
+       "Époque 3 : précision 83.2%, en phase d'éveil.",
+       "Éveil : précision 83.2% à l'époque 3.",
+       "Époque 3 : précision 83.2%, en phase d'éveil."
       ]
      ],
      [
       4.0,
       [
-       "Éveil : précision 82.8% à l'époque 4.",
-       "Époque 4 : précision 82.8%, en phase d'éveil.",
-       "Éveil : précision 82.8% à l'époque 4.",
-       "Époque 4 : précision 82.8%, en phase d'éveil."
+       "Éveil : précision 83.6% à l'époque 4.",
+       "Époque 4 : précision 83.6%, en phase d'éveil.",
+       "Éveil : précision 83.6% à l'époque 4.",
+       "Époque 4 : précision 83.6%, en phase d'éveil."
       ]
      ],
      [
       5.0,
       [
-       "Éveil : précision 83.4% à l'époque 5.",
-       "Époque 5 : précision 83.4%, en phase d'éveil.",
-       "Éveil : précision 83.4% à l'époque 5.",
-       "Époque 5 : précision 83.4%, en phase d'éveil."
+       "Éveil : précision 82.8% à l'époque 5.",
+       "Époque 5 : précision 82.8%, en phase d'éveil.",
+       "Éveil : précision 82.8% à l'époque 5.",
+       "Époque 5 : précision 82.8%, en phase d'éveil."
       ]
      ],
      [
       6.0,
       [
-       "L'entraînement est en cours : précision 83.8% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
-       "Époque 6 : précision 83.8%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
-       "L'entraînement est en cours : précision 83.8% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
-       "Époque 6 : précision 83.8%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+       "Éveil : précision 83.4% à l'époque 6.",
+       "Époque 6 : précision 83.4%, en phase d'éveil.",
+       "Éveil : précision 83.4% à l'époque 6.",
+       "Époque 6 : précision 83.4%, en phase d'éveil."
       ]
      ],
      [
       7.0,
       [
-       "Éveil : précision 83.6% à l'époque 7.",
-       "Époque 7 : précision 83.6%, en phase d'éveil.",
-       "Éveil : précision 83.6% à l'époque 7.",
-       "Époque 7 : précision 83.6%, en phase d'éveil."
+       "L'entraînement est en cours : précision 83.8% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 83.8%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 83.8% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 83.8%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "Éveil : précision 83.6% à l'époque 8.",
+       "Époque 8 : précision 83.6%, en phase d'éveil.",
+       "Éveil : précision 83.6% à l'époque 8.",
+       "Époque 8 : précision 83.6%, en phase d'éveil."
       ]
      ]
     ],
     "warnings": [
      [
       "plateau",
-      5.0,
+      6.0,
       "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
      ],
      [
       "plateau_cleared",
-      6.0,
+      7.0,
       "La métrique évolue de nouveau : au moins 1 % sur les 5 dernières mesures."
      ]
     ]

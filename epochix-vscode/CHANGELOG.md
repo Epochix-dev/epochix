@@ -32,6 +32,10 @@ which covers the extension too; entries here resume with 0.7.16.
 
 - **Lightning's console is read for the logged `train_loss`**, not the
   running `loss=` Lightning 1.x puts on its progress bar beside it.
+- **Lightning's console tells each epoch's validation and training metrics
+  together.** Every drawing of a finished epoch's bar on a line is read, not
+  only the last, which could show this epoch's validation beside the epoch
+  before's training loss.
 
 ## [0.7.44] — 2026-12-05
 

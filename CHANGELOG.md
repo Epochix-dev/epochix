@@ -63,9 +63,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   was kept, and every epoch after the first was told with a training loss
   its `CSVLogger` file did not hold (0.495 at the last epoch, where the run
   logged 0.503). Beside a logged training loss the bar's own is now left
-  out; alone, it is still read. The console's training loss is still one
-  epoch behind its validation (the bar redrawn after validation, which is
-  read, carries the epoch before's); that is not fixed here. Both engines.
+  out; alone, it is still read. Both engines.
+
+- **Lightning's console tells each epoch's validation and training metrics
+  together.** Lightning draws a finished epoch's bar three times: when
+  training is done, after validation, and once the epoch's training metrics
+  are logged. A line of a captured log is read in its final state, and in the
+  recorded 1.9 run every line ended on the middle drawing: that epoch's
+  validation beside the epoch before's training loss. Its eight epochs were
+  told with validation and training loss one epoch apart, and as epochs 0 to
+  7 where the same parser told the recorded seq2seq demo from 1. Every
+  drawing of the finished bar in a line is read now, and the validation bar
+  between them: validation run under epoch N's bar is told as epoch N+1, the
+  training metrics when the bar shows them changed. Each epoch is told once,
+  one frame an epoch as before. The recording now reads as its `CSVLogger`
+  file does, every value at the file's epoch plus one, its training loss
+  included; its story, grade and phase are unchanged and fall one epoch
+  later. The demo is told exactly as before. A run whose validation values
+  repeat (the demo's 1.050 and 0.822, two epochs running) still has both
+  told, and Lightning's stop notice, which states the run's length, is read
+  before the last epoch's readings on its line. Both engines.
 
 - **A GitHub release carries one SBOM.** The SBOM action also uploaded its
   own copy, `sbom-vX.cyclonedx.json`, whenever the release already existed
