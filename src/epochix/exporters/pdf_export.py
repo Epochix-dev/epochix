@@ -1,7 +1,8 @@
 """PDF export — the run as a report, rendered by epochix/exporters/_pdf_render.
 
 Pure Python (fpdf2, a core dependency): a cover with the grade, a charts page,
-every epoch, one page per training phase, final metrics, skills and the model.
+every epoch, one page per training phase, the milestones, final metrics, skills
+and the model.
 A Farsi report embeds the bundled Vazirmatn font and needs the `pdf` extra for
 text shaping (``pip install "epochix[pdf]"``); without it the report falls back
 to English chrome and says so.
@@ -49,7 +50,9 @@ def build_pdf(run_id: str, store: RunStore) -> bytes:
 
     frames = store.get_story_frames(run_id)
     events = store.get_metric_events(run_id)
+    # The store's own list: the two a run ends with belong to no frame.
+    milestones = store.get_milestones(run_id)
 
     # The language the run was narrated in, recorded at creation.
     locale = str(run.config.get("locale", "en")) if run.config else "en"
-    return render_pdf(run, frames, events, locale)
+    return render_pdf(run, frames, events, locale, milestones)

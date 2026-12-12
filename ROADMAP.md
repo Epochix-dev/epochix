@@ -179,6 +179,12 @@ section needs a layout of its own and the Farsi shaping the rest of the PDF
 already does, in all three languages, and a test that every stored milestone
 appears in the PDF of a corpus run.
 
+Done (not yet released): a milestones page after the phases, in the run's
+language, each milestone under when it was reached.
+`test_pdf_milestones.py` holds every corpus log's English PDF to its stored
+milestones, and a sample in French and in a Farsi run that cannot be drawn;
+`test_pdf_persian.py` reads the Farsi page back. Nothing of this item is left.
+
 ### 7. A `%%epochix` cell test hung once on Windows
 
 **Measured.** On `main` at 89d6d6f (2026-11-30), `test (windows-latest,

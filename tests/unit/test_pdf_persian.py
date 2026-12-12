@@ -119,3 +119,55 @@ def test_an_english_report_does_not_embed_a_font(tmp_path: Path) -> None:
 
     pdf = render_pdf(run, store.get_story_frames(run_id), store.get_metric_events(run_id), "en")
     assert b"FontFile2" not in pdf
+
+
+# ── milestones ───────────────────────────────────────────────────────────────
+
+_LOGS = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "logs"
+
+
+def _bare(words: set[str] | list[str]) -> set[str]:
+    """Words without their punctuation. A page drawn "25%" in a Farsi line
+    comes back from extraction as "%25", so both are read as one."""
+    bare = {w.strip(".:()") for w in words} - {""}
+    return {w[1:] + "%" if w.startswith("%") and w[1:].isdigit() else w for w in bare}
+
+
+@pytest.mark.parametrize(
+    "name", ["keras_50ep.log", "xgboost_real_classifier.log", "nanogpt_real.log"]
+)
+def test_a_farsi_report_lists_its_milestones_in_farsi(name: str) -> None:
+    """Every stored milestone, in the Farsi it was told in, and when it was reached.
+
+    The English and French pages are in test_pdf_milestones.py, read from the
+    core fonts' plain strings; Farsi needs the embedded font read back.
+    """
+    import asyncio
+
+    from epochix.ingester.file_batch import FileBatchIngester
+    from epochix.pipeline import run_pipeline
+    from epochix.server.hub import Hub
+    from epochix.story_engine.messages import frames_counter
+
+    store = RunStore(":memory:")
+    asyncio.run(
+        run_pipeline(
+            ingester=FileBatchIngester("r", str(_LOGS / name)),
+            run_id="r",
+            store=store,
+            hub=Hub(),
+            locale="fa",
+        )
+    )
+    milestones = store.get_milestones("r")
+    assert len(milestones) >= 3, [m.kind for m in milestones]
+    words = _bare(_words(build_pdf(run_id="r", store=store)))
+    assert _bare(t("md.milestones", "fa").split()) <= words, "the page's title"
+
+    counter = frames_counter(store.get_story_frames("r"))
+    label = _bare(t("cover.epoch_n", "fa", counter).replace("‌", "").split())
+    for m in milestones:
+        said = _bare(m.message.replace("‌", "").split())
+        assert said <= words, (m.message, said - words)
+        if m.epoch is not None:
+            assert label | {f"{m.epoch:g}"} <= words, m
