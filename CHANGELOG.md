@@ -62,6 +62,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   by. Every section names its parser, and a test fails when a registered
   parser has none, or when a sample is not a line of the recording its
   section names.
+- **The PDF report lists the run's milestones.** The HTML and Markdown
+  reports have listed them since 0.7.41; the PDF never read them. A page
+  after the phases now lists each one in the order it was reached, under
+  when (`epoch 17`, `round 1`, `step 250`), in the run's language: Farsi
+  drawn right to left like the rest of the report. A Farsi run on a machine
+  that cannot draw Farsi gets an English report, and its milestones are
+  written in English from what each one holds. Tested over every corpus log
+  in English and a sample in French and Farsi.
 
 ### Fixed
 

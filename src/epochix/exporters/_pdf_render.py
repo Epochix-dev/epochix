@@ -11,7 +11,8 @@ does. The text stays real vector text, selectable and searchable, rather than
 a rasterised page.
 
 The layout mirrors the slides the HTML version produced: a cover carrying the
-grade, one page per training phase, and a final-metrics appendix.
+grade, one page per training phase, the milestones, and a final-metrics
+appendix.
 """
 
 from __future__ import annotations
@@ -26,13 +27,13 @@ from epochix import cross_validation
 from epochix.i18n import is_rtl, t
 from epochix.normalizer.canonical_keys import is_recognised
 from epochix.story_engine.grade import metric_lower_better
-from epochix.story_engine.messages import frames_counter, phase_name
+from epochix.story_engine.messages import frames_counter, message, phase_name
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from epochix.exporters.compare_export import Comparison
-    from epochix.models import MetricEvent, Run, StoryFrame
+    from epochix.models import Counter, MetricEvent, Milestone, Run, StoryFrame
 
 # Landscape A4 in mm — a report that is read on screen, not printed to be
 # bound, so it matches a slide's proportions rather than a page's.
@@ -749,6 +750,74 @@ def _final_metrics_table(
         )
 
 
+# What each kind of milestone says, by its message key. "first_above_N" is
+# "ms_crossed" with N as the percentage.
+_MILESTONE_MESSAGES = {
+    "best_so_far": "ms_best",
+    "biggest_jump": "ms_biggest_jump",
+    "training_complete": "ms_complete",
+}
+
+
+def milestone_in_english(m: Milestone, counter: Counter | None) -> str | None:
+    """A milestone's sentence in English, from what it holds.
+
+    For a report that falls back to English: the stored sentence is in the
+    run's language, which the page cannot draw. Built the way the engine
+    builds it (story_engine/milestones.py), from the kind and the value;
+    ``None`` for a kind it does not know.
+    """
+    value = "" if m.value is None else f"{m.value:.4f}"
+    if m.kind.startswith("first_above_"):
+        pct = m.kind.removeprefix("first_above_")
+        return message("ms_crossed", "en", pct=pct, value=value)
+    key = _MILESTONE_MESSAGES.get(m.kind)
+    return None if key is None else message(key, "en", counter, value=value)
+
+
+def _milestones_page(
+    doc: Any,  # noqa: ANN401
+    milestones: Sequence[Milestone],
+    locale: str,
+    counter: Counter | None,
+    *,
+    in_own_language: bool,
+) -> None:
+    """Every milestone the run reached, each under when it was reached.
+
+    The HTML and Markdown reports listed them; the PDF had no page for them.
+    In the order they were reached, which is the order they are stored in.
+    """
+    rows: list[tuple[str, str]] = []
+    for m in milestones:
+        said = m.message if in_own_language else milestone_in_english(m, counter)
+        if not said:
+            continue
+        when = f"{t('cover.epoch_n', locale, counter)} {m.epoch:g}" if m.epoch is not None else ""
+        rows.append((when, said))
+    if not rows:
+        return
+
+    doc.add_page()
+    _text(doc, 22, _INK, "B")
+    doc.cell(
+        0,
+        14,
+        _s(doc, t("md.milestones", locale)),
+        align=_lead(locale),
+        new_x="LMARGIN",
+        new_y="NEXT",
+    )
+    doc.ln(2)
+    for when, said in rows:
+        if when:
+            _text(doc, 10, _MUTED)
+            doc.cell(0, 5, _s(doc, when), align=_lead(locale), new_x="LMARGIN", new_y="NEXT")
+        _text(doc, 13, _INK)
+        doc.multi_cell(0, 7, _s(doc, said), align=_lead(locale))
+        doc.ln(3)
+
+
 def _skills_and_model(
     doc: Any,  # noqa: ANN401
     run: Run,
@@ -891,8 +960,9 @@ def render_pdf(
     frames: Sequence[StoryFrame],
     events: Sequence[MetricEvent],
     locale: str = "en",
+    milestones: Sequence[Milestone] = (),
 ) -> bytes:
-    """The run as a PDF: cover, one page per phase, metrics."""
+    """The run as a PDF: cover, one page per phase, milestones, metrics."""
     # Decide once how this locale is drawn: the core fonts when Latin-1 is
     # enough, the embedded Persian font when it is not and the shaper is
     # installed. Otherwise the chrome falls back to English so the document
@@ -1021,7 +1091,9 @@ def render_pdf(
                 doc.set_x(doc.w - doc.r_margin - width)
             doc.multi_cell(width, 8, _s(doc, last.narrative), align=_lead(locale))
 
-    _final_metrics_table(doc, events, locale, frames_counter(frames))
+    counter = frames_counter(frames)
+    _milestones_page(doc, milestones, locale, counter, in_own_language=drawable)
+    _final_metrics_table(doc, events, locale, counter)
     _skills_and_model(doc, run, frames, locale)
 
     return bytes(doc.output())
