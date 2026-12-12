@@ -14,9 +14,9 @@
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "5.3.0",
-    "@fontsource/instrument-serif": "5.3.0",
-    "chart.js": "^4.6.2",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
+    "chart.js": "^4.6.3",
     "d3-path": "^3.1.1",
     "d3-scale": "^4.0.3",
     "d3-shape": "^3.2.1"
@@ -24,7 +24,7 @@
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.0.1",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.0.1"
   }
