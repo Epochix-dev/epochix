@@ -7,14 +7,22 @@ export default defineConfig({
     globals: true,
     coverage: {
       provider: 'v8',
-      include: ['src/store.js', 'src/ws-client.js'],
+      // All of it: a file no test imports is what the measurement is for.
+      // The generated tables are data, written by scripts/gen_ts_engine_tables.py.
+      include: ['src/**/*.js'],
+      exclude: ['src/tests/**', 'src/**/*.generated.js'],
+      // The floor, set just under the first measurement of the whole tree
+      // (2026-12-12: 51.38% of statements, 46.2% of branches, 61% of
+      // functions, 52.54% of lines), so it catches a drop and nothing else.
+      // What nothing executes is listed in the test-frontend job's summary.
       thresholds: {
-        lines: 80,
-        functions: 80,
-        branches: 70,
-        statements: 80,
+        statements: 51,
+        branches: 46,
+        functions: 60,
+        lines: 52,
       },
-      reporter: ['text', 'lcov'],
+      // `json` is coverage-final.json, read by scripts/coverage_summary.py.
+      reporter: ['text', 'json', 'lcov'],
     },
   },
 });

@@ -139,13 +139,27 @@ functions need a running Ollama, which CI does not have. Reading standard
 input (`python train.py | epochix`) had never run either; it is small, so it
 now has a test (`test_stdin_pipe.py`).
 
-Left to do the same way: the frontend and the extension, neither measured in
-CI.
+Left to do the same way: the extension, not measured in CI.
 
-- **The frontend.** Vitest has a coverage script that CI does not run, and
-  `vitest.config.js` measures only `store.js` and `ws-client.js`. Measured by
-  hand over all of `src/` while fixing the metric direction (#179): 40.9% of
-  lines before, 51.9% after.
+- **The frontend: measured (not yet released).** `test-frontend` runs the
+  suite under coverage over all of `src/` (the generated tables left out),
+  holds a floor set just under the first measurement, and publishes the same
+  three lists as the Python job. First measurement, 2026-12-12: 51.38% of
+  statements (1,815 of 3,532), 46.2% of branches, 61% of functions, 52.54% of
+  lines. What it names:
+  - `main.js`, 0% of 376 statements: the dashboard's entry point. The
+    `browser` job loads it in three real browsers, unmeasured, as the
+    integrations jobs once ran the callbacks; it is not unexecuted code.
+  - `visualizations/BrainCanvas.js`, 1.3% of 604: it draws on a 2D canvas,
+    which jsdom does not have, and is mounted only by `HeroPanel` (41.3%),
+    which only `main.js` mounts. The browser job renders it, unmeasured.
+  - `visualizations/GradeCard.js` (20.7% of 29), `panels/JourneyPanel.js`
+    (35.8% of 215) and `vscode-bridge.js` (40.3% of 62): tested in part, by
+    the functions they export, not mounted whole.
+
+  Whether a test should mount these is open. Measuring the browser job, as
+  the integrations rows are added to Python's figure, would say which of
+  their lines no browser reaches either.
 - **The extension** (Mocha inside the VS Code host). Every command now runs
   in a test (#180; six of the eight never had, and Export Run did nothing),
   but no coverage figure exists.

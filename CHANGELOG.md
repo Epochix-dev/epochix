@@ -70,6 +70,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that cannot draw Farsi gets an English report, and its milestones are
   written in English from what each one holds. Tested over every corpus log
   in English and a sample in French and Farsi.
+- **The dashboard's coverage is measured.** Vitest measured two of its 33
+  files, and CI never ran it. The frontend job now runs the suite under
+  coverage over every file, holds a floor just under the first measurement
+  (51.38% of statements), and lists what nothing executed, as the Python job
+  does. The dashboard's entry point is at 0% (it runs only in the browser
+  job, unmeasured) and the brain canvas at 1.3%; ROADMAP item 4 has the list.
 
 ### Fixed
 
