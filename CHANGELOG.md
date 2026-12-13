@@ -86,6 +86,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **VS Code: a run too long to re-read says so when `.epochix.yaml`
+  changes.** The panel keeps up to 32 MB of a run's text to re-grade it when
+  the thresholds file changes. Past that it keeps none, and it read a run
+  with no text kept as no run at all: editing the file did nothing, and the
+  status bar never said the new thresholds apply from the next run. The
+  panel's re-grade had never run in a test (the extension's coverage found
+  it never entered); a second test host now opens a folder of its own and
+  drives it, writing the file into that folder beside a finished run (and
+  removing it again), a run still going, and one too long to keep.
 - **Lightning's console is read for the training loss the run logged, not
   its progress bar's running one.** Lightning 1.x puts its own `loss=` on the
   bar, a mean of the last batches' losses, and a recorded run's bar carried
