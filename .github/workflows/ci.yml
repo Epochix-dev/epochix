@@ -123,6 +123,8 @@ jobs:
     # Launches a real VS Code host (@vscode/test-electron) and runs the
     # extension integration suite headless under a virtual X display.
     runs-on: ubuntu-latest
+    # It runs one pytest file too, and every job that does has a limit.
+    timeout-minutes: 30
     env:
       UV_PYTHON: "3.12"
     steps:
@@ -162,9 +164,34 @@ jobs:
       - name: Typecheck the extension
         run: npm run typecheck
         working-directory: epochix-vscode
+      # Under coverage: the same suite as `npm test` (macos.yml runs that),
+      # measured inside the extension host (scripts/coverage.mjs).
       - name: Run extension host integration tests
-        run: xvfb-run -a npm test
+        run: xvfb-run -a npm run coverage
         working-directory: epochix-vscode
+      - name: Publish what nothing executed, and hold the floor
+        if: ${{ !cancelled() }}
+        run: |
+          # To a file first, not through a pipe: a step's shell has no
+          # pipefail, so `script | tee` passes when the script fails. The
+          # summary is published below the floor too: it says what dropped.
+          status=0
+          uv run --frozen python scripts/coverage_summary.py \
+            epochix-vscode/coverage/out/coverage-final.json \
+            epochix-vscode/coverage/bundle/coverage-final.json \
+            --istanbul --sources epochix-vscode/src --fail-under 95 \
+            --measured "epochix-vscode/src in the VS Code extension host, on ubuntu: the tests' tsc build and the extension's esbuild bundle, by source line (c8)" \
+            --floor-note "Floor: 95%, held by this step (\`--fail-under\` in ci.yml)." \
+            > coverage-summary.md || status=$?
+          cat coverage-summary.md
+          cat coverage-summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Test the reading of those reports, with the packages installed
+        # Elsewhere the c8 test skips for want of epochix-vscode/node_modules;
+        # here a skip would be a failure.
+        run: uv run --frozen --extra dev pytest tests/unit/test_coverage_summary.py
+        env:
+          EPOCHIX_REQUIRE_C8: "1"
 
       # The try-it page on epochix.dev is this engine, bundled for the
       # browser (web/tryit.ts). Its bundle reads the whole corpus as

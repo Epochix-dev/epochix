@@ -309,7 +309,8 @@
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run compile && tsc -p ./tsconfig.test.json",
-    "test": "node ./out/test/runTest.js"
+    "test": "node ./out/test/runTest.js",
+    "coverage": "npm run pretest && node scripts/coverage.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -318,6 +319,7 @@
     "@types/vscode": "^1.92.0",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
+    "c8": "^12.0.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.16.0",
     "glob": "^15.0.0",
