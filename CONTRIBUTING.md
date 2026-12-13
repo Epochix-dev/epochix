@@ -47,7 +47,8 @@ npm test   # launches a real VS Code host
 | Python tests  | `uv run --extra dev pytest tests/unit tests/integration` |
 | Frontend      | `npm test` in `frontend/` (`npm run coverage` holds the  |
 |               | coverage floor, as CI does)                              |
-| VS Code       | `npm test` in `epochix-vscode/`                          |
+| VS Code       | `npm test` in `epochix-vscode/` (`npm run coverage`      |
+|               | measures it, as CI does)                                 |
 
 Run them separately. Chained with `&&`, an early failure silently skips the
 rest — and Windows PowerShell 5.1 does not accept `&&` at all.

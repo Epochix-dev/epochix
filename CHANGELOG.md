@@ -76,6 +76,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (51.38% of statements), and lists what nothing executed, as the Python job
   does. The dashboard's entry point is at 0% (it runs only in the browser
   job, unmeasured) and the brain canvas at 1.3%; ROADMAP item 4 has the list.
+- **The VS Code extension's coverage is measured.** Its tests run inside the
+  extension host, which nothing measured. The extension job now measures
+  them there, combines the tests' build and the extension's bundle by source
+  line (c8 combined them wrongly), holds a floor of 95%, and lists what
+  nothing executed. First measurement: 96.04% of lines. The panel's re-grade
+  when `.epochix.yaml` changes has never run in a test; ROADMAP item 4 has the
+  list.
 
 ### Fixed
 

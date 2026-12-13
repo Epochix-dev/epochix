@@ -9,6 +9,7 @@ render on macOS after a change lands, weekly, on demand, and on a PR that asks.
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -103,11 +104,16 @@ def test_it_runs_the_extension_host_tests_as_ci_does() -> None:
     # The webview the release ships, built the same way.
     build = "Build the webview bundle exactly as the release does"
     assert _step(mac_job, build) == _step(ci_job, build)
-    # The same suite; only Linux needs a virtual display for it.
+    # The same suite; only Linux needs a virtual display for it, and only
+    # Linux measures it (`npm run coverage` is `npm test` under coverage).
     run = "Run extension host integration tests"
     ci_run, mac_run = _step(ci_job, run), _step(mac_job, run)
-    assert ci_run["run"] == "xvfb-run -a npm test"
+    assert ci_run["run"] == "xvfb-run -a npm run coverage"
     assert mac_run == {**ci_run, "run": "npm test"}
+    package = json.loads((ROOT / "epochix-vscode" / "package.json").read_text("utf-8"))
+    assert package["scripts"]["coverage"] == "npm run pretest && node scripts/coverage.mjs"
+    coverage = (ROOT / "epochix-vscode" / "scripts" / "coverage.mjs").read_text("utf-8")
+    assert '"./out/test/runTest.js"' in coverage
 
 
 def test_every_mac_job_waits_for_the_decision() -> None:
