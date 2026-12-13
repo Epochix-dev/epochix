@@ -80,7 +80,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   extension host, which nothing measured. The extension job now measures
   them there, combines the tests' build and the extension's bundle by source
   line (c8 combined them wrongly), holds a floor of 95%, and lists what
-  nothing executed. First measurement: 96.04% of lines. The panel's re-grade
+  nothing executed. First measurement: 95.95% of lines. The panel's re-grade
   when `.epochix.yaml` changes has never run in a test; ROADMAP item 4 has the
   list.
 

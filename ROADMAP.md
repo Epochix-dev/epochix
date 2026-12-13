@@ -170,9 +170,9 @@ Both are now measured in CI the same way (not yet released).
   `scripts/coverage_summary.py` combines them by source line. A function
   esbuild left out of the bundle is decided by the build that holds it:
   inside the bundle's module c8 had counted its lines as run. c8 counts every
-  line of a file, comments included. First measurement, on Windows,
-  2026-12-12: 96.04% of 7,835 lines in 56 files, the generated tables left
-  out. What it names:
+  line of a file, comments included. First measurement, in CI (ubuntu),
+  2026-12-13: 95.95%, 7,518 of 7,835 lines in 56 files, the generated tables
+  left out (96.04% on Windows). What it names:
   - `DashboardPanel._regrade`, never entered. It re-grades an open run when
     `.epochix.yaml` changes. `regrade()` in `webview/replay.ts`, which it
     calls, is tested (`liveThresholds.test.ts`), but the panel's own reaction

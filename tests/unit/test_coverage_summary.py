@@ -294,7 +294,9 @@ def two_builds(tmp_path: Path) -> Path:
     node = shutil.which("node")
     tools = [
         EXTENSION_MODULES / "typescript" / "bin" / "tsc",
-        EXTENSION_MODULES / "esbuild" / "bin" / "esbuild",
+        # Its API, as esbuild.config.mjs uses it: bin/esbuild is a script on
+        # Windows and the native binary on Linux.
+        EXTENSION_MODULES / "esbuild" / "lib" / "main.js",
         EXTENSION_MODULES / "c8" / "bin" / "c8.js",
     ]
     if node is None or not all(tool.is_file() for tool in tools):
@@ -341,13 +343,10 @@ def two_builds(tmp_path: Path) -> Path:
         [node, tsc, "-p", "tsconfig.json"],
         [
             node,
-            esbuild,
-            "src/main.ts",
-            "--bundle",
-            "--platform=node",
-            "--format=cjs",
-            "--sourcemap",
-            "--outfile=dist/main.js",
+            "-e",
+            f"require({json.dumps(esbuild)}).buildSync({{entryPoints: ['src/main.ts'], "
+            "bundle: true, platform: 'node', format: 'cjs', sourcemap: true, "
+            "outfile: 'dist/main.js'})",
         ],
         [node, "out/test/run.js"],
         [node, "dist/main.js"],
