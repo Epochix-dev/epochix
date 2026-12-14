@@ -2490,8 +2490,8 @@
 ],
 "tests/integration/test_parsers_read_their_logs.py::test_the_chosen_parser_reads_the_log_alone[mmengine_real.log]":[
 {"start":[null,null,null],"events":[
-["mmengine",1,"W1207 11:41:16.599000 45252 Lib\\site-packages\\torch\\distributed\\elastic\\multiprocessing\\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.",[],false,[null,null,null]],
-["mmengine",2,"12/07 11:41:23 - mmengine - INFO - ",[],true,[null,null,null]],
+["mmengine",1,"W1214 12:39:46.478000 61092 Lib\\site-packages\\torch\\distributed\\elastic\\multiprocessing\\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.",[],false,[null,null,null]],
+["mmengine",2,"12/14 12:39:53 - mmengine - INFO - ",[],true,[null,null,null]],
 ["mmengine",3,"------------------------------------------------------------",[],false,[null,null,null]],
 ["mmengine",4,"System environment:",[],false,[null,null,null]],
 ["mmengine",5,"    sys.platform: win32",[],false,[null,null,null]],
@@ -2530,8 +2530,8 @@
 ["mmengine",38,"    GPU number: 1",[],false,[null,null,null]],
 ["mmengine",39,"------------------------------------------------------------",[],false,[null,null,null]],
 ["mmengine",40,"",[],false,[null,null,null]],
-["mmengine",41,"12/07 11:41:24 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.",[],true,[null,null,null]],
-["mmengine",42,"12/07 11:41:24 - mmengine - INFO - Hooks will be executed in the following order:",[],true,[null,null,null]],
+["mmengine",41,"12/14 12:39:54 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.",[],true,[null,null,null]],
+["mmengine",42,"12/14 12:39:55 - mmengine - INFO - Hooks will be executed in the following order:",[],true,[null,null,null]],
 ["mmengine",43,"before_run:",[],false,[null,null,null]],
 ["mmengine",44,"(VERY_HIGH   ) RuntimeInfoHook                    ",[],false,[null,null,null]],
 ["mmengine",45,"(BELOW_NORMAL) LoggerHook                         ",[],false,[null,null,null]],
@@ -2613,49 +2613,51 @@
 ["mmengine",121,"after_run:",[],false,[null,null,null]],
 ["mmengine",122,"(BELOW_NORMAL) LoggerHook                         ",[],false,[null,null,null]],
 ["mmengine",123," -------------------- ",[],false,[null,null,null]],
-["mmengine",124,"12/07 11:41:24 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in visualizer will be None.",[],true,[null,null,null]],
-["mmengine",125,"12/07 11:41:24 - mmengine - WARNING - The prefix is not set in metric class Accuracy.",[],true,[null,null,null]],
-["mmengine",126,"12/07 11:41:24 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in evaluator, metric and visualizer will be None.",[],true,[null,null,null]],
-["mmengine",127,"12/07 11:41:24 - mmengine - WARNING - \"FileClient\" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io",[],true,[null,null,null]],
-["mmengine",128,"12/07 11:41:24 - mmengine - WARNING - \"HardDiskBackend\" is the alias of \"LocalBackend\" and the former will be deprecated in future.",[],true,[null,null,null]],
-["mmengine",129,"12/07 11:41:24 - mmengine - INFO - Checkpoints will be saved to C:\\tmp\\epochix_demos\\mmengine\\work_dir.",[],true,[null,null,null]],
-["mmengine",130,"12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917",[["lr",0.001,0.3125,10,130],["loss",2.1917,0.3125,10,130]],false,[0.3125,10,null]],
-["mmengine",131,"12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][20/32]  lr: 1.0000e-03  eta: 0:00:11  time: 0.0230  data_time: 0.0130  memory: 159  loss: 1.2726",[["lr",0.001,0.625,20,131],["loss",1.2726,0.625,20,131]],false,[0.625,20,null]],
-["mmengine",132,"12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][30/32]  lr: 1.0000e-03  eta: 0:00:07  time: 0.0194  data_time: 0.0103  memory: 159  loss: 0.6101",[["lr",0.001,0.9375,30,132],["loss",0.6101,0.9375,30,132]],false,[0.9375,30,null]],
-["mmengine",133,"12/07 11:41:26 - mmengine - INFO - Exp name: 20261207_114120",[],true,[0.9375,30,null]],
-["mmengine",134,"12/07 11:41:26 - mmengine - INFO - Saving checkpoint at 1 epochs",[],true,[0.9375,30,null]],
-["mmengine",135,"12/07 11:41:26 - mmengine - WARNING - `save_param_scheduler` is True but `self.param_schedulers` is None, so skip saving parameter schedulers",[],true,[0.9375,30,null]],
-["mmengine",136,"12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0269  data_time: 0.0104  memory: 159  ",[],true,[0.9375,30,null]],
-["mmengine",137,"12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269",[["val_accuracy",92.0,1.0,30,137]],false,[1.0,30,null]],
-["mmengine",138,"12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][10/32]  lr: 1.0000e-03  eta: 0:00:05  time: 0.0211  data_time: 0.0124  memory: 159  loss: 0.2157",[["lr",0.001,1.3125,42,138],["loss",0.2157,1.3125,42,138]],false,[1.3125,42,null]],
-["mmengine",139,"12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][20/32]  lr: 1.0000e-03  eta: 0:00:04  time: 0.0203  data_time: 0.0118  memory: 159  loss: 0.1815",[["lr",0.001,1.625,52,139],["loss",0.1815,1.625,52,139]],false,[1.625,52,null]],
-["mmengine",140,"12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][30/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0200  data_time: 0.0107  memory: 159  loss: 0.1098",[["lr",0.001,1.9375,62,140],["loss",0.1098,1.9375,62,140]],false,[1.9375,62,null]],
-["mmengine",141,"12/07 11:41:27 - mmengine - INFO - Exp name: 20261207_114120",[],true,[1.9375,62,null]],
-["mmengine",142,"12/07 11:41:27 - mmengine - INFO - Saving checkpoint at 2 epochs",[],true,[1.9375,62,null]],
-["mmengine",143,"12/07 11:41:28 - mmengine - INFO - Epoch(val) [2][10/10]    eta: 0:00:00  time: 0.0133  data_time: 0.0101  memory: 159  ",[],true,[1.9375,62,null]],
-["mmengine",144,"12/07 11:41:28 - mmengine - INFO - Epoch(val) [2][10/10]    accuracy: 94.3333  data_time: 0.0098  time: 0.0134",[["val_accuracy",94.3333,2.0,62,144]],false,[2.0,62,null]],
-["mmengine",145,"12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][10/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0195  data_time: 0.0104  memory: 159  loss: 0.0613",[["lr",0.001,2.3125,74,145],["loss",0.0613,2.3125,74,145]],false,[2.3125,74,null]],
-["mmengine",146,"12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][20/32]  lr: 1.0000e-03  eta: 0:00:02  time: 0.0213  data_time: 0.0124  memory: 159  loss: 0.0557",[["lr",0.001,2.625,84,146],["loss",0.0557,2.625,84,146]],false,[2.625,84,null]],
-["mmengine",147,"12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][30/32]  lr: 1.0000e-03  eta: 0:00:02  time: 0.0183  data_time: 0.0100  memory: 159  loss: 0.0396",[["lr",0.001,2.9375,94,147],["loss",0.0396,2.9375,94,147]],false,[2.9375,94,null]],
-["mmengine",148,"12/07 11:41:28 - mmengine - INFO - Exp name: 20261207_114120",[],true,[2.9375,94,null]],
-["mmengine",149,"12/07 11:41:28 - mmengine - INFO - Saving checkpoint at 3 epochs",[],true,[2.9375,94,null]],
-["mmengine",150,"12/07 11:41:29 - mmengine - INFO - Epoch(val) [3][10/10]    eta: 0:00:00  time: 0.0122  data_time: 0.0093  memory: 159  ",[],true,[2.9375,94,null]],
-["mmengine",151,"12/07 11:41:29 - mmengine - INFO - Epoch(val) [3][10/10]    accuracy: 94.3333  data_time: 0.0088  time: 0.0119",[["val_accuracy",94.3333,3.0,94,151]],false,[3.0,94,null]],
-["mmengine",152,"12/07 11:41:29 - mmengine - INFO - Epoch(train) [4][10/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0183  data_time: 0.0095  memory: 159  loss: 0.0239",[["lr",0.001,3.3125,106,152],["loss",0.0239,3.3125,106,152]],false,[3.3125,106,null]],
-["mmengine",153,"12/07 11:41:29 - mmengine - INFO - Epoch(train) [4][20/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0220  data_time: 0.0124  memory: 159  loss: 0.0294",[["lr",0.001,3.625,116,153],["loss",0.0294,3.625,116,153]],false,[3.625,116,null]],
-["mmengine",154,"12/07 11:41:30 - mmengine - INFO - Epoch(train) [4][30/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0214  data_time: 0.0122  memory: 159  loss: 0.0257",[["lr",0.001,3.9375,126,154],["loss",0.0257,3.9375,126,154]],false,[3.9375,126,null]],
-["mmengine",155,"12/07 11:41:30 - mmengine - INFO - Exp name: 20261207_114120",[],true,[3.9375,126,null]],
-["mmengine",156,"12/07 11:41:30 - mmengine - INFO - Saving checkpoint at 4 epochs",[],true,[3.9375,126,null]],
-["mmengine",157,"12/07 11:41:30 - mmengine - INFO - Epoch(val) [4][10/10]    eta: 0:00:00  time: 0.0144  data_time: 0.0112  memory: 159  ",[],true,[3.9375,126,null]],
-["mmengine",158,"12/07 11:41:30 - mmengine - INFO - Epoch(val) [4][10/10]    accuracy: 96.0000  data_time: 0.0104  time: 0.0136",[["val_accuracy",96.0,4.0,126,158]],false,[4.0,126,null]],
-["mmengine",159,"12/07 11:41:30 - mmengine - INFO - Epoch(train) [5][10/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0193  data_time: 0.0105  memory: 159  loss: 0.0173",[["lr",0.001,4.3125,138,159],["loss",0.0173,4.3125,138,159]],false,[4.3125,138,null]],
-["mmengine",160,"12/07 11:41:30 - mmengine - INFO - Epoch(train) [5][20/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0188  data_time: 0.0096  memory: 159  loss: 0.0199",[["lr",0.001,4.625,148,160],["loss",0.0199,4.625,148,160]],false,[4.625,148,null]],
-["mmengine",161,"12/07 11:41:31 - mmengine - INFO - Epoch(train) [5][30/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0224  data_time: 0.0123  memory: 159  loss: 0.0189",[["lr",0.001,4.9375,158,161],["loss",0.0189,4.9375,158,161]],false,[4.9375,158,null]],
-["mmengine",162,"12/07 11:41:31 - mmengine - INFO - Exp name: 20261207_114120",[],true,[4.9375,158,null]],
-["mmengine",163,"12/07 11:41:31 - mmengine - INFO - Saving checkpoint at 5 epochs",[],true,[4.9375,158,null]],
-["mmengine",164,"12/07 11:41:31 - mmengine - INFO - Epoch(val) [5][10/10]    eta: 0:00:00  time: 0.0119  data_time: 0.0092  memory: 159  ",[],true,[4.9375,158,null]],
-["mmengine",165,"12/07 11:41:31 - mmengine - INFO - Epoch(val) [5][10/10]    accuracy: 96.6667  data_time: 0.0086  time: 0.0114",[["val_accuracy",96.6667,5.0,158,165]],false,[5.0,158,null]],
-["mmengine",166,"",[],false,[5.0,158,null]]
+["mmengine",124,"12/14 12:39:55 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in visualizer will be None.",[],true,[null,null,null]],
+["mmengine",125,"12/14 12:39:55 - mmengine - WARNING - The prefix is not set in metric class Accuracy.",[],true,[null,null,null]],
+["mmengine",126,"12/14 12:39:55 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in evaluator, metric and visualizer will be None.",[],true,[null,null,null]],
+["mmengine",127,"12/14 12:39:55 - mmengine - WARNING - \"FileClient\" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io",[],true,[null,null,null]],
+["mmengine",128,"12/14 12:39:55 - mmengine - WARNING - \"HardDiskBackend\" is the alias of \"LocalBackend\" and the former will be deprecated in future.",[],true,[null,null,null]],
+["mmengine",129,"12/14 12:39:55 - mmengine - INFO - Checkpoints will be saved to C:\\tmp\\epochix_demos\\mmengine\\work_dir.",[],true,[null,null,null]],
+["mmengine",130,"12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:26  time: 0.1757  data_time: 0.0251  memory: 159  loss: 2.1723",[["lr",0.001,0.3125,10,130],["loss",2.1723,0.3125,10,130]],false,[0.3125,10,null]],
+["mmengine",131,"12/14 12:39:57 - mmengine - INFO - Epoch(train) [1][20/32]  lr: 1.0000e-03  eta: 0:00:14  time: 0.0301  data_time: 0.0212  memory: 159  loss: 1.3884",[["lr",0.001,0.625,20,131],["loss",1.3884,0.625,20,131]],false,[0.625,20,null]],
+["mmengine",132,"12/14 12:39:57 - mmengine - INFO - Epoch(train) [1][30/32]  lr: 1.0000e-03  eta: 0:00:10  time: 0.0279  data_time: 0.0193  memory: 159  loss: 0.6830",[["lr",0.001,0.9375,30,132],["loss",0.683,0.9375,30,132]],false,[0.9375,30,null]],
+["mmengine",133,"12/14 12:39:57 - mmengine - INFO - Exp name: 20261214_123949",[],true,[0.9375,30,null]],
+["mmengine",134,"12/14 12:39:57 - mmengine - INFO - Saving checkpoint at 1 epochs",[],true,[0.9375,30,null]],
+["mmengine",135,"12/14 12:39:57 - mmengine - WARNING - `save_param_scheduler` is True but `self.param_schedulers` is None, so skip saving parameter schedulers",[],true,[0.9375,30,null]],
+["mmengine",136,"12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0374  data_time: 0.0179  memory: 159  ",[],true,[0.9375,30,null]],
+["mmengine",137,"12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 88.3333  data_time: 0.0179  time: 0.0374",[["val_accuracy",88.3333,1.0,30,137]],false,[1.0,30,null]],
+["mmengine",138,"12/14 12:39:58 - mmengine - INFO - Epoch(train) [2][10/32]  lr: 1.0000e-03  eta: 0:00:07  time: 0.0200  data_time: 0.0107  memory: 159  loss: 0.2698",[["lr",0.001,1.3125,42,138],["loss",0.2698,1.3125,42,138]],false,[1.3125,42,null]],
+["mmengine",139,"12/14 12:39:58 - mmengine - INFO - Epoch(train) [2][20/32]  lr: 1.0000e-03  eta: 0:00:05  time: 0.0195  data_time: 0.0109  memory: 159  loss: 0.2218",[["lr",0.001,1.625,52,139],["loss",0.2218,1.625,52,139]],false,[1.625,52,null]],
+["mmengine",140,"12/14 12:39:58 - mmengine - INFO - Epoch(train) [2][30/32]  lr: 1.0000e-03  eta: 0:00:04  time: 0.0212  data_time: 0.0117  memory: 159  loss: 0.1494",[["lr",0.001,1.9375,62,140],["loss",0.1494,1.9375,62,140]],false,[1.9375,62,null]],
+["mmengine",141,"12/14 12:39:58 - mmengine - INFO - Exp name: 20261214_123949",[],true,[1.9375,62,null]],
+["mmengine",142,"12/14 12:39:58 - mmengine - INFO - Saving checkpoint at 2 epochs",[],true,[1.9375,62,null]],
+["mmengine",143,"12/14 12:39:59 - mmengine - INFO - Epoch(val) [2][10/10]    eta: 0:00:00  time: 0.0159  data_time: 0.0119  memory: 159  ",[],true,[1.9375,62,null]],
+["mmengine",144,"12/14 12:39:59 - mmengine - INFO - Epoch(val) [2][10/10]    accuracy: 92.6667  data_time: 0.0118  time: 0.0160",[["val_accuracy",92.6667,2.0,62,144]],false,[2.0,62,null]],
+["mmengine",145,"12/14 12:39:59 - mmengine - INFO - Epoch(train) [3][10/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0205  data_time: 0.0116  memory: 159  loss: 0.0646",[["lr",0.001,2.3125,74,145],["loss",0.0646,2.3125,74,145]],false,[2.3125,74,null]],
+["mmengine",146,"12/14 12:39:59 - mmengine - INFO - Epoch(train) [3][20/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0199  data_time: 0.0107  memory: 159  loss: 0.0552",[["lr",0.001,2.625,84,146],["loss",0.0552,2.625,84,146]],false,[2.625,84,null]],
+["mmengine",147,"12/14 12:40:00 - mmengine - INFO - Epoch(train) [3][30/32]  lr: 1.0000e-03  eta: 0:00:02  time: 0.0209  data_time: 0.0116  memory: 159  loss: 0.0422",[["lr",0.001,2.9375,94,147],["loss",0.0422,2.9375,94,147]],false,[2.9375,94,null]],
+["mmengine",148,"12/14 12:40:00 - mmengine - INFO - Exp name: 20261214_123949",[],true,[2.9375,94,null]],
+["mmengine",149,"12/14 12:40:00 - mmengine - INFO - Saving checkpoint at 3 epochs",[],true,[2.9375,94,null]],
+["mmengine",150,"12/14 12:40:00 - mmengine - INFO - Epoch(val) [3][10/10]    eta: 0:00:00  time: 0.0134  data_time: 0.0100  memory: 159  ",[],true,[2.9375,94,null]],
+["mmengine",151,"12/14 12:40:00 - mmengine - INFO - Epoch(val) [3][10/10]    accuracy: 96.0000  data_time: 0.0095  time: 0.0130",[["val_accuracy",96.0,3.0,94,151]],false,[3.0,94,null]],
+["mmengine",152,"12/14 12:40:00 - mmengine - INFO - Epoch(train) [4][10/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0194  data_time: 0.0110  memory: 159  loss: 0.0235",[["lr",0.001,3.3125,106,152],["loss",0.0235,3.3125,106,152]],false,[3.3125,106,null]],
+["mmengine",153,"12/14 12:40:00 - mmengine - INFO - Epoch(train) [4][20/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0190  data_time: 0.0104  memory: 159  loss: 0.0276",[["lr",0.001,3.625,116,153],["loss",0.0276,3.625,116,153]],false,[3.625,116,null]],
+["mmengine",154,"12/14 12:40:01 - mmengine - INFO - Epoch(train) [4][30/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0199  data_time: 0.0114  memory: 159  loss: 0.0246",[["lr",0.001,3.9375,126,154],["loss",0.0246,3.9375,126,154]],false,[3.9375,126,null]],
+["mmengine",155,"12/14 12:40:01 - mmengine - INFO - Exp name: 20261214_123949",[],true,[3.9375,126,null]],
+["mmengine",156,"12/14 12:40:01 - mmengine - INFO - Saving checkpoint at 4 epochs",[],true,[3.9375,126,null]],
+["mmengine",157,"12/14 12:40:01 - mmengine - INFO - Epoch(val) [4][10/10]    eta: 0:00:00  time: 0.0122  data_time: 0.0089  memory: 159  ",[],true,[3.9375,126,null]],
+["mmengine",158,"12/14 12:40:01 - mmengine - INFO - Epoch(val) [4][10/10]    accuracy: 95.0000  data_time: 0.0086  time: 0.0118",[["val_accuracy",95.0,4.0,126,158]],false,[4.0,126,null]],
+["mmengine",159,"12/14 12:40:01 - mmengine - INFO - Epoch(train) [5][10/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0188  data_time: 0.0097  memory: 159  loss: 0.0180",[["lr",0.001,4.3125,138,159],["loss",0.018,4.3125,138,159]],false,[4.3125,138,null]],
+["mmengine",160,"12/14 12:40:01 - mmengine - INFO - Epoch(train) [5][20/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0194  data_time: 0.0105  memory: 159  loss: 0.0179",[["lr",0.001,4.625,148,160],["loss",0.0179,4.625,148,160]],false,[4.625,148,null]],
+["mmengine",161,"12/14 12:40:02 - mmengine - INFO - Epoch(train) [5][30/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0193  data_time: 0.0107  memory: 159  loss: 0.0161",[["lr",0.001,4.9375,158,161],["loss",0.0161,4.9375,158,161]],false,[4.9375,158,null]],
+["mmengine",162,"12/14 12:40:02 - mmengine - INFO - Exp name: 20261214_123949",[],true,[4.9375,158,null]],
+["mmengine",163,"12/14 12:40:02 - mmengine - INFO - Saving checkpoint at 5 epochs",[],true,[4.9375,158,null]],
+["mmengine",164,"12/14 12:40:02 - mmengine - INFO - Epoch(val) [5][10/10]    eta: 0:00:00  time: 0.0131  data_time: 0.0100  memory: 159  ",[],true,[4.9375,158,null]],
+["mmengine",165,"12/14 12:40:02 - mmengine - INFO - Epoch(val) [5][10/10]    accuracy: 95.6667  data_time: 0.0094  time: 0.0125",[["val_accuracy",95.6667,5.0,158,165]],false,[5.0,158,null]],
+["mmengine",166,"12/14 12:40:02 - mmengine - INFO - Epoch(test) [10/10]    eta: 0:00:00  time: 0.0117  data_time: 0.0088  memory: 115  ",[],true,[5.0,158,null]],
+["mmengine",167,"12/14 12:40:02 - mmengine - INFO - Epoch(test) [10/10]    accuracy: 95.6667  data_time: 0.0088  time: 0.0117",[],true,[5.0,158,null]],
+["mmengine",168,"",[],false,[5.0,158,null]]
 ]}
 ],
 "tests/integration/test_parsers_read_their_logs.py::test_the_chosen_parser_reads_the_log_alone[multiline_json.log]":[
@@ -7607,7 +7609,7 @@
 ],
 "tests/unit/test_mmengine_parser.py::test_a_training_row_gives_its_loss_and_learning_rate_at_its_place":[
 {"start":[null,null,null],"events":[
-["mmengine",1,"12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917",[["lr",0.001,0.3125,10,1],["loss",2.1917,0.3125,10,1]],false,[0.3125,10,null]]
+["mmengine",1,"12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:26  time: 0.1757  data_time: 0.0251  memory: 159  loss: 2.1723",[["lr",0.001,0.3125,10,1],["loss",2.1723,0.3125,10,1]],false,[0.3125,10,null]]
 ]}
 ],
 "tests/unit/test_mmengine_parser.py::test_a_validation_result_is_told_at_the_checkpoint_before_it":[
@@ -7620,9 +7622,15 @@
 ],
 "tests/unit/test_mmengine_parser.py::test_a_validation_result_is_told_at_the_epochs_finished":[
 {"start":[null,null,null],"events":[
-["mmengine",1,"12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917",[["lr",0.001,0.3125,10,1],["loss",2.1917,0.3125,10,1]],false,[0.3125,10,null]],
-["mmengine",2,"12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0269  data_time: 0.0104  memory: 159  ",[],true,[0.3125,10,null]],
-["mmengine",3,"12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269",[["val_accuracy",92.0,1.0,10,3]],false,[1.0,10,null]]
+["mmengine",1,"12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:26  time: 0.1757  data_time: 0.0251  memory: 159  loss: 2.1723",[["lr",0.001,0.3125,10,1],["loss",2.1723,0.3125,10,1]],false,[0.3125,10,null]],
+["mmengine",2,"12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0374  data_time: 0.0179  memory: 159  ",[],true,[0.3125,10,null]],
+["mmengine",3,"12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 88.3333  data_time: 0.0179  time: 0.0374",[["val_accuracy",88.3333,1.0,10,3]],false,[1.0,10,null]]
+]}
+],
+"tests/unit/test_mmengine_parser.py::test_an_epoch_counted_test_pass_is_claimed_and_read_nothing":[
+{"start":[null,null,null],"events":[
+["mmengine",1,"12/14 12:40:02 - mmengine - INFO - Epoch(test) [10/10]    eta: 0:00:00  time: 0.0117  data_time: 0.0088  memory: 115  ",[],true,[null,null,null]],
+["mmengine",2,"12/14 12:40:02 - mmengine - INFO - Epoch(test) [10/10]    accuracy: 95.6667  data_time: 0.0088  time: 0.0117",[],true,[null,null,null]]
 ]}
 ],
 "tests/unit/test_mmengine_parser.py::test_an_iteration_row_counts_the_run_in_iterations":[
@@ -7630,23 +7638,22 @@
 ["mmengine",1,"12/14 11:01:12 - mmengine - INFO - Iter(train) [ 60/320]  lr: 1.0000e-03  eta: 0:01:17  time: 0.0198  data_time: 0.0104  memory: 159  loss: 0.1438",[["lr",0.001,60.0,60,1],["loss",0.1438,60.0,60,1]],false,[60.0,60,null],"iteration"]
 ]}
 ],
-"tests/unit/test_mmengine_parser.py::test_rows_no_recording_has_shown_are_left_to_the_other_parsers":[
+"tests/unit/test_mmengine_parser.py::test_lines_not_the_loggers_are_left_to_the_other_parsers":[
 {"start":[null,null,null],"events":[
-["mmengine",1,"12/07 11:41:27 - mmengine - INFO - Epoch(test) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269",[],false,[null,null,null]],
-["mmengine",2,"    seed: 3",[],false,[null,null,null]],
-["mmengine",3,"",[],false,[null,null,null]]
+["mmengine",1,"    seed: 3",[],false,[null,null,null]],
+["mmengine",2,"",[],false,[null,null,null]]
 ]}
 ],
 "tests/unit/test_mmengine_parser.py::test_the_runs_own_lines_are_claimed_and_read_nothing":[
 {"start":[null,null,null],"events":[
-["mmengine",1,"12/07 11:41:26 - mmengine - INFO - Exp name: 20261207_114120",[],true,[null,null,null]],
-["mmengine",2,"12/07 11:41:31 - mmengine - INFO - Saving checkpoint at 5 epochs",[],true,[null,null,null]]
+["mmengine",1,"12/14 12:39:57 - mmengine - INFO - Exp name: 20261214_123949",[],true,[null,null,null]],
+["mmengine",2,"12/14 12:40:02 - mmengine - INFO - Saving checkpoint at 5 epochs",[],true,[null,null,null]]
 ]}
 ],
 "tests/unit/test_mmengine_parser.py::test_the_sniff_needs_the_loggers_stamp":[
-{"lines":["12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917","12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269"],"score":0.95,"sniff":"mmengine"},
-{"lines":["12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917"],"score":0.0,"sniff":"mmengine"},
-{"lines":["Epoch(train) [1][10/32]  loss: 2.1917","Epoch(train) [1][10/32]  loss: 2.1917"],"score":0.0,"sniff":"mmengine"}
+{"lines":["12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:26  time: 0.1757  data_time: 0.0251  memory: 159  loss: 2.1723","12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 88.3333  data_time: 0.0179  time: 0.0374"],"score":0.95,"sniff":"mmengine"},
+{"lines":["12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:26  time: 0.1757  data_time: 0.0251  memory: 159  loss: 2.1723"],"score":0.0,"sniff":"mmengine"},
+{"lines":["Epoch(train) [1][10/32]  loss: 2.1723","Epoch(train) [1][10/32]  loss: 2.1723"],"score":0.0,"sniff":"mmengine"}
 ],
 "tests/unit/test_mmengine_parser.py::test_the_test_loop_after_training_is_claimed_and_read_nothing":[
 {"start":[null,null,null],"events":[

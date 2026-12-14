@@ -1,8 +1,8 @@
 /**
  * TypeScript port of src/epochix/parsers/mmengine.py — MMEngine's logger:
  *
- *   12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  …  loss: 2.1917
- *   12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269
+ *   12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:26  time: 0.1757  …  loss: 2.1723
+ *   12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 88.3333  data_time: 0.0179  time: 0.0374
  *
  * A training row gives its loss and learning rate at `E - 1 + i/N` epochs; a
  * validation row with a metric is the pass's result, told as validation at
@@ -12,9 +12,10 @@
  * An iteration-counted loop (`Iter(train) [ 60/320]`) is counted in
  * iterations; its validation result is told at the last count the log
  * stated (a `Saving checkpoint at 64 iterations` line, or the last training
- * row), and `Iter(test)`, the finished model evaluated, is claimed unread.
- * Every other stamped line is claimed, but `Epoch(test)` rows, unrecorded,
- * are left to the other parsers. The rationale is in the Python file.
+ * row). A test loop's rows, `Iter(test)` and `Epoch(test)`, the finished
+ * model evaluated, are claimed unread. Every other stamped line is claimed,
+ * but an `Iter(…)` row of another kind, unrecorded, is left to the other
+ * parsers. The rationale is in the Python file.
  */
 import { claim, countBy, type Parser, type ParserContext, type RawMetric } from "./base";
 
@@ -23,7 +24,8 @@ const ROW = /^Epoch\((train|val)\) {1,4}\[(\d{1,7})\]\[\s{0,9}(\d{1,9})\/(\d{1,9
 // An iteration-counted loop's rows, and the count a checkpoint states.
 const ITER = /^Iter\((train|val|test)\) {1,4}\[\s{0,9}(\d{1,9})\/(\d{1,9})\]/;
 const SAVED_AT = /^Saving checkpoint at (\d{1,9}) iterations$/;
-const UNRECORDED = /^(?:Iter\(\w{1,8}\)|Epoch\(test\)) {1,4}\[/;
+const EPOCH_TEST = /^Epoch\(test\) {1,4}\[/;
+const UNRECORDED = /^Iter\(\w{1,8}\) {1,4}\[/;
 const PAIR = /(?<=\s)([A-Za-z][\w/.@-]{0,63}):\s{1,8}([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d{1,4})?)(?=\s|$)/g;
 const TIMERS = new Set(["time", "data_time", "memory"]);
 
@@ -48,6 +50,7 @@ export class MMEngineParser implements Parser {
       countBy(ctx, "iteration", parseInt(saved[1], 10));
       return claim(ctx);
     }
+    if (EPOCH_TEST.test(message)) return claim(ctx); // the finished model evaluated, after training
     const row = ROW.exec(message);
     if (row === null) {
       if (UNRECORDED.test(message)) return [];
