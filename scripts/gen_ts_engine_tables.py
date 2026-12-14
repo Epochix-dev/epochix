@@ -294,6 +294,14 @@ _ARCH_SAMPLES: dict[str, list[str]] = {
         "  (head): Linear(in_features=32, out_features=10, bias=True)",
         ")",
     ],
+    # More layers than a drawing keeps (_MAX_LAYERS): the evenly spaced choice,
+    # first and last kept. No corpus model is this deep, so the extension's
+    # port of it (pyRound in clean()) had never run.
+    "deeper_than_drawn": [
+        "Sequential(",
+        *(f"  ({i}): Linear(in_features=64, out_features=64, bias=True)" for i in range(40)),
+        ")",
+    ],
 }
 
 

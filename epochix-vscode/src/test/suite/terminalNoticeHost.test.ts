@@ -131,6 +131,69 @@ suite("The terminal notice in a real host", () => {
     assert.strictEqual(watcher.notice.shown, null, "the notice stood after it was acted on");
   });
 
+  test("clicking the notice shows what it says, and its button opens the run", async () => {
+    // The item's command (NOTICE_COMMAND) runs details(): never run in a test
+    // before, and the one way a person reads the whole diagnosis and reaches
+    // the button. Called on this test's watcher; the command is the activated
+    // extension's, whose own watcher has said nothing.
+    const { watcher, terminal, root } = await setUp();
+    owned.push(watcher, terminal);
+    await play(watcher, terminal, path.join(root, "tests", "fixtures", "logs", "catboost_real_classifier.log"));
+    const shown = watcher.notice.shown;
+    assert.ok(shown?.text.canOpen, "the premise: a run the dashboard can open");
+
+    const asked: { message: string; items: string[] }[] = [];
+    const real = vscode.window.showInformationMessage;
+    const answer = (choice: string | undefined) =>
+      ((message: string, ...items: string[]) => {
+        asked.push({ message, items });
+        return Promise.resolve(choice);
+      }) as unknown as typeof vscode.window.showInformationMessage;
+    try {
+      // Dismissed: nothing opens, and the notice stands.
+      (vscode.window as { showInformationMessage: unknown }).showInformationMessage = answer(undefined);
+      await watcher.notice.details();
+      assert.strictEqual(asked.length, 1, "clicking the item showed nothing");
+      assert.strictEqual(asked[0].message, shown.text.sentences.join(" "));
+      assert.deepStrictEqual(asked[0].items, ["Open in the dashboard"]);
+      assert.strictEqual(DashboardPanel.current, undefined, "a dismissed message opened the run");
+      assert.ok(watcher.notice.shown, "a dismissed message took the notice back");
+
+      // The button: the run opens, told in full, and the notice is withdrawn.
+      (vscode.window as { showInformationMessage: unknown }).showInformationMessage = answer("Open in the dashboard");
+      await watcher.notice.details();
+      const panel = DashboardPanel.current as unknown as Inner | undefined;
+      assert.ok(panel?._engine, "the button opened no dashboard");
+      assert.strictEqual(panel._engine.snapshot().length, 60, "the run was not told in full");
+      assert.strictEqual(watcher.notice.shown, null, "the notice stood after it was acted on");
+    } finally {
+      (vscode.window as { showInformationMessage: unknown }).showInformationMessage = real;
+    }
+  });
+
+  test("a notice about a run nothing reads offers no button", async () => {
+    const { watcher, terminal } = await setUp();
+    owned.push(watcher, terminal);
+    await playText(watcher, terminal, UNREAD);
+    assert.ok(watcher.notice.shown, "nothing was said");
+
+    const asked: string[][] = [];
+    const real = vscode.window.showInformationMessage;
+    try {
+      (vscode.window as { showInformationMessage: unknown }).showInformationMessage = (
+        _message: string,
+        ...items: string[]
+      ) => {
+        asked.push(items);
+        return Promise.resolve(undefined);
+      };
+      await watcher.notice.details();
+    } finally {
+      (vscode.window as { showInformationMessage: unknown }).showInformationMessage = real;
+    }
+    assert.deepStrictEqual(asked, [[]], "a run with nothing to show was offered the dashboard");
+  });
+
   test("an ordinary command says nothing", async () => {
     const { watcher, terminal, root } = await setUp();
     owned.push(watcher, terminal);
