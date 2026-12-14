@@ -274,9 +274,9 @@ LEVEL - `.
 **Sample:**
 
 ```
-12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917
-12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0269  data_time: 0.0104  memory: 159
-12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269
+12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:26  time: 0.1757  data_time: 0.0251  memory: 159  loss: 2.1723
+12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0374  data_time: 0.0179  memory: 159
+12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 88.3333  data_time: 0.0179  time: 0.0374
 ```
 
 Counted in iterations (`train_cfg=dict(by_epoch=False, ...)`):
@@ -302,10 +302,9 @@ recording), otherwise the last training row, up to one logging interval
 short.
 
 **What is not:** `time`, `data_time` and `memory`; `eta`, a clock; a
-validation row with only those; `Iter(test)`, the finished model evaluated
-after training; and every other line the logger stamps (`Exp name: …`,
-`Saving checkpoint at 5 epochs`). `Epoch(test)` has not been recorded, and
-is left to the other parsers.
+validation row with only those; a test loop's rows (`Epoch(test)`,
+`Iter(test)`), the finished model evaluated after training; and every other
+line the logger stamps (`Exp name: …`, `Saving checkpoint at 5 epochs`).
 
 **Recorded:** MMEngine 0.10.7's getting-started example, counted in epochs
 (`tests/fixtures/logs/mmengine_real.log`) and in iterations

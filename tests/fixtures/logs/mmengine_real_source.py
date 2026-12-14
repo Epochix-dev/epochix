@@ -11,6 +11,8 @@ folder pytorch_imagenet_real_source.py writes) instead of a CIFAR-10
 download, and the ResNet is a ResNet-18 with 10 classes, on the GPU when
 there is one (the recording's was), seeded (`randomness=dict(seed=3)`). MMEngine's
 logger prints a row every 10 iterations and a validation result per epoch.
+After training, `runner.test()` runs the test loop on the validation folder,
+so the log ends with the test loop's rows and result.
 
     Needs:  pip install mmengine torch torchvision
     Run:    python mmengine_real_source.py > mmengine_real.log 2>&1
@@ -85,7 +87,11 @@ runner = Runner(
     val_dataloader=val_dataloader,
     val_cfg=dict(),
     val_evaluator=dict(type=Accuracy),
+    test_dataloader=val_dataloader,
+    test_cfg=dict(),
+    test_evaluator=dict(type=Accuracy),
     randomness=dict(seed=3),
     launcher="none",
 )
 runner.train()
+runner.test()

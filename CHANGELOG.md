@@ -112,6 +112,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   checkpoint at 64 iterations`) or else at the last training row, and its
   `Iter(test)` rows, the finished model evaluated, are not told. Recorded
   from MMEngine's own example (`mmengine_iter_real.log`), in both engines.
+  So is an epoch-counted run's `runner.test()`: its `Epoch(test)` rows were
+  left to the other parsers and are now claimed unread
+  (`mmengine_real.log`, recorded again with the test loop).
 - **VS Code: closing the dashboard takes its run's grade out of the status
   bar.** The pill showed the open run's grade and story line, and kept them
   after the panel closed: `StatusBar.clear()`, documented since 0.3.0 as

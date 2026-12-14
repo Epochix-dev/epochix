@@ -2487,7 +2487,7 @@
   "task": "classification",
   "metric": "val_accuracy",
   "frames": 8,
-  "last_value": 0.9667,
+  "last_value": 0.9567,
   "keys": [
    "lr",
    "train_loss",
@@ -2495,7 +2495,7 @@
   ],
   "metric_from_epoch": 1.0,
   "counter": "epoch",
-  "grade_note": "still_improving",
+  "grade_note": null,
   "cross_validation": null,
   "final_grade": "A+",
   "final_grade_basis": "thresholds",
@@ -2504,43 +2504,43 @@
    {
     "kind": "best_so_far",
     "epoch": 0.3125,
-    "value": 2.1917,
-    "message": "New best: 2.1917"
+    "value": 2.1723,
+    "message": "New best: 2.1723"
    },
    {
     "kind": "first_above_25",
     "epoch": 1.0,
-    "value": 0.92,
-    "message": "Crossed 25%: 0.9200"
+    "value": 0.8833,
+    "message": "Crossed 25%: 0.8833"
    },
    {
     "kind": "first_above_50",
     "epoch": 1.0,
-    "value": 0.92,
-    "message": "Crossed 50%: 0.9200"
+    "value": 0.8833,
+    "message": "Crossed 50%: 0.8833"
    },
    {
     "kind": "first_above_75",
     "epoch": 1.0,
-    "value": 0.92,
-    "message": "Crossed 75%: 0.9200"
+    "value": 0.8833,
+    "message": "Crossed 75%: 0.8833"
    },
    {
     "kind": "first_above_90",
-    "epoch": 1.0,
-    "value": 0.92,
-    "message": "Crossed 90%: 0.9200"
+    "epoch": 2.0,
+    "value": 0.9267,
+    "message": "Crossed 90%: 0.9267"
    },
    {
     "kind": "biggest_jump",
     "epoch": 2.0,
-    "value": 0.0233,
-    "message": "Biggest single-epoch improvement: 0.0233"
+    "value": 0.0433,
+    "message": "Biggest single-epoch improvement: 0.0433"
    },
    {
     "kind": "training_complete",
     "epoch": 5.0,
-    "value": 0.9667,
+    "value": 0.96,
     "message": "Training completed."
    }
   ]

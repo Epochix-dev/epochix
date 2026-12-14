@@ -3,12 +3,12 @@
 A recorded run (tests/fixtures/logs/mmengine_real.log, MMEngine 0.10.7's own
 getting-started example) prints through one logger, every line stamped:
 
-    12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03
-        eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917
-    12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00
-        time: 0.0269  data_time: 0.0104  memory: 159
-    12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000
-        data_time: 0.0104  time: 0.0269
+    12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03
+        eta: 0:00:26  time: 0.1757  data_time: 0.0251  memory: 159  loss: 2.1723
+    12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00
+        time: 0.0374  data_time: 0.0179  memory: 159
+    12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 88.3333
+        data_time: 0.0179  time: 0.0374
 
 (Each is one line, wrapped here.) It was read by the universal parser,
 which saw no epoch, read `time`, `data_time`, `memory` and `eta` as metrics,
@@ -46,10 +46,12 @@ rows without an epoch, and was read by nothing at all:
 * `Iter(test) [i/N]`: `runner.test()` after training, the finished model
   evaluated. It is no point in the run's training and is claimed unread.
 
+An epoch-counted run's test loop prints `Epoch(test) [10/10]`, no epoch in
+it (mmengine_real.log ends with one): claimed unread for the same reason.
+
 `time`, `data_time` and `memory` time an iteration and measure the GPU; `eta`
 is a clock (`0:00:20`) and is never a number. None of them is read. Every
 other line the logger stamps is the run describing itself and is claimed.
-`Epoch(test)` has not been recorded; its lines are left to the other parsers.
 """
 
 from __future__ import annotations
@@ -68,8 +70,10 @@ _ROW = re.compile(r"Epoch\((train|val)\) {1,4}\[(\d{1,7})\]\[\s{0,9}(\d{1,9})/(\
 _ITER = re.compile(r"Iter\((train|val|test)\) {1,4}\[\s{0,9}(\d{1,9})/(\d{1,9})\]")
 # "Saving checkpoint at 64 iterations" — how many have run, as the log says.
 _SAVED_AT = re.compile(r"Saving checkpoint at (\d{1,9}) iterations$")
+# "Epoch(test) [10/10]" — the test loop after training, no epoch in it.
+_EPOCH_TEST = re.compile(r"Epoch\(test\) {1,4}\[")
 # Rows of a kind no recording has shown: left to the other parsers.
-_UNRECORDED = re.compile(r"(?:Iter\(\w{1,8}\)|Epoch\(test\)) {1,4}\[")
+_UNRECORDED = re.compile(r"Iter\(\w{1,8}\) {1,4}\[")
 # "  loss: 2.2621" — a name, a number; "eta: 0:01:01" is no number.
 _PAIR = re.compile(
     r"(?<=\s)([A-Za-z][\w/.@-]{0,63}):\s{1,8}([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d{1,4})?)(?=\s|$)"
@@ -100,6 +104,8 @@ class MMEngineParser:
             ctx.current_step = int(saved.group(1))
             count_by(ctx, "iteration", float(saved.group(1)))
             return claim(ctx)
+        if _EPOCH_TEST.match(message):
+            return claim(ctx)  # the finished model evaluated, after training
         row = _ROW.match(message)
         if row is None:
             if _UNRECORDED.match(message):
