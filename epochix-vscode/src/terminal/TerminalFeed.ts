@@ -69,9 +69,4 @@ export class TerminalFeed {
     this._detected = true;
     this._buffer = "";
   }
-
-  reset(): void {
-    this._buffer = "";
-    this._detected = false;
-  }
 }

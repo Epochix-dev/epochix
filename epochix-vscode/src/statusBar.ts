@@ -11,6 +11,9 @@
  *   StatusBar.init(context);
  *   StatusBar.update(frame);   // called by DashboardPanel on each new frame
  *   StatusBar.clear();         // called when dashboard closes → back to idle
+ *
+ * The last was documented here from 0.3.0 and called by nothing: a closed
+ * dashboard's run kept its grade and story line in the status bar.
  */
 import * as vscode from "vscode";
 import type { StoryFrameMsg } from "./webview/messages";
@@ -37,8 +40,15 @@ export const StatusBar = {
       100,
     );
     _item.command = "epochix.openDashboard";
-    ctx.subscriptions.push(_item);
+    ctx.subscriptions.push({ dispose: () => StatusBar.dispose() });
     _idle(); // visible immediately, so there's always a way in
+  },
+
+  /** What the pill says, for tests; undefined before init. */
+  get shown(): { text: string; tooltip: string | undefined } | undefined {
+    if (!_item) return undefined;
+    const tooltip = _item.tooltip;
+    return { text: _item.text, tooltip: typeof tooltip === "string" ? tooltip : tooltip?.value };
   },
 
   update(frame: StoryFrameMsg): void {
@@ -53,5 +63,10 @@ export const StatusBar = {
   clear(): void {
     // Fall back to the idle pill rather than hiding — keep the entry point.
     _idle();
+  },
+
+  dispose(): void {
+    _item?.dispose();
+    _item = undefined;
   },
 };

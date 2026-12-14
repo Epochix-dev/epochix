@@ -86,6 +86,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **VS Code: closing the dashboard takes its run's grade out of the status
+  bar.** The pill showed the open run's grade and story line, and kept them
+  after the panel closed: `StatusBar.clear()`, documented since 0.3.0 as
+  called when the dashboard closes, was called by nothing. The extension's
+  coverage found it never entered; the panel now calls it as it closes, and a
+  test opens a run, closes it and reads the pill.
 - **VS Code: a run too long to re-read says so when `.epochix.yaml`
   changes.** The panel keeps up to 32 MB of a run's text to re-grade it when
   the thresholds file changes. Past that it keeps none, and it read a run
