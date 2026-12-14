@@ -25,7 +25,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -85,7 +85,7 @@ def _aged(tmp_path: Path, source_id: str, run_id: str, days: int) -> None:
     store = _store(tmp_path)
     run = store.get_run(source_id)
     assert run is not None
-    started = datetime.now(timezone.utc) - timedelta(days=days)
+    started = datetime.now(UTC) - timedelta(days=days)
     store.create_run(run.model_copy(update={"id": run_id, "started_at": started}))
 
 

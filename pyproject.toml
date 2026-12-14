@@ -9,13 +9,12 @@ description = "Turn ML training logs into a plain-English story with a letter gr
 authors = [{ name = "Epochix Team" }]
 license = "Apache-2.0"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["machine-learning", "training", "visualization", "mlops", "deep-learning"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "License :: OSI Approved :: Apache Software License",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -178,13 +177,16 @@ bench     = "pytest tests/benchmarks --benchmark-only"
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "ANN"]
 ignore = [
   "ANN001", "ANN002", "ANN003",  # allow unannotated *args/**kwargs in tests/scripts
   "B008",  # Typer + FastAPI use function-calls-as-defaults by design
+  # Phase, Grade and TaskType stay (str, Enum): StrEnum changes str(member)
+  # from "Grade.A" to "A", which a caller formatting a member would print.
+  "UP042",
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -199,7 +201,7 @@ ignore = [
 "tests/integration/test_wandb_api_import.py" = ["ANN401"]
 
 [tool.mypy]
-python_version   = "3.10"
+python_version   = "3.11"
 strict           = true
 warn_return_any  = true
 warn_unused_configs = true

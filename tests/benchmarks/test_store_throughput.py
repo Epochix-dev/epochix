@@ -9,7 +9,7 @@ Run with::
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -26,7 +26,7 @@ def _make_run(store: RunStore) -> str:
     run = Run(
         id="bench-run-01",
         task_type=TaskType.CLASSIFICATION,
-        started_at=datetime.now(timezone.utc),
+        started_at=datetime.now(UTC),
         primary_metric="val_accuracy",
         parser_used="pytorch_lightning",
     )
@@ -38,7 +38,7 @@ def _make_event(run_id: str, seq: int) -> MetricEvent:
     return MetricEvent(
         run_id=run_id,
         seq=seq,
-        timestamp=datetime.now(timezone.utc),
+        timestamp=datetime.now(UTC),
         canonical_key="val_accuracy",
         raw_key="val_acc",
         value=0.5 + seq * 0.001,
@@ -85,7 +85,7 @@ def test_run_list_throughput(benchmark: pytest.FixtureType) -> None:
         run = Run(
             id=f"run-{i:04d}",
             task_type=TaskType.CLASSIFICATION,
-            started_at=datetime.now(timezone.utc),
+            started_at=datetime.now(UTC),
             primary_metric="val_accuracy",
             parser_used="pytorch_lightning",
         )

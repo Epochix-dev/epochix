@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -46,7 +46,7 @@ def _make_frame_msg(run_id: str, seq: int, grade: str = "B") -> WSMessage:
         type="story_frame",
         run_id=run_id,
         seq=seq,
-        ts=datetime.now(tz=timezone.utc),
+        ts=datetime.now(tz=UTC),
         payload={"grade": grade, "phase": "learning", "primary_metric_value": 0.75},
     )
 
@@ -138,7 +138,7 @@ class TestReplay:
             type="milestone",
             run_id="no-replay-run",
             seq=2,
-            ts=datetime.now(tz=timezone.utc),
+            ts=datetime.now(tz=UTC),
             payload={"kind": "first_metric", "message": "Training began"},
         )
         # Publish AFTER connection starts — this will land in the queue
@@ -194,7 +194,7 @@ class TestMessageSchema:
             type="milestone",
             run_id="ms-run",
             seq=5,
-            ts=datetime.now(tz=timezone.utc),
+            ts=datetime.now(tz=UTC),
             payload={"kind": "best_val_accuracy", "message": "New best!"},
         )
         hub.publish("ms-run", ms_msg)

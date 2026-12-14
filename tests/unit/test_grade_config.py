@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import textwrap
+from datetime import UTC
 from pathlib import Path
 
 import pytest
@@ -282,7 +283,7 @@ class TestComputeGradeWithConfig:
 class TestStoryEngineWithConfig:
     def test_story_engine_accepts_grade_config(self) -> None:
         """StoryEngine stores grade_config and uses it in process()."""
-        from datetime import datetime, timezone
+        from datetime import datetime
 
         from epochix.models import MetricEvent
         from epochix.story_engine import StoryEngine
@@ -309,7 +310,7 @@ class TestStoryEngineWithConfig:
             task=None,
             grade_config=cfg,
         )
-        ts = datetime.now(tz=timezone.utc)
+        ts = datetime.now(tz=UTC)
 
         def _evt(seq: int, value: float) -> MetricEvent:
             return MetricEvent(

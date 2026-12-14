@@ -8,7 +8,7 @@ configures origins.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi.testclient import TestClient
 
@@ -24,7 +24,7 @@ def _make_run(store, run_id: str = "sec-run") -> None:
             id=run_id,
             name="sec",
             task_type=TaskType.CUSTOM,
-            started_at=datetime.now(tz=timezone.utc),
+            started_at=datetime.now(tz=UTC),
             primary_metric="val_loss",
             parser_used="test",
         )

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -53,7 +53,7 @@ class TestEnums:
 
 class TestRawLogLine:
     def test_valid(self) -> None:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         line = RawLogLine(seq=1, timestamp=now, source="stdin", text="hello")
         assert line.seq == 1
         assert line.source == "stdin"
@@ -62,7 +62,7 @@ class TestRawLogLine:
         with pytest.raises(ValidationError):
             RawLogLine(
                 seq=1,
-                timestamp=datetime.now(timezone.utc),
+                timestamp=datetime.now(UTC),
                 source="invalid",  # type: ignore[arg-type]
                 text="x",
             )
@@ -97,7 +97,7 @@ class TestMetricEvent:
         e = MetricEvent(
             run_id="r1",
             seq=1,
-            timestamp=datetime.now(timezone.utc),
+            timestamp=datetime.now(UTC),
             canonical_key="val_accuracy",
             raw_key="acc",
             value=0.85,
@@ -110,7 +110,7 @@ class TestMetricEvent:
         e = MetricEvent(
             run_id="r1",
             seq=1,
-            timestamp=datetime.now(timezone.utc),
+            timestamp=datetime.now(UTC),
             canonical_key="mAP50",
             raw_key="map50",
             value=0.72,
@@ -183,7 +183,7 @@ class TestRun:
         defaults: dict[str, object] = {
             "id": "01JABCDEF",
             "task_type": TaskType.CLASSIFICATION,
-            "started_at": datetime.now(timezone.utc),
+            "started_at": datetime.now(UTC),
             "primary_metric": "val_accuracy",
             "parser_used": "pytorch_lightning",
         }
@@ -218,7 +218,7 @@ class TestWSMessage:
             type="story_frame",
             run_id="r1",
             seq=1,
-            ts=datetime.now(timezone.utc),
+            ts=datetime.now(UTC),
         )
         assert msg.v == 1
         assert msg.type == "story_frame"
@@ -230,7 +230,7 @@ class TestWSMessage:
                 type="unknown_type",  # type: ignore[arg-type]
                 run_id="r1",
                 seq=1,
-                ts=datetime.now(timezone.utc),
+                ts=datetime.now(UTC),
             )
 
     def test_milestone_with_payload(self) -> None:
@@ -238,7 +238,7 @@ class TestWSMessage:
             type="milestone",
             run_id="r1",
             seq=5,
-            ts=datetime.now(timezone.utc),
+            ts=datetime.now(UTC),
             payload={"kind": "best_val_accuracy", "message": "New best!"},
         )
         assert msg.payload["kind"] == "best_val_accuracy"

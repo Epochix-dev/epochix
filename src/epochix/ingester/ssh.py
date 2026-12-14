@@ -27,7 +27,7 @@ from __future__ import annotations
 import asyncio
 import shlex
 from collections.abc import AsyncIterator, Iterable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from epochix.ingester import BaseIngester
 from epochix.ingester.live_lines import LiveLines
@@ -120,7 +120,7 @@ class SSHIngester(BaseIngester):
                 for text in held.feed(data) if data else held.end():
                     yield RawLogLine(
                         seq=seq,
-                        timestamp=datetime.now(tz=timezone.utc),
+                        timestamp=datetime.now(tz=UTC),
                         source="ssh",
                         text=text,
                     )
@@ -150,7 +150,7 @@ class SSHIngester(BaseIngester):
             return
         try:
             await asyncio.wait_for(proc.wait(), timeout=3.0)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             proc.kill()
             await proc.wait()
 

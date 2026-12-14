@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import AsyncIterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -73,9 +73,7 @@ class _NaNIngester:
             "epoch=4 train_loss=11.7 val_loss=48.5 val_mae_cm=8.6",
         ]
         for i, text in enumerate(rows, start=1):
-            yield RawLogLine(
-                seq=i, timestamp=datetime.now(tz=timezone.utc), text=text, source="stdin"
-            )
+            yield RawLogLine(seq=i, timestamp=datetime.now(tz=UTC), text=text, source="stdin")
 
 
 async def test_pipeline_survives_diverged_epoch() -> None:

@@ -13,7 +13,7 @@ axis: every training loop numbers its passes, and a single fit numbers nothing.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -39,7 +39,7 @@ def _event(key: str, value: float, seq: int, epoch: float | None) -> MetricEvent
     return MetricEvent(
         run_id="r",
         seq=seq,
-        timestamp=datetime.now(tz=timezone.utc),
+        timestamp=datetime.now(tz=UTC),
         epoch=epoch,
         canonical_key=key,
         raw_key=key,
