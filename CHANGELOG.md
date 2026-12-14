@@ -76,6 +76,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (51.38% of statements), and lists what nothing executed, as the Python job
   does. The dashboard's entry point is at 0% (it runs only in the browser
   job, unmeasured) and the brain canvas at 1.3%; ROADMAP item 4 has the list.
+- **The VS Code extension's coverage is measured.** Its tests run inside the
+  extension host, which nothing measured. The extension job now measures
+  them there, combines the tests' build and the extension's bundle by source
+  line (c8 combined them wrongly), holds a floor of 95%, and lists what
+  nothing executed. First measurement: 95.95% of lines. It found the panel's
+  re-grade when `.epochix.yaml` changes, and every way the extension finds an
+  installed epochix but one, never run in a test; both now are (below, and
+  under Fixed). ROADMAP item 4 has the rest.
 - **How VS Code finds an installed epochix is tested.** It tries the
   `epochix.sidecarPath` setting, `epochix` on PATH, a workspace interpreter,
   then `python -m epochix`; only the setting had ever run in a test. Each way
@@ -85,6 +93,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **VS Code: a run too long to re-read says so when `.epochix.yaml`
+  changes.** The panel keeps up to 32 MB of a run's text to re-grade it when
+  the thresholds file changes. Past that it keeps none, and it read a run
+  with no text kept as no run at all: editing the file did nothing, and the
+  status bar never said the new thresholds apply from the next run. The
+  panel's re-grade had never run in a test (the extension's coverage found
+  it never entered); a second test host now opens a folder of its own and
+  drives it, writing the file into that folder beside a finished run (and
+  removing it again), a run still going, and one too long to keep.
 - **Lightning's console is read for the training loss the run logged, not
   its progress bar's running one.** Lightning 1.x puts its own `loss=` on the
   bar, a mean of the last batches' losses, and a recorded run's bar carried

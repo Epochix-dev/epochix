@@ -97,6 +97,7 @@ frontend/coverage/
 epochix-vscode/dist/
 epochix-vscode/webview-dist/
 epochix-vscode/out/
+epochix-vscode/coverage/
 epochix-vscode/.vscode-test/
 render.xml
 *.vsix

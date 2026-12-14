@@ -87,6 +87,9 @@ suite("A changed thresholds file re-grades the open run", () => {
   test("a run too long to keep is not re-read in part", () => {
     const buffer = buffered(LOG, true, 100);
     assert.strictEqual(buffer.complete, false);
+    // Not an empty run: the panel read it as one and said nothing at all.
+    assert.strictEqual(buffer.empty, false);
+    assert.strictEqual(new ReplayBuffer(100).empty, true);
     assert.strictEqual(regrade(buffer, null, undefined, "en"), null);
   });
 

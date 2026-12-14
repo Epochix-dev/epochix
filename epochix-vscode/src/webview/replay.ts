@@ -50,8 +50,13 @@ export class ReplayBuffer {
     return !this._overflowed;
   }
 
+  /**
+   * Nothing has been fed. Not "nothing is kept": a run too long to keep holds
+   * no text either, and the panel read that as no run at all, so a changed
+   * thresholds file did nothing, without the message saying why.
+   */
   get empty(): boolean {
-    return this._chunks.length === 0;
+    return this._chars === 0;
   }
 
   get chunks(): readonly string[] {

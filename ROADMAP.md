@@ -139,7 +139,7 @@ functions need a running Ollama, which CI does not have. Reading standard
 input (`python train.py | epochix`) had never run either; it is small, so it
 now has a test (`test_stdin_pipe.py`).
 
-Left to do the same way: the extension, not measured in CI.
+Both are now measured in CI the same way (not yet released).
 
 - **The frontend: measured (not yet released).** `test-frontend` runs the
   suite under coverage over all of `src/` (the generated tables left out),
@@ -160,12 +160,30 @@ Left to do the same way: the extension, not measured in CI.
   Whether a test should mount these is open. Measuring the browser job, as
   the integrations rows are added to Python's figure, would say which of
   their lines no browser reaches either.
-- **The extension** (Mocha inside the VS Code host). Every command now runs
-  in a test (#180; six of the eight never had, and Export Run did nothing),
-  but no coverage figure exists.
-
-What each takes is written in the pull request that added the `coverage`
-job.
+- **The extension: measured (not yet released).** `test-vscode` runs the
+  suite under coverage inside the extension host (`npm run coverage`,
+  `scripts/coverage.mjs`), and publishes the same lists with a floor of 95%.
+  The code runs from two builds of one source tree: the tests import the
+  engine and parsers from tsc's `out/`, and the extension runs from esbuild's
+  bundle. c8 combined the two wrongly (`extension.ts`, which only the bundle
+  runs, read every line covered), so each is reported on its own and
+  `scripts/coverage_summary.py` combines them by source line. A function
+  esbuild left out of the bundle is decided by the build that holds it:
+  inside the bundle's module c8 had counted its lines as run. c8 counts every
+  line of a file, comments included. First measurement, in CI (ubuntu),
+  2026-12-13: 95.95%, 7,518 of 7,835 lines in 56 files, the generated tables
+  left out (96.04% on Windows). Of what it named, three are done (not yet
+  released): `DashboardPanel._regrade`, the open panel's re-grade when
+  `.epochix.yaml` changes, now runs in a second test host with a folder of
+  its own, and running it found that a run too long to keep did nothing,
+  silently (#241); every way `sidecar/which.ts` finds an installed epochix
+  now runs (`findEpochix.test.ts`); and `grader.ts`'s `gradeRank`, which
+  nothing called, is gone. Left:
+  - `webview/webview.html.ts`'s `buildMissingBundleHtml`, the page shown when
+    the webview bundle is missing, and smaller functions in `statusBar.ts`,
+    `story/architecture.ts`, `terminal/TerminalFeed.ts` and
+    `terminal/notice.ts`.
+  - `webview/messages.ts` is loaded by no test: it holds only types.
 
 ### 5. The parser docs leave out four libraries
 
