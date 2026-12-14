@@ -20,6 +20,11 @@ two Istanbul reports from c8 (epochix-vscode/scripts/coverage.mjs), combined
 here by source line: a line ran if either build ran it. `--sources` keeps the
 files under a folder and names the ones there that no test loaded.
 
+The dashboard also runs in real browsers (tests/browser), where its entry
+point and its canvas run and jsdom cannot: `--browser` adds what Chromium ran
+there (scripts/browser_coverage.mjs) to Vitest's report. Vitest's statements
+stay the unit; one counts as run when the browser ran the line it starts on.
+
 The floor is `fail_under` in pyproject.toml, held by `coverage report`, or the
 frontend's `coverage.thresholds`, held by Vitest (`--floor-note` says so).
 Only the extension's figure exists nowhere but here, so `--fail-under` holds
@@ -191,6 +196,49 @@ def merge_istanbul(reports: Iterable[dict[str, Any]], sources: Path | None) -> d
     return merged
 
 
+def add_browser(report: dict[str, Any], browser: dict[str, Any]) -> dict[str, Any]:
+    """Vitest's report, with what a browser ran counted as run.
+
+    The browser's report comes from v8-to-istanbul, whose statements are
+    lines; Vitest's are statements. So Vitest's stay the unit, and a
+    statement or function Vitest never ran counts as run when the browser ran
+    the line it starts on (a function: entered on that line). A file the
+    browser did not load keeps Vitest's figure.
+    """
+    by_path = {os.path.normcase(str(Path(path).resolve())): data for path, data in browser.items()}
+    out: dict[str, Any] = {}
+    for path, data in report.items():
+        seen = by_path.get(os.path.normcase(str(Path(path).resolve())))
+        if seen is None:
+            out[path] = data
+            continue
+        lines = {
+            seen["statementMap"][sid]["start"]["line"] for sid, count in seen["s"].items() if count
+        }
+        entered = {
+            seen["fnMap"][fid]["loc"]["start"]["line"] for fid, count in seen["f"].items() if count
+        }
+        s = {
+            sid: count or (1 if data["statementMap"][sid]["start"]["line"] in lines else 0)
+            for sid, count in data["s"].items()
+        }
+        f = {
+            fid: count
+            or (
+                1
+                if {
+                    data["fnMap"][fid]["loc"]["start"]["line"],
+                    data["fnMap"][fid]["decl"]["start"]["line"],
+                }
+                & entered
+                else 0
+            )
+            for fid, count in data["f"].items()
+        }
+        out[path] = {**data, "s": s, "f": f}
+    return out
+
+
 def unloaded(report: dict[str, Any], sources: Path) -> list[str]:
     """Source files under `sources` that no report holds, by name.
 
@@ -339,13 +387,20 @@ def main() -> int:
         help="with --istanbul: keep the files under this folder, and name those no test loaded",
     )
     parser.add_argument(
+        "--browser",
+        type=Path,
+        help="with --istanbul: what a browser ran (scripts/browser_coverage.mjs), added",
+    )
+    parser.add_argument(
         "--fail-under",
         type=float,
         help="exit non-zero, after the summary, when the total is under this percentage",
     )
     args = parser.parse_args()
-    if not args.istanbul and (len(args.report) > 1 or args.sources is not None):
-        parser.error("several reports, and --sources, are read with --istanbul only")
+    if not args.istanbul and (
+        len(args.report) > 1 or args.sources is not None or args.browser is not None
+    ):
+        parser.error("several reports, --sources and --browser are read with --istanbul only")
 
     raw = [json.loads(path.read_text(encoding="utf-8")) for path in args.report]
     not_loaded = None
@@ -353,6 +408,8 @@ def main() -> int:
         one = raw[0]
         if len(raw) > 1 or args.sources is not None:
             one = merge_istanbul(raw, args.sources)
+        if args.browser is not None:
+            one = add_browser(one, json.loads(args.browser.read_text(encoding="utf-8")))
         if args.sources is not None:
             not_loaded = unloaded(one, args.sources)
         report = from_istanbul(one)

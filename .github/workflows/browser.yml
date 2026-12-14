@@ -10,6 +10,13 @@ on:
         description: The runner to render on.
         required: true
         type: string
+      measure:
+        description: >-
+          Measure what Chromium runs of the dashboard's code, add it to
+          Vitest's figure and publish what neither runs.
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -37,7 +44,10 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: cd frontend && npm ci && npm run build
+      # Measured, the build carries source maps, so what Chromium ran is
+      # mapped back to frontend/src. It is otherwise the release's build,
+      # minified: the bundle tested is the one shipped.
+      - run: cd frontend && npm ci && npm run build ${{ inputs.measure && '-- --sourcemap' || '' }}
       - name: Vendor the bundle where the server serves it from
         run: |
           mkdir -p src/epochix/_frontend/dist
@@ -99,6 +109,9 @@ jobs:
         timeout-minutes: 10
         run: uv run --extra dev playwright install chromium firefox webkit
       - name: Render on every engine
+        env:
+          # tests/browser/conftest.py: unset, nothing is measured.
+          EPOCHIX_BROWSER_COVERAGE: ${{ inputs.measure && 'browser-coverage' || '' }}
         run: |
           uv run --extra dev pytest tests/browser --junitxml=render.xml
           # pytest exits 0 when every test SKIPS, so the exit code alone can't
@@ -127,3 +140,16 @@ jobs:
           if bad or skipped or passed == 0 or ran != {"chromium", "firefox", "webkit"}:
               sys.exit(f"::error::every browser test must pass on chromium, firefox and webkit (ran: {sorted(ran)})")
           PY
+      - name: Publish what neither Vitest nor a browser runs
+        # Vitest's jsdom has no canvas and never loads main.js; the browser
+        # tests run both. Their figure is added to Vitest's by source line
+        # (scripts/coverage_summary.py --browser), and the floor holds it.
+        if: ${{ inputs.measure && !cancelled() }}
+        run: |
+          npm --prefix frontend run coverage
+          node scripts/browser_coverage.mjs browser-coverage browser-coverage.json
+          uv run python scripts/coverage_summary.py frontend/coverage/coverage-final.json \
+            --istanbul --sources frontend/src --browser browser-coverage.json \
+            --measured "the frontend's Vitest suite, plus what Chromium ran in tests/browser" \
+            --floor-note "Floor (--fail-under in browser.yml): 73%." \
+            --fail-under 73 >> "$GITHUB_STEP_SUMMARY"
