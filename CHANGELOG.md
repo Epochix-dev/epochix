@@ -80,9 +80,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   extension host, which nothing measured. The extension job now measures
   them there, combines the tests' build and the extension's bundle by source
   line (c8 combined them wrongly), holds a floor of 95%, and lists what
-  nothing executed. First measurement: 95.95% of lines. The panel's re-grade
-  when `.epochix.yaml` changes has never run in a test; ROADMAP item 4 has the
-  list.
+  nothing executed. First measurement: 95.95% of lines. It found the panel's
+  re-grade when `.epochix.yaml` changes, and every way the extension finds an
+  installed epochix but one, never run in a test; both now are (below, and
+  under Fixed). ROADMAP item 4 has the rest.
+- **How VS Code finds an installed epochix is tested.** It tries the
+  `epochix.sidecarPath` setting, `epochix` on PATH, a workspace interpreter,
+  then `python -m epochix`; only the setting had ever run in a test. Each way
+  now runs on the repository's own virtualenv, with PATH narrowed to what the
+  case needs, and so does finding nothing. An unused `gradeRank` left over
+  from the old milestones is gone from the extension's grader.
 
 ### Fixed
 

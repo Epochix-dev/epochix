@@ -39,6 +39,8 @@ async function main(): Promise<void> {
         extensionDevelopmentPath,
         extensionTestsPath: path.resolve(__dirname, "./workspace/index"),
         launchArgs: [folder, "--disable-extensions", "--disable-gpu", "--disable-workspace-trust"],
+        // Measured too: this host is where the panel's re-grade runs.
+        extensionTestsEnv: coverage ? { NODE_V8_COVERAGE: coverage } : undefined,
       });
     } finally {
       fs.rmSync(folder, { recursive: true, force: true });

@@ -172,14 +172,13 @@ Both are now measured in CI the same way (not yet released).
   inside the bundle's module c8 had counted its lines as run. c8 counts every
   line of a file, comments included. First measurement, in CI (ubuntu),
   2026-12-13: 95.95%, 7,518 of 7,835 lines in 56 files, the generated tables
-  left out (96.04% on Windows). What it names:
-  - `DashboardPanel._regrade`, never entered. It re-grades an open run when
-    `.epochix.yaml` changes. `regrade()` in `webview/replay.ts`, which it
-    calls, is tested (`liveThresholds.test.ts`), but the panel's own reaction
-    to the file, the journey a user sees, has never run in a test.
-  - `story/grader.ts`'s `gradeRank`: no caller anywhere in the extension.
-  - `sidecar/which.ts`, 41.5% of 65 lines: `which` and `canImportEpochix`
-    are never entered on the machine that measured it.
+  left out (96.04% on Windows). Of what it named, three are done (not yet
+  released): `DashboardPanel._regrade`, the open panel's re-grade when
+  `.epochix.yaml` changes, now runs in a second test host with a folder of
+  its own, and running it found that a run too long to keep did nothing,
+  silently (#241); every way `sidecar/which.ts` finds an installed epochix
+  now runs (`findEpochix.test.ts`); and `grader.ts`'s `gradeRank`, which
+  nothing called, is gone. Left:
   - `webview/webview.html.ts`'s `buildMissingBundleHtml`, the page shown when
     the webview bundle is missing, and smaller functions in `statusBar.ts`,
     `story/architecture.ts`, `terminal/TerminalFeed.ts` and
