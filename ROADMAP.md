@@ -162,16 +162,19 @@ Both are now measured in CI the same way (not yet released).
   The browser job is now measured too (not yet released): what Chromium
   runs of the dashboard in `tests/browser` is added to Vitest's figure by
   source line (`tests/browser/conftest.py`, `scripts/browser_coverage.mjs`,
-  `coverage_summary.py --browser`), with a floor of 73%. First combined
-  measurement, 2026-12-14: 74.49% of statements (2,631 of 3,532). The files
-  above, with the browser: `main.js` 60.6% (228 of 376), `GradeCard.js`
-  93.1%, `JourneyPanel.js` 91.2%, `HeroPanel.js` 74.7%. Still under half:
+  `coverage_summary.py --browser`), with a floor of 73%. Combined
+  measurement, 2026-12-14: 75.57% of statements (2,669 of 3,532). The files
+  above, with the browser: `main.js` 70.7% (266 of 376), `GradeCard.js`
+  93.1%, `JourneyPanel.js` 91.2%, `HeroPanel.js` 74.7%. (The first reading,
+  74.49%, lost what a page ran before the test navigated the same tab
+  elsewhere, and named the export download as never run.) Still under half:
   - `visualizations/BrainCanvas.js`, 28.8% of 604: the browser tests draw it,
     but `_handleHover`, `stop` and `_drawSlab` are never entered.
   - `vscode-bridge.js`, 40.3% of 62: it runs only inside VS Code's webview,
     which no browser test opens.
-  - `main.js`'s download, toast, metric menu and comparison selection are
-    never entered: no browser test clicks them.
+  - `main.js`'s GIF metric menu, its error toast and the comparison's run
+    selection are never entered: no browser test exports a GIF, has an
+    export fail, or picks runs to compare on the page.
 - **The extension: measured (not yet released).** `test-vscode` runs the
   suite under coverage inside the extension host (`npm run coverage`,
   `scripts/coverage.mjs`), and publishes the same lists with a floor of 95%.

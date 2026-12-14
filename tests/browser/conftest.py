@@ -84,8 +84,8 @@ def _measure_chromium(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         # a function was called, and every line of it reads as run. With the
         # HTTP cache off and the debugger attached (as Puppeteer's and
         # Playwright for Node's coverage do), each page compiles the bundle
-        # afresh, counted. scripts/browser_coverage.mjs leaves out, and says,
-        # any reading that still was not.
+        # afresh, counted. scripts/browser_coverage.mjs reads a function that
+        # still was not as not run on that page, and says so.
         session.send("Network.enable")
         session.send("Network.setCacheDisabled", {"cacheDisabled": True})
         session.send("Debugger.enable")
@@ -95,19 +95,26 @@ def _measure_chromium(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         watched[id(page)] = (page, session)
         return page
 
+    def _take(page: Page, *, forget: bool) -> None:
+        entry = watched.pop(id(page), None) if forget else watched.get(id(page))
+        if entry is None or page.is_closed():
+            return
+        # Taking resets V8's counters, so each reading is of what ran since
+        # the last: one file per document, added up by the merge.
+        taken = entry[1].send("Profiler.takePreciseCoverage")
+        _write(out, taken.get("result", []))
+
     def _collect(pages: list[Page]) -> None:
         for page in pages:
-            entry = watched.pop(id(page), None)
-            if entry is None or page.is_closed():
-                continue
-            taken = entry[1].send("Profiler.takePreciseCoverage")
-            _write(out, taken.get("result", []))
+            _take(page, forget=True)
 
     browser_new_page = Browser.new_page
     context_new_page = BrowserContext.new_page
     browser_close = Browser.close
     context_close = BrowserContext.close
     page_close = Page.close
+    page_goto = Page.goto
+    page_reload = Page.reload
 
     def b_new_page(self: Browser, *a: object, **k: object) -> Page:
         return _watch(browser_new_page(self, *a, **k))
@@ -127,11 +134,25 @@ def _measure_chromium(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         _collect([self])
         page_close(self, *a, **k)
 
+    # A document's scripts go with it: the export test downloads from a run's
+    # page and then goes to /compare in the same tab, and what the run's page
+    # ran (the export menu, the download) was lost, read as never run. So
+    # what a document ran is taken before the tab leaves it.
+    def p_goto(self: Page, *a: object, **k: object) -> object:
+        _take(self, forget=False)
+        return page_goto(self, *a, **k)
+
+    def p_reload(self: Page, *a: object, **k: object) -> object:
+        _take(self, forget=False)
+        return page_reload(self, *a, **k)
+
     monkeypatch.setattr(Browser, "new_page", b_new_page)
     monkeypatch.setattr(BrowserContext, "new_page", c_new_page)
     monkeypatch.setattr(Browser, "close", b_close)
     monkeypatch.setattr(BrowserContext, "close", c_close)
     monkeypatch.setattr(Page, "close", p_close)
+    monkeypatch.setattr(Page, "goto", p_goto)
+    monkeypatch.setattr(Page, "reload", p_reload)
     yield
     # A page a test left open is measured when the test ends.
     _collect([page for page, _ in list(watched.values())])

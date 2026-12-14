@@ -201,8 +201,12 @@ def add_browser(report: dict[str, Any], browser: dict[str, Any]) -> dict[str, An
 
     The browser's report comes from v8-to-istanbul, whose statements are
     lines; Vitest's are statements. So Vitest's stay the unit, and a
-    statement or function Vitest never ran counts as run when the browser ran
-    the line it starts on (a function: entered on that line). A file the
+    statement Vitest never ran counts as run when the browser ran the line it
+    starts on. A function counts as entered when the browser entered one
+    starting on its line, or ran a line of its body after the first: a line
+    inside a function runs only once it is entered, and v8-to-istanbul lists
+    no anonymous function at all, so the export button's click handler read
+    as never entered beside the 58 of its 67 lines that ran. A file the
     browser did not load keeps Vitest's figure.
     """
     by_path = {os.path.normcase(str(Path(path).resolve())): data for path, data in browser.items()}
@@ -218,21 +222,21 @@ def add_browser(report: dict[str, Any], browser: dict[str, Any]) -> dict[str, An
         entered = {
             seen["fnMap"][fid]["loc"]["start"]["line"] for fid, count in seen["f"].items() if count
         }
+
+        def ran_inside(function: dict[str, Any]) -> bool:
+            first, last = function["loc"]["start"]["line"], function["loc"]["end"]["line"]
+            if {first, function["decl"]["start"]["line"]} & entered:
+                return True
+            # The first line runs when the function is defined, so it says
+            # nothing; a one-line function has no other.
+            return any(first < line <= last for line in lines)
+
         s = {
             sid: count or (1 if data["statementMap"][sid]["start"]["line"] in lines else 0)
             for sid, count in data["s"].items()
         }
         f = {
-            fid: count
-            or (
-                1
-                if {
-                    data["fnMap"][fid]["loc"]["start"]["line"],
-                    data["fnMap"][fid]["decl"]["start"]["line"],
-                }
-                & entered
-                else 0
-            )
+            fid: count or (1 if ran_inside(data["fnMap"][fid]) else 0)
             for fid, count in data["f"].items()
         }
         out[path] = {**data, "s": s, "f": f}
