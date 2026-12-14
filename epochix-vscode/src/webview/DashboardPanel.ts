@@ -464,6 +464,8 @@ export class DashboardPanel {
   dispose(): void {
     if (this._idleTimer !== undefined) clearTimeout(this._idleTimer);
     DashboardPanel.current = undefined;
+    // Its run is gone from the screen; so is its grade from the status bar.
+    StatusBar.clear();
     this._panel.dispose();
     for (const d of this._disposables) d.dispose();
     this._disposables = [];
