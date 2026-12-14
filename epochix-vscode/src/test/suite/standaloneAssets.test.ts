@@ -24,11 +24,12 @@
  */
 import * as assert from "assert";
 import * as fs from "fs";
+import * as os from "os";
 import * as path from "path";
 
 import * as vscode from "vscode";
 
-import { buildWebviewHtml } from "../../webview/webview.html";
+import { BUILD_WEBVIEW_COMMANDS, buildWebviewHtml } from "../../webview/webview.html";
 
 const EXT_ID = "epochix.epochix";
 
@@ -178,5 +179,44 @@ suite("Standalone webview assets", () => {
     for (const family of ["DM Sans", "Instrument Serif"]) {
       assert.ok(css.includes(family), `${family} is not declared in main.css`);
     }
+  });
+
+  test("without its bundle, the panel says how to build it, in commands that run", () => {
+    // What a checkout shows before the webview is built: the page had never
+    // been drawn in a test, and named a command PowerShell 5.1 rejects.
+    const bare = fs.mkdtempSync(path.join(os.tmpdir(), "epochix-nobundle-"));
+    const panel = vscode.window.createWebviewPanel("epochix.missingTest", "missing", vscode.ViewColumn.One, {});
+    try {
+      const html = buildWebviewHtml({
+        extensionUri: vscode.Uri.file(bare),
+        webview: panel.webview,
+        sidecarUrl: undefined,
+        theme: "light",
+        locale: "fr",
+      });
+      assert.ok(html.includes("Dashboard bundle not found"), html);
+      assert.ok(html.includes('<html lang="fr" data-theme="light">'), html);
+      for (const command of BUILD_WEBVIEW_COMMANDS) {
+        assert.ok(html.includes(`<code>${command}</code>`), `the page does not say ${command}`);
+      }
+      assert.ok(!/&amp;&amp;|&&/.test(html), "a chained command: PowerShell 5.1 rejects &&");
+    } finally {
+      panel.dispose();
+      fs.rmSync(bare, { recursive: true, force: true });
+    }
+
+    // Each names a script the frontend has, and the build writes where the
+    // panel reads: run from the repository's root, `--prefix frontend`.
+    const repo = path.resolve(distRoot(), "..", "..");
+    const pkg = JSON.parse(fs.readFileSync(path.join(repo, "frontend", "package.json"), "utf-8")) as {
+      scripts: Record<string, string>;
+    };
+    for (const command of BUILD_WEBVIEW_COMMANDS) {
+      const words = command.split(" ");
+      assert.deepStrictEqual(words.slice(0, 3), ["npm", "--prefix", "frontend"], command);
+      if (words[3] === "run") assert.ok(pkg.scripts[words[4]], `frontend has no script ${words[4]}`);
+    }
+    const config = fs.readFileSync(path.join(repo, "frontend", "vite.webview.config.js"), "utf-8");
+    assert.ok(config.includes("outDir: '../epochix-vscode/webview-dist'"), "build:webview writes elsewhere");
   });
 });

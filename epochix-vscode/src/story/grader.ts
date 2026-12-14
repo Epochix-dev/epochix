@@ -142,12 +142,6 @@ export function gradeNote(
   return null;
 }
 
-/** Higher is better; I (incomplete) ranks below everything. */
-export function gradeRank(grade: Grade): number {
-  const i = GRADE_ORDER.indexOf(grade);
-  return i < 0 ? -1 : GRADE_ORDER.length - i;
-}
-
 /** Return grade colour hex (matches frontend theme). */
 export function gradeColor(grade: Grade): string {
   if (grade.startsWith("A")) return "#22c55e"; // green

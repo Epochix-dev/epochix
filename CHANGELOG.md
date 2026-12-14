@@ -80,9 +80,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   extension host, which nothing measured. The extension job now measures
   them there, combines the tests' build and the extension's bundle by source
   line (c8 combined them wrongly), holds a floor of 95%, and lists what
-  nothing executed. First measurement: 95.95% of lines. The panel's re-grade
-  when `.epochix.yaml` changes has never run in a test; ROADMAP item 4 has the
-  list.
+  nothing executed. First measurement: 95.95% of lines. It found the panel's
+  re-grade when `.epochix.yaml` changes, and every way the extension finds an
+  installed epochix but one, never run in a test; both now are (below, and
+  under Fixed). ROADMAP item 4 has the rest.
+- **How VS Code finds an installed epochix is tested.** It tries the
+  `epochix.sidecarPath` setting, `epochix` on PATH, a workspace interpreter,
+  then `python -m epochix`; only the setting had ever run in a test. Each way
+  now runs on the repository's own virtualenv, with PATH narrowed to what the
+  case needs, and so does finding nothing. An unused `gradeRank` left over
+  from the old milestones is gone from the extension's grader.
 
 ### Fixed
 
@@ -92,6 +99,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   called when the dashboard closes, was called by nothing. The extension's
   coverage found it never entered; the panel now calls it as it closes, and a
   test opens a run, closes it and reads the pill.
+- **VS Code: the page for a missing dashboard bundle gives commands that
+  run.** A checkout whose webview had not been built showed `cd frontend &&
+  npm run build:webview`, which Windows PowerShell 5.1 rejects, and which
+  skipped installing the frontend's packages. It now lists two commands, one
+  per line, run from the repository's root; the extension's CI jobs build the
+  bundle by running exactly those, and the page itself is drawn in a test.
 - **VS Code: a run too long to re-read says so when `.epochix.yaml`
   changes.** The panel keeps up to 32 MB of a run's text to re-grade it when
   the thresholds file changes. Past that it keeps none, and it read a run
