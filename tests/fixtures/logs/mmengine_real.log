@@ -1,5 +1,5 @@
-W1207 11:41:16.599000 45252 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
-12/07 11:41:23 - mmengine - INFO - 
+W1214 12:39:46.478000 61092 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+12/14 12:39:53 - mmengine - INFO - 
 ------------------------------------------------------------
 System environment:
     sys.platform: win32
@@ -38,8 +38,8 @@ Runtime environment:
     GPU number: 1
 ------------------------------------------------------------
 
-12/07 11:41:24 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
-12/07 11:41:24 - mmengine - INFO - Hooks will be executed in the following order:
+12/14 12:39:54 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+12/14 12:39:55 - mmengine - INFO - Hooks will be executed in the following order:
 before_run:
 (VERY_HIGH   ) RuntimeInfoHook                    
 (BELOW_NORMAL) LoggerHook                         
@@ -121,45 +121,47 @@ after_test:
 after_run:
 (BELOW_NORMAL) LoggerHook                         
  -------------------- 
-12/07 11:41:24 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in visualizer will be None.
-12/07 11:41:24 - mmengine - WARNING - The prefix is not set in metric class Accuracy.
-12/07 11:41:24 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in evaluator, metric and visualizer will be None.
-12/07 11:41:24 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
-12/07 11:41:24 - mmengine - WARNING - "HardDiskBackend" is the alias of "LocalBackend" and the former will be deprecated in future.
-12/07 11:41:24 - mmengine - INFO - Checkpoints will be saved to C:\tmp\epochix_demos\mmengine\work_dir.
-12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:20  time: 0.1380  data_time: 0.0151  memory: 159  loss: 2.1917
-12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][20/32]  lr: 1.0000e-03  eta: 0:00:11  time: 0.0230  data_time: 0.0130  memory: 159  loss: 1.2726
-12/07 11:41:26 - mmengine - INFO - Epoch(train) [1][30/32]  lr: 1.0000e-03  eta: 0:00:07  time: 0.0194  data_time: 0.0103  memory: 159  loss: 0.6101
-12/07 11:41:26 - mmengine - INFO - Exp name: 20261207_114120
-12/07 11:41:26 - mmengine - INFO - Saving checkpoint at 1 epochs
-12/07 11:41:26 - mmengine - WARNING - `save_param_scheduler` is True but `self.param_schedulers` is None, so skip saving parameter schedulers
-12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0269  data_time: 0.0104  memory: 159  
-12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269
-12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][10/32]  lr: 1.0000e-03  eta: 0:00:05  time: 0.0211  data_time: 0.0124  memory: 159  loss: 0.2157
-12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][20/32]  lr: 1.0000e-03  eta: 0:00:04  time: 0.0203  data_time: 0.0118  memory: 159  loss: 0.1815
-12/07 11:41:27 - mmengine - INFO - Epoch(train) [2][30/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0200  data_time: 0.0107  memory: 159  loss: 0.1098
-12/07 11:41:27 - mmengine - INFO - Exp name: 20261207_114120
-12/07 11:41:27 - mmengine - INFO - Saving checkpoint at 2 epochs
-12/07 11:41:28 - mmengine - INFO - Epoch(val) [2][10/10]    eta: 0:00:00  time: 0.0133  data_time: 0.0101  memory: 159  
-12/07 11:41:28 - mmengine - INFO - Epoch(val) [2][10/10]    accuracy: 94.3333  data_time: 0.0098  time: 0.0134
-12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][10/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0195  data_time: 0.0104  memory: 159  loss: 0.0613
-12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][20/32]  lr: 1.0000e-03  eta: 0:00:02  time: 0.0213  data_time: 0.0124  memory: 159  loss: 0.0557
-12/07 11:41:28 - mmengine - INFO - Epoch(train) [3][30/32]  lr: 1.0000e-03  eta: 0:00:02  time: 0.0183  data_time: 0.0100  memory: 159  loss: 0.0396
-12/07 11:41:28 - mmengine - INFO - Exp name: 20261207_114120
-12/07 11:41:28 - mmengine - INFO - Saving checkpoint at 3 epochs
-12/07 11:41:29 - mmengine - INFO - Epoch(val) [3][10/10]    eta: 0:00:00  time: 0.0122  data_time: 0.0093  memory: 159  
-12/07 11:41:29 - mmengine - INFO - Epoch(val) [3][10/10]    accuracy: 94.3333  data_time: 0.0088  time: 0.0119
-12/07 11:41:29 - mmengine - INFO - Epoch(train) [4][10/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0183  data_time: 0.0095  memory: 159  loss: 0.0239
-12/07 11:41:29 - mmengine - INFO - Epoch(train) [4][20/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0220  data_time: 0.0124  memory: 159  loss: 0.0294
-12/07 11:41:30 - mmengine - INFO - Epoch(train) [4][30/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0214  data_time: 0.0122  memory: 159  loss: 0.0257
-12/07 11:41:30 - mmengine - INFO - Exp name: 20261207_114120
-12/07 11:41:30 - mmengine - INFO - Saving checkpoint at 4 epochs
-12/07 11:41:30 - mmengine - INFO - Epoch(val) [4][10/10]    eta: 0:00:00  time: 0.0144  data_time: 0.0112  memory: 159  
-12/07 11:41:30 - mmengine - INFO - Epoch(val) [4][10/10]    accuracy: 96.0000  data_time: 0.0104  time: 0.0136
-12/07 11:41:30 - mmengine - INFO - Epoch(train) [5][10/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0193  data_time: 0.0105  memory: 159  loss: 0.0173
-12/07 11:41:30 - mmengine - INFO - Epoch(train) [5][20/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0188  data_time: 0.0096  memory: 159  loss: 0.0199
-12/07 11:41:31 - mmengine - INFO - Epoch(train) [5][30/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0224  data_time: 0.0123  memory: 159  loss: 0.0189
-12/07 11:41:31 - mmengine - INFO - Exp name: 20261207_114120
-12/07 11:41:31 - mmengine - INFO - Saving checkpoint at 5 epochs
-12/07 11:41:31 - mmengine - INFO - Epoch(val) [5][10/10]    eta: 0:00:00  time: 0.0119  data_time: 0.0092  memory: 159  
-12/07 11:41:31 - mmengine - INFO - Epoch(val) [5][10/10]    accuracy: 96.6667  data_time: 0.0086  time: 0.0114
+12/14 12:39:55 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in visualizer will be None.
+12/14 12:39:55 - mmengine - WARNING - The prefix is not set in metric class Accuracy.
+12/14 12:39:55 - mmengine - WARNING - Dataset ImageFolder has no metainfo. ``dataset_meta`` in evaluator, metric and visualizer will be None.
+12/14 12:39:55 - mmengine - WARNING - "FileClient" will be deprecated in future. Please use io functions in https://mmengine.readthedocs.io/en/latest/api/fileio.html#file-io
+12/14 12:39:55 - mmengine - WARNING - "HardDiskBackend" is the alias of "LocalBackend" and the former will be deprecated in future.
+12/14 12:39:55 - mmengine - INFO - Checkpoints will be saved to C:\tmp\epochix_demos\mmengine\work_dir.
+12/14 12:39:56 - mmengine - INFO - Epoch(train) [1][10/32]  lr: 1.0000e-03  eta: 0:00:26  time: 0.1757  data_time: 0.0251  memory: 159  loss: 2.1723
+12/14 12:39:57 - mmengine - INFO - Epoch(train) [1][20/32]  lr: 1.0000e-03  eta: 0:00:14  time: 0.0301  data_time: 0.0212  memory: 159  loss: 1.3884
+12/14 12:39:57 - mmengine - INFO - Epoch(train) [1][30/32]  lr: 1.0000e-03  eta: 0:00:10  time: 0.0279  data_time: 0.0193  memory: 159  loss: 0.6830
+12/14 12:39:57 - mmengine - INFO - Exp name: 20261214_123949
+12/14 12:39:57 - mmengine - INFO - Saving checkpoint at 1 epochs
+12/14 12:39:57 - mmengine - WARNING - `save_param_scheduler` is True but `self.param_schedulers` is None, so skip saving parameter schedulers
+12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    eta: 0:00:00  time: 0.0374  data_time: 0.0179  memory: 159  
+12/14 12:39:58 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 88.3333  data_time: 0.0179  time: 0.0374
+12/14 12:39:58 - mmengine - INFO - Epoch(train) [2][10/32]  lr: 1.0000e-03  eta: 0:00:07  time: 0.0200  data_time: 0.0107  memory: 159  loss: 0.2698
+12/14 12:39:58 - mmengine - INFO - Epoch(train) [2][20/32]  lr: 1.0000e-03  eta: 0:00:05  time: 0.0195  data_time: 0.0109  memory: 159  loss: 0.2218
+12/14 12:39:58 - mmengine - INFO - Epoch(train) [2][30/32]  lr: 1.0000e-03  eta: 0:00:04  time: 0.0212  data_time: 0.0117  memory: 159  loss: 0.1494
+12/14 12:39:58 - mmengine - INFO - Exp name: 20261214_123949
+12/14 12:39:58 - mmengine - INFO - Saving checkpoint at 2 epochs
+12/14 12:39:59 - mmengine - INFO - Epoch(val) [2][10/10]    eta: 0:00:00  time: 0.0159  data_time: 0.0119  memory: 159  
+12/14 12:39:59 - mmengine - INFO - Epoch(val) [2][10/10]    accuracy: 92.6667  data_time: 0.0118  time: 0.0160
+12/14 12:39:59 - mmengine - INFO - Epoch(train) [3][10/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0205  data_time: 0.0116  memory: 159  loss: 0.0646
+12/14 12:39:59 - mmengine - INFO - Epoch(train) [3][20/32]  lr: 1.0000e-03  eta: 0:00:03  time: 0.0199  data_time: 0.0107  memory: 159  loss: 0.0552
+12/14 12:40:00 - mmengine - INFO - Epoch(train) [3][30/32]  lr: 1.0000e-03  eta: 0:00:02  time: 0.0209  data_time: 0.0116  memory: 159  loss: 0.0422
+12/14 12:40:00 - mmengine - INFO - Exp name: 20261214_123949
+12/14 12:40:00 - mmengine - INFO - Saving checkpoint at 3 epochs
+12/14 12:40:00 - mmengine - INFO - Epoch(val) [3][10/10]    eta: 0:00:00  time: 0.0134  data_time: 0.0100  memory: 159  
+12/14 12:40:00 - mmengine - INFO - Epoch(val) [3][10/10]    accuracy: 96.0000  data_time: 0.0095  time: 0.0130
+12/14 12:40:00 - mmengine - INFO - Epoch(train) [4][10/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0194  data_time: 0.0110  memory: 159  loss: 0.0235
+12/14 12:40:00 - mmengine - INFO - Epoch(train) [4][20/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0190  data_time: 0.0104  memory: 159  loss: 0.0276
+12/14 12:40:01 - mmengine - INFO - Epoch(train) [4][30/32]  lr: 1.0000e-03  eta: 0:00:01  time: 0.0199  data_time: 0.0114  memory: 159  loss: 0.0246
+12/14 12:40:01 - mmengine - INFO - Exp name: 20261214_123949
+12/14 12:40:01 - mmengine - INFO - Saving checkpoint at 4 epochs
+12/14 12:40:01 - mmengine - INFO - Epoch(val) [4][10/10]    eta: 0:00:00  time: 0.0122  data_time: 0.0089  memory: 159  
+12/14 12:40:01 - mmengine - INFO - Epoch(val) [4][10/10]    accuracy: 95.0000  data_time: 0.0086  time: 0.0118
+12/14 12:40:01 - mmengine - INFO - Epoch(train) [5][10/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0188  data_time: 0.0097  memory: 159  loss: 0.0180
+12/14 12:40:01 - mmengine - INFO - Epoch(train) [5][20/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0194  data_time: 0.0105  memory: 159  loss: 0.0179
+12/14 12:40:02 - mmengine - INFO - Epoch(train) [5][30/32]  lr: 1.0000e-03  eta: 0:00:00  time: 0.0193  data_time: 0.0107  memory: 159  loss: 0.0161
+12/14 12:40:02 - mmengine - INFO - Exp name: 20261214_123949
+12/14 12:40:02 - mmengine - INFO - Saving checkpoint at 5 epochs
+12/14 12:40:02 - mmengine - INFO - Epoch(val) [5][10/10]    eta: 0:00:00  time: 0.0131  data_time: 0.0100  memory: 159  
+12/14 12:40:02 - mmengine - INFO - Epoch(val) [5][10/10]    accuracy: 95.6667  data_time: 0.0094  time: 0.0125
+12/14 12:40:02 - mmengine - INFO - Epoch(test) [10/10]    eta: 0:00:00  time: 0.0117  data_time: 0.0088  memory: 115  
+12/14 12:40:02 - mmengine - INFO - Epoch(test) [10/10]    accuracy: 95.6667  data_time: 0.0088  time: 0.0117

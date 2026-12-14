@@ -97,9 +97,10 @@ environment does not have) and has a parser of its own, `mmengine`: every line i
 one logger, so the stamp decides; `time`, `data_time` and `memory` are not
 read, and `eta` is a clock. MMEngine's iteration-counted loop is recorded
 too (`mmengine_iter_real.log`, not yet released): it was read by nothing,
-and is now told by iteration. Left: `Epoch(test)` is not recorded and is
-left to the other parsers; Detectron2 is hard to install on Windows, so
-record it on Linux or leave it out and say so.
+and is now told by iteration. So is `Epoch(test)`, `runner.test()` after
+an epoch-counted run (`mmengine_real.log`, recorded again with it): claimed
+unread, as `Iter(test)` is. Left: Detectron2 is hard to install on Windows,
+so record it on Linux or leave it out and say so.
 
 ### 3. What is left of the step-counted runs
 
