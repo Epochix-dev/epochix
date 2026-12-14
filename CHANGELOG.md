@@ -93,6 +93,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **VS Code: the page for a missing dashboard bundle gives commands that
+  run.** A checkout whose webview had not been built showed `cd frontend &&
+  npm run build:webview`, which Windows PowerShell 5.1 rejects, and which
+  skipped installing the frontend's packages. It now lists two commands, one
+  per line, run from the repository's root; the extension's CI jobs build the
+  bundle by running exactly those, and the page itself is drawn in a test.
 - **VS Code: a run too long to re-read says so when `.epochix.yaml`
   changes.** The panel keeps up to 32 MB of a run's text to re-grade it when
   the thresholds file changes. Past that it keeps none, and it read a run

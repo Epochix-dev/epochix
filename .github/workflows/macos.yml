@@ -114,7 +114,10 @@ jobs:
       - run: cd epochix-vscode && npm ci
       - name: Build the webview bundle exactly as the release does
         run: |
-          cd frontend && npm ci && npm run build:webview && cd ..
+          # The commands the panel shows when the bundle is missing
+          # (BUILD_WEBVIEW_COMMANDS, webview.html.ts), run as it says.
+          npm --prefix frontend ci
+          npm --prefix frontend run build:webview
           test -f epochix-vscode/webview-dist/index.html
           test -f epochix-vscode/webview-dist/main.js
           grep -q 'src="./main.js"' epochix-vscode/webview-dist/index.html
