@@ -13,7 +13,7 @@ from __future__ import annotations
 
 import re
 import zlib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from epochix.enums import Grade, Phase, TaskType
@@ -40,7 +40,7 @@ def _store(
             id=run_id,
             name=name,
             task_type=TaskType.CLASSIFICATION,
-            started_at=datetime.now(tz=timezone.utc),
+            started_at=datetime.now(tz=UTC),
             primary_metric="val_accuracy",
             parser_used="test",
         )
@@ -56,7 +56,7 @@ def _store(
                 MetricEvent(
                     run_id=run_id,
                     seq=seq,
-                    timestamp=datetime.now(tz=timezone.utc),
+                    timestamp=datetime.now(tz=UTC),
                     epoch=float(i + 1) if epochs else None,
                     canonical_key=key,
                     raw_key=key,

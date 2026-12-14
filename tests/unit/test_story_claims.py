@@ -22,7 +22,7 @@ from __future__ import annotations
 import asyncio
 import itertools
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -332,7 +332,7 @@ def test_what_a_run_with_no_ideal_is_told_is_true_of_it(key: str, total_epochs: 
     "no progress" while it rises, and in the phase each sentence names.
 
     Over many run ids, because the variant is chosen from the run id."""
-    t0 = datetime(2026, 11, 24, tzinfo=timezone.utc)
+    t0 = datetime(2026, 11, 24, tzinfo=UTC)
     start = 20.0 if key == "PSNR" else 2.0
     values = [start * (1 + 1.2 * i / 19) for i in range(20)]
     phases_seen: set[Phase] = set()

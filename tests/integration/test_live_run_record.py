@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import AsyncIterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -39,9 +39,7 @@ class _TailIngester:
     async def lines(self) -> AsyncIterator[RawLogLine]:
         for i, text in enumerate(self._rows, start=1):
             self.yielded = i
-            yield RawLogLine(
-                seq=i, timestamp=datetime.now(tz=timezone.utc), text=text, source="stdin"
-            )
+            yield RawLogLine(seq=i, timestamp=datetime.now(tz=UTC), text=text, source="stdin")
         while True:
             await asyncio.sleep(3600)
 

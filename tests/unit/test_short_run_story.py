@@ -12,7 +12,7 @@ their mean, so #64 depended on this.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from epochix.enums import Grade, TaskType
 from epochix.models import MetricEvent
@@ -23,7 +23,7 @@ def _event(key: str, value: float, seq: int) -> MetricEvent:
     return MetricEvent(
         run_id="r",
         seq=seq,
-        timestamp=datetime.now(tz=timezone.utc),
+        timestamp=datetime.now(tz=UTC),
         epoch=None,
         canonical_key=key,
         raw_key=key,

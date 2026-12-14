@@ -26,6 +26,7 @@ import contextlib
 import json
 import logging
 import sys
+from datetime import UTC
 from pathlib import Path
 from statistics import fmean, stdev
 from typing import TYPE_CHECKING, Any, cast
@@ -367,7 +368,7 @@ async def _run_batch_or_live(
         server.force_exit = True  # don't wait for in-flight connections
         try:
             await asyncio.wait_for(server_task, timeout=3.0)
-        except (asyncio.TimeoutError, asyncio.CancelledError):
+        except (TimeoutError, asyncio.CancelledError):
             server_task.cancel()
             with contextlib.suppress(asyncio.CancelledError, Exception):
                 await server_task
@@ -878,7 +879,7 @@ def cmd_prune(
 ) -> None:
     """Delete runs older than a given age."""
     import re
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
 
     _configure_logging(log_level)
     m = re.fullmatch(r"(\d+)d", older_than.strip())
@@ -886,14 +887,14 @@ def cmd_prune(
         typer.echo("--older-than must be like '30d'", err=True)
         raise typer.Exit(1)
     days = int(m.group(1))
-    cutoff = datetime.now(tz=timezone.utc) - timedelta(days=days)
+    cutoff = datetime.now(tz=UTC) - timedelta(days=days)
 
     settings = get_settings()
     store = _open_store(settings)
     # Every run: list_runs is newest first, so a cap left out exactly the
     # oldest — the ones this command exists to delete.
     runs = store.list_runs(limit=None)
-    to_delete = [r for r in runs if r.started_at.replace(tzinfo=timezone.utc) < cutoff]
+    to_delete = [r for r in runs if r.started_at.replace(tzinfo=UTC) < cutoff]
 
     if not to_delete:
         typer.echo("Nothing to prune.")

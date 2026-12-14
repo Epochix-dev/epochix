@@ -8,7 +8,7 @@ Markdown/PDF/GIF exporters all saw a regression run's frames as "custom".
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from epochix.enums import Grade, Phase, TaskType
@@ -20,7 +20,7 @@ def _run(run_id: str, task: TaskType) -> Run:
     return Run(
         id=run_id,
         task_type=task,
-        started_at=datetime.now(tz=timezone.utc),
+        started_at=datetime.now(tz=UTC),
         primary_metric="MAE",
         parser_used="universal",
     )

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -20,7 +20,7 @@ def _msg(
         type=msg_type,  # type: ignore[arg-type]
         run_id=run_id,
         seq=seq,
-        ts=datetime.now(tz=timezone.utc),
+        ts=datetime.now(tz=UTC),
         payload={},
     )
 

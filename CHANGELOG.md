@@ -77,6 +77,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   does. The dashboard's entry point is at 0% (it runs only in the browser
   job, unmeasured) and the brain canvas at 1.3%; ROADMAP item 4 has the list.
 
+### Removed
+
+- **Python 3.10.** epochix now needs Python 3.11 or newer (`requires-python
+  = ">=3.11"`); pip on 3.10 keeps installing 0.7.44, the last release that
+  runs there. CPython 3.10 reached its end of life in October 2026, and the
+  fixes for 78 open advisories against what epochix installs — 43 in Pillow,
+  a core dependency, and 35 in filelock — exist only in releases that need
+  3.11: Pillow 13.0.0 and filelock 4.1.1. On 3.10 the lock had to keep
+  Pillow 12.3.0 and filelock 4.1.0. CI's test matrix, the macOS and
+  newest-dependency runs, and the integrations floor now start at 3.11.
+
 ### Fixed
 
 - **Lightning's console is read for the training loss the run logged, not

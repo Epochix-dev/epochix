@@ -60,7 +60,7 @@ jobs:
         # 15-18 minutes and were cancelled on four PRs in one afternoon,
         # while no user of the project runs on a Mac yet.
         os: [ubuntu-latest, windows-latest]
-        python: ["3.10", "3.11", "3.12", "3.13"]
+        python: ["3.11", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
     # A cell takes about 8 minutes. Without a limit a hung test ran to
     # GitHub's six hours (windows 3.10 on 89d6d6f, in test_jupyter_magic.py);
@@ -215,7 +215,7 @@ jobs:
             python: "3.12"
             pins: 'lightning "transformers>=4.40" "accelerate>=1.1.0"'
           - deps: floor
-            python: "3.10"
+            python: "3.11"
             pins: '"pytorch-lightning==2.3.0" "transformers==4.40.0" "accelerate>=0.21"'
     name: integrations (${{ matrix.deps }})
     runs-on: ubuntu-latest

@@ -21,6 +21,8 @@ if TYPE_CHECKING:
 
 pytest.importorskip("PIL", reason="GIF export needs the 'gif' extra")
 
+from datetime import UTC
+
 from epochix.exporters.gif_export import (  # noqa: E402
     _FRAME_BUDGET,
     _is_bounded_unit,
@@ -275,7 +277,7 @@ def test_an_impossible_value_is_never_narrated_as_fact() -> None:
     """A bounded metric outside [0,1] is a units mistake or corrupt data, never
     a very good model. Narrating "at 110.0%, the model approaches its ceiling"
     interprets a number that cannot exist — the 123.6% fault in a new place."""
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     from epochix.models import MetricEvent
     from epochix.story_engine import StoryEngine
@@ -294,7 +296,7 @@ def test_an_impossible_value_is_never_narrated_as_fact() -> None:
             MetricEvent(
                 run_id="t",
                 seq=i,
-                timestamp=datetime.now(tz=timezone.utc),
+                timestamp=datetime.now(tz=UTC),
                 epoch=float(i),
                 canonical_key="val_accuracy",
                 raw_key="val_accuracy",

@@ -16,7 +16,7 @@ pipeline does.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -26,7 +26,7 @@ from epochix.story_engine import StoryEngine
 from epochix.story_engine.grade import NO_IDEAL_METRICS, has_no_ideal, metric_lower_better
 from epochix.story_engine.phases import compute_phase, relative_improvement
 
-_T0 = datetime(2026, 11, 24, tzinfo=timezone.utc)
+_T0 = datetime(2026, 11, 24, tzinfo=UTC)
 
 
 def _frames(key: str, values: list[float], *, total_epochs: int | None = None) -> list[StoryFrame]:

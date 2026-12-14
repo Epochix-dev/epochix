@@ -7,7 +7,7 @@ pin the deterministic transport contract the frontend relies on.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -24,7 +24,7 @@ def _make_run(run_id: str) -> Run:
         id=run_id,
         name="test",
         task_type=TaskType.GAZE,
-        started_at=datetime.now(tz=timezone.utc),
+        started_at=datetime.now(tz=UTC),
         primary_metric="val_mae_cm",
         parser_used="sdk",
         config={"architecture": [{"name": "fc1"}]},

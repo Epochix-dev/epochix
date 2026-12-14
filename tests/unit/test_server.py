@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -34,7 +34,7 @@ def _make_run(run_id: str = "run-001") -> Run:
         id=run_id,
         name="Test Run",
         task_type=TaskType.CLASSIFICATION,
-        started_at=datetime.now(tz=timezone.utc),
+        started_at=datetime.now(tz=UTC),
         primary_metric="val_accuracy",
         parser_used="keras_tensorflow",
     )

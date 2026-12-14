@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 from collections.abc import AsyncIterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from epochix.ingester import BaseIngester
 from epochix.models import RawLogLine
@@ -56,7 +56,7 @@ class SDKReceiver(BaseIngester):
             if isinstance(item, str):
                 yield RawLogLine(
                     seq=seq,
-                    timestamp=datetime.now(tz=timezone.utc),
+                    timestamp=datetime.now(tz=UTC),
                     source="sdk",
                     text=item,
                 )
