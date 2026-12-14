@@ -76,6 +76,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (51.38% of statements), and lists what nothing executed, as the Python job
   does. The dashboard's entry point is at 0% (it runs only in the browser
   job, unmeasured) and the brain canvas at 1.3%; ROADMAP item 4 has the list.
+- **How VS Code finds an installed epochix is tested.** It tries the
+  `epochix.sidecarPath` setting, `epochix` on PATH, a workspace interpreter,
+  then `python -m epochix`; only the setting had ever run in a test. Each way
+  now runs on the repository's own virtualenv, with PATH narrowed to what the
+  case needs, and so does finding nothing. An unused `gradeRank` left over
+  from the old milestones is gone from the extension's grader.
 
 ### Fixed
 
