@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import math
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from epochix.models import MetricEvent, RawMetric
 from epochix.normalizer.canonical_keys import canonicalize_key
@@ -41,7 +41,7 @@ def normalize(raw: RawMetric, run_id: str, timestamp: datetime | None = None) ->
     return MetricEvent(
         run_id=run_id,
         seq=raw.seq,
-        timestamp=timestamp or datetime.now(tz=timezone.utc),
+        timestamp=timestamp or datetime.now(tz=UTC),
         epoch=raw.epoch,
         step=raw.step,
         canonical_key=canonical,

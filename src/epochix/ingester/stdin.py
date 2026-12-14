@@ -4,7 +4,7 @@ import asyncio
 import sys
 import threading
 from collections.abc import AsyncIterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, cast
 
 from epochix.ingester import BaseIngester
@@ -45,7 +45,7 @@ class StdinIngester(BaseIngester):
         async for text in reader_fn():
             yield RawLogLine(
                 seq=seq,
-                timestamp=datetime.now(tz=timezone.utc),
+                timestamp=datetime.now(tz=UTC),
                 source="stdin",
                 text=text,
             )

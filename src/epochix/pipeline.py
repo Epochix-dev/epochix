@@ -21,7 +21,7 @@ import dataclasses
 import logging
 import math
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, cast
 
 from epochix import cross_validation
@@ -427,7 +427,7 @@ async def _llm_fallback_pass(
     logger.info("LLM fallback extracted %d metrics", len(raw_metrics))
     return _emit_metrics(
         raw_metrics,
-        timestamp=datetime.now(tz=timezone.utc),
+        timestamp=datetime.now(tz=UTC),
         run_id=run_id,
         engine=engine,
         store=store,
@@ -509,7 +509,7 @@ async def run_pipeline(
     llm_lines: list[tuple[int, str]] = []
 
     # Create run record
-    started_at = datetime.now(tz=timezone.utc)
+    started_at = datetime.now(tz=UTC)
     run = Run(
         id=run_id,
         name=run_name,
@@ -756,7 +756,7 @@ async def run_pipeline(
                 _pending = asyncio.ensure_future(_next_or_done())
             try:
                 item = await asyncio.wait_for(asyncio.shield(_pending), IDLE_SNIFF_SECS)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 _flush_sniff(idle=True)  # live stream idle → emit what we have
                 continue
             _pending = None
@@ -819,7 +819,7 @@ async def run_pipeline(
         if pending:
             ep = _emit_metrics(
                 pending,
-                timestamp=datetime.now(tz=timezone.utc),
+                timestamp=datetime.now(tz=UTC),
                 run_id=run_id,
                 engine=engine,
                 store=store,

@@ -12,7 +12,7 @@ now "I", the one the engine gives a reading it cannot judge.
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from epochix.enums import Grade, TaskType
@@ -35,7 +35,7 @@ def _frames(key: str, values: list[float], config: GradeConfig | None = None) ->
         event = MetricEvent(
             run_id="r",
             seq=seq,
-            timestamp=datetime.now(tz=timezone.utc),
+            timestamp=datetime.now(tz=UTC),
             epoch=float(seq),
             canonical_key=key,
             raw_key=key,

@@ -78,7 +78,7 @@ async def ws_live(
         while True:
             try:
                 msg: WSMessage | None = await asyncio.wait_for(queue.get(), timeout=30.0)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 # Keep connection alive even if the run is quiet
                 continue
 

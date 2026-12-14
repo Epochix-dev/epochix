@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import AsyncIterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import aiofiles  # type: ignore[import-untyped]
@@ -44,7 +44,7 @@ class FileBatchIngester(BaseIngester):
                 text = raw_line.rstrip("\n")
                 yield RawLogLine(
                     seq=seq,
-                    timestamp=datetime.now(tz=timezone.utc),
+                    timestamp=datetime.now(tz=UTC),
                     source="file",
                     text=text,
                 )

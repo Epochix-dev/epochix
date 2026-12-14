@@ -10,7 +10,7 @@ not reach them.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -32,7 +32,7 @@ def _store(tmp_path: Path, *, locale: str) -> tuple[str, RunStore]:
             id=run_id,
             name="localised run",
             task_type=TaskType.CLASSIFICATION,
-            started_at=datetime.now(tz=timezone.utc),
+            started_at=datetime.now(tz=UTC),
             primary_metric="val_accuracy",
             parser_used="test",
             config={"locale": locale},
@@ -43,7 +43,7 @@ def _store(tmp_path: Path, *, locale: str) -> tuple[str, RunStore]:
             MetricEvent(
                 run_id=run_id,
                 seq=i,
-                timestamp=datetime.now(tz=timezone.utc),
+                timestamp=datetime.now(tz=UTC),
                 epoch=float(i),
                 canonical_key="val_accuracy",
                 raw_key="val_accuracy",

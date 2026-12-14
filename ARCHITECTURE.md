@@ -1480,7 +1480,7 @@ model-learning-story/
 
 | Layer             | Choice                          | Reasoning                              |
 |-------------------|---------------------------------|----------------------------------------|
-| Language (server) | Python 3.10+                    | Universal ML ecosystem                 |
+| Language (server) | Python 3.11+                    | Universal ML ecosystem                 |
 | Web framework     | FastAPI 0.116+                  | Async-first, WS native, fast           |
 | ASGI server       | Uvicorn (stdlib loop)           | Production standard                    |
 | Validation        | Pydantic v2                     | Speed, ergonomics                      |
@@ -1640,7 +1640,7 @@ The extension can run in **standalone mode** (pure TypeScript, no Python require
 | Run history / DB            | ✗ (in-memory)        | ✓ (SQLite)       |
 | HTML / PDF export           | ✗                    | ✓                |
 | Plugin ecosystem            | ✗                    | ✓                |
-| Install cost                | zero                 | requires Python ≥ 3.10 |
+| Install cost                | zero                 | requires Python ≥ 3.11 |
 
 The extension auto-detects whether `epochix` is on `PATH`; if so, sidecar mode is enabled. Otherwise it falls back to standalone with a one-click banner: *"Install `pip install epochix` for advanced features."*
 

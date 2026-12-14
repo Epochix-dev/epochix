@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 
 from epochix.models import WSMessage
@@ -135,7 +135,7 @@ class Hub:
             type=msg_type,
             run_id=run_id,
             seq=seq,
-            ts=datetime.now(tz=timezone.utc),
+            ts=datetime.now(tz=UTC),
             payload=payload,
         )
 

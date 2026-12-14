@@ -10,7 +10,7 @@ These tests complement tests/unit/test_server.py (which covers basic CRUD).
 from __future__ import annotations
 
 from collections.abc import Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -37,7 +37,7 @@ def _make_run(run_id: str = "run-001") -> Run:
         id=run_id,
         name="E2E Test Run",
         task_type=TaskType.CLASSIFICATION,
-        started_at=datetime.now(tz=timezone.utc),
+        started_at=datetime.now(tz=UTC),
         primary_metric="val_accuracy",
         parser_used="pytorch_lightning",
     )
@@ -249,7 +249,7 @@ class TestCompare:
                     MetricEvent(
                         run_id=rid,
                         seq=i + 1,
-                        timestamp=datetime.now(tz=timezone.utc),
+                        timestamp=datetime.now(tz=UTC),
                         epoch=float(i + 1),
                         canonical_key="val_accuracy",
                         raw_key="acc",

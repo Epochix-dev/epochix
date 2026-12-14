@@ -91,6 +91,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   case needs, and so does finding nothing. An unused `gradeRank` left over
   from the old milestones is gone from the extension's grader.
 
+### Removed
+
+- **Python 3.10.** epochix now needs Python 3.11 or newer (`requires-python
+  = ">=3.11"`); pip on 3.10 keeps installing 0.7.44, the last release that
+  runs there. CPython 3.10 reached its end of life in October 2026, and the
+  fixes for 78 open advisories against what epochix installs — 43 in Pillow,
+  a core dependency, and 35 in filelock — exist only in releases that need
+  3.11: Pillow 13.0.0 and filelock 4.1.1. On 3.10 the lock had to keep
+  Pillow 12.3.0 and filelock 4.1.0. CI's test matrix, the macOS and
+  newest-dependency runs, and the integrations floor now start at 3.11.
+
 ### Fixed
 
 - **VS Code: the page for a missing dashboard bundle gives commands that

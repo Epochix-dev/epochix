@@ -10,7 +10,7 @@ fails, which is the point, but it should fail here first.
 from __future__ import annotations
 
 import importlib.util
-import re
+import tomllib
 from pathlib import Path
 from types import ModuleType
 
@@ -28,11 +28,8 @@ def _script() -> ModuleType:
 
 
 def test_the_current_version_has_notes() -> None:
-    # A regex, not tomllib: CI still runs Python 3.10.
-    pyproject = (REPO / "pyproject.toml").read_text(encoding="utf-8")
-    m = re.search(r'^version = "([^"]+)"', pyproject, re.M)
-    assert m, "no version in pyproject.toml"
-    version = m.group(1)
+    with (REPO / "pyproject.toml").open("rb") as f:
+        version = tomllib.load(f)["project"]["version"]
     notes = _script().section(version)
     assert notes, f"CHANGELOG.md has no section for {version}; the release would have no notes"
     assert notes.startswith("### ")

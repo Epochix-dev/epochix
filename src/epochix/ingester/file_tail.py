@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import AsyncIterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import aiofiles  # type: ignore[import-untyped]
@@ -57,7 +57,7 @@ class FileTailIngester(BaseIngester):
                     for line in lines:
                         yield RawLogLine(
                             seq=seq,
-                            timestamp=datetime.now(tz=timezone.utc),
+                            timestamp=datetime.now(tz=UTC),
                             source="file",
                             text=line,
                         )

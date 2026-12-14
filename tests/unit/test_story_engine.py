@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from epochix.enums import Grade, Phase, TaskType
 from epochix.models import MetricEvent
@@ -22,7 +22,7 @@ def _event(
     return MetricEvent(
         run_id=run_id,
         seq=seq,
-        timestamp=datetime.now(tz=timezone.utc),
+        timestamp=datetime.now(tz=UTC),
         epoch=epoch,
         canonical_key=canonical_key,
         raw_key=canonical_key,

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import AsyncIterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -33,9 +33,7 @@ class _ResourceIngester:
     async def lines(self) -> AsyncIterator[RawLogLine]:
         try:
             for i, text in enumerate(self._rows, start=1):
-                yield RawLogLine(
-                    seq=i, timestamp=datetime.now(tz=timezone.utc), text=text, source="ssh"
-                )
+                yield RawLogLine(seq=i, timestamp=datetime.now(tz=UTC), text=text, source="ssh")
             if self._hang_after:
                 # Mimic `tail -F`: never returns on its own. Only aclose() (or a
                 # cancel) can end this — exactly the SSH case.

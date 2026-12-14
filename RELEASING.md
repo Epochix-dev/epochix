@@ -82,7 +82,7 @@ git push -u origin main
 
 1. Open `https://github.com/epochix-dev/epochix/actions`.
 2. A **CI** run appears within seconds. It contains: `lint`, `typecheck`,
-   `test` (a 12-job matrix: Ubuntu/macOS/Windows × Python 3.10–3.13),
+   `test` (a 6-job matrix: Ubuntu/Windows × Python 3.11–3.13; macOS runs in `macos.yml`),
    `test-frontend`, `e2e`, `lighthouse`. A **Docs** run also starts (it
    builds the site; the deploy part is enabled in step 1e).
 3. Wait for green (~5–10 min).

@@ -91,7 +91,7 @@ async def sse_live(
                 timeout = max(0.0, deadline - loop.time())
                 try:
                     msg: WSMessage | None = await asyncio.wait_for(queue.get(), timeout=timeout)
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     yield ": heartbeat\n\n"
                     deadline = loop.time() + _HEARTBEAT_INTERVAL
                     continue

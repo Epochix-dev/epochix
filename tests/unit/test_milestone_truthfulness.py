@@ -14,7 +14,7 @@ These drive the real StoryEngine, event by event, as the pipeline does.
 from __future__ import annotations
 
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -36,7 +36,7 @@ def _drive(
             event = MetricEvent(
                 run_id=engine.run_id,
                 seq=seq,
-                timestamp=datetime.now(tz=timezone.utc),
+                timestamp=datetime.now(tz=UTC),
                 epoch=float(epoch),
                 canonical_key=k,
                 raw_key=k,

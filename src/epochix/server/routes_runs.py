@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import contextlib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
@@ -116,7 +116,7 @@ async def create_run(
     store: StoreDep,
 ) -> Run:
     """Create a new run and register a live StoryEngine so that push_event can drive it."""
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     from epochix.enums import TaskType
     from epochix.models import Run
@@ -141,7 +141,7 @@ async def create_run(
         id=run_id,
         name=body.name,
         task_type=task or TaskType.CUSTOM,
-        started_at=datetime.now(tz=timezone.utc),
+        started_at=datetime.now(tz=UTC),
         primary_metric=body.primary_metric or "val_loss",
         parser_used="sdk",
     )
@@ -283,7 +283,7 @@ async def push_event(
     event = MetricEvent(
         run_id=run_id,
         seq=body.seq,
-        timestamp=body.timestamp or datetime.now(tz=timezone.utc),
+        timestamp=body.timestamp or datetime.now(tz=UTC),
         epoch=body.epoch,
         step=body.step,
         canonical_key=body.canonical_key,
