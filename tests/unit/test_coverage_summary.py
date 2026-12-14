@@ -422,3 +422,99 @@ def test_a_combined_figure_under_its_floor_fails_after_the_summary(two_builds: P
     assert done.stdout.startswith("## Coverage: ")
     assert "under the floor of 99.9%" in done.stderr
     assert _summarise_two(two_builds, "--fail-under", "50").returncode == 0
+
+
+def _lines_report(path: Path, ran: range, entered: dict[str, int]) -> dict[str, object]:
+    """A report in v8-to-istanbul's shape, as scripts/browser_coverage.mjs
+    writes it: one statement per line of the file, functions by their line."""
+    count = len(path.read_text(encoding="utf-8").splitlines())
+    statements = {
+        str(i): {"start": {"line": i + 1, "column": 0}, "end": {"line": i + 1, "column": 80}}
+        for i in range(count)
+    }
+    functions = {
+        str(i): {
+            "name": name,
+            "decl": {"start": {"line": line, "column": 0}, "end": {"line": line, "column": 9}},
+            "loc": {"start": {"line": line, "column": 0}, "end": {"line": line + 4, "column": 1}},
+            "line": line,
+        }
+        for i, (name, line) in enumerate(entered.items())
+    }
+    return {
+        str(path): {
+            "path": str(path),
+            "statementMap": statements,
+            "s": {sid: int(int(sid) + 1 in ran) for sid in statements},
+            "fnMap": functions,
+            "f": dict.fromkeys(functions, 1),
+            "branchMap": {},
+            "b": {},
+        }
+    }
+
+
+def test_what_a_browser_ran_is_added_by_source_line(istanbul_report: Path) -> None:
+    """Vitest's statements stay the unit; one the browser ran counts as run.
+
+    The browser ran `neverCalled` (lines 5-9 of used.js) and loaded nothing
+    else, so exactly its statements and its function change, and shapes.js
+    keeps Vitest's figure.
+    """
+    used = istanbul_report.parent.parent / "src" / "used.js"
+    browser = istanbul_report.parent / "browser.json"
+    browser.write_text(
+        json.dumps(_lines_report(used, range(5, 10), {"neverCalled": 5})), encoding="utf-8"
+    )
+    raw = json.loads(istanbul_report.read_text(encoding="utf-8"))
+    vitest = next(data for path, data in raw.items() if path.endswith("used.js"))
+    inside = [
+        sid for sid, where in vitest["statementMap"].items() if 5 <= where["start"]["line"] <= 9
+    ]
+    assert inside and not any(vitest["s"][sid] for sid in inside), "the premise: never run"
+    statements = sum(len(data["s"]) for data in raw.values())
+    executed = sum(1 for data in raw.values() for count in data["s"].values() if count)
+
+    done = _run(
+        str(SCRIPT),
+        str(istanbul_report),
+        "--istanbul",
+        "--browser",
+        str(browser),
+        cwd=istanbul_report.parent,
+    )
+    assert done.returncode == 0, done.stderr
+    assert f"({executed + len(inside)} of {statements} statements, 3 files)" in done.stdout
+    functions = done.stdout.split("<details>")[1]
+    assert "neverCalled" not in functions
+    # A file the browser did not load keeps Vitest's word.
+    assert "| `shapes.js` | `constructor_2, line 8` | 3 |" in functions
+
+
+def test_the_browser_job_measures_on_the_pr_path_only() -> None:
+    """ci.yml's browser run measures and publishes; macOS's renders only."""
+    workflows = ROOT / ".github" / "workflows"
+    browser = yaml.safe_load((workflows / "browser.yml").read_text("utf-8"))
+    ci = yaml.safe_load((workflows / "ci.yml").read_text("utf-8"))
+    macos = yaml.safe_load((workflows / "macos.yml").read_text("utf-8"))
+    assert ci["jobs"]["browser"]["with"]["measure"] is True
+    assert "measure" not in macos["jobs"]["browser"]["with"]
+    # PyYAML reads the key `on` as True.
+    assert browser[True]["workflow_call"]["inputs"]["measure"]["default"] is False
+
+    steps = browser["jobs"]["render"]["steps"]
+    render = next(step for step in steps if step.get("name") == "Render on every engine")
+    # The variable tests/browser/conftest.py reads.
+    conftest = (ROOT / "tests" / "browser" / "conftest.py").read_text("utf-8")
+    assert 'ENV = "EPOCHIX_BROWSER_COVERAGE"' in conftest
+    assert "browser-coverage" in render["env"]["EPOCHIX_BROWSER_COVERAGE"]
+    publish = next(step for step in steps if "coverage_summary.py" in step.get("run", ""))
+    assert "inputs.measure" in publish["if"]
+    assert (
+        "node scripts/browser_coverage.mjs browser-coverage browser-coverage.json"
+        in (publish["run"])
+    )
+    assert "--browser browser-coverage.json" in publish["run"]
+    assert "--fail-under" in publish["run"]
+    # Source maps, so Chromium's figure reaches frontend/src.
+    assert any("--sourcemap" in step.get("run", "") for step in steps)

@@ -223,6 +223,8 @@ jobs:
     uses: ./.github/workflows/browser.yml
     with:
       os: ubuntu-latest
+      # What Chromium runs of the dashboard is added to Vitest's figure.
+      measure: true
 
   integrations:
     # Drives the Lightning and HuggingFace StoryCallbacks with the REAL
