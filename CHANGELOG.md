@@ -93,6 +93,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **MMEngine's iteration-counted runs are read.** A run with
+  `train_cfg=dict(by_epoch=False, ...)` prints `Iter(train) [ 60/320]`
+  rows instead of `Epoch(train)`, and was read by nothing: `epochix check`
+  found no metric at all. It is now told by iteration, its validation
+  result at the count the checkpoint line before it states (`Saving
+  checkpoint at 64 iterations`) or else at the last training row, and its
+  `Iter(test)` rows, the finished model evaluated, are not told. Recorded
+  from MMEngine's own example (`mmengine_iter_real.log`), in both engines.
 - **VS Code: the page for a missing dashboard bundle gives commands that
   run.** A checkout whose webview had not been built showed `cd frontend &&
   npm run build:webview`, which Windows PowerShell 5.1 rejects, and which

@@ -279,20 +279,37 @@ LEVEL - `.
 12/07 11:41:27 - mmengine - INFO - Epoch(val) [1][10/10]    accuracy: 92.0000  data_time: 0.0104  time: 0.0269
 ```
 
+Counted in iterations (`train_cfg=dict(by_epoch=False, ...)`):
+
+```
+12/14 11:01:12 - mmengine - INFO - Iter(train) [ 60/320]  lr: 1.0000e-03  eta: 0:01:17  time: 0.0198  data_time: 0.0104  memory: 159  loss: 0.1438
+12/14 11:01:12 - mmengine - INFO - Saving checkpoint at 64 iterations
+12/14 11:01:12 - mmengine - INFO - Iter(val) [10/10]    accuracy: 94.6667  data_time: 0.0095  time: 0.0393
+```
+
 **What is read:** from an `Epoch(train)` row, every named value (the loss, its
 parts, the learning rate) at its place in the epoch: `[1][10/32]` is 10/32 of
 the first epoch. From an `Epoch(val)` row that carries a metric, the
 evaluator's values as validation metrics (`accuracy` is validation accuracy),
 at the number of epochs finished. A percentage is stored as a fraction.
 
-**What is not:** `time`, `data_time` and `memory`; `eta`, a clock; a
-validation row with only those; and every other line the logger stamps
-(`Exp name: …`, `Saving checkpoint …`). An iteration-counted loop's
-`Iter(train)` rows and `Epoch(test)` have not been recorded, and are left to
-the other parsers.
+A run counted in iterations is told by iteration: an `Iter(train)` row's
+values at `[60/320]`, 60 iterations in. An `Iter(val)` row does not say at
+which iteration validation ran, so its result is told at the last count the
+log stated: a `Saving checkpoint at 64 iterations` line when one came first
+(exact when checkpoints and validation share an interval, as in the
+recording), otherwise the last training row, up to one logging interval
+short.
 
-**Recorded:** MMEngine 0.10.7's getting-started example
-(`tests/fixtures/logs/mmengine_real.log`).
+**What is not:** `time`, `data_time` and `memory`; `eta`, a clock; a
+validation row with only those; `Iter(test)`, the finished model evaluated
+after training; and every other line the logger stamps (`Exp name: …`,
+`Saving checkpoint at 5 epochs`). `Epoch(test)` has not been recorded, and
+is left to the other parsers.
+
+**Recorded:** MMEngine 0.10.7's getting-started example, counted in epochs
+(`tests/fixtures/logs/mmengine_real.log`) and in iterations
+(`tests/fixtures/logs/mmengine_iter_real.log`).
 
 ---
 
