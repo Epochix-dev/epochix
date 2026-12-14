@@ -84,6 +84,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   re-grade when `.epochix.yaml` changes, and every way the extension finds an
   installed epochix but one, never run in a test; both now are (below, and
   under Fixed). ROADMAP item 4 has the rest.
+- **What the dashboard runs in a real browser is measured.** Vitest's jsdom
+  has no canvas and never loads the dashboard's entry point, so `main.js`
+  read 0% and the brain canvas 1.3%, though the browser job runs both. That
+  job now records what Chromium runs of the dashboard's code (V8's own
+  coverage, through the DevTools protocol), maps it to `frontend/src` through
+  the build's source maps, adds it to Vitest's figure by source line, and
+  publishes what neither runs, with a floor of 73%. First measurement:
+  74.49% of statements (2,631 of 3,532), against Vitest's 51.39% alone;
+  `main.js` 60.6%, the brain canvas 28.8%. A page that runs code Chromium
+  had compiled without counting its blocks is left out, and said: read as
+  run, every line of such a function would have counted.
 - **How VS Code finds an installed epochix is tested.** It tries the
   `epochix.sidecarPath` setting, `epochix` on PATH, a workspace interpreter,
   then `python -m epochix`; only the setting had ever run in a test. Each way

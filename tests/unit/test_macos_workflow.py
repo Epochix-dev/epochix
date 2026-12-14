@@ -44,7 +44,7 @@ def test_no_pr_job_waits_on_a_mac() -> None:
     assert CI["jobs"]["test"]["strategy"]["matrix"]["os"] == ["ubuntu-latest", "windows-latest"]
     assert CI["jobs"]["browser"] == {
         "uses": "./.github/workflows/browser.yml",
-        "with": {"os": "ubuntu-latest"},
+        "with": {"os": "ubuntu-latest", "measure": True},
     }
     for name, job in CI["jobs"].items():
         assert "macos" not in str(job.get("runs-on", "")), name

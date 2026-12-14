@@ -1,0 +1,92 @@
+// What the dashboard's code ran in Chromium, as Istanbul's coverage-final.json.
+//
+//   node scripts/browser_coverage.mjs <coverage folder> <out.json>
+//
+// The folder is what tests/browser/conftest.py writes with
+// EPOCHIX_BROWSER_COVERAGE set: one file per page, V8's precise coverage of
+// the dashboard's scripts, their URLs pointing at the built files. Each
+// script's pages are merged as V8 coverage (@bcoe/v8-coverage), then mapped
+// to frontend/src through the build's source map once (v8-to-istanbul).
+// Merging after the mapping would be wrong: V8 does not report the same
+// functions on every page, and Istanbul adds functions up by their index.
+// `c8 report` over the same folder read every line as run and no function at
+// all, so the libraries it uses are called directly; all three come with c8
+// in epochix-vscode's dev dependencies.
+//
+// Only frontend/src is kept, without its tests and generated tables, as
+// frontend/vitest.config.js measures it.
+
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
+const require = createRequire(join(ROOT, "epochix-vscode", "package.json"));
+const v8ToIstanbul = require("v8-to-istanbul");
+const { createCoverageMap } = require("istanbul-lib-coverage");
+const { mergeProcessCovs } = require("@bcoe/v8-coverage");
+
+const [folder, out] = process.argv.slice(2);
+if (!folder || !out) {
+  console.error("usage: node scripts/browser_coverage.mjs <coverage folder> <out.json>");
+  process.exit(2);
+}
+
+const SRC = join(ROOT, "frontend", "src") + sep;
+const kept = (file) => {
+  if (!file.startsWith(SRC)) return false;
+  const rel = relative(SRC, file).split(sep).join("/");
+  return !rel.startsWith("tests/") && !rel.endsWith(".generated.js");
+};
+
+const pages = readdirSync(folder)
+  .filter((f) => f.endsWith(".json"))
+  .sort()
+  .map((name) => JSON.parse(readFileSync(join(folder, name), "utf8")));
+if (pages.length === 0) {
+  // A run that measured nothing must not read as a measurement.
+  console.error(`no page coverage in ${folder}`);
+  process.exit(1);
+}
+// A function V8 counted without its blocks says it was called, not which of
+// its lines ran: read as such, every line of it would count as run. A page
+// running the bundle from Chromium's code cache reports that, and the
+// conftest turns the cache off; the second page a test opens in one browser
+// still reported it for the hot functions of a live run's animation (the
+// first had compiled them). Such a page's reading of that script is left out
+// and said here. Leaving it out can only understate what ran; it never
+// counts a line as run that no counted page ran.
+const counted = [];
+let leftOut = 0;
+for (const [i, page] of pages.entries()) {
+  const kept = [];
+  for (const script of page.result) {
+    const blind = script.functions.filter((f) => !f.isBlockCoverage && f.ranges[0].count > 0);
+    if (blind.length > 0) {
+      const which = page.test ? ` (${page.test})` : "";
+      console.log(`left out: page ${i}${which}, ${blind.length} functions counted without their blocks`);
+      leftOut += 1;
+    } else {
+      kept.push(script);
+    }
+  }
+  if (kept.length > 0) counted.push({ result: kept });
+}
+if (counted.length === 0) {
+  console.error("no page was counted block by block");
+  process.exit(1);
+}
+const merged = mergeProcessCovs(counted).result;
+
+const map = createCoverageMap({});
+for (const script of merged) {
+  const converter = v8ToIstanbul(fileURLToPath(script.url));
+  await converter.load();
+  converter.applyCoverage(script.functions);
+  for (const [file, data] of Object.entries(converter.toIstanbul())) {
+    if (kept(file)) map.merge({ [file]: data });
+  }
+}
+writeFileSync(out, JSON.stringify(map.toJSON()));
+console.log(`${pages.length} pages (${leftOut} readings left out), ${merged.length} scripts, ${map.files().length} source files -> ${out}`);
