@@ -52,32 +52,25 @@ if (pages.length === 0) {
 // A function V8 counted without its blocks says it was called, not which of
 // its lines ran: read as such, every line of it would count as run. A page
 // running the bundle from Chromium's code cache reports that, and the
-// conftest turns the cache off; the second page a test opens in one browser
-// still reported it for the hot functions of a live run's animation (the
-// first had compiled them). Such a page's reading of that script is left out
-// and said here. Leaving it out can only understate what ran; it never
-// counts a line as run that no counted page ran.
-const counted = [];
-let leftOut = 0;
+// conftest turns the cache off; a second page in one browser still reports
+// it for some functions the first had compiled (a live run's animation loop,
+// the export menu). Those functions are read as not run on that page: their
+// lines then count only where another page counted them block by block. The
+// rest of the page is kept. Leaving out a whole page instead dropped the
+// only test that downloads an export, and the summary said nothing did.
+// This can only understate what ran; it never counts a line no page counted.
+let blindTotal = 0;
 for (const [i, page] of pages.entries()) {
-  const kept = [];
   for (const script of page.result) {
     const blind = script.functions.filter((f) => !f.isBlockCoverage && f.ranges[0].count > 0);
-    if (blind.length > 0) {
-      const which = page.test ? ` (${page.test})` : "";
-      console.log(`left out: page ${i}${which}, ${blind.length} functions counted without their blocks`);
-      leftOut += 1;
-    } else {
-      kept.push(script);
-    }
+    if (blind.length === 0) continue;
+    const which = page.test ? ` (${page.test})` : "";
+    console.log(`page ${i}${which}: ${blind.length} functions counted without their blocks, read as not run`);
+    blindTotal += blind.length;
+    for (const f of blind) f.ranges = [{ ...f.ranges[0], count: 0 }];
   }
-  if (kept.length > 0) counted.push({ result: kept });
 }
-if (counted.length === 0) {
-  console.error("no page was counted block by block");
-  process.exit(1);
-}
-const merged = mergeProcessCovs(counted).result;
+const merged = mergeProcessCovs(pages).result;
 
 const map = createCoverageMap({});
 for (const script of merged) {
@@ -89,4 +82,4 @@ for (const script of merged) {
   }
 }
 writeFileSync(out, JSON.stringify(map.toJSON()));
-console.log(`${pages.length} pages (${leftOut} readings left out), ${merged.length} scripts, ${map.files().length} source files -> ${out}`);
+console.log(`${pages.length} pages (${blindTotal} functions read as not run), ${merged.length} scripts, ${map.files().length} source files -> ${out}`);

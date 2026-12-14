@@ -454,18 +454,25 @@ def _lines_report(path: Path, ran: range, entered: dict[str, int]) -> dict[str, 
     }
 
 
-def test_what_a_browser_ran_is_added_by_source_line(istanbul_report: Path) -> None:
+@pytest.mark.parametrize(
+    "listed",
+    [{"neverCalled": 5}, {}],
+    ids=["function-listed", "function-not-listed"],
+)
+def test_what_a_browser_ran_is_added_by_source_line(
+    istanbul_report: Path, listed: dict[str, int]
+) -> None:
     """Vitest's statements stay the unit; one the browser ran counts as run.
 
     The browser ran `neverCalled` (lines 5-9 of used.js) and loaded nothing
     else, so exactly its statements and its function change, and shapes.js
-    keeps Vitest's figure.
+    keeps Vitest's figure. v8-to-istanbul lists no anonymous function, so a
+    function counts as entered from the lines of its body too: with the
+    function left out of the browser's report, it is still entered.
     """
     used = istanbul_report.parent.parent / "src" / "used.js"
     browser = istanbul_report.parent / "browser.json"
-    browser.write_text(
-        json.dumps(_lines_report(used, range(5, 10), {"neverCalled": 5})), encoding="utf-8"
-    )
+    browser.write_text(json.dumps(_lines_report(used, range(5, 10), listed)), encoding="utf-8")
     raw = json.loads(istanbul_report.read_text(encoding="utf-8"))
     vitest = next(data for path, data in raw.items() if path.endswith("used.js"))
     inside = [
