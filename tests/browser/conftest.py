@@ -70,7 +70,7 @@ def _measure_chromium(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     if not where:
         yield
         return
-    from playwright.sync_api._generated import Browser, BrowserContext, Page
+    from playwright.sync_api._generated import Browser, BrowserContext, Locator, Page
 
     out = Path(where)
     watched: dict[int, tuple[Page, Any]] = {}
@@ -93,6 +93,7 @@ def _measure_chromium(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         session.send("Profiler.enable")
         session.send("Profiler.startPreciseCoverage", {"callCount": True, "detailed": True})
         watched[id(page)] = (page, session)
+
         return page
 
     def _take(page: Page, *, forget: bool) -> None:
@@ -115,6 +116,8 @@ def _measure_chromium(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     page_close = Page.close
     page_goto = Page.goto
     page_reload = Page.reload
+    page_click = Page.click
+    locator_click = Locator.click
 
     def b_new_page(self: Browser, *a: object, **k: object) -> Page:
         return _watch(browser_new_page(self, *a, **k))
@@ -146,6 +149,17 @@ def _measure_chromium(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
         _take(self, forget=False)
         return page_reload(self, *a, **k)
 
+    # A page also leaves by itself: the run list's Compare button sets
+    # location.href. Taken before every click, what the document ran up to
+    # the click is kept; only the handler of a click that navigates is lost.
+    def p_click(self: Page, *a: object, **k: object) -> None:
+        _take(self, forget=False)
+        page_click(self, *a, **k)
+
+    def l_click(self: Locator, *a: object, **k: object) -> None:
+        _take(self.page, forget=False)
+        locator_click(self, *a, **k)
+
     monkeypatch.setattr(Browser, "new_page", b_new_page)
     monkeypatch.setattr(BrowserContext, "new_page", c_new_page)
     monkeypatch.setattr(Browser, "close", b_close)
@@ -153,6 +167,8 @@ def _measure_chromium(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setattr(Page, "close", p_close)
     monkeypatch.setattr(Page, "goto", p_goto)
     monkeypatch.setattr(Page, "reload", p_reload)
+    monkeypatch.setattr(Page, "click", p_click)
+    monkeypatch.setattr(Locator, "click", l_click)
     yield
     # A page a test left open is measured when the test ends.
     _collect([page for page, _ in list(watched.values())])
