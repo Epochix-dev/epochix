@@ -54,8 +54,11 @@ DETECTION = ("yolo_short.log", "detection_coco.log")
 # Four rows of training loss before the first validation, then four results
 # of `val_accuracy`: the tie went to the loss.
 TIMM = "timm_real.log"
+# Six rows of training loss (iterations 10 to 60) before the first validation
+# at 64, then five results of `val_accuracy`.
+MMENGINE_ITER = "mmengine_iter_real.log"
 # The logs where the majority metric is not the graded one.
-MAJORITY_WAS_WRONG = {LATE, TIMM, *DETECTION}
+MAJORITY_WAS_WRONG = {LATE, TIMM, MMENGINE_ITER, *DETECTION}
 
 
 def _path(name: str) -> Path:

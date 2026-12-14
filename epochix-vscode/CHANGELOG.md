@@ -30,6 +30,8 @@ which covers the extension too; entries here resume with 0.7.16.
 
 ### Fixed
 
+- **MMEngine's iteration-counted runs are read**, told by iteration; their
+  `Iter(train)` rows were read by nothing.
 - **Lightning's console is read for the logged `train_loss`**, not the
   running `loss=` Lightning 1.x puts on its progress bar beside it.
 - **Lightning's console tells each epoch's validation and training metrics

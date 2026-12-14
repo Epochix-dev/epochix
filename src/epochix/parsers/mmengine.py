@@ -25,11 +25,31 @@ line is:
   finished. The getting-started `Accuracy` returns a percentage; the
   normalizer stores a percentage as a fraction, as for any accuracy.
 
+An iteration-counted loop (tests/fixtures/logs/mmengine_iter_real.log, the
+same example with `train_cfg=dict(by_epoch=False, ...)`) prints the same
+rows without an epoch, and was read by nothing at all:
+
+    12/14 11:01:12 - mmengine - INFO - Iter(train) [ 60/320]  lr: 1.0000e-03
+        eta: 0:01:17  time: 0.0198  data_time: 0.0104  memory: 159  loss: 0.1438
+    12/14 11:01:12 - mmengine - INFO - Saving checkpoint at 64 iterations
+    12/14 11:01:12 - mmengine - INFO - Iter(val) [10/10]    accuracy: 94.6667
+        data_time: 0.0095  time: 0.0393
+
+* `Iter(train) [i/N]`: the run is counted in iterations, and this row is `i`
+  of them in.
+* `Iter(val) [i/N]`: the validation pass, its `[i/N]` the pass's own
+  progress. The console never says at which iteration it ran, so its result
+  is told at the last count the log stated: the checkpoint line when one
+  came first (`Saving checkpoint at 64 iterations`, exact when the two
+  intervals agree, as in the recording), otherwise the last training row,
+  which can be up to a logging interval short of it.
+* `Iter(test) [i/N]`: `runner.test()` after training, the finished model
+  evaluated. It is no point in the run's training and is claimed unread.
+
 `time`, `data_time` and `memory` time an iteration and measure the GPU; `eta`
 is a clock (`0:00:20`) and is never a number. None of them is read. Every
 other line the logger stamps is the run describing itself and is claimed.
-Iteration-counted loops (`Iter(train)`) and `Epoch(test)` have not been
-recorded; their lines are left to the other parsers, as before.
+`Epoch(test)` has not been recorded; its lines are left to the other parsers.
 """
 
 from __future__ import annotations
@@ -37,13 +57,17 @@ from __future__ import annotations
 import re
 
 from epochix.models import RawMetric
-from epochix.parsers.base import ParserContext, claim
+from epochix.parsers.base import ParserContext, claim, count_by
 from epochix.parsers.registry import register_parser
 
 # "12/07 11:34:10 - mmengine - INFO - " — MMEngine's MMFormatter.
 _STAMP = re.compile(r"^\d{2}/\d{2} \d{2}:\d{2}:\d{2} - mmengine - [A-Z]{4,8} - ")
 # "Epoch(train) [1][10/32]" — the split, the epoch from 1, the iteration.
 _ROW = re.compile(r"Epoch\((train|val)\) {1,4}\[(\d{1,7})\]\[\s{0,9}(\d{1,9})/(\d{1,9})\]")
+# "Iter(train) [ 60/320]" — an iteration-counted loop: the split, the count.
+_ITER = re.compile(r"Iter\((train|val|test)\) {1,4}\[\s{0,9}(\d{1,9})/(\d{1,9})\]")
+# "Saving checkpoint at 64 iterations" — how many have run, as the log says.
+_SAVED_AT = re.compile(r"Saving checkpoint at (\d{1,9}) iterations$")
 # Rows of a kind no recording has shown: left to the other parsers.
 _UNRECORDED = re.compile(r"(?:Iter\(\w{1,8}\)|Epoch\(test\)) {1,4}\[")
 # "  loss: 2.2621" — a name, a number; "eta: 0:01:01" is no number.
@@ -68,6 +92,14 @@ class MMEngineParser:
         if stamp is None:
             return []
         message = line[stamp.end() :]
+        it = _ITER.match(message)
+        if it is not None:
+            return self._iteration_row(it, message, ctx)
+        saved = _SAVED_AT.match(message)
+        if saved is not None:
+            ctx.current_step = int(saved.group(1))
+            count_by(ctx, "iteration", float(saved.group(1)))
+            return claim(ctx)
         row = _ROW.match(message)
         if row is None:
             if _UNRECORDED.match(message):
@@ -89,6 +121,38 @@ class MMEngineParser:
             if not pairs:
                 return claim(ctx)  # a validation pass caught part-way through
             ctx.current_epoch = float(epoch)
+            readings = [(f"val_{key}", value) for key, value in pairs]
+        return [
+            RawMetric(
+                seq=ctx.seq,
+                epoch=ctx.current_epoch,
+                step=ctx.current_step,
+                key=key,
+                value=value,
+                parser_name=self.name,
+                confidence=0.9,
+            )
+            for key, value in readings
+        ] or claim(ctx)
+
+    def _iteration_row(
+        self, it: re.Match[str], message: str, ctx: ParserContext
+    ) -> list[RawMetric]:
+        split = it.group(1)
+        if split == "test":
+            return claim(ctx)  # the finished model evaluated, after training
+        pairs = [
+            (key, float(value))
+            for key, value in _PAIR.findall(message[it.end() :])
+            if key not in _TIMERS
+        ]
+        if split == "train":
+            ctx.current_step = int(it.group(2))
+            count_by(ctx, "iteration", float(it.group(2)))
+            readings = pairs
+        else:
+            if not pairs:
+                return claim(ctx)  # a validation pass caught part-way through
             readings = [(f"val_{key}", value) for key, value in pairs]
         return [
             RawMetric(

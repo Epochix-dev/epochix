@@ -2419,6 +2419,69 @@
    }
   ]
  },
+ "mmengine_iter_real.log": {
+  "path": "tests/fixtures/logs/mmengine_iter_real.log",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 11,
+  "last_value": 0.9567,
+  "keys": [
+   "lr",
+   "train_loss",
+   "val_accuracy"
+  ],
+  "metric_from_epoch": 64.0,
+  "counter": "iteration",
+  "grade_note": "still_improving",
+  "cross_validation": null,
+  "final_grade": "A+",
+  "final_grade_basis": "thresholds",
+  "final_phase": "learning",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 10.0,
+    "value": 2.205,
+    "message": "New best: 2.2050"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 64.0,
+    "value": 0.9467,
+    "message": "Crossed 25%: 0.9467"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 64.0,
+    "value": 0.9467,
+    "message": "Crossed 50%: 0.9467"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 64.0,
+    "value": 0.9467,
+    "message": "Crossed 75%: 0.9467"
+   },
+   {
+    "kind": "first_above_90",
+    "epoch": 64.0,
+    "value": 0.9467,
+    "message": "Crossed 90%: 0.9467"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 192.0,
+    "value": 0.0133,
+    "message": "Biggest single-reading improvement: 0.0133"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 320.0,
+    "value": 0.9567,
+    "message": "Training completed."
+   }
+  ]
+ },
  "mmengine_real.log": {
   "path": "tests/fixtures/logs/mmengine_real.log",
   "task": "classification",
