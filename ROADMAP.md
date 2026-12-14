@@ -95,10 +95,11 @@ same meters with a colon. MMEngine's own getting-started example was recorded
 (`mmengine_real.log`; mmpretrain needs `mmcv`, which the recording
 environment does not have) and has a parser of its own, `mmengine`: every line is stamped by
 one logger, so the stamp decides; `time`, `data_time` and `memory` are not
-read, and `eta` is a clock. Left: MMEngine's iteration-counted loop
-(`Iter(train)`) and `Epoch(test)` are not recorded and are left to the other
-parsers; Detectron2 is hard to install on Windows, so record it on Linux or
-leave it out and say so.
+read, and `eta` is a clock. MMEngine's iteration-counted loop is recorded
+too (`mmengine_iter_real.log`, not yet released): it was read by nothing,
+and is now told by iteration. Left: `Epoch(test)` is not recorded and is
+left to the other parsers; Detectron2 is hard to install on Windows, so
+record it on Linux or leave it out and say so.
 
 ### 3. What is left of the step-counted runs
 

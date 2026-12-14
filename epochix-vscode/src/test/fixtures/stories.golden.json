@@ -27592,6 +27592,310 @@
     "warnings": []
    }
   },
+  "mmengine_iter_real.log": {
+   "en": {
+    "frames": [
+     [
+      10.0,
+      [
+       "Awakening: training loss 2.2050 at iteration 10.",
+       "Iteration 10: training loss 2.2050, in the Awakening phase.",
+       "Awakening: training loss 2.2050 at iteration 10.",
+       "Iteration 10: training loss 2.2050, in the Awakening phase."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "Understanding phase: training loss 1.3148 at iteration 20.",
+       "Iteration 20: training loss 1.3148, a change of -0.8902 since the previous reading.",
+       "The run is taking shape: training loss 1.3148 at iteration 20.",
+       "Understanding phase: training loss 1.3148 at iteration 20."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "Understanding phase: training loss 0.6885 at iteration 30.",
+       "Iteration 30: training loss 0.6885, a change of -0.6263 since the previous reading.",
+       "The run is taking shape: training loss 0.6885 at iteration 30.",
+       "Understanding phase: training loss 0.6885 at iteration 30."
+      ]
+     ],
+     [
+      40.0,
+      [
+       "Mastering phase: training loss 0.3697 at iteration 40.",
+       "Iteration 40: training loss 0.3697, a change of -0.3188 since the previous reading. The run is far along.",
+       "Far along: training loss 0.3697 at iteration 40.",
+       "Mastering phase: training loss 0.3697 at iteration 40."
+      ]
+     ],
+     [
+      50.0,
+      [
+       "Mastering phase: training loss 0.2382 at iteration 50.",
+       "Iteration 50: training loss 0.2382, a change of -0.1315 since the previous reading. The run is far along.",
+       "Far along: training loss 0.2382 at iteration 50.",
+       "Mastering phase: training loss 0.2382 at iteration 50."
+      ]
+     ],
+     [
+      60.0,
+      [
+       "Mastering phase: training loss 0.1438 at iteration 60.",
+       "Iteration 60: training loss 0.1438, a change of -0.0944 since the previous reading. The run is far along.",
+       "Far along: training loss 0.1438 at iteration 60.",
+       "Mastering phase: training loss 0.1438 at iteration 60."
+      ]
+     ],
+     [
+      64.0,
+      [
+       "Mastering: accuracy 94.7% at iteration 64 — three quarters of the way to a perfect score, or more.",
+       "Far along: accuracy 94.7% at iteration 64, at or within 1% of the best this run has reached.",
+       "Far along: accuracy 94.7% at iteration 64, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 94.7% at iteration 64 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      128.0,
+      [
+       "Iteration 128: 0.9367, more than 1% off the best of 0.9467 at iteration 64.",
+       "0.9367 at iteration 128, more than 1% off the best of 0.9467 (iteration 64).",
+       "Iteration 128: 0.9367, more than 1% off the best of 0.9467 at iteration 64.",
+       "0.9367 at iteration 128, more than 1% off the best of 0.9467 (iteration 64)."
+      ]
+     ],
+     [
+      192.0,
+      [
+       "Awakening: accuracy 95.0% at iteration 192.",
+       "Iteration 192: accuracy 95.0%, in the Awakening phase.",
+       "Awakening: accuracy 95.0% at iteration 192.",
+       "Iteration 192: accuracy 95.0%, in the Awakening phase."
+      ]
+     ],
+     [
+      256.0,
+      [
+       "The run is under way: accuracy 95.3% at iteration 256, at or within 1% of its best so far.",
+       "Iteration 256: accuracy 95.3%, a change of +0.3 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 95.3% at iteration 256 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 95.3% at iteration 256, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      320.0,
+      [
+       "The run is under way: accuracy 95.7% at iteration 320, at or within 1% of its best so far.",
+       "Iteration 320: accuracy 95.7%, a change of +0.3 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 95.7% at iteration 320 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 95.7% at iteration 320, at or within 1% of its best so far."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fa": {
+    "frames": [
+     [
+      10.0,
+      [
+       "بیداری: loss آموزشی 2.2050 در تکرار 10.",
+       "تکرار 10: loss آموزشی 2.2050، در مرحلهٔ بیداری.",
+       "بیداری: loss آموزشی 2.2050 در تکرار 10.",
+       "تکرار 10: loss آموزشی 2.2050، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "مرحلهٔ درک: loss آموزشی 1.3148 در تکرار 20.",
+       "تکرار 20: loss آموزشی 1.3148، با تغییر -0.8902 نسبت به اندازه‌گیری قبلی.",
+       "مرحلهٔ درک: loss آموزشی 1.3148 در تکرار 20.",
+       "تکرار 20: loss آموزشی 1.3148، با تغییر -0.8902 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "مرحلهٔ درک: loss آموزشی 0.6885 در تکرار 30.",
+       "تکرار 30: loss آموزشی 0.6885، با تغییر -0.6263 نسبت به اندازه‌گیری قبلی.",
+       "مرحلهٔ درک: loss آموزشی 0.6885 در تکرار 30.",
+       "تکرار 30: loss آموزشی 0.6885، با تغییر -0.6263 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      40.0,
+      [
+       "مرحلهٔ تسلط: loss آموزشی 0.3697 در تکرار 40.",
+       "تکرار 40: loss آموزشی 0.3697، با تغییر -0.3188 نسبت به اندازه‌گیری قبلی. آموزش بسیار پیش رفته است.",
+       "مرحلهٔ تسلط: loss آموزشی 0.3697 در تکرار 40.",
+       "تکرار 40: loss آموزشی 0.3697، با تغییر -0.3188 نسبت به اندازه‌گیری قبلی. آموزش بسیار پیش رفته است."
+      ]
+     ],
+     [
+      50.0,
+      [
+       "مرحلهٔ تسلط: loss آموزشی 0.2382 در تکرار 50.",
+       "تکرار 50: loss آموزشی 0.2382، با تغییر -0.1315 نسبت به اندازه‌گیری قبلی. آموزش بسیار پیش رفته است.",
+       "مرحلهٔ تسلط: loss آموزشی 0.2382 در تکرار 50.",
+       "تکرار 50: loss آموزشی 0.2382، با تغییر -0.1315 نسبت به اندازه‌گیری قبلی. آموزش بسیار پیش رفته است."
+      ]
+     ],
+     [
+      60.0,
+      [
+       "مرحلهٔ تسلط: loss آموزشی 0.1438 در تکرار 60.",
+       "تکرار 60: loss آموزشی 0.1438، با تغییر -0.0944 نسبت به اندازه‌گیری قبلی. آموزش بسیار پیش رفته است.",
+       "مرحلهٔ تسلط: loss آموزشی 0.1438 در تکرار 60.",
+       "تکرار 60: loss آموزشی 0.1438، با تغییر -0.0944 نسبت به اندازه‌گیری قبلی. آموزش بسیار پیش رفته است."
+      ]
+     ],
+     [
+      64.0,
+      "تسلط: دقت 94.7% در تکرار 64 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است."
+     ],
+     [
+      128.0,
+      [
+       "تکرار 128: 0.9367، بیش از ۱٪ دور از بهترین مقدار 0.9467 در تکرار 64.",
+       "0.9367 در تکرار 128، بیش از ۱٪ دور از بهترین مقدار 0.9467 (تکرار 64).",
+       "تکرار 128: 0.9367، بیش از ۱٪ دور از بهترین مقدار 0.9467 در تکرار 64.",
+       "0.9367 در تکرار 128، بیش از ۱٪ دور از بهترین مقدار 0.9467 (تکرار 64)."
+      ]
+     ],
+     [
+      192.0,
+      [
+       "بیداری: دقت 95.0% در تکرار 192.",
+       "تکرار 192: دقت 95.0%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 95.0% در تکرار 192.",
+       "تکرار 192: دقت 95.0%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      256.0,
+      [
+       "آموزش در جریان است: دقت 95.3% در تکرار 256؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "تکرار 256: دقت 95.3%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 95.3% در تکرار 256؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "تکرار 256: دقت 95.3%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      320.0,
+      [
+       "آموزش در جریان است: دقت 95.7% در تکرار 320؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "تکرار 320: دقت 95.7%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 95.7% در تکرار 320؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "تکرار 320: دقت 95.7%، با تغییر +0.3 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fr": {
+    "frames": [
+     [
+      10.0,
+      [
+       "Éveil : loss d'entraînement 2.2050 à l'itération 10.",
+       "Itération 10 : loss d'entraînement 2.2050, en phase d'éveil.",
+       "Éveil : loss d'entraînement 2.2050 à l'itération 10.",
+       "Itération 10 : loss d'entraînement 2.2050, en phase d'éveil."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "Phase de compréhension : loss d'entraînement 1.3148 à l'itération 20.",
+       "Itération 20 : loss d'entraînement 1.3148, soit -0.8902 par rapport à la mesure précédente.",
+       "Phase de compréhension : loss d'entraînement 1.3148 à l'itération 20.",
+       "Itération 20 : loss d'entraînement 1.3148, soit -0.8902 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "Phase de compréhension : loss d'entraînement 0.6885 à l'itération 30.",
+       "Itération 30 : loss d'entraînement 0.6885, soit -0.6263 par rapport à la mesure précédente.",
+       "Phase de compréhension : loss d'entraînement 0.6885 à l'itération 30.",
+       "Itération 30 : loss d'entraînement 0.6885, soit -0.6263 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      40.0,
+      [
+       "Phase de maîtrise : loss d'entraînement 0.3697 à l'itération 40.",
+       "Itération 40 : loss d'entraînement 0.3697, soit -0.3188 par rapport à la mesure précédente. L'entraînement est bien avancé.",
+       "Phase de maîtrise : loss d'entraînement 0.3697 à l'itération 40.",
+       "Itération 40 : loss d'entraînement 0.3697, soit -0.3188 par rapport à la mesure précédente. L'entraînement est bien avancé."
+      ]
+     ],
+     [
+      50.0,
+      [
+       "Phase de maîtrise : loss d'entraînement 0.2382 à l'itération 50.",
+       "Itération 50 : loss d'entraînement 0.2382, soit -0.1315 par rapport à la mesure précédente. L'entraînement est bien avancé.",
+       "Phase de maîtrise : loss d'entraînement 0.2382 à l'itération 50.",
+       "Itération 50 : loss d'entraînement 0.2382, soit -0.1315 par rapport à la mesure précédente. L'entraînement est bien avancé."
+      ]
+     ],
+     [
+      60.0,
+      [
+       "Phase de maîtrise : loss d'entraînement 0.1438 à l'itération 60.",
+       "Itération 60 : loss d'entraînement 0.1438, soit -0.0944 par rapport à la mesure précédente. L'entraînement est bien avancé.",
+       "Phase de maîtrise : loss d'entraînement 0.1438 à l'itération 60.",
+       "Itération 60 : loss d'entraînement 0.1438, soit -0.0944 par rapport à la mesure précédente. L'entraînement est bien avancé."
+      ]
+     ],
+     [
+      64.0,
+      "Maîtrise : précision 94.7% à l'itération 64 — au moins les trois quarts du chemin vers un score parfait."
+     ],
+     [
+      128.0,
+      [
+       "Itération 128 : 0.9367, à plus de 1 % du meilleur score de 0.9467 à l'itération 64.",
+       "0.9367 à l'itération 128, à plus de 1 % du meilleur score de 0.9467 (itération 64).",
+       "Itération 128 : 0.9367, à plus de 1 % du meilleur score de 0.9467 à l'itération 64.",
+       "0.9367 à l'itération 128, à plus de 1 % du meilleur score de 0.9467 (itération 64)."
+      ]
+     ],
+     [
+      192.0,
+      [
+       "Éveil : précision 95.0% à l'itération 192.",
+       "Itération 192 : précision 95.0%, en phase d'éveil.",
+       "Éveil : précision 95.0% à l'itération 192.",
+       "Itération 192 : précision 95.0%, en phase d'éveil."
+      ]
+     ],
+     [
+      256.0,
+      [
+       "L'entraînement est en cours : précision 95.3% à l'itération 256, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Itération 256 : précision 95.3%, soit +0.3 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 95.3% à l'itération 256, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Itération 256 : précision 95.3%, soit +0.3 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      320.0,
+      [
+       "L'entraînement est en cours : précision 95.7% à l'itération 320, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Itération 320 : précision 95.7%, soit +0.3 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 95.7% à l'itération 320, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Itération 320 : précision 95.7%, soit +0.3 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ]
+    ],
+    "warnings": []
+   }
+  },
   "mmengine_real.log": {
    "en": {
     "frames": [
