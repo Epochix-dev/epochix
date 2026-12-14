@@ -78,7 +78,13 @@ def dashboard(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[str, s
     db_path = str(tmp_path_factory.mktemp("browser") / "runs.db")
     run = parse(_LOG, db=db_path, run_name="browser/keras_50ep")
     assert run.id
+    with _serving(db_path) as base_url:
+        yield base_url, run.id
 
+
+@contextlib.contextmanager
+def _serving(db_path: str) -> Iterator[str]:
+    """The real app over `db_path` on a free port; yields its base URL."""
     port = _free_port()
     server = uvicorn.Server(
         uvicorn.Config(
@@ -98,7 +104,7 @@ def dashboard(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[str, s
         time.sleep(0.05)
 
     try:
-        yield f"http://127.0.0.1:{port}", run.id
+        yield f"http://127.0.0.1:{port}"
     finally:
         server.should_exit = True
         thread.join(timeout=15)
@@ -686,3 +692,142 @@ def test_with_a_token_an_exported_report_does_not_carry_it(
         assert len(saved[name].strip()) > 100, f"{name} is empty: {saved[name]!r}"
     carrying = [name for name, text in saved.items() if _TOKEN in text]
     assert not carrying, f"{browser_name}: the token was written into {carrying}"
+
+
+@pytest.fixture
+def two_runs(tmp_path: Path) -> Iterator[tuple[str, str, str]]:
+    """A served database holding the keras run and its first epoch alone.
+
+    Yields (base_url, run_id, one_epoch_id). The first epoch is the same
+    recording cut short: every series is there, with one reading each, too
+    few to animate.
+    """
+    if not _FRONTEND_INDEX.is_file():
+        if _REQUIRE_ALL:
+            pytest.fail(f"frontend bundle not built: {_FRONTEND_INDEX}")
+        pytest.skip("frontend bundle not built")
+    db_path = str(tmp_path / "runs.db")
+    run = parse(_LOG, db=db_path, run_name="browser/keras_50ep")
+    first = tmp_path / "keras_1ep.log"
+    first.write_text(
+        "\n".join(_LOG.read_text(encoding="utf-8").splitlines()[:2]) + "\n", encoding="utf-8"
+    )
+    one = parse(first, db=db_path, run_name="browser/keras_1ep")
+    assert run.id and one.id
+    with _serving(db_path) as base_url:
+        yield base_url, run.id, one.id
+
+
+@pytest.mark.parametrize("browser_name", BROWSERS)
+def test_a_gif_export_asks_which_metric_and_saves_that_one(
+    two_runs: tuple[str, str, str],
+    browser_name: str,
+) -> None:
+    """Export, then GIF: a run with several series asks which to animate,
+    marks the graded one, and saves the GIF of the one picked. A run whose
+    series are too short to animate says so, in the server's words, and
+    saves nothing. No browser test had exported a GIF, picked a metric or
+    seen an export fail."""
+    import json
+    import urllib.parse
+    import urllib.request
+
+    base, run_id, one_id = two_runs
+
+    def _get(path: str) -> bytes:
+        with urllib.request.urlopen(f"{base}{path}") as resp:  # noqa: S310
+            data: bytes = resp.read()
+            return data
+
+    metrics = json.loads(_get(f"/api/export/{run_id}/gif/metrics"))["metrics"]
+    # Guard: with one series there is no menu, and this would test nothing.
+    assert len(metrics) > 1, metrics
+    picked = metrics[1]
+    expected = _get(f"/api/export/{run_id}/gif?metric={urllib.parse.quote(picked)}")
+    assert expected[:6] == b"GIF89a"
+    # The graded series animates differently, so the bytes say which was saved.
+    assert expected != _get(f"/api/export/{run_id}/gif?metric={urllib.parse.quote(metrics[0])}")
+
+    with sync_playwright() as pw:
+        browser = _launch(pw, browser_name)
+        try:
+            context = browser.new_context(accept_downloads=True)  # type: ignore[attr-defined]
+            page = context.new_page()
+            page.goto(f"{base}/v/{run_id}", wait_until="networkidle")
+            page.click("#export-btn")
+            page.click('.export-opt[data-fmt="gif"]')
+            page.wait_for_selector(".export-menu-head", timeout=15_000)
+            offered = page.eval_on_selector_all(
+                ".export-opt[data-metric]", "els => els.map(e => e.dataset.metric)"
+            )
+            assert offered == metrics, f"{browser_name}: offered {offered}, not {metrics}"
+            hinted = page.eval_on_selector_all(
+                ".export-opt[data-metric]",
+                "els => els.map(e => Boolean(e.querySelector('.export-hint')))",
+            )
+            assert hinted == [True] + [False] * (len(metrics) - 1), hinted
+            with page.expect_download(timeout=30_000) as dl:
+                page.click(f'.export-opt[data-metric="{picked}"]')
+            saved = Path(dl.value.path()).read_bytes()
+            assert saved == expected, f"{browser_name}: the GIF saved is not {picked}'s"
+            assert dl.value.suggested_filename.endswith(".gif"), dl.value.suggested_filename
+
+            # Too few readings: the server's 400, shown, and nothing saved.
+            downloads: list[object] = []
+            page.on("download", lambda d: downloads.append(d))
+            page.goto(f"{base}/v/{one_id}", wait_until="networkidle")
+            page.click("#export-btn")
+            page.click('.export-opt[data-fmt="gif"]')
+            page.wait_for_selector(".export-menu-head", timeout=15_000)
+            first = page.eval_on_selector(".export-opt[data-metric]", "e => e.dataset.metric")
+            page.click(f'.export-opt[data-metric="{first}"]')
+            toast = page.wait_for_selector(".export-toast", timeout=15_000)
+            told = toast.inner_text()  # type: ignore[union-attr]
+            assert told == f"This run has too few readings of {first} to animate.", told
+            assert not downloads, f"{browser_name}: a failed export saved a file"
+        finally:
+            browser.close()  # type: ignore[attr-defined]
+
+
+@pytest.mark.parametrize("browser_name", BROWSERS)
+def test_the_run_list_picks_two_runs_and_compares_them(
+    two_runs: tuple[str, str, str],
+    browser_name: str,
+) -> None:
+    """The landing page lists every run as a card; ticking two shows the
+    Compare bar, and following it opens the comparison of exactly those two.
+    No browser test had opened the list with a run in it."""
+    base, run_id, one_id = two_runs
+    with sync_playwright() as pw:
+        browser = _launch(pw, browser_name)
+        try:
+            page = browser.new_page()  # type: ignore[attr-defined]
+            page.goto(f"{base}/", wait_until="networkidle")
+            page.wait_for_function(
+                "() => document.querySelectorAll('.run-card').length === 2", timeout=15_000
+            )
+            listed = page.eval_on_selector_all(".run-pick", "els => els.map(e => e.dataset.id)")
+            assert sorted(listed) == sorted([run_id, one_id]), listed
+            bar = page.locator("#compare-bar")
+            count = page.locator("#compare-bar .cb-count")
+            assert bar.is_hidden()
+
+            page.check(f'.run-pick[data-id="{run_id}"]')
+            assert count.inner_text() == "1 selected"
+            assert bar.is_hidden(), "the bar showed for one run"
+            page.check(f'.run-pick[data-id="{one_id}"]')
+            assert count.inner_text() == "2 selected"
+            assert bar.is_visible(), f"{browser_name}: two runs ticked, no Compare bar"
+            page.uncheck(f'.run-pick[data-id="{one_id}"]')
+            assert bar.is_hidden(), "the bar stayed after a run was unticked"
+            page.check(f'.run-pick[data-id="{one_id}"]')
+
+            page.click("#compare-go")
+            page.wait_for_url("**/compare?runs=*", timeout=15_000)
+            picked = page.url.split("runs=", 1)[1].split("&")[0].split(",")
+            assert sorted(picked) == sorted([run_id, one_id]), page.url
+            page.wait_for_selector(".cmp-leg-item", timeout=15_000)
+            shown = page.eval_on_selector_all(".cmp-leg-item", "els => els.map(e => e.dataset.id)")
+            assert sorted(shown) == sorted([run_id, one_id]), shown
+        finally:
+            browser.close()  # type: ignore[attr-defined]

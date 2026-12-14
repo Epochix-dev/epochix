@@ -118,6 +118,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The landing page's Compare bar shows only once two runs are ticked.**
+  Its `display: flex` outranked the `hidden` attribute, so every landing
+  page with runs showed "0 selected" and a Compare button that did nothing.
+  Found by a new browser test that ticks two runs and follows the bar; the
+  same test, and another that exports a GIF, picks a metric and sees an
+  export fail, drive what no browser test had.
 - **MMEngine's iteration-counted runs are read.** A run with
   `train_cfg=dict(by_epoch=False, ...)` prints `Iter(train) [ 60/320]`
   rows instead of `Epoch(train)`, and was read by nothing: `epochix check`

@@ -645,6 +645,9 @@ body {
   box-shadow: var(--shadow-elevated);
   backdrop-filter: blur(8px);
 }
+/* `display: flex` above outranks the `hidden` attribute: the bar showed "0
+   selected" on every landing page, with a Compare button that did nothing. */
+.compare-bar[hidden] { display: none; }
 .compare-bar .cb-count { font-size: 13px; color: var(--text-secondary); }
 .compare-bar .cb-go {
   border: none; cursor: pointer;
