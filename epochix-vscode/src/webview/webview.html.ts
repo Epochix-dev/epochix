@@ -134,11 +134,24 @@ export function buildWebviewHtml(opts: WebviewHtmlOptions): string {
   return html;
 }
 
+/**
+ * The commands that build the webview bundle, from the repository's root.
+ *
+ * One per line and no `&&`: Windows PowerShell 5.1 rejects `&&`, and the page
+ * said `cd frontend && npm run build:webview`, which also skipped installing
+ * the frontend's packages a fresh checkout does not have.
+ */
+export const BUILD_WEBVIEW_COMMANDS = [
+  "npm --prefix frontend ci",
+  "npm --prefix frontend run build:webview",
+] as const;
+
 /** Fallback shown when the webview bundle hasn't been built/vendored yet. */
-function buildMissingBundleHtml(
+export function buildMissingBundleHtml(
   theme: "light" | "dark",
   locale: string,
 ): string {
+  const commands = BUILD_WEBVIEW_COMMANDS.map((c) => `<p><code>${c}</code></p>`).join("\n  ");
   return `<!DOCTYPE html>
 <html lang="${locale}" data-theme="${theme}">
 <head><meta charset="UTF-8"><title>Epochix</title>
@@ -146,8 +159,8 @@ function buildMissingBundleHtml(
 code{background:#1e293b;padding:2px 6px;border-radius:4px}</style></head>
 <body>
   <h2>Dashboard bundle not found</h2>
-  <p>The webview assets are missing. Build them with:</p>
-  <p><code>cd frontend &amp;&amp; npm run build:webview</code></p>
+  <p>The webview assets are missing. Build them from the repository's root:</p>
+  ${commands}
 </body>
 </html>`;
 }
