@@ -8,7 +8,7 @@ real StoryEngine, event by event.
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -57,7 +57,7 @@ def _run(locale: str) -> list[str]:
             event = MetricEvent(
                 run_id="msg",
                 seq=seq,
-                timestamp=datetime.now(tz=timezone.utc),
+                timestamp=datetime.now(tz=UTC),
                 epoch=float(epoch),
                 canonical_key=key,
                 raw_key=key,

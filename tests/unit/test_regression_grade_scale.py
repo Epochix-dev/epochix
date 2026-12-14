@@ -15,7 +15,7 @@ variance explained, 1.0 perfect, below 0 worse than predicting the mean.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -29,7 +29,7 @@ def _event(key: str, value: float, epoch: float, seq: int) -> MetricEvent:
     return MetricEvent(
         run_id="r",
         seq=seq,
-        timestamp=datetime.now(tz=timezone.utc),
+        timestamp=datetime.now(tz=UTC),
         epoch=epoch,
         canonical_key=key,
         raw_key=key,

@@ -17,6 +17,7 @@ what it wrote.
 from __future__ import annotations
 
 import re
+from datetime import UTC
 from pathlib import Path
 
 import pytest
@@ -246,12 +247,12 @@ def test_a_parser_that_says_nothing_wrote_an_epoch() -> None:
 
 
 def _event(seq: int, epoch: float | None, value: float, key: str = "val_loss") -> MetricEvent:
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     return MetricEvent(
         run_id="c",
         seq=seq,
-        timestamp=datetime.now(tz=timezone.utc),
+        timestamp=datetime.now(tz=UTC),
         epoch=epoch,
         canonical_key=key,
         raw_key=key,

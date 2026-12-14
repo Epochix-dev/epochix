@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -21,7 +21,7 @@ def _make_run(run_id: str = "run-1") -> Run:
         id=run_id,
         name="test run",
         task_type=TaskType.CLASSIFICATION,
-        started_at=datetime.now(tz=timezone.utc),
+        started_at=datetime.now(tz=UTC),
         primary_metric="val_accuracy",
         parser_used="pytorch_lightning",
     )
@@ -31,7 +31,7 @@ def _make_event(run_id: str, seq: int, value: float) -> MetricEvent:
     return MetricEvent(
         run_id=run_id,
         seq=seq,
-        timestamp=datetime.now(tz=timezone.utc),
+        timestamp=datetime.now(tz=UTC),
         epoch=float(seq),
         canonical_key="val_accuracy",
         raw_key="val_acc",
@@ -90,7 +90,7 @@ class TestRunStore:
 def test_multiple_metrics_same_seq_all_stored(store: RunStore) -> None:
     """Several canonical keys sharing one seq (one log line) must all persist."""
     store.create_run(_make_run("multi"))
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
     for key, raw, val in [
         ("train_loss", "loss", 0.4),
         ("accuracy", "acc", 0.8),
@@ -135,14 +135,14 @@ def test_legacy_db_metric_events_pk_is_migrated(tmp_path) -> None:
     )
     conn.execute(
         "INSERT INTO runs (id, task_type, started_at, primary_metric) VALUES (?,?,?,?)",
-        ("r1", "custom", datetime.now(tz=timezone.utc).isoformat(), "val_loss"),
+        ("r1", "custom", datetime.now(tz=UTC).isoformat(), "val_loss"),
     )
     conn.execute(
         "INSERT INTO metric_events VALUES (?,?,?,?,?,?,?,?,?)",
         (
             "r1",
             1,
-            datetime.now(tz=timezone.utc).isoformat(),
+            datetime.now(tz=UTC).isoformat(),
             1.0,
             None,
             "train_loss",
@@ -163,7 +163,7 @@ def test_legacy_db_metric_events_pk_is_migrated(tmp_path) -> None:
     # legacy row preserved
     assert len(store.get_metric_events("r1")) == 1
     # and the multi-metric bug is now fixed for the upgraded DB
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
     for key, raw in [("train_loss", "loss"), ("accuracy", "acc")]:
         store.append_metric_event(
             MetricEvent(

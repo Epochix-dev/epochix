@@ -173,18 +173,23 @@ Both are now measured in CI the same way (not yet released).
   inside the bundle's module c8 had counted its lines as run. c8 counts every
   line of a file, comments included. First measurement, in CI (ubuntu),
   2026-12-13: 95.95%, 7,518 of 7,835 lines in 56 files, the generated tables
-  left out (96.04% on Windows). Of what it named, three are done (not yet
-  released): `DashboardPanel._regrade`, the open panel's re-grade when
-  `.epochix.yaml` changes, now runs in a second test host with a folder of
-  its own, and running it found that a run too long to keep did nothing,
-  silently (#241); every way `sidecar/which.ts` finds an installed epochix
-  now runs (`findEpochix.test.ts`); and `grader.ts`'s `gradeRank`, which
-  nothing called, is gone. Left:
-  - `webview/webview.html.ts`'s `buildMissingBundleHtml`, the page shown when
-    the webview bundle is missing, and smaller functions in `statusBar.ts`,
-    `story/architecture.ts`, `terminal/TerminalFeed.ts` and
-    `terminal/notice.ts`.
-  - `webview/messages.ts` is loaded by no test: it holds only types.
+  left out (96.04% on Windows). Everything it named now runs in a test or is
+  gone (not yet released), and two of them were bugs:
+  - `DashboardPanel._regrade`, the open panel's re-grade when `.epochix.yaml`
+    changes, runs in a second test host with a folder of its own; a run too
+    long to keep did nothing, silently (#241).
+  - `StatusBar.clear()`, documented as called when the dashboard closes, was
+    called by nothing: a closed run's grade stayed in the status bar (#261).
+  - Every way `sidecar/which.ts` finds an installed epochix runs (#253); the
+    page for a missing webview bundle is drawn, and gave a command PowerShell
+    5.1 rejects (#255); the terminal notice's message and button, and the
+    drawing of a model deeper than 24 layers, run (#261).
+  - `grader.ts`'s `gradeRank` and `TerminalFeed.reset()` had no caller and
+    are gone.
+
+  With both test hosts measured, 97.25% on Windows (7,643 of 7,859 lines);
+  no function of 3 statements or more is left unentered. `webview/messages.ts`
+  is loaded by no test: it holds only types.
 
 ### 5. The parser docs leave out four libraries
 

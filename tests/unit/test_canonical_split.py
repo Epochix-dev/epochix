@@ -10,6 +10,8 @@ Code extension's side by side over the same names.
 
 from __future__ import annotations
 
+from datetime import UTC
+
 import pytest
 
 from epochix.normalizer.canonical_keys import canonicalize_key
@@ -77,7 +79,7 @@ def test_training_and_split_free_metrics_are_unchanged(raw: str, canonical: str)
 
 def test_a_validation_only_regression_log_is_graded_on_validation_error() -> None:
     """End to end: a log printing only `validation_mae` and `train_mae`."""
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     from epochix.models import MetricEvent
     from epochix.story_engine import StoryEngine
@@ -92,7 +94,7 @@ def test_a_validation_only_regression_log_is_graded_on_validation_error() -> Non
             event = MetricEvent(
                 run_id="split",
                 seq=seq,
-                timestamp=datetime.now(tz=timezone.utc),
+                timestamp=datetime.now(tz=UTC),
                 epoch=float(epoch),
                 canonical_key=canonicalize_key(raw),
                 raw_key=raw,

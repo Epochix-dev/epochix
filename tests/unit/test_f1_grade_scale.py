@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import asyncio
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -50,7 +50,7 @@ def _event(key: str, value: float, epoch: float | None, seq: int) -> MetricEvent
     return MetricEvent(
         run_id="r",
         seq=seq,
-        timestamp=datetime.now(tz=timezone.utc),
+        timestamp=datetime.now(tz=UTC),
         epoch=epoch,
         canonical_key=key,
         raw_key=key,

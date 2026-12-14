@@ -9,12 +9,12 @@ is about.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from epochix.models import MetricEvent
 from epochix.story_engine import StoryEngine
 
-_T0 = datetime(2026, 9, 30, tzinfo=timezone.utc)
+_T0 = datetime(2026, 9, 30, tzinfo=UTC)
 
 # val_accuracy first, val_loss after it — validation loss rises from epoch 3.
 _LINES = [

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import AsyncIterator
+from datetime import UTC
 from typing import TYPE_CHECKING
 
 import pytest
@@ -87,14 +88,12 @@ class _ProseIngester:
     ]
 
     async def lines(self) -> AsyncIterator[RawLogLine]:
-        from datetime import datetime, timezone
+        from datetime import datetime
 
         from epochix.models import RawLogLine
 
         for i, text in enumerate(self.LINES, start=1):
-            yield RawLogLine(
-                seq=i, timestamp=datetime.now(tz=timezone.utc), text=text, source="stdin"
-            )
+            yield RawLogLine(seq=i, timestamp=datetime.now(tz=UTC), text=text, source="stdin")
 
 
 _FAKE_EXTRACTION = [
@@ -141,7 +140,7 @@ async def test_llm_fallback_does_not_fire_when_regex_parsers_succeed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """A parseable log must never reach the LLM, even with llm_enabled."""
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     import epochix.pipeline as pipeline
     from epochix.models import RawLogLine
@@ -161,7 +160,7 @@ async def test_llm_fallback_does_not_fire_when_regex_parsers_succeed(
             for e in range(1, 4):
                 yield RawLogLine(
                     seq=e,
-                    timestamp=datetime.now(tz=timezone.utc),
+                    timestamp=datetime.now(tz=UTC),
                     text=f"epoch={e} train_loss={2.0 - e * 0.3:.3f} val_accuracy={0.4 + e * 0.1:.3f}",
                     source="stdin",
                 )

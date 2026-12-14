@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import asyncio
 from collections.abc import AsyncIterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -55,9 +55,7 @@ class _PausingIngester:
             if self.pause_after is not None and i == self.pause_after + 1:
                 await asyncio.sleep(IDLE * 10)
             self.yielded = i
-            yield RawLogLine(
-                seq=i, timestamp=datetime.now(tz=timezone.utc), text=text, source="stdin"
-            )
+            yield RawLogLine(seq=i, timestamp=datetime.now(tz=UTC), text=text, source="stdin")
         while True:
             await asyncio.sleep(3600)
 

@@ -10,7 +10,7 @@ exercises all four export endpoints (json, md, html, pdf) and verifies:
 from __future__ import annotations
 
 from collections.abc import Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -39,7 +39,7 @@ def _seed(store: RunStore, run_id: str = "export-run") -> None:
         id=run_id,
         name="Export Integration Run",
         task_type=TaskType.CLASSIFICATION,
-        started_at=datetime.now(tz=timezone.utc),
+        started_at=datetime.now(tz=UTC),
         primary_metric="val_accuracy",
         parser_used="pytorch_lightning",
         total_epochs_est=10,
@@ -48,7 +48,7 @@ def _seed(store: RunStore, run_id: str = "export-run") -> None:
     )
     store.create_run(run)
 
-    now = datetime.now(tz=timezone.utc)
+    now = datetime.now(tz=UTC)
     for i in range(10):
         store.append_metric_event(
             MetricEvent(
@@ -180,7 +180,7 @@ class TestHtmlExport:
             id="xss-run",
             name="</script><img src=x onerror=alert(1)>",
             task_type=TaskType.CUSTOM,
-            started_at=datetime.now(tz=timezone.utc),
+            started_at=datetime.now(tz=UTC),
             primary_metric="val_loss",
             parser_used="pytorch_lightning",
             final_grade=Grade.A_MINUS,

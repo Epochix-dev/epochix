@@ -4,7 +4,7 @@ import json
 import logging
 import sqlite3
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -341,7 +341,7 @@ class RunStore:
         DB row would keep the placeholder values set at run creation.
         """
         values: dict[str, Any] = {
-            "finished_at": finished_at or datetime.now(tz=timezone.utc),
+            "finished_at": finished_at or datetime.now(tz=UTC),
             "final_grade": final_grade.value if final_grade else None,
             "story_summary": story_summary,
         }

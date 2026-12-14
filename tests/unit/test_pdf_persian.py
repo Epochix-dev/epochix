@@ -10,7 +10,7 @@ by trusting that a font was requested.
 from __future__ import annotations
 
 import io
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -35,7 +35,7 @@ def _store(tmp_path: Path) -> tuple[str, RunStore]:
             id="fa-run",
             name="آزمایش دسته‌بندی",
             task_type=TaskType.CLASSIFICATION,
-            started_at=datetime.now(tz=timezone.utc),
+            started_at=datetime.now(tz=UTC),
             primary_metric="val_accuracy",
             parser_used="keras_tensorflow",
             final_grade=Grade.B,
@@ -48,7 +48,7 @@ def _store(tmp_path: Path) -> tuple[str, RunStore]:
             MetricEvent(
                 run_id="fa-run",
                 seq=epoch,
-                timestamp=datetime.now(tz=timezone.utc),
+                timestamp=datetime.now(tz=UTC),
                 epoch=float(epoch),
                 canonical_key="val_accuracy",
                 raw_key="val_accuracy",
