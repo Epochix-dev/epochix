@@ -260,3 +260,165 @@ def test_the_frontend_job_measures_and_publishes() -> None:
 
     required = next(step for step in steps if "test_coverage_summary.py" in step.get("run", ""))
     assert required["env"] == {"EPOCHIX_REQUIRE_VITEST": "1"}
+
+
+# --- The extension's reports: two builds of one source tree, from c8 ----------
+
+EXTENSION_MODULES = ROOT / "epochix-vscode" / "node_modules"
+# The test-vscode job sets this: there the extension's packages are installed.
+REQUIRE_C8 = os.environ.get("EPOCHIX_REQUIRE_C8") == "1"
+
+LIB = """/** Three functions: one each build runs, one neither does. */
+export function called(): number {
+  const a = 1;
+  return a + 1;
+}
+
+export function onlyByTheBundle(): number {
+  const a = 2;
+  return a + 1;
+}
+
+export function neverCalled(): number {
+  const a = 3;
+  const b = 4;
+  return a + b;
+}
+"""
+
+
+@pytest.fixture
+def two_builds(tmp_path: Path) -> Path:
+    """`out/` by tsc and `dist/` by esbuild, run under V8 coverage, as the
+    extension's are, and each reported by c8 on its own."""
+    node = shutil.which("node")
+    tools = [
+        EXTENSION_MODULES / "typescript" / "bin" / "tsc",
+        # Its API, as esbuild.config.mjs uses it: bin/esbuild is a script on
+        # Windows and the native binary on Linux.
+        EXTENSION_MODULES / "esbuild" / "lib" / "main.js",
+        EXTENSION_MODULES / "c8" / "bin" / "c8.js",
+    ]
+    if node is None or not all(tool.is_file() for tool in tools):
+        if REQUIRE_C8:
+            pytest.fail("EPOCHIX_REQUIRE_C8 is set and node, tsc, esbuild or c8 is missing")
+        pytest.skip("needs node and the extension's packages (npm --prefix epochix-vscode ci)")
+    tsc, esbuild, c8 = (str(tool) for tool in tools)
+    src = tmp_path / "src"
+    (src / "test").mkdir(parents=True)
+    (src / "lib.ts").write_text(LIB, encoding="utf-8")
+    (src / "tables.generated.ts").write_text("export const TABLE = { a: 1 };\n", encoding="utf-8")
+    (src / "types.ts").write_text("export interface Shape {\n  a: number;\n}\n", encoding="utf-8")
+    # The bundle's entry, as extension.ts is: esbuild drops what it never
+    # imports, neverCalled among it.
+    (src / "main.ts").write_text(
+        'import { onlyByTheBundle } from "./lib";\n'
+        'import { TABLE } from "./tables.generated";\n'
+        "onlyByTheBundle();\n"
+        "console.log(TABLE.a);\n",
+        encoding="utf-8",
+    )
+    # A test, as the suite's are: it imports from out/.
+    (src / "test" / "run.ts").write_text(
+        'import { called } from "../lib";\ncalled();\n', encoding="utf-8"
+    )
+    (tmp_path / "tsconfig.json").write_text(
+        json.dumps(
+            {
+                "compilerOptions": {
+                    "module": "commonjs",
+                    "target": "ES2022",
+                    "outDir": "out",
+                    "rootDir": "src",
+                    "sourceMap": True,
+                    "strict": True,
+                },
+                "include": ["src/**/*"],
+            }
+        ),
+        encoding="utf-8",
+    )
+    raw = tmp_path / "coverage" / "v8"
+    steps = [
+        [node, tsc, "-p", "tsconfig.json"],
+        [
+            node,
+            "-e",
+            f"require({json.dumps(esbuild)}).buildSync({{entryPoints: ['src/main.ts'], "
+            "bundle: true, platform: 'node', format: 'cjs', sourcemap: true, "
+            "outfile: 'dist/main.js'})",
+        ],
+        [node, "out/test/run.js"],
+        [node, "dist/main.js"],
+        [node, c8, "report", "--temp-directory", str(raw), "--reports-dir", "coverage/out",
+         "--reporter", "json", "--include", "out/**", "--exclude", "out/test/**"],
+        [node, c8, "report", "--temp-directory", str(raw), "--reports-dir", "coverage/bundle",
+         "--reporter", "json", "--include", "dist/**"],
+    ]  # fmt: skip
+    for step in steps:
+        done = subprocess.run(  # noqa: S603
+            step,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=120,
+            cwd=str(tmp_path),
+            env={**os.environ, "NODE_V8_COVERAGE": str(raw)},
+            check=False,
+        )
+        assert done.returncode == 0, (step, done.stdout, done.stderr)
+    return tmp_path
+
+
+def _summarise_two(builds: Path, *extra: str) -> subprocess.CompletedProcess[str]:
+    return _run(
+        str(SCRIPT),
+        str(builds / "coverage" / "out" / "coverage-final.json"),
+        str(builds / "coverage" / "bundle" / "coverage-final.json"),
+        "--istanbul",
+        "--sources",
+        str(builds / "src"),
+        *extra,
+        cwd=builds,
+    )
+
+
+def test_two_builds_are_combined_by_source_line(two_builds: Path) -> None:
+    bundle = (two_builds / "dist" / "main.js").read_text(encoding="utf-8")
+    # Guard: the case this is about. The bundle has no neverCalled to run.
+    assert "onlyByTheBundle" in bundle
+    assert "neverCalled" not in bundle
+
+    done = _summarise_two(two_builds)
+    assert done.returncode == 0, done.stderr
+    text = done.stdout
+
+    # lib.ts and main.ts. The test is not measured, the generated table is
+    # data, and the file of types alone was never loaded: named, not counted.
+    assert ", 2 files)" in text
+    assert "tables.generated" not in text
+    loaded = text.split("### Files no test loaded")[1].split("###")[0]
+    assert loaded.startswith(": 1\n")
+    assert "- `types.ts`" in loaded
+
+    functions = text.split("<details>")[1]
+    # Each build ran one function, the other build's not: both count.
+    assert "`called" not in functions
+    assert "`onlyByTheBundle" not in functions
+    assert "| `lib.ts` | `neverCalled, line 12` | 5 |" in functions
+
+    # c8 counts every line as a statement. The bundle counted neverCalled's
+    # five lines as run, inside the module it did run, because it does not
+    # hold them; only out/ holds them, and they did not run. Those five are
+    # the whole of what did not.
+    header = text.splitlines()[0]
+    executed, total = (int(n) for n in header.split("(")[1].split(" statements")[0].split(" of "))
+    assert total - executed == 5
+
+
+def test_a_combined_figure_under_its_floor_fails_after_the_summary(two_builds: Path) -> None:
+    done = _summarise_two(two_builds, "--fail-under", "99.9")
+    assert done.returncode == 2
+    assert done.stdout.startswith("## Coverage: ")
+    assert "under the floor of 99.9%" in done.stderr
+    assert _summarise_two(two_builds, "--fail-under", "50").returncode == 0
