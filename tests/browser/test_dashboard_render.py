@@ -833,41 +833,63 @@ def test_the_run_list_picks_two_runs_and_compares_them(
             browser.close()  # type: ignore[attr-defined]
 
 
-# A recording with a model summary: Keras prints its layers before training.
-_SUMMARY_LOG = Path(__file__).parents[2] / "demo" / "keras_image_classifier.log"
+_DEMO = Path(__file__).parents[2] / "demo"
+# Recordings whose logs print their model before training: how to read the
+# layer types off the summary (Keras's box table; Lightning's model summary
+# of a GRU encoder-decoder with attention, the one recurrent and attention
+# model the demos hold), and the layers a hover must find drawn.
+_SUMMARISED = {
+    "keras-cnn": (
+        _DEMO / "keras_image_classifier.log",
+        r"^\u2502 \w{1,64} \((\w{1,64})\)",
+        {"Conv2D", "Dense"},
+    ),
+    "lightning-gru-attention": (
+        _DEMO / "seq2seq_attention.log",
+        r"^\| \d{1,3} \| \w{1,64} {1,40}\| (\w{1,64}) ",
+        {"GRU", "BahdanauAttention"},
+    ),
+}
 
 
 @pytest.fixture
-def summarised_run(tmp_path: Path) -> Iterator[tuple[str, str]]:
-    """Serves a run whose log carries a model summary; yields (base_url, run_id)."""
+def summarised_run(
+    request: pytest.FixtureRequest, tmp_path: Path
+) -> Iterator[tuple[str, str, set[str], set[str]]]:
+    """Serves a run whose log carries a model summary.
+
+    Yields (base_url, run_id, the layer types its summary lists, the ones a
+    hover must find).
+    """
     if not _FRONTEND_INDEX.is_file():
         if _REQUIRE_ALL:
             pytest.fail(f"frontend bundle not built: {_FRONTEND_INDEX}")
         pytest.skip("frontend bundle not built")
+    import re
+
+    log, pattern, must = _SUMMARISED[request.param]
+    types = set(re.findall(pattern, log.read_text("utf-8"), re.M)) - {"type", "Type"}
     db_path = str(tmp_path / "runs.db")
-    run = parse(_SUMMARY_LOG, db=db_path, run_name="browser/keras_image_classifier")
+    run = parse(log, db=db_path, run_name=f"browser/{log.stem}")
     assert run.id
     with _serving(db_path) as base_url:
-        yield base_url, run.id
+        yield base_url, run.id, types, must
 
 
+@pytest.mark.parametrize("summarised_run", list(_SUMMARISED), indirect=True)
 @pytest.mark.parametrize("browser_name", BROWSERS)
 def test_the_network_draws_a_recorded_model_and_names_a_hovered_layer(
-    summarised_run: tuple[str, str],
+    summarised_run: tuple[str, str, set[str], set[str]],
     browser_name: str,
 ) -> None:
     """A run whose log printed its model draws that model: hovering a neuron
     names one of the log's own layer types, leaving hides it, and the 3D and
     gradient toggles switch. Every browser test opened a log without a model
-    summary, so the network panel was only ever drawn empty."""
-    import re
-
-    base, run_id = summarised_run
-    types = set(
-        re.findall(r"^\u2502 \w{1,64} \((\w{1,64})\)", _SUMMARY_LOG.read_text("utf-8"), re.M)
-    ) - {"type"}
-    # Guard: without them the hover below would match nothing.
-    assert {"Conv2D", "Dense"} <= types, types
+    summary, so the network panel was only ever drawn empty, and none drew a
+    recurrent or attention layer."""
+    base, run_id, types, must = summarised_run
+    # Guard: a summary read as nothing would leave the hover matching nothing.
+    assert len(types) >= 3 and must <= types, (types, must)
 
     errors: list[str] = []
     with sync_playwright() as pw:
@@ -893,7 +915,8 @@ def test_the_network_draws_a_recorded_model_and_names_a_hovered_layer(
                     page.mouse.move(box["x"] + box["width"] * fx, box["y"] + box["height"] * fy)
                     if tooltip.is_visible():
                         named.add(tooltip.locator(".bt-title").inner_text())
-            assert named & types, f"{browser_name}: no hovered neuron named a layer of the log"
+            missing = must - named
+            assert not missing, f"{browser_name}: no hovered neuron was a {missing} layer"
             # The canvas adds an input and an output zone of its own; every
             # other name is one the log printed.
             invented = named - types - {"INPUT", "OUTPUT"}

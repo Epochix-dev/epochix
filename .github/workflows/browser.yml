@@ -151,5 +151,5 @@ jobs:
           uv run python scripts/coverage_summary.py frontend/coverage/coverage-final.json \
             --istanbul --sources frontend/src --browser browser-coverage.json \
             --measured "the frontend's Vitest suite, plus what Chromium ran in tests/browser" \
-            --floor-note "Floor (--fail-under in browser.yml): 86%." \
-            --fail-under 86 >> "$GITHUB_STEP_SUMMARY"
+            --floor-note "Floor (--fail-under in browser.yml): 88%." \
+            --fail-under 88 >> "$GITHUB_STEP_SUMMARY"
