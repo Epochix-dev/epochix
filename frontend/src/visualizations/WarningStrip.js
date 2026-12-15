@@ -23,13 +23,12 @@ export class WarningStrip {
   /** @param {HTMLElement} el */
   constructor(el) {
     this._el = el;
-    this._unsub = null;
     this._last = '';
   }
 
   /** @param {{subscribe: Function, get: Function}} store */
   mount(store) {
-    this._unsub = store.subscribe((s) => this.render(problems(s)));
+    store.subscribe((s) => this.render(problems(s)));
     this.render(problems(store.get()));
   }
 
@@ -51,11 +50,6 @@ export class WarningStrip {
     this._el.innerHTML = warnings
       .map((w) => `<div class="warn-item"><span class="warn-ico">⚠</span>${escapeHtml(String(w))}</div>`)
       .join('');
-  }
-
-  destroy() {
-    if (this._unsub) this._unsub();
-    this._unsub = null;
   }
 }
 

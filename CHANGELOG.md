@@ -94,10 +94,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   75.57% of statements (2,669 of 3,532), against Vitest's 51.39% alone;
   `main.js` 70.7%, the brain canvas 28.8%. Browser tests added since (a GIF
   export, comparing two runs, two runs whose logs print their models, one
-  of them recurrent with attention, a hover over the learning curve) bring
-  it to 90.91% (3,211 of 3,532): every earlier browser test opened a log
-  without a model summary, so the network panel was only ever drawn empty,
-  and the floor is now 90%. A function Chromium ran from code
+  of them recurrent with attention, a hover over the learning curve) and
+  the teardown deleted below bring it to 92.69% (3,181 of 3,432): every
+  earlier browser test opened a log without a model summary, so the network
+  panel was only ever drawn empty, and the floor is now 92%. A function Chromium ran from code
   it had compiled without counting its blocks is read as not run on that
   page: read as run, every line of it would have counted. What a page ran
   is taken before the test navigates the tab elsewhere, and a function
@@ -112,6 +112,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- **The dashboard's teardown code, which nothing called.** Seventeen panels
+  and charts had an `unmount()`, the network canvas a `stop()` and the
+  warning strip a `destroy()`, undoing what mounting set up. The dashboard
+  never tears a panel down, so no page ran any of them; the browser coverage
+  named them, and the only callers were two Vitest tests. They are gone,
+  with the subscription handles and frame ids kept only for them.
 - **Python 3.10.** epochix now needs Python 3.11 or newer (`requires-python
   = ">=3.11"`); pip on 3.10 keeps installing 0.7.44, the last release that
   runs there. CPython 3.10 reached its end of life in October 2026, and the

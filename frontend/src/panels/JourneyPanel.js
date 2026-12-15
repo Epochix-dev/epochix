@@ -27,7 +27,6 @@ export class JourneyPanel {
   constructor(store, i18n) {
     this._store    = store;
     this._i18n     = i18n;
-    this._unsub    = null;
     this._grade    = null;
     this._timeline = null;
     this._scrubber = null;
@@ -51,7 +50,7 @@ export class JourneyPanel {
     }
 
     // Narrative + metaphors react to store
-    this._unsub = this._store.subscribe((s) => this._render(s));
+    this._store.subscribe((s) => this._render(s));
     this._render(this._store.get());
 
     // Timeline
@@ -67,14 +66,6 @@ export class JourneyPanel {
       this._scrubber = new EpochScrubber(scrubWrap);
       this._scrubber.mount(this._store);
     }
-  }
-
-  unmount() {
-    if (this._unsub)    this._unsub();
-    if (this._grade)    this._grade.unmount();
-    if (this._arc)      this._arc.unmount();
-    if (this._timeline) this._timeline.unmount();
-    if (this._scrubber) this._scrubber.unmount();
   }
 
   // ── internal ──────────────────────────────────────────────────────────────

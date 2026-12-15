@@ -64,8 +64,6 @@ export class GradeArcChart {
     this._canvas = canvas;
     this._ctx    = canvas.getContext('2d');
     this._store  = null;
-    this._unsub  = null;
-    this._raf    = null;
     this._t      = 0;
     this._frames = [];
     this._metrics = [];
@@ -84,7 +82,7 @@ export class GradeArcChart {
 
   mount(store) {
     this._store = store;
-    this._unsub = store.subscribe((s) => {
+    store.subscribe((s) => {
       this._frames  = s.frames  ?? [];
       this._metrics = s.metrics ?? [];
       // The story's metric as its frames name it. The run record is written
@@ -125,26 +123,15 @@ export class GradeArcChart {
     if (smooth) {
       this._onSmooth = (e) => { this._smoothing = parseFloat(e.target.value); this._draw(); };
       smooth.addEventListener('input', this._onSmooth);
-      this._smoothEl = smooth;
     }
 
     // Pulse loop for the "current position" dot
     const loop = () => {
       this._t += 0.04;
       this._draw();
-      this._raf = requestAnimationFrame(loop);
+      requestAnimationFrame(loop);
     };
-    this._raf = requestAnimationFrame(loop);
-  }
-
-  unmount() {
-    if (this._unsub) this._unsub();
-    if (this._resizeObs) this._resizeObs.disconnect();
-    cancelAnimationFrame(this._raf);
-    if (this._onMove)  this._canvas.removeEventListener('mousemove', this._onMove);
-    if (this._onLeave) this._canvas.removeEventListener('mouseleave', this._onLeave);
-    if (this._smoothEl && this._onSmooth) this._smoothEl.removeEventListener('input', this._onSmooth);
-    if (this._tooltip) this._tooltip.remove();
+    requestAnimationFrame(loop);
   }
 
   /** Map a cursor x/y to the nearest epoch and update the tooltip. */

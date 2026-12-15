@@ -23,17 +23,12 @@ export class ParameterSearch {
     this._el = container;
     this._section = section;
     this._shown = undefined;
-    this._unsub = null;
   }
 
   /** @param {import('../store.js').AppState} store */
   mount(store) {
     this._render(store.get());
-    this._unsub = store.subscribe((s) => this._render(s));
-  }
-
-  unmount() {
-    if (this._unsub) this._unsub();
+    store.subscribe((s) => this._render(s));
   }
 
   _render(s) {

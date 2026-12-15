@@ -162,8 +162,9 @@ Both are now measured in CI the same way (not yet released).
   The browser job is now measured too (not yet released): what Chromium
   runs of the dashboard in `tests/browser` is added to Vitest's figure by
   source line (`tests/browser/conftest.py`, `scripts/browser_coverage.mjs`,
-  `coverage_summary.py --browser`), with a floor of 90%. Combined
-  measurement, 2026-12-15: 90.91% of statements (3,211 of 3,532). The files
+  `coverage_summary.py --browser`), with a floor of 92%. Combined
+  measurement, 2026-12-15: 92.69% of statements (3,181 of 3,432), after the
+  teardown nothing called was deleted (below). The files
   above, with the browser: `main.js` 87.2% (328 of 376),
   `visualizations/BrainCanvas.js` 93.0% (562 of 604), `GradeCard.js` 93.1%,
   `JourneyPanel.js` 91.2%, `HeroPanel.js` 89.3%. (The first reading,
@@ -178,8 +179,11 @@ Both are now measured in CI the same way (not yet released).
   whose readout of the last epoch is checked against the log. Still not run:
   - `vscode-bridge.js`, 40.3% of 62: it runs only inside VS Code's webview,
     which no browser test opens.
-  - Every panel's `unmount` and `BrainCanvas.stop`: no browser page tears
-    a panel down.
+
+  Every panel's `unmount`, `BrainCanvas.stop` and `WarningStrip.destroy`
+  were never run either: nothing in the dashboard tears a panel down, and
+  the only callers were two Vitest tests. They are deleted, with the fields
+  only they read, not tested.
 - **The extension: measured (not yet released).** `test-vscode` runs the
   suite under coverage inside the extension host (`npm run coverage`,
   `scripts/coverage.mjs`), and publishes the same lists with a floor of 95%.
