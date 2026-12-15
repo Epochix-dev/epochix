@@ -33,11 +33,6 @@ export function hasAbsoluteScale(metric: string | undefined): boolean {
   return metric !== undefined && metric !== "" && metric in METRIC_THRESHOLDS;
 }
 
-/** The task's default direction, used only when the metric's name says nothing. */
-export function taskLowerBetter(task: TaskType): boolean {
-  return LOWER_BETTER_TASKS.has(task);
-}
-
 /** Direction inferred from a metric's name, or undefined when it says nothing. */
 export function metricLowerBetter(metric: string | undefined | null): boolean | undefined {
   if (!metric) return undefined;

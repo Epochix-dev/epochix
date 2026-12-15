@@ -25,7 +25,6 @@ from epochix.story_engine.grade import (
     has_absolute_scale,
     has_no_ideal,
     impossible_reason,
-    is_lower_better,
     metric_lower_better,
 )
 from epochix.story_engine.messages import counter_words, message
@@ -384,7 +383,16 @@ class StoryEngine:
         # "val_mae_cm" must be mapped through the same normalizer or it would
         # never match an event and no story frames would ever emit.
         if self.primary_metric:
-            return canonicalize_key(self.primary_metric)
+            # The name the normalizer files this metric's events under: its
+            # canonical key, or, for a name it does not know, the name itself.
+            # Canonicalised alone, every unrecognised name became "custom",
+            # which no event carries, so a run whose caller named its own
+            # metric (`primary_metric="val_pearson"`) was told nothing at all,
+            # while the same log with no name was told on that metric.
+            canonical = canonicalize_key(self.primary_metric)
+            if canonical == "custom":
+                return self.primary_metric.strip() or "custom"
+            return canonical
         task = self._effective_task()
         # Fall back to the task's default when nothing that can tell the story
         # has appeared yet.
@@ -714,14 +722,17 @@ class StoryEngine:
         direction_unknown = False
         if name_dir is not None:
             lower_better = name_dir
-        elif task is TaskType.CUSTOM:
-            # Nothing says which way an unrecognised name runs — unless the
-            # project's own thresholds file does.
+        else:
+            # Nothing says which way this name runs, unless the project's own
+            # thresholds file does. Not the task's default either: a task's
+            # story metrics all have a known direction, so a name without one
+            # is one the caller chose, and an RL run told on `ep_len_mean`
+            # took reinforcement's "higher is better" and was graded F for
+            # episodes that got shorter, which is the goal in some
+            # environments and failure in others.
             override = self.grade_config.get_lower_better(task) if self.grade_config else None
             lower_better = bool(override)
             direction_unknown = override is None
-        else:
-            lower_better = is_lower_better(task, self.grade_config)
 
         # The phase is inferred from how far the metric has MOVED, which needs
         # at least two readings. With one, the baseline is the value itself, so
