@@ -157,6 +157,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A metric the caller names is told, and is not given its task's
+  direction.** `parse(..., primary_metric=)`, `StoryCallback` and
+  `LiveReporter` take the name of the metric a run is told by. A name epochix
+  does not know (`val_pearson`) was turned into `custom`, which no reading is
+  filed under, so the run was told nothing at all, while the same log with no
+  name was told on that metric. And a name with no known direction took the
+  task's: a reinforcement run named `ep_len_mean` was graded F for episodes
+  that got shorter, which is the goal in some environments and failure in
+  others. The name is now kept as the readings are filed, and a direction
+  comes from the name or the project's `.epochix.yaml`, never the task; with
+  neither, the run is not graded on its improvement, as a run with no task
+  already was. `is_lower_better`, which nothing else called, and its
+  extension copy `taskLowerBetter` are gone
+  (`tests/unit/test_named_story_metric.py`).
 - **A log opened in VS Code without the Python engine is shown as finished.**
   The file is read while the panel's dashboard is still loading, and the
   run's end went out before the dashboard said it was ready: opening the

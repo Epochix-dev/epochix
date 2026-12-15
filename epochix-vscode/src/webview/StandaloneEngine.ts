@@ -35,7 +35,6 @@ import {
   hasAbsoluteScale,
   hasNoIdeal,
   metricLowerBetter,
-  taskLowerBetter,
 } from "../story/grader";
 // Pathology, stall and past-peak thresholds, generated from the Python
 // engine (story_engine/warnings.py and __init__.py) — no longer copied.
@@ -927,17 +926,17 @@ export class StandaloneEngine {
     const delta = this._prevPrimary !== null ? value - this._prevPrimary : null;
     this._primaryReadings++;
 
-    // Direction from the metric's own name first: the task default is right
-    // for the task's headline metric and silently inverts every other one.
-    // Where the name says nothing, the project's thresholds file may.
+    // Direction from the metric's own name first. Where the name says
+    // nothing, the project's thresholds file may; the task's default never
+    // does, since it is right for the task's headline metric and silently
+    // inverts every other one.
     const nameSays = metricLowerBetter(key);
     const fileSays = this._gradeConfig?.lowerBetter[this._task];
-    const lowerBetter = nameSays ?? fileSays ?? taskLowerBetter(this._task);
-    // A CUSTOM run's unrecognised name with no thresholds file: the direction
-    // above is a default, not a reading of the log, so it cannot be graded on
-    // improvement (as in the Python engine).
-    const directionUnknown =
-      nameSays === undefined && fileSays === undefined && this._task === "custom";
+    const lowerBetter = nameSays ?? fileSays ?? false;
+    // With neither, the direction above is a default, not a reading of the
+    // log, so the run cannot be graded on improvement (as in the Python
+    // engine).
+    const directionUnknown = nameSays === undefined && fileSays === undefined;
     this._directionUnknown = directionUnknown;
 
     // Best so far, updated BEFORE the past-peak check, as in the Python engine.
