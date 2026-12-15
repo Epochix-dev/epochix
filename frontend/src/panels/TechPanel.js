@@ -193,7 +193,7 @@ export class TechPanel {
             ...baseOpts.plugins,
             title: {
               display: true,
-              text: 'Overfitting gap (val − train)',
+              text: GAP_TITLE,
               color: this._cssVar('--text-secondary'),
               font: { size: 12 },
             },
@@ -220,8 +220,8 @@ export class TechPanel {
       ? frames.map((f, i) => f.step ?? f.epoch ?? i)
       : frames.map((f, i) => f.epoch ?? i);
 
-    let trainLoss = frames.map((f) => _findMetric(s.metrics, f, 'train_loss'));
-    let valLoss   = frames.map((f) => _findMetric(s.metrics, f, 'val_loss'));
+    const trainLoss = frames.map((f) => _findMetric(s.metrics, f, 'train_loss'));
+    const valLoss   = frames.map((f) => _findMetric(s.metrics, f, 'val_loss'));
     let   trainAcc  = frames.map((f) => _findMetric(s.metrics, f, 'accuracy'));
     let   valAcc    = frames.map((f) => _findMetric(s.metrics, f, 'val_accuracy'));
 
@@ -232,23 +232,12 @@ export class TechPanel {
     // Detection-specific quality metrics — used as accuracy fallback below.
     const map50    = frames.map((f) => _findMetric(s.metrics, f, 'mAP50'));
     const map50_95 = frames.map((f) => _findMetric(s.metrics, f, 'mAP'));
-    const precision = frames.map((f) => _findMetric(s.metrics, f, 'precision'));
-    const recall    = frames.map((f) => _findMetric(s.metrics, f, 'recall'));
     // Learning-rate schedule.
     const lr = frames.map((f) => _findMetric(s.metrics, f, 'lr'));
 
-    // Detection runs have no train_loss/val_loss but DO have box+cls+dfl.
-    // Fall back to the aux-loss sum as a sensible "total training loss"
-    // proxy so the loss chart isn't empty.
-    const hasClassicLoss =
-      trainLoss.some((v) => v != null) || valLoss.some((v) => v != null);
-    if (!hasClassicLoss && boxLoss.some((v) => v != null)) {
-      trainLoss = frames.map((_, i) => {
-        const parts = [boxLoss[i], clsLoss[i], dflLoss[i]].filter((v) => v != null);
-        return parts.length ? parts.reduce((a, b) => a + b, 0) : null;
-      });
-      // No separate val loss in detection logs — leave valLoss as null array.
-    }
+    // A detection run prints its loss as components (box, cls, dfl) and no
+    // total: they are drawn as themselves. Their sum was drawn as "train
+    // loss", a number the log never printed.
 
     // The second chart draws the story's metric, titled by its name as the
     // frames give it (run.primary_metric can still hold its creation-time
@@ -289,15 +278,14 @@ export class TechPanel {
       accBest   = _bestMode(key);
     }
 
-    // Overfitting gap — fall back to (precision − recall) when train/val loss
-    // are absent; it's the closest detection-domain analogue.
-    let gap = frames.map((_, i) =>
+    // The overfitting gap needs a training and a validation loss at the same
+    // epoch. Without them the chart says so: it drew precision − recall under
+    // this title for detection runs, which measures no gap.
+    const gap = frames.map((_, i) =>
       (valLoss[i] != null && trainLoss[i] != null) ? valLoss[i] - trainLoss[i] : null);
-    let gapLabel = 'val − train loss';
-    if (!gap.some((v) => v != null) && precision.some((v) => v != null)) {
-      gap = frames.map((_, i) =>
-        (precision[i] != null && recall[i] != null) ? precision[i] - recall[i] : null);
-      gapLabel = 'precision − recall';
+    if (this._gapChart) {
+      this._gapChart.options.plugins.title.text = gap.some((v) => v != null)
+        ? GAP_TITLE : GAP_TITLE_NONE;
     }
 
     const sm = (arr) => emaSmooth(arr, this._smoothing);
@@ -332,7 +320,7 @@ export class TechPanel {
     ]);
 
     this._setChartData(this._gapChart, labels, [
-      { label: gapLabel, data: sm(gap), color: '#f87171' },
+      { label: 'val − train loss', data: sm(gap), color: '#f87171' },
     ]);
 
     // Learning-rate schedule — never smoothed (it's a deterministic schedule),
@@ -503,6 +491,9 @@ function _bestMarker(arr, mode) {
   if (bestI < 0) return arr.map(() => null);
   return arr.map((_, i) => (i === bestI ? bestV : null));
 }
+
+const GAP_TITLE = 'Overfitting gap (val − train)';
+const GAP_TITLE_NONE = 'Overfitting gap: no train and val loss in this log';
 
 function _findMetric(metrics, frame, key) {
   if (!metrics?.length) return null;

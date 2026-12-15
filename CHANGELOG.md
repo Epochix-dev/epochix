@@ -129,6 +129,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A detection run's Engineer charts draw only what its log printed.** The
+  loss chart drew box + cls + dfl summed as "train loss", and the chart
+  titled "Overfitting gap (val − train)" drew precision − recall: neither is
+  a number Ultralytics prints, and precision − recall measures no gap. Both
+  fallbacks date from the dashboard's first detection support. The loss chart
+  now draws the three components, and the gap chart, with no train and val
+  loss to compare, says so in its title. A test reads a recorded Ultralytics
+  run's own rows.
 - **The landing page's Compare bar shows only once two runs are ticked.**
   Its `display: flex` outranked the `hidden` attribute, so every landing
   page with runs showed "0 selected" and a Compare button that did nothing.
