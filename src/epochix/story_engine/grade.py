@@ -121,18 +121,6 @@ _LOWER_BETTER: frozenset[TaskType] = frozenset(
 )
 
 
-def is_lower_better(task: TaskType, config: GradeConfig | None = None) -> bool:
-    """Whether *task*'s primary metric improves by decreasing (loss/MAE/EER/…).
-
-    A ``GradeConfig`` override takes precedence over the built-in default set.
-    """
-    if config is not None:
-        override = config.get_lower_better(task)
-        if override is not None:
-            return override
-    return task in _LOWER_BETTER
-
-
 # Metric-name fragments that reveal a metric's direction — used for CUSTOM runs,
 # where the task can't tell us (a script that logs only `val_loss` and no
 # accuracy detects as CUSTOM, but the *name* still says "lower is better").
