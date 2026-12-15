@@ -153,6 +153,70 @@ describe("the Engineer panel's metric chart", () => {
   });
 });
 
+/**
+ * A real Ultralytics run (coco8, 3 epochs): each epoch's training row
+ * (`1/3  0G  box cls dfl …`, the first drawing of its bar) and the `all` row
+ * of the validation after it (P, R, mAP50, mAP50-95).
+ */
+function ultralyticsRun() {
+  const text = fs.readFileSync(path.join(REPO, 'tests/fixtures/logs/yolo_real_ultralytics.log'), 'utf8');
+  const train = new Map();
+  for (const m of text.matchAll(/ {2,12}(\d{1,3})\/3 {1,12}\S{1,8} {1,12}([\d.]{1,10}) {1,12}([\d.]{1,10}) {1,12}([\d.]{1,10}) /g)) {
+    if (!train.has(Number(m[1]))) train.set(Number(m[1]), m.slice(2, 5).map(Number));
+  }
+  const val = [...text.matchAll(/^ {2,40}all {1,12}\d{1,6} {1,12}\d{1,6} {1,12}([\d.]{1,8}) {1,12}([\d.]{1,8}) {1,12}([\d.]{1,8}) {1,12}([\d.]{1,8})$/gm)]
+    .map((m) => m.slice(1, 5).map(Number));
+  const metrics = [];
+  const points = [];
+  for (const [epoch, [box, cls, dfl]] of train) {
+    const [p, r, map50, map] = val[epoch - 1];
+    metrics.push(
+      { canonical_key: 'box_loss', epoch, value: box },
+      { canonical_key: 'cls_loss', epoch, value: cls },
+      { canonical_key: 'dfl_loss', epoch, value: dfl },
+      { canonical_key: 'precision', epoch, value: p },
+      { canonical_key: 'recall', epoch, value: r },
+      { canonical_key: 'mAP50', epoch, value: map50 },
+    );
+    points.push({ epoch, value: map });
+  }
+  return { points, metrics };
+}
+
+describe("the Engineer panel on a detection run", () => {
+  it('reads the real Ultralytics run', () => {
+    const { points, metrics } = ultralyticsRun();
+    expect(points.map((p) => p.value)).toEqual([0.448, 0.448, 0.432]);
+    expect(metrics.filter((m) => m.canonical_key === 'box_loss').map((m) => m.value))
+      .toEqual([1.135, 1.175, 0.9474]);
+  });
+
+  it('draws the loss components the log printed, and no total it did not', async () => {
+    const { points, metrics } = ultralyticsRun();
+    await mount(stateOf(points, 'mAP', metrics));
+    const loss = Chart.getChart(document.getElementById('loss-chart'));
+    // Their sum was drawn as "train loss": Ultralytics prints no total.
+    expect(loss.data.datasets.map((d) => d.label)).toEqual(['box', 'cls', 'dfl']);
+  });
+
+  it('says the gap cannot be drawn rather than charting precision − recall', async () => {
+    const { points, metrics } = ultralyticsRun();
+    await mount(stateOf(points, 'mAP', metrics));
+    const gap = Chart.getChart(document.getElementById('gap-chart'));
+    expect(gap.data.datasets).toEqual([]);
+    expect(gap.options.plugins.title.text).toBe('Overfitting gap: no train and val loss in this log');
+  });
+
+  it('draws the gap, under its own title, when the log has both losses', async () => {
+    const points = [0.9, 0.6, 0.5].map((value, epoch) => ({ epoch, value }));
+    const train = [0.8, 0.5, 0.3].map((value, epoch) => ({ canonical_key: 'train_loss', epoch, value }));
+    await mount(stateOf(points, 'val_loss', train));
+    const gap = Chart.getChart(document.getElementById('gap-chart'));
+    expect(gap.options.plugins.title.text).toBe('Overfitting gap (val − train)');
+    expect(gap.data.datasets.map((d) => d.label)).toEqual(['val − train loss']);
+  });
+});
+
 describe("the Engineer panel's stats table", () => {
   it('takes lower-is-better from the shared list: the best EER is the lowest', async () => {
     const points = [0.3, 0.2, 0.25].map((value, epoch) => ({ epoch, value }));
