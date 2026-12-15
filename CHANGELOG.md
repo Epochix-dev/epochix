@@ -94,9 +94,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   75.57% of statements (2,669 of 3,532), against Vitest's 51.39% alone;
   `main.js` 70.7%, the brain canvas 28.8%. Browser tests added since (a GIF
   export, comparing two runs, two runs whose logs print their models, one
-  of them recurrent with attention) bring it to 89.16% (3,149 of 3,532):
-  every earlier browser test opened a log without a model summary, so the
-  network panel was only ever drawn empty, and the floor is now 88%. A function Chromium ran from code
+  of them recurrent with attention, a hover over the learning curve) bring
+  it to 90.91% (3,211 of 3,532): every earlier browser test opened a log
+  without a model summary, so the network panel was only ever drawn empty,
+  and the floor is now 90%. A function Chromium ran from code
   it had compiled without counting its blocks is read as not run on that
   page: read as run, every line of it would have counted. What a page ran
   is taken before the test navigates the tab elsewhere, and a function

@@ -940,3 +940,58 @@ def test_the_network_draws_a_recorded_model_and_names_a_hovered_layer(
         finally:
             browser.close()  # type: ignore[attr-defined]
     assert not errors, f"{browser_name}: {errors}"
+
+
+@pytest.mark.parametrize("browser_name", BROWSERS)
+def test_hovering_the_learning_curve_reads_out_the_epoch_under_the_cursor(
+    dashboard: tuple[str, str],
+    browser_name: str,
+) -> None:
+    """The cursor at the learning curve's right edge reads out the run's last
+    epoch: its number, its validation loss as the log printed it, and the
+    grade the server gave it. Leaving the chart hides the readout. No browser
+    test had hovered the chart."""
+    import json
+    import re
+    import urllib.request
+
+    base_url, run_id = dashboard
+    with urllib.request.urlopen(f"{base_url}/api/snapshot/{run_id}") as resp:  # noqa: S310
+        last = json.loads(resp.read().decode("utf-8"))["frames"][-1]
+    epoch = int(last["epoch"])
+    losses = re.findall(r"val_loss: (\d{1,6}\.\d{1,8})", _LOG.read_text(encoding="utf-8"))
+    # Guard: the run's last frame is the log's last epoch line.
+    assert len(losses) == epoch, (len(losses), epoch)
+    val_loss = f"{float(losses[-1]):.3f}"
+
+    with sync_playwright() as pw:
+        browser = _launch(pw, browser_name)
+        try:
+            page = browser.new_page(viewport={"width": 1280, "height": 900})  # type: ignore[attr-defined]
+            page.goto(f"{base_url}/v/{run_id}", wait_until="networkidle")
+            chart = page.locator("#grade-arc-chart")
+            chart.scroll_into_view_if_needed(timeout=15_000)
+            box = chart.bounding_box()
+            assert box and box["width"] > 100, box
+            page.mouse.move(box["x"] + box["width"] - 2, box["y"] + box["height"] / 2)
+            tip = page.locator(".arc-tooltip")
+            tip.wait_for(state="visible", timeout=5_000)
+            rows = {
+                k.strip(): v.strip()
+                for k, v in (
+                    r.split("\t", 1)
+                    for r in tip.evaluate(
+                        "t => [...t.children].slice(1).map("
+                        "d => [...d.children].map(c => c.textContent).join('\\t'))"
+                    )
+                )
+            }
+            heading = tip.locator(".arc-tip-epoch").inner_text()
+            assert heading.endswith(f" {epoch}"), f"{browser_name}: {heading!r}"
+            assert rows.get("val loss") == val_loss, f"{browser_name}: {rows}"
+            assert rows.get("grade") == last["grade"], f"{browser_name}: {rows}"
+
+            page.mouse.move(box["x"] - 40, box["y"] - 40)
+            tip.wait_for(state="hidden", timeout=5_000)
+        finally:
+            browser.close()  # type: ignore[attr-defined]

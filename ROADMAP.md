@@ -162,8 +162,8 @@ Both are now measured in CI the same way (not yet released).
   The browser job is now measured too (not yet released): what Chromium
   runs of the dashboard in `tests/browser` is added to Vitest's figure by
   source line (`tests/browser/conftest.py`, `scripts/browser_coverage.mjs`,
-  `coverage_summary.py --browser`), with a floor of 88%. Combined
-  measurement, 2026-12-15: 89.16% of statements (3,149 of 3,532). The files
+  `coverage_summary.py --browser`), with a floor of 90%. Combined
+  measurement, 2026-12-15: 90.91% of statements (3,211 of 3,532). The files
   above, with the browser: `main.js` 87.2% (328 of 376),
   `visualizations/BrainCanvas.js` 93.0% (562 of 604), `GradeCard.js` 93.1%,
   `JourneyPanel.js` 91.2%, `HeroPanel.js` 89.3%. (The first reading,
@@ -173,8 +173,9 @@ Both are now measured in CI the same way (not yet released).
   the landing page to compare (which found the Compare bar shown when
   nothing was ticked), and open two recordings whose logs print their
   models (a Keras CNN; a GRU encoder-decoder with attention), hovering their
-  neurons: every earlier browser test opened a log without a model summary,
-  so the network was only ever drawn empty. Still not run:
+  neurons (every earlier browser test opened a log without a model summary,
+  so the network was only ever drawn empty), and hover the learning curve,
+  whose readout of the last epoch is checked against the log. Still not run:
   - `vscode-bridge.js`, 40.3% of 62: it runs only inside VS Code's webview,
     which no browser test opens.
   - Every panel's `unmount` and `BrainCanvas.stop`: no browser page tears
