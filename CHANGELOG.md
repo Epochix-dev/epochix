@@ -90,9 +90,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   job now records what Chromium runs of the dashboard's code (V8's own
   coverage, through the DevTools protocol), maps it to `frontend/src` through
   the build's source maps, adds it to Vitest's figure by source line, and
-  publishes what neither runs, with a floor of 73%. First measurement:
+  publishes what neither runs, under a floor. First measurement:
   75.57% of statements (2,669 of 3,532), against Vitest's 51.39% alone;
-  `main.js` 70.7%, the brain canvas 28.8%. A function Chromium ran from code
+  `main.js` 70.7%, the brain canvas 28.8%. Browser tests added since (a GIF
+  export, comparing two runs, a run whose log prints its model) bring it to
+  87.40% (3,087 of 3,532): every earlier browser test opened a log without
+  a model summary, so the network panel was only ever drawn empty, and the
+  floor is now 86%. A function Chromium ran from code
   it had compiled without counting its blocks is read as not run on that
   page: read as run, every line of it would have counted. What a page ran
   is taken before the test navigates the tab elsewhere, and a function

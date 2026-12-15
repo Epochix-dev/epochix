@@ -831,3 +831,89 @@ def test_the_run_list_picks_two_runs_and_compares_them(
             assert sorted(shown) == sorted([run_id, one_id]), shown
         finally:
             browser.close()  # type: ignore[attr-defined]
+
+
+# A recording with a model summary: Keras prints its layers before training.
+_SUMMARY_LOG = Path(__file__).parents[2] / "demo" / "keras_image_classifier.log"
+
+
+@pytest.fixture
+def summarised_run(tmp_path: Path) -> Iterator[tuple[str, str]]:
+    """Serves a run whose log carries a model summary; yields (base_url, run_id)."""
+    if not _FRONTEND_INDEX.is_file():
+        if _REQUIRE_ALL:
+            pytest.fail(f"frontend bundle not built: {_FRONTEND_INDEX}")
+        pytest.skip("frontend bundle not built")
+    db_path = str(tmp_path / "runs.db")
+    run = parse(_SUMMARY_LOG, db=db_path, run_name="browser/keras_image_classifier")
+    assert run.id
+    with _serving(db_path) as base_url:
+        yield base_url, run.id
+
+
+@pytest.mark.parametrize("browser_name", BROWSERS)
+def test_the_network_draws_a_recorded_model_and_names_a_hovered_layer(
+    summarised_run: tuple[str, str],
+    browser_name: str,
+) -> None:
+    """A run whose log printed its model draws that model: hovering a neuron
+    names one of the log's own layer types, leaving hides it, and the 3D and
+    gradient toggles switch. Every browser test opened a log without a model
+    summary, so the network panel was only ever drawn empty."""
+    import re
+
+    base, run_id = summarised_run
+    types = set(
+        re.findall(r"^\u2502 \w{1,64} \((\w{1,64})\)", _SUMMARY_LOG.read_text("utf-8"), re.M)
+    ) - {"type"}
+    # Guard: without them the hover below would match nothing.
+    assert {"Conv2D", "Dense"} <= types, types
+
+    errors: list[str] = []
+    with sync_playwright() as pw:
+        browser = _launch(pw, browser_name)
+        try:
+            page = browser.new_page(viewport={"width": 1280, "height": 900})  # type: ignore[attr-defined]
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.goto(f"{base}/v/{run_id}", wait_until="networkidle")
+            canvas = page.locator("#brain-canvas")
+            canvas.wait_for(state="visible", timeout=15_000)
+            assert not page.locator("#brain-canvas").evaluate(
+                "c => c.parentElement.classList.contains('is-empty')"
+            ), f"{browser_name}: the network panel drew no architecture"
+
+            box = canvas.bounding_box()
+            assert box and box["width"] > 100 and box["height"] > 100, box
+            tooltip = page.locator(".brain-tooltip")
+            named: set[str] = set()
+            # Sweep the canvas, naming every neuron under the cursor: their
+            # places are the canvas's own, laid out from the model.
+            for fy in [i / 24 for i in range(2, 23)]:
+                for fx in [i / 36 for i in range(1, 36)]:
+                    page.mouse.move(box["x"] + box["width"] * fx, box["y"] + box["height"] * fy)
+                    if tooltip.is_visible():
+                        named.add(tooltip.locator(".bt-title").inner_text())
+            assert named & types, f"{browser_name}: no hovered neuron named a layer of the log"
+            # The canvas adds an input and an output zone of its own; every
+            # other name is one the log printed.
+            invented = named - types - {"INPUT", "OUTPUT"}
+            assert not invented, f"{browser_name}: hovered {invented}, not in the log's {types}"
+
+            page.mouse.move(box["x"] - 40, box["y"] - 40)
+            page.wait_for_function(
+                "() => getComputedStyle(document.querySelector('.brain-tooltip')).display"
+                " === 'none'",
+                timeout=5_000,
+            )
+
+            for which in ("depth", "grad"):
+                toggle = page.locator(f'.brain-toggle[data-toggle="{which}"]')
+                assert "is-on" in (toggle.get_attribute("class") or "")
+                toggle.click()
+                assert "is-on" not in (toggle.get_attribute("class") or ""), which
+                page.wait_for_timeout(300)  # frames drawn with the toggle off
+                toggle.click()
+                assert "is-on" in (toggle.get_attribute("class") or ""), which
+        finally:
+            browser.close()  # type: ignore[attr-defined]
+    assert not errors, f"{browser_name}: {errors}"

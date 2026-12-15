@@ -162,19 +162,24 @@ Both are now measured in CI the same way (not yet released).
   The browser job is now measured too (not yet released): what Chromium
   runs of the dashboard in `tests/browser` is added to Vitest's figure by
   source line (`tests/browser/conftest.py`, `scripts/browser_coverage.mjs`,
-  `coverage_summary.py --browser`), with a floor of 73%. Combined
-  measurement, 2026-12-14: 77.32% of statements (2,731 of 3,532). The files
-  above, with the browser: `main.js` 87.2% (328 of 376), `GradeCard.js`
-  93.1%, `JourneyPanel.js` 91.2%, `HeroPanel.js` 74.7%. (The first reading,
+  `coverage_summary.py --browser`), with a floor of 86%. Combined
+  measurement, 2026-12-14: 87.40% of statements (3,087 of 3,532). The files
+  above, with the browser: `main.js` 87.2% (328 of 376),
+  `visualizations/BrainCanvas.js` 83.4% (504 of 604), `GradeCard.js` 93.1%,
+  `JourneyPanel.js` 91.2%, `HeroPanel.js` 89.3%. (The first reading,
   74.49%, lost what a page ran before the test navigated the same tab
   elsewhere, and named the export download as never run.) Browser tests now
-  export a GIF through its metric menu, see an export fail, and pick two
-  runs on the landing page to compare; the last found the Compare bar shown
-  when nothing was ticked. Still under half:
-  - `visualizations/BrainCanvas.js`, 28.8% of 604: the browser tests draw it,
-    but `_handleHover`, `stop` and `_drawSlab` are never entered.
+  export a GIF through its metric menu, see an export fail, pick two runs on
+  the landing page to compare (which found the Compare bar shown when
+  nothing was ticked), and open a recording whose log prints its model,
+  hovering its neurons: every earlier browser test opened a log without a
+  model summary, so the network was only ever drawn empty. Still not run:
   - `vscode-bridge.js`, 40.3% of 62: it runs only inside VS Code's webview,
     which no browser test opens.
+  - `BrainCanvas.js`'s attention beams and recurrent loops: the model the
+    test opens has neither (`demo/seq2seq_attention.log` has both).
+  - Every panel's `unmount` and `BrainCanvas.stop`: no browser page tears
+    a panel down.
 - **The extension: measured (not yet released).** `test-vscode` runs the
   suite under coverage inside the extension host (`npm run coverage`,
   `scripts/coverage.mjs`), and publishes the same lists with a floor of 95%.
