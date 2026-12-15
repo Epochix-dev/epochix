@@ -118,6 +118,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `training_step` raises at its third epoch must leave the two finished
   epochs told and the run finished, in both integrations jobs (newest
   `lightning`, and `pytorch-lightning` 2.3.0).
+- **Every Alembic downgrade, and the migrations' offline mode, now run.** No
+  product command runs the migrations (the store builds its own tables), and
+  the coverage job listed both downgrades with bodies and `env.py`'s offline
+  mode as never entered. Each step down from head is now held to the tables
+  the revision before it builds, head is reached again from base, and
+  `upgrade head --sql` must write a `CREATE TABLE` for every table the store
+  uses. All of them worked; a downgrade that keeps a table it should drop
+  fails the test.
 - **The dashboard's side of the VS Code protocol is replayed from the real
   panel.** `startVscodeBridge` had never run in a test. The extension's
   `panelMessages.test.ts` drives the real panel and engine over two logs (a
