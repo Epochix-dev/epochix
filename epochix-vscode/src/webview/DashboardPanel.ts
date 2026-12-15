@@ -12,7 +12,7 @@ import * as vscode from "vscode";
 import * as fs from "fs";
 
 import { buildWebviewHtml } from "./webview.html";
-import type { ExtToWeb, StoryFrameMsg, WebToExt } from "./messages";
+import type { ExtToWeb, RunSummaryMsg, StoryFrameMsg, WebToExt } from "./messages";
 import type { ServerManager } from "../sidecar/ServerManager";
 import * as path from "path";
 import { persistLogFile } from "../sidecar/persistLog";
@@ -57,6 +57,11 @@ export class DashboardPanel {
   // joins it at the end, in the middle.
   private _milestonesSent = new Set<string>();
   private _warningsSent = 0;
+  // The run's end, once it has come. init does not carry it, so a dashboard
+  // whose ready arrived after the run ended (an opened log is read while the
+  // webview is still loading, and its own complete goes to a page that is not
+  // listening yet) showed a finished run as live, with no final grade.
+  private _summary: RunSummaryMsg | null = null;
 
   private _disposables: vscode.Disposable[] = [];
   private _sidecar: ServerManager | null;
@@ -255,9 +260,7 @@ export class DashboardPanel {
     }
     const summary = this._engine.finish();
     this._postNews();
-    if (summary) {
-      this._post({ type: "complete", run: summary });
-    }
+    this._complete(summary);
   }
 
   // ── Private ──────────────────────────────────────────────────────────────────
@@ -362,6 +365,13 @@ export class DashboardPanel {
     if (!hasSidecar) {
       this._post({ type: "installBanner", visible: true });
     }
+    if (this._summary) this._post({ type: "complete", run: this._summary });
+  }
+
+  /** The run has ended: tell the webview, and every webview that loads later. */
+  private _complete(summary: RunSummaryMsg | null): void {
+    this._summary = summary;
+    if (summary) this._post({ type: "complete", run: summary });
   }
 
   /**
@@ -373,6 +383,7 @@ export class DashboardPanel {
   private _degradeToStandalone(extensionUri: vscode.Uri, locale: string): void {
     this._sidecar = null;
     this._engine = panelEngine(locale);
+    this._summary = null;
     this._panel.webview.html = buildWebviewHtml({
       extensionUri,
       webview: this._panel.webview,
@@ -429,9 +440,7 @@ export class DashboardPanel {
       }
       const summary = this._engine!.finish();
       this._postNews();
-      if (summary) {
-        this._post({ type: "complete", run: summary });
-      }
+      this._complete(summary);
     });
   }
 
@@ -454,10 +463,11 @@ export class DashboardPanel {
     this._engine = again.engine;
     this._metricsSent = 0;
     this._architectureSent = false;
+    // init sends the re-graded run's end after it, as it does on any reload.
+    this._summary = again.summary;
     this._sendInit();
     const frames = again.engine.snapshot();
     if (frames.length) StatusBar.update(frames[frames.length - 1]);
-    if (again.summary) this._post({ type: "complete", run: again.summary });
     void vscode.window.setStatusBarMessage("Epochix: grade thresholds changed — run re-graded.", 4000);
   }
 

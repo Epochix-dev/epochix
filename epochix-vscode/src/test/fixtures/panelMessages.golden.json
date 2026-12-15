@@ -1,0 +1,3551 @@
+{
+ "watched": [
+  {
+   "type": "init",
+   "theme": "dark",
+   "locale": "en",
+   "snapshot": [],
+   "milestones": [],
+   "warnings": [],
+   "architecture": [],
+   "metrics": [],
+   "hasSidecar": false,
+   "attached": false,
+   "crossValidation": null
+  },
+  {
+   "type": "installBanner",
+   "visible": true
+  },
+  {
+   "type": "architecture",
+   "architecture": [
+    {
+     "idx": 0,
+     "name": "conv2d",
+     "layer_type": "Conv2D",
+     "params": 160,
+     "params_str": "160",
+     "tech_label": "CONV",
+     "plain_label": "Spatial patterns",
+     "visual_type": "conv"
+    },
+    {
+     "idx": 1,
+     "name": "max_pooling2d",
+     "layer_type": "MaxPooling2D",
+     "params": 0,
+     "params_str": "0",
+     "tech_label": "POOL",
+     "plain_label": "Compressor",
+     "visual_type": "norm"
+    }
+   ]
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 1,
+     "value": 0.1982
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 1,
+     "value": 2.2736
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 1,
+     "value": 0.2933
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 1,
+     "value": 2.2141
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 2,
+     "value": 0.3385
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 2,
+     "value": 2.1526
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 2,
+     "value": 0.4733
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 2,
+     "value": 2.0737
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 3,
+     "value": 0.5189
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 3,
+     "value": 1.9805
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 3,
+     "value": 0.5156
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 3,
+     "value": 1.8595
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 4,
+     "value": 0.6273
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 4,
+     "value": 1.7345
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 4,
+     "value": 0.6844
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 4,
+     "value": 1.5773
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 5,
+     "value": 0.7713
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 5,
+     "value": 1.4232
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 5,
+     "value": 0.8244
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 5,
+     "value": 1.2563
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 6,
+     "value": 0.8508
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 6,
+     "value": 1.102
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 6,
+     "value": 0.8889
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 6,
+     "value": 0.9459
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 7,
+     "value": 0.8693
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 7,
+     "value": 0.8373
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 7,
+     "value": 0.9156
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 7,
+     "value": 0.7189
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 8,
+     "value": 0.8961
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 8,
+     "value": 0.6435
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 8,
+     "value": 0.92
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 8,
+     "value": 0.5625
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 9,
+     "value": 0.9079
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 9,
+     "value": 0.5103
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 9,
+     "value": 0.9244
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 9,
+     "value": 0.4558
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 10,
+     "value": 0.9161
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 10,
+     "value": 0.4214
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 10,
+     "value": 0.94
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 10,
+     "value": 0.3779
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 24,
+    "epoch": 1,
+    "counter": "epoch",
+    "progress": 0.05,
+    "phase": "awakening",
+    "grade": "F",
+    "primaryMetricValue": 0.2933,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.05,
+    "gradeNote": "few_readings",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Epoch 1: accuracy 29.3%, in the Awakening phase.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 31,
+    "epoch": 2,
+    "counter": "epoch",
+    "progress": 0.1,
+    "phase": "learning",
+    "grade": "F",
+    "primaryMetricValue": 0.4733,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.1,
+    "gradeNote": "few_readings",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 47.3% at epoch 2 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 38,
+    "epoch": 3,
+    "counter": "epoch",
+    "progress": 0.15,
+    "phase": "learning",
+    "grade": "D",
+    "primaryMetricValue": 0.5156,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.15,
+    "gradeNote": "few_readings",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 51.6% at epoch 3 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 45,
+    "epoch": 4,
+    "counter": "epoch",
+    "progress": 0.2,
+    "phase": "learning",
+    "grade": "C+",
+    "primaryMetricValue": 0.6844,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.2,
+    "gradeNote": "few_readings",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 68.4% at epoch 4 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 52,
+    "epoch": 5,
+    "counter": "epoch",
+    "progress": 0.25,
+    "phase": "learning",
+    "grade": "B+",
+    "primaryMetricValue": 0.8244,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.25,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 82.4% at epoch 5 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 59,
+    "epoch": 6,
+    "counter": "epoch",
+    "progress": 0.3,
+    "phase": "learning",
+    "grade": "A-",
+    "primaryMetricValue": 0.8889,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.3,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 88.9% at epoch 6 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 66,
+    "epoch": 7,
+    "counter": "epoch",
+    "progress": 0.35,
+    "phase": "learning",
+    "grade": "A",
+    "primaryMetricValue": 0.9156,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.35,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 91.6% at epoch 7 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 73,
+    "epoch": 8,
+    "counter": "epoch",
+    "progress": 0.4,
+    "phase": "understanding",
+    "grade": "A",
+    "primaryMetricValue": 0.92,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.4,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Understanding: accuracy 92.0% at epoch 8 — holding at, or within 1% of, the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 80,
+    "epoch": 9,
+    "counter": "epoch",
+    "progress": 0.45,
+    "phase": "understanding",
+    "grade": "A",
+    "primaryMetricValue": 0.9244,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.45,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Understanding: accuracy 92.4% at epoch 9 — holding at, or within 1% of, the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 87,
+    "epoch": 10,
+    "counter": "epoch",
+    "progress": 0.5,
+    "phase": "understanding",
+    "grade": "A",
+    "primaryMetricValue": 0.94,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.5,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Understanding: accuracy 94.0% at epoch 10 — holding at, or within 1% of, the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 24,
+    "kind": "best_so_far",
+    "epoch": 1,
+    "value": 0.2933,
+    "message": "New best: 0.2933"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 24,
+    "kind": "first_above_25",
+    "epoch": 1,
+    "value": 0.2933,
+    "message": "Crossed 25%: 0.2933"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 38,
+    "kind": "first_above_50",
+    "epoch": 3,
+    "value": 0.5156,
+    "message": "Crossed 50%: 0.5156"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 52,
+    "kind": "first_above_75",
+    "epoch": 5,
+    "value": 0.8244,
+    "message": "Crossed 75%: 0.8244"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 66,
+    "kind": "first_above_90",
+    "epoch": 7,
+    "value": 0.9156,
+    "message": "Crossed 90%: 0.9156"
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 11,
+     "value": 0.9235
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 11,
+     "value": 0.36
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 11,
+     "value": 0.94
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 11,
+     "value": 0.3304
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 94,
+    "epoch": 11,
+    "counter": "epoch",
+    "progress": 0.55,
+    "phase": "understanding",
+    "grade": "A",
+    "primaryMetricValue": 0.94,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.55,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Understanding: accuracy 94.0% at epoch 11 — holding at, or within 1% of, the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 12,
+     "value": 0.9332
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 12,
+     "value": 0.307
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 12,
+     "value": 0.9378
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 12,
+     "value": 0.2934
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 101,
+    "epoch": 12,
+    "counter": "epoch",
+    "progress": 0.6,
+    "phase": "understanding",
+    "grade": "A",
+    "primaryMetricValue": 0.9378,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.6,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Understanding: accuracy 93.8% at epoch 12 — holding at, or within 1% of, the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 13,
+     "value": 0.9362
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 13,
+     "value": 0.2776
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 13,
+     "value": 0.9444
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 13,
+     "value": 0.2628
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 108,
+    "epoch": 13,
+    "counter": "epoch",
+    "progress": 0.65,
+    "phase": "understanding",
+    "grade": "A",
+    "primaryMetricValue": 0.9444,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.65,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Understanding: accuracy 94.4% at epoch 13 — holding at, or within 1% of, the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 14,
+     "value": 0.9451
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 14,
+     "value": 0.2504
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 14,
+     "value": 0.9422
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 14,
+     "value": 0.2403
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 115,
+    "epoch": 14,
+    "counter": "epoch",
+    "progress": 0.7,
+    "phase": "mastering",
+    "grade": "A",
+    "primaryMetricValue": 0.9422,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.7,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Far along: accuracy 94.2% at epoch 14, at or within 1% of the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "warning",
+   "warning": {
+    "kind": "plateau",
+    "epoch": 14,
+    "message": "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 15,
+     "value": 0.9443
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 15,
+     "value": 0.2262
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 15,
+     "value": 0.9489
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 15,
+     "value": 0.2197
+    },
+    {
+     "canonical_key": "accuracy",
+     "epoch": 16,
+     "value": 0.9517
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 16,
+     "value": 0.212
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 16,
+     "value": 0.9556
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 16,
+     "value": 0.2049
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 122,
+    "epoch": 15,
+    "counter": "epoch",
+    "progress": 0.75,
+    "phase": "mastering",
+    "grade": "A",
+    "primaryMetricValue": 0.9489,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.75,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Far along: accuracy 94.9% at epoch 15, at or within 1% of the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 129,
+    "epoch": 16,
+    "counter": "epoch",
+    "progress": 0.8,
+    "phase": "mastering",
+    "grade": "A+",
+    "primaryMetricValue": 0.9556,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.8,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Far along: accuracy 95.6% at epoch 16, at or within 1% of the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "warning",
+   "warning": {
+    "kind": "plateau_cleared",
+    "epoch": 15,
+    "message": "The metric is moving again: at least 1% over the last 5 readings."
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 17,
+     "value": 0.9577
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 17,
+     "value": 0.1919
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 17,
+     "value": 0.9489
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 17,
+     "value": 0.2029
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 136,
+    "epoch": 17,
+    "counter": "epoch",
+    "progress": 0.85,
+    "phase": "mastering",
+    "grade": "A",
+    "primaryMetricValue": 0.9489,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.85,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Far along: accuracy 94.9% at epoch 17, at or within 1% of the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 18,
+     "value": 0.9614
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 18,
+     "value": 0.1819
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 18,
+     "value": 0.9556
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 18,
+     "value": 0.1855
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 143,
+    "epoch": 18,
+    "counter": "epoch",
+    "progress": 0.9,
+    "phase": "mastering",
+    "grade": "A+",
+    "primaryMetricValue": 0.9556,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.9,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Far along: accuracy 95.6% at epoch 18, at or within 1% of the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 19,
+     "value": 0.9644
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 19,
+     "value": 0.1698
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 19,
+     "value": 0.9489
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 19,
+     "value": 0.183
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 150,
+    "epoch": 19,
+    "counter": "epoch",
+    "progress": 0.95,
+    "phase": "mastering",
+    "grade": "A",
+    "primaryMetricValue": 0.9489,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.95,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Far along: accuracy 94.9% at epoch 19, at or within 1% of the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "warning",
+   "warning": {
+    "kind": "plateau",
+    "epoch": 19,
+    "message": "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+   }
+  },
+  {
+   "type": "metrics",
+   "metrics": [
+    {
+     "canonical_key": "accuracy",
+     "epoch": 20,
+     "value": 0.9666
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 20,
+     "value": 0.16
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 20,
+     "value": 0.9578
+    },
+    {
+     "canonical_key": "val_loss",
+     "epoch": 20,
+     "value": 0.1658
+    }
+   ]
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 157,
+    "epoch": 20,
+    "counter": "epoch",
+    "progress": 1,
+    "phase": "mastering",
+    "grade": "A+",
+    "primaryMetricValue": 0.9578,
+    "primaryMetric": "val_accuracy",
+    "confidence": 1,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Far along: accuracy 95.8% at epoch 20, at or within 1% of the best this run has reached.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 31,
+    "kind": "biggest_jump",
+    "epoch": 2,
+    "value": 0.18,
+    "message": "Biggest single-epoch improvement: 0.1800"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 158,
+    "kind": "training_complete",
+    "epoch": 20,
+    "value": 0.9578,
+    "message": "Training completed."
+   }
+  },
+  {
+   "type": "complete",
+   "run": {
+    "id": "panel-golden",
+    "name": null,
+    "taskType": "classification",
+    "finalGrade": "A+",
+    "storySummary": "Far along: accuracy 95.8% at epoch 20, at or within 1% of the best this run has reached.",
+    "crossValidation": null
+   }
+  }
+ ],
+ "reloaded": [
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 1,
+    "epoch": 1,
+    "counter": "epoch",
+    "progress": 0.03333333333333333,
+    "phase": "awakening",
+    "grade": "C",
+    "primaryMetricValue": 0.623,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.03333333333333333,
+    "gradeNote": "few_readings",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Epoch 1: accuracy 62.3%, in the Awakening phase.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 2,
+    "epoch": 2,
+    "counter": "epoch",
+    "progress": 0.06666666666666667,
+    "phase": "awakening",
+    "grade": "B-",
+    "primaryMetricValue": 0.712,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.06666666666666667,
+    "gradeNote": "few_readings",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Epoch 2: accuracy 71.2%, in the Awakening phase.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 3,
+    "epoch": 3,
+    "counter": "epoch",
+    "progress": 0.1,
+    "phase": "learning",
+    "grade": "B",
+    "primaryMetricValue": 0.798,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.1,
+    "gradeNote": "few_readings",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 79.8% at epoch 3 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 4,
+    "epoch": 4,
+    "counter": "epoch",
+    "progress": 0.13333333333333333,
+    "phase": "learning",
+    "grade": "B+",
+    "primaryMetricValue": 0.823,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.13333333333333333,
+    "gradeNote": "few_readings",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 82.3% at epoch 4 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 5,
+    "epoch": 5,
+    "counter": "epoch",
+    "progress": 0.16666666666666666,
+    "phase": "learning",
+    "grade": "B+",
+    "primaryMetricValue": 0.825,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.16666666666666666,
+    "gradeNote": "still_improving",
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 82.5% at epoch 5 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 6,
+    "epoch": 6,
+    "counter": "epoch",
+    "progress": 0.2,
+    "phase": "learning",
+    "grade": "B+",
+    "primaryMetricValue": 0.824,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.2,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 82.4% at epoch 6 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 7,
+    "epoch": 7,
+    "counter": "epoch",
+    "progress": 0.23333333333333334,
+    "phase": "learning",
+    "grade": "B+",
+    "primaryMetricValue": 0.824,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.23333333333333334,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 82.4% at epoch 7 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 8,
+    "epoch": 8,
+    "counter": "epoch",
+    "progress": 0.26666666666666666,
+    "phase": "learning",
+    "grade": "B+",
+    "primaryMetricValue": 0.825,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.26666666666666666,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 82.5% at epoch 8 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 9,
+    "epoch": 9,
+    "counter": "epoch",
+    "progress": 0.3,
+    "phase": "learning",
+    "grade": "B+",
+    "primaryMetricValue": 0.824,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.3,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 82.4% at epoch 9 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "frame",
+   "frame": {
+    "runId": "panel-golden",
+    "seq": 10,
+    "epoch": 10,
+    "counter": "epoch",
+    "progress": 0.3333333333333333,
+    "phase": "learning",
+    "grade": "B+",
+    "primaryMetricValue": 0.825,
+    "primaryMetric": "val_accuracy",
+    "confidence": 0.3333333333333333,
+    "gradeNote": null,
+    "gradeBasis": "thresholds",
+    "gradeBands": {
+     "lower_better": false,
+     "bands": [
+      {
+       "grade": "A+",
+       "value": 0.95
+      },
+      {
+       "grade": "A",
+       "value": 0.9
+      },
+      {
+       "grade": "A-",
+       "value": 0.87
+      },
+      {
+       "grade": "B+",
+       "value": 0.82
+      },
+      {
+       "grade": "B",
+       "value": 0.75
+      },
+      {
+       "grade": "B-",
+       "value": 0.7
+      },
+      {
+       "grade": "C+",
+       "value": 0.65
+      },
+      {
+       "grade": "C",
+       "value": 0.6
+      },
+      {
+       "grade": "C-",
+       "value": 0.55
+      },
+      {
+       "grade": "D",
+       "value": 0.5
+      },
+      {
+       "grade": "F",
+       "value": 0
+      }
+     ]
+    },
+    "narrative": "Learning: accuracy 82.5% at epoch 10 — the best this run has reached, or within 1% of it.",
+    "taskType": "classification"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 2,
+    "kind": "best_so_far",
+    "epoch": 1,
+    "value": 0.623,
+    "message": "New best: 0.6230"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 2,
+    "kind": "first_above_25",
+    "epoch": 1,
+    "value": 0.623,
+    "message": "Crossed 25%: 0.6230"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 2,
+    "kind": "first_above_50",
+    "epoch": 1,
+    "value": 0.623,
+    "message": "Crossed 50%: 0.6230"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 2,
+    "kind": "biggest_jump",
+    "epoch": 2,
+    "value": 0.08899999999999997,
+    "message": "Biggest single-epoch improvement: 0.0890"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 3,
+    "kind": "first_above_75",
+    "epoch": 3,
+    "value": 0.798,
+    "message": "Crossed 75%: 0.7980"
+   }
+  },
+  {
+   "type": "milestone",
+   "milestone": {
+    "seq": 11,
+    "kind": "training_complete",
+    "epoch": 10,
+    "value": 0.825,
+    "message": "Training completed."
+   }
+  },
+  {
+   "type": "warning",
+   "warning": {
+    "kind": "plateau",
+    "epoch": 8,
+    "message": "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+   }
+  },
+  {
+   "type": "complete",
+   "run": {
+    "id": "panel-golden",
+    "name": null,
+    "taskType": "classification",
+    "finalGrade": "B+",
+    "storySummary": "Learning: accuracy 82.5% at epoch 10 — the best this run has reached, or within 1% of it.",
+    "crossValidation": null
+   }
+  },
+  {
+   "type": "init",
+   "theme": "dark",
+   "locale": "en",
+   "snapshot": [
+    {
+     "runId": "panel-golden",
+     "seq": 1,
+     "epoch": 1,
+     "counter": "epoch",
+     "progress": 0.03333333333333333,
+     "phase": "awakening",
+     "grade": "C",
+     "primaryMetricValue": 0.623,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.03333333333333333,
+     "gradeNote": "few_readings",
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Epoch 1: accuracy 62.3%, in the Awakening phase.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 2,
+     "epoch": 2,
+     "counter": "epoch",
+     "progress": 0.06666666666666667,
+     "phase": "awakening",
+     "grade": "B-",
+     "primaryMetricValue": 0.712,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.06666666666666667,
+     "gradeNote": "few_readings",
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Epoch 2: accuracy 71.2%, in the Awakening phase.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 3,
+     "epoch": 3,
+     "counter": "epoch",
+     "progress": 0.1,
+     "phase": "learning",
+     "grade": "B",
+     "primaryMetricValue": 0.798,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.1,
+     "gradeNote": "few_readings",
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Learning: accuracy 79.8% at epoch 3 — the best this run has reached, or within 1% of it.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 4,
+     "epoch": 4,
+     "counter": "epoch",
+     "progress": 0.13333333333333333,
+     "phase": "learning",
+     "grade": "B+",
+     "primaryMetricValue": 0.823,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.13333333333333333,
+     "gradeNote": "few_readings",
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Learning: accuracy 82.3% at epoch 4 — the best this run has reached, or within 1% of it.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 5,
+     "epoch": 5,
+     "counter": "epoch",
+     "progress": 0.16666666666666666,
+     "phase": "learning",
+     "grade": "B+",
+     "primaryMetricValue": 0.825,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.16666666666666666,
+     "gradeNote": "still_improving",
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Learning: accuracy 82.5% at epoch 5 — the best this run has reached, or within 1% of it.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 6,
+     "epoch": 6,
+     "counter": "epoch",
+     "progress": 0.2,
+     "phase": "learning",
+     "grade": "B+",
+     "primaryMetricValue": 0.824,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.2,
+     "gradeNote": null,
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Learning: accuracy 82.4% at epoch 6 — the best this run has reached, or within 1% of it.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 7,
+     "epoch": 7,
+     "counter": "epoch",
+     "progress": 0.23333333333333334,
+     "phase": "learning",
+     "grade": "B+",
+     "primaryMetricValue": 0.824,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.23333333333333334,
+     "gradeNote": null,
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Learning: accuracy 82.4% at epoch 7 — the best this run has reached, or within 1% of it.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 8,
+     "epoch": 8,
+     "counter": "epoch",
+     "progress": 0.26666666666666666,
+     "phase": "learning",
+     "grade": "B+",
+     "primaryMetricValue": 0.825,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.26666666666666666,
+     "gradeNote": null,
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Learning: accuracy 82.5% at epoch 8 — the best this run has reached, or within 1% of it.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 9,
+     "epoch": 9,
+     "counter": "epoch",
+     "progress": 0.3,
+     "phase": "learning",
+     "grade": "B+",
+     "primaryMetricValue": 0.824,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.3,
+     "gradeNote": null,
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Learning: accuracy 82.4% at epoch 9 — the best this run has reached, or within 1% of it.",
+     "taskType": "classification"
+    },
+    {
+     "runId": "panel-golden",
+     "seq": 10,
+     "epoch": 10,
+     "counter": "epoch",
+     "progress": 0.3333333333333333,
+     "phase": "learning",
+     "grade": "B+",
+     "primaryMetricValue": 0.825,
+     "primaryMetric": "val_accuracy",
+     "confidence": 0.3333333333333333,
+     "gradeNote": null,
+     "gradeBasis": "thresholds",
+     "gradeBands": {
+      "lower_better": false,
+      "bands": [
+       {
+        "grade": "A+",
+        "value": 0.95
+       },
+       {
+        "grade": "A",
+        "value": 0.9
+       },
+       {
+        "grade": "A-",
+        "value": 0.87
+       },
+       {
+        "grade": "B+",
+        "value": 0.82
+       },
+       {
+        "grade": "B",
+        "value": 0.75
+       },
+       {
+        "grade": "B-",
+        "value": 0.7
+       },
+       {
+        "grade": "C+",
+        "value": 0.65
+       },
+       {
+        "grade": "C",
+        "value": 0.6
+       },
+       {
+        "grade": "C-",
+        "value": 0.55
+       },
+       {
+        "grade": "D",
+        "value": 0.5
+       },
+       {
+        "grade": "F",
+        "value": 0
+       }
+      ]
+     },
+     "narrative": "Learning: accuracy 82.5% at epoch 10 — the best this run has reached, or within 1% of it.",
+     "taskType": "classification"
+    }
+   ],
+   "milestones": [
+    {
+     "seq": 2,
+     "kind": "best_so_far",
+     "epoch": 1,
+     "value": 0.623,
+     "message": "New best: 0.6230"
+    },
+    {
+     "seq": 2,
+     "kind": "first_above_25",
+     "epoch": 1,
+     "value": 0.623,
+     "message": "Crossed 25%: 0.6230"
+    },
+    {
+     "seq": 2,
+     "kind": "first_above_50",
+     "epoch": 1,
+     "value": 0.623,
+     "message": "Crossed 50%: 0.6230"
+    },
+    {
+     "seq": 2,
+     "kind": "biggest_jump",
+     "epoch": 2,
+     "value": 0.08899999999999997,
+     "message": "Biggest single-epoch improvement: 0.0890"
+    },
+    {
+     "seq": 3,
+     "kind": "first_above_75",
+     "epoch": 3,
+     "value": 0.798,
+     "message": "Crossed 75%: 0.7980"
+    },
+    {
+     "seq": 11,
+     "kind": "training_complete",
+     "epoch": 10,
+     "value": 0.825,
+     "message": "Training completed."
+    }
+   ],
+   "warnings": [
+    {
+     "kind": "plateau",
+     "epoch": 8,
+     "message": "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+    }
+   ],
+   "architecture": [],
+   "metrics": [
+    {
+     "canonical_key": "train_loss",
+     "epoch": 1,
+     "value": 1.234
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 1,
+     "value": 0.623
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 2,
+     "value": 0.987
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 2,
+     "value": 0.712
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 3,
+     "value": 0.876
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 3,
+     "value": 0.798
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 4,
+     "value": 0.834
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 4,
+     "value": 0.823
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 5,
+     "value": 0.821
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 5,
+     "value": 0.825
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 6,
+     "value": 0.819
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 6,
+     "value": 0.824
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 7,
+     "value": 0.818
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 7,
+     "value": 0.824
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 8,
+     "value": 0.817
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 8,
+     "value": 0.825
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 9,
+     "value": 0.817
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 9,
+     "value": 0.824
+    },
+    {
+     "canonical_key": "train_loss",
+     "epoch": 10,
+     "value": 0.817
+    },
+    {
+     "canonical_key": "val_accuracy",
+     "epoch": 10,
+     "value": 0.825
+    }
+   ],
+   "hasSidecar": false,
+   "attached": true,
+   "crossValidation": null
+  },
+  {
+   "type": "installBanner",
+   "visible": true
+  },
+  {
+   "type": "complete",
+   "run": {
+    "id": "panel-golden",
+    "name": null,
+    "taskType": "classification",
+    "finalGrade": "B+",
+    "storySummary": "Learning: accuracy 82.5% at epoch 10 — the best this run has reached, or within 1% of it.",
+    "crossValidation": null
+   }
+  }
+ ]
+}
