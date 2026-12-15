@@ -34,18 +34,13 @@ export class TimelineStory {
     this._i18n = i18n;
     this._seen = new Set();
     this._userScrolled = false;
-    this._unsub = null;
     this._setupScrollDetection();
   }
 
   /** @param {import('../store.js').AppState} store */
   mount(store) {
-    this._unsub = store.subscribe((s) => this._onState(s));
+    store.subscribe((s) => this._onState(s));
     this._onState(store.get());
-  }
-
-  unmount() {
-    if (this._unsub) this._unsub();
   }
 
   // ── internal ──────────────────────────────────────────────────────────────

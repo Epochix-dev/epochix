@@ -40,7 +40,6 @@ export class SkillRadar {
     this._container = container;
     this._svg = null;
     this._dataPath = null;
-    this._unsub = null;
     this._currentSkills = {};
     this._axes = [];
     this._build();
@@ -57,12 +56,8 @@ export class SkillRadar {
       const prev = idx > 0 ? frames[idx - 1]?.skill_dimensions : null;
       this._update(skills, prev);
     };
-    this._unsub = store.subscribe(apply);
+    store.subscribe(apply);
     apply(store.get());
-  }
-
-  unmount() {
-    if (this._unsub) this._unsub();
   }
 
   // ── internal ──────────────────────────────────────────────────────────────

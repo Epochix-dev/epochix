@@ -28,9 +28,4 @@ export class SkillsPanel {
       this._bars.mount(this._store);
     }
   }
-
-  unmount() {
-    if (this._radar) this._radar.unmount();
-    if (this._bars)  this._bars.unmount();
-  }
 }

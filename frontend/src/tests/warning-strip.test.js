@@ -143,7 +143,6 @@ describe('the strip follows the frame being viewed', () => {
     expect(el.textContent).toBe('');
     scrubTo(-1);
     expect(el.textContent).toContain('slowed at two');
-    strip.destroy();
     store.set({ frames: [], warnings: [], warningKinds: new Map(), warningLog: [], currentFrame: null });
   });
 });

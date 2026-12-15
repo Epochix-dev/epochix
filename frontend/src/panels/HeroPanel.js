@@ -13,7 +13,6 @@ export class HeroPanel {
     this._store   = store;
     this._brain   = null;
     this._mounted = false;
-    this._summaryUnsub = null;
   }
 
   mount() {
@@ -39,27 +38,14 @@ export class HeroPanel {
         btn.classList.toggle('is-on', on);
       };
       controls.addEventListener('click', this._onControlsClick);
-      this._controls = controls;
     }
 
     // Architecture summary chip (HTML overlay, top-right)
     const summary = document.getElementById('brain-summary');
     if (summary) {
-      this._summaryUnsub = this._store.subscribe((s) => _renderSummary(summary, s));
+      this._store.subscribe((s) => _renderSummary(summary, s));
       _renderSummary(summary, this._store.get());
     }
-  }
-
-  unmount() {
-    if (this._controls && this._onControlsClick) {
-      this._controls.removeEventListener('click', this._onControlsClick);
-    }
-    if (this._summaryUnsub) this._summaryUnsub();
-    if (this._brain) {
-      this._brain.stop();
-      this._brain = null;
-    }
-    this._mounted = false;
   }
 }
 

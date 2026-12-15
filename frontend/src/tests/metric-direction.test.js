@@ -123,7 +123,6 @@ describe('the skills panel', () => {
     panel.mount();
     expect(document.querySelector('#skill-radar').children.length).toBeGreaterThan(0);
     expect(document.querySelector('#confidence-bars .mc')).not.toBeNull();
-    panel.unmount();
     document.body.innerHTML = '';
   });
 });

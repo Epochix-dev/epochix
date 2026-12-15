@@ -59,10 +59,6 @@ export class CompareView {
     this._render();
   }
 
-  unmount() {
-    if (this._resizeObs) this._resizeObs.disconnect();
-  }
-
   // ── internal ──────────────────────────────────────────────────────────────
 
   _defaultMetric() {

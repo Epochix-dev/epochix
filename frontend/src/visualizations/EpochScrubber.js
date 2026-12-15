@@ -13,7 +13,6 @@ export class EpochScrubber {
   /** @param {HTMLElement} container */
   constructor(container) {
     this._el = container;
-    this._unsub = null;
     this._input = null;
     this._label = null;
     this._totalFrames = 0;
@@ -22,7 +21,7 @@ export class EpochScrubber {
 
   /** @param {import('../store.js').AppState} store */
   mount(store) {
-    this._unsub = store.subscribe((s) => {
+    store.subscribe((s) => {
       const n = s.frames.length;
       if (n !== this._totalFrames) {
         this._totalFrames = n;
@@ -33,10 +32,6 @@ export class EpochScrubber {
         this._updateLabel(s);
       }
     });
-  }
-
-  unmount() {
-    if (this._unsub) this._unsub();
   }
 
   // ── internal ──────────────────────────────────────────────────────────────
