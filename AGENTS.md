@@ -151,6 +151,15 @@ npm --prefix epochix-vscode test    # launches a real VS Code host
   library really prints it); `test_fixture_provenance.py` fails on a log in
   neither list. A sample named after a framework is not that framework's
   output — `pytorch_lightning_30ep.log` is not Lightning's layout.
+- **The VS Code dashboard is fed what the panel really posts.** VS Code's
+  webview is out of reach of the browser tests, and the dashboard's side of
+  the protocol (`frontend/src/vscode-bridge.js`) never ran in a test until
+  `panelMessages.golden.json` held the real panel's messages for two logs;
+  `vscode-bridge.test.js` replays them. It found a finished log shown as
+  live: the run's end was posted before the dashboard's handshake. After
+  changing what the panel posts, write the golden again
+  (`EPOCHIX_WRITE_PANEL_GOLDEN=1 npm --prefix epochix-vscode test`) and run
+  the frontend's tests.
 - **A parser that recognises a line and reads nothing from it must claim it.**
   Returning `[]` hands the line to the fallback parsers: the Keras parser
   skipped a partial progress bar and the universal parser read it anyway.

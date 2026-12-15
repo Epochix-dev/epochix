@@ -110,6 +110,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   case needs, and so does finding nothing. An unused `gradeRank` left over
   from the old milestones is gone from the extension's grader.
 
+### Tests
+
+- **The dashboard's side of the VS Code protocol is replayed from the real
+  panel.** `startVscodeBridge` had never run in a test. The extension's
+  `panelMessages.test.ts` drives the real panel and engine over two logs (a
+  terminal run watched from the start; a dashboard that loads after the run
+  ended) and holds what they post to `panelMessages.golden.json`
+  (`EPOCHIX_WRITE_PANEL_GOLDEN=1` writes it). `vscode-bridge.test.js` replays
+  it through the bridge and checks the store against the messages: frames,
+  metrics, layers, milestones, a warning withdrawn and raised again, the
+  finished run and its grade bands; a repeated `init`, a message from another
+  frame, and scrubs and commands sent back. It found the two fixes above.
+  `vscode-bridge.js` goes from 40.3% to 90.8% of statements in Vitest.
+
 ### Removed
 
 - **The dashboard's teardown code, which nothing called.** Seventeen panels
@@ -129,6 +143,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A log opened in VS Code without the Python engine is shown as finished.**
+  The file is read while the panel's dashboard is still loading, and the
+  run's end went out before the dashboard said it was ready: opening the
+  demo posted `warning, warning, warning, complete, init`, and `init` does not
+  carry the end. The dashboard held the run as live, with no final grade or
+  summary. The panel now keeps the run's end and sends it after every `init`
+  (`DashboardPanel._complete`), which also covers a dashboard reloaded after
+  a watched run ends.
+- **The learning curve's grade lines survive a reload in VS Code.** The bands
+  a letter was graded on were read only from live frames, so a dashboard
+  that loaded after the run had frames (an opened log, a reload) drew the
+  curve without them; `init` carries the same frames, and they are read there
+  too.
 - **A detection run's Engineer charts draw only what its log printed.** The
   loss chart drew box + cls + dfl summed as "train loss", and the chart
   titled "Overfitting gap (val − train)" drew precision − recall: neither is

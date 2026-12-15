@@ -7,9 +7,8 @@
  *
  * The host protocol is camelCase (see epochix-vscode/src/webview/messages.ts);
  * the store speaks the server's snake_case frame shape — so we translate here.
- * Note: StandaloneEngine frames carry only the core story (no metric series or
- * detected architecture), so metric/architecture panels stay in their empty
- * state — that data only exists in sidecar mode.
+ * The engine's metric events and detected layers come as their own messages
+ * (`metrics`, `architecture`), not on the frames.
  */
 import { store, pushFrame, pushMilestone, pushWarning, scrubTo } from './store.js';
 
@@ -42,6 +41,23 @@ export function mapFrame(f) {
  * VS Code webview (and the bridge took over), false otherwise.
  * @param {(theme: string) => void} applyTheme
  */
+/**
+ * Keep the bands a frame's letter was graded on where the server's runs keep
+ * them (run.config.grade_bands), for the learning curve's lines.
+ *
+ * Read from live frames only, a dashboard that loaded after the run had
+ * frames (an opened log, a reload) drew the curve without them: init's
+ * snapshot carries the same frames.
+ */
+function gradeBandsFrom(frame) {
+  if (!('gradeBands' in frame)) return;
+  const run = store.get().run ?? {};
+  const bands = frame.gradeBands ?? undefined;
+  if (JSON.stringify(run.config?.grade_bands) !== JSON.stringify(bands)) {
+    store.set({ run: { ...run, config: { ...(run.config ?? {}), grade_bands: bands } } });
+  }
+}
+
 export function startVscodeBridge(applyTheme) {
   const vscode = window.__EPOCHIX_VSCODE__;
   if (!vscode) return false;
@@ -92,7 +108,10 @@ export function startVscodeBridge(applyTheme) {
             : null,
           activations: null,
         });
-        for (const f of msg.snapshot ?? []) pushFrame(mapFrame(f));
+        for (const f of msg.snapshot ?? []) {
+          gradeBandsFrom(f);
+          pushFrame(mapFrame(f));
+        }
         for (const m of msg.milestones ?? []) pushMilestone(m);
         for (const w of msg.warnings ?? []) {
           if (w) pushWarning(w);
@@ -102,15 +121,7 @@ export function startVscodeBridge(applyTheme) {
       case 'frame':
         if (msg.frame) {
           if (!store.get().attached) store.set({ attached: true });
-          // The bands the letter was graded on, where the server's runs keep
-          // them (run.config.grade_bands), for the learning curve's lines.
-          if ('gradeBands' in msg.frame) {
-            const run = store.get().run ?? {};
-            const bands = msg.frame.gradeBands ?? undefined;
-            if (JSON.stringify(run.config?.grade_bands) !== JSON.stringify(bands)) {
-              store.set({ run: { ...run, config: { ...(run.config ?? {}), grade_bands: bands } } });
-            }
-          }
+          gradeBandsFrom(msg.frame);
           pushFrame(mapFrame(msg.frame));
         }
         break;
