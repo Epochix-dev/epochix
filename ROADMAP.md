@@ -157,7 +157,9 @@ Both are now measured in CI the same way (not yet released).
     which only `main.js` mounts. The browser job renders it, unmeasured.
   - `visualizations/GradeCard.js` (20.7% of 29), `panels/JourneyPanel.js`
     (35.8% of 215) and `vscode-bridge.js` (40.3% of 62): tested in part, by
-    the functions they export, not mounted whole.
+    the functions they export, not mounted whole. The bridge is now fed what
+    the real panel posts (`panelMessages.golden.json`): 90.8% (59 of 65);
+    only its `themeChange` case is not in a recording.
 
   The browser job is now measured too (not yet released): what Chromium
   runs of the dashboard in `tests/browser` is added to Vitest's figure by
@@ -176,9 +178,10 @@ Both are now measured in CI the same way (not yet released).
   models (a Keras CNN; a GRU encoder-decoder with attention), hovering their
   neurons (every earlier browser test opened a log without a model summary,
   so the network was only ever drawn empty), and hover the learning curve,
-  whose readout of the last epoch is checked against the log. Still not run:
-  - `vscode-bridge.js`, 40.3% of 62: it runs only inside VS Code's webview,
-    which no browser test opens.
+  whose readout of the last epoch is checked against the log.
+  `vscode-bridge.js` runs only inside VS Code's webview, which no browser
+  test opens; Vitest now replays the real panel's messages through it
+  (above).
 
   Every panel's `unmount`, `BrainCanvas.stop` and `WarningStrip.destroy`
   were never run either: nothing in the dashboard tears a panel down, and
