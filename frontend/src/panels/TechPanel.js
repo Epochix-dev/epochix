@@ -20,7 +20,6 @@ export class TechPanel {
     this._accChart   = null;
     this._gapChart   = null;
     this._lrChart    = null;
-    this._unsub      = null;
     this._chartJs    = null;
     this._smoothing  = 0.3;
     this._logScale   = false;
@@ -40,7 +39,7 @@ export class TechPanel {
 
     this._buildCharts();
     this._wireControls();
-    this._unsub = this._store.subscribe((s) => this._update(s));
+    this._store.subscribe((s) => this._update(s));
     this._update(this._store.get());
   }
 
@@ -63,14 +62,6 @@ export class TechPanel {
       this._xStep = e.target.checked;
       this._update(this._store.get());
     });
-  }
-
-  unmount() {
-    if (this._unsub) this._unsub();
-    if (this._lossChart) this._lossChart.destroy();
-    if (this._accChart)  this._accChart.destroy();
-    if (this._gapChart)  this._gapChart.destroy();
-    if (this._lrChart)   this._lrChart.destroy();
   }
 
   // ── internal ──────────────────────────────────────────────────────────────

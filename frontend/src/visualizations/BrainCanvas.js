@@ -118,7 +118,6 @@ export class BrainCanvas {
   constructor(canvas) {
     this._canvas = canvas;
     this._ctx    = canvas.getContext('2d');
-    this._raf    = null;
     this._t      = 0;
 
     // Training signals
@@ -162,7 +161,6 @@ export class BrainCanvas {
     this._showGrad  = true;
 
     this._store    = null;
-    this._unsub    = null;
     this._resizeObs = null;
     this._cw = 400;
     this._ch = 300;
@@ -179,7 +177,7 @@ export class BrainCanvas {
 
   start(store) {
     this._store = store;
-    this._unsub = store.subscribe((s) => this._onState(s));
+    store.subscribe((s) => this._onState(s));
     this._onState(store.get());
     this._resizeObs = new ResizeObserver(() => this._resize());
     this._resizeObs.observe(this._canvas.parentElement);
@@ -206,15 +204,6 @@ export class BrainCanvas {
     }
 
     this._loop();
-  }
-
-  stop() {
-    cancelAnimationFrame(this._raf);
-    if (this._unsub) this._unsub();
-    if (this._resizeObs) this._resizeObs.disconnect();
-    if (this._onMove)  this._canvas.removeEventListener('mousemove', this._onMove);
-    if (this._onLeave) this._canvas.removeEventListener('mouseleave', this._onLeave);
-    if (this._tooltip) this._tooltip.remove();
   }
 
   /** Find the neuron under the cursor → enlarge it + show a details tooltip. */
@@ -442,7 +431,7 @@ export class BrainCanvas {
   }
 
   _loop() {
-    this._raf = requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
       this._update();
       this._draw();
       this._loop();

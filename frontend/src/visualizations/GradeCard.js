@@ -32,17 +32,13 @@ export class GradeCard {
 
   /** @param {import('../store.js').AppState} store */
   mount(store) {
-    this._unsub = store.subscribe((s) => {
+    store.subscribe((s) => {
       const g = s.currentFrame?.grade ?? null;
       if (g !== this._currentGrade) {
         this._currentGrade = g;
         this._update();
       }
     });
-  }
-
-  unmount() {
-    if (this._unsub) this._unsub();
   }
 
   // ── internal ──────────────────────────────────────────────────────────────
