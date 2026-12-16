@@ -57,6 +57,26 @@ function thresholdsFile(): string {
   return path.join(folder(), ".epochix.yaml");
 }
 
+/**
+ * What happened, in order, with the time and whether the thresholds file was
+ * there at that moment: the test's own writes and removals, each file event
+ * VS Code delivered for it, and each init or complete the panel posted. Printed
+ * after the first test, so a run on any OS shows how its file events arrive.
+ */
+const timeline: string[] = [];
+let t0 = Date.now();
+
+function note(what: string): void {
+  const there = fs.existsSync(thresholdsFile()) ? "file" : "none";
+  timeline.push(`${String(Date.now() - t0).padStart(6)}ms ${there} ${what}`);
+}
+
+function gradeOf(m: ExtToWeb): string {
+  if (m.type === "init") return ` [${m.snapshot.map((f) => f.grade).join(" ")}]`;
+  if (m.type === "complete") return ` ${m.run.finalGrade}`;
+  return "";
+}
+
 async function opened(): Promise<{ panel: DashboardPanel; inner: Inner; sent: ExtToWeb[] }> {
   const ext = vscode.extensions.getExtension(EXT_ID);
   assert.ok(ext);
@@ -65,7 +85,10 @@ async function opened(): Promise<{ panel: DashboardPanel; inner: Inner; sent: Ex
   const panel = DashboardPanel.createOrShow(ext.extensionUri, null, "en");
   const inner = panel as unknown as Inner;
   const sent: ExtToWeb[] = [];
-  inner._post = (m) => void sent.push(m);
+  inner._post = (m) => {
+    sent.push(m);
+    if (m.type === "init" || m.type === "complete") note(`panel posted ${m.type}${gradeOf(m)}`);
+  };
   inner._handleWebMessage({ type: "ready" });
   // VS Code's file watcher takes a moment to start: a file written in the
   // first instant after the panel opens is not seen (as in
@@ -103,7 +126,15 @@ function since(sent: ExtToWeb[], from: number): { init?: StoryFrameMsg[]; comple
 const grades = (frames: StoryFrameMsg[]): string[] => [...new Set(frames.map((f) => f.grade))];
 
 suite("An open panel re-grades when .epochix.yaml changes", () => {
+  let events: vscode.FileSystemWatcher | undefined;
+
   suiteSetup(() => {
+    events = vscode.workspace.createFileSystemWatcher(
+      new vscode.RelativePattern(vscode.Uri.file(folder()), ".epochix.yaml"),
+    );
+    events.onDidCreate(() => note("event: create"));
+    events.onDidChange(() => note("event: change"));
+    events.onDidDelete(() => note("event: delete"));
     // The file is looked for from the folder up, then in ~/.epochix. One
     // already there would grade these runs before the test writes its own.
     assert.strictEqual(
@@ -111,6 +142,10 @@ suite("An open panel re-grades when .epochix.yaml changes", () => {
       null,
       "a .epochix.yaml above the test folder or in ~/.epochix would decide these grades",
     );
+  });
+
+  suiteTeardown(() => {
+    events?.dispose();
   });
 
   teardown(async () => {
@@ -123,6 +158,8 @@ suite("An open panel re-grades when .epochix.yaml changes", () => {
   test("a finished run is told again, and its summary graded again", async function () {
     this.timeout(30_000);
     const { panel, sent } = await opened();
+    t0 = Date.now();
+    timeline.length = 0;
     feed(panel, LOG);
     panel.endOfStream();
     const first = sent.find((m) => m.type === "complete");
@@ -134,6 +171,7 @@ suite("An open panel re-grades when .epochix.yaml changes", () => {
     // Written into the open folder, as a person saves it.
     let mark = sent.length;
     fs.writeFileSync(thresholdsFile(), STRICT, "utf8");
+    note("test wrote the file");
     assert.ok(
       await waitFor(() => since(sent, mark).complete !== undefined, 10_000),
       "the panel did not re-grade when the file was written",
@@ -151,15 +189,19 @@ suite("An open panel re-grades when .epochix.yaml changes", () => {
     // Removed: the built-in thresholds again.
     mark = sent.length;
     fs.rmSync(thresholdsFile());
+    note("test removed the file");
     assert.ok(
       await waitFor(() => since(sent, mark).complete !== undefined, 10_000),
       "the panel did not re-grade when the file was removed",
     );
     const builtIn = since(sent, mark);
+    await pause(2000);
+    note("2 s later");
+    console.warn(`[regrade timeline]\n${timeline.join("\n")}`);
     assert.deepStrictEqual(
       builtIn.init?.map((f) => f.grade),
       frames.map((f) => f.grade),
-      "back to the grades it was first told with",
+      `back to the grades it was first told with\n${timeline.join("\n")}`,
     );
     assert.strictEqual(builtIn.complete?.finalGrade, "A");
   });
