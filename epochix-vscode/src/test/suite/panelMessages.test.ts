@@ -79,10 +79,28 @@ function chunks(text: string, n: number): string[] {
   return out;
 }
 
-/** The host's colour theme is the machine's, not the run's. */
+/** The host's colour theme is the machine's, not the run's: init's theme
+ * follows VS Code's. A themeChange is recorded only from a pinned
+ * `epochix.theme`, which is the same on every machine. */
 function portable(sent: ExtToWeb[]): ExtToWeb[] {
-  return sent.map((m) =>
-    m.type === "init" || m.type === "themeChange" ? { ...m, theme: "dark" } : m);
+  return sent.map((m) => (m.type === "init" ? { ...m, theme: "dark" } : m));
+}
+
+async function setTheme(value: "light" | "dark" | undefined): Promise<void> {
+  await vscode.workspace
+    .getConfiguration("epochix")
+    .update("theme", value, vscode.ConfigurationTarget.Global);
+}
+
+/** Pin `epochix.theme` and wait for the open panel to post it. */
+async function pinTheme(sent: ExtToWeb[], theme: "light" | "dark"): Promise<void> {
+  const before = sent.length;
+  await setTheme(theme);
+  for (let waited = 0; waited < 5000; waited += 50) {
+    if (sent.slice(before).some((m) => m.type === "themeChange" && m.theme === theme)) return;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  assert.fail(`the open panel posted no themeChange to ${theme}`);
 }
 
 async function recordings(): Promise<Record<string, ExtToWeb[]>> {
@@ -100,8 +118,16 @@ async function recordings(): Promise<Record<string, ExtToWeb[]>> {
     await quiet();
     for (const c of chunks(lines.slice(90).join("\n"), 700)) panel.feedLines(c);
     panel.endOfStream();
+    // The setting changed while the panel is open: the dashboard follows it
+    // without being reopened. Light, then dark, so each is a change.
+    try {
+      await pinTheme(sent, "light");
+      await pinTheme(sent, "dark");
+    } finally {
+      panel.dispose();
+      await setTheme(undefined);
+    }
     out.watched = portable(sent);
-    panel.dispose();
   }
 
   // A dashboard that loads after the run has ended: everything rides on init.
@@ -126,9 +152,13 @@ suite("What the panel sends its dashboard", () => {
 
     // Each recording carries what the dashboard's test asserts on.
     const types = (k: string): Set<string> => new Set(got[k].map((m) => m.type));
-    for (const t of ["init", "architecture", "metrics", "frame", "milestone", "complete"]) {
+    for (const t of [
+      "init", "architecture", "metrics", "frame", "milestone", "complete", "themeChange",
+    ]) {
       assert.ok(types("watched").has(t), `the watched run posted no ${t}`);
     }
+    const themes = got.watched.flatMap((m) => (m.type === "themeChange" ? [m.theme] : []));
+    assert.deepStrictEqual(themes, ["light", "dark"], "one themeChange per change of the setting");
     for (const k of Object.keys(got)) {
       assert.strictEqual(got[k].filter((m) => m.type === "init").length, 1, `${k}: one handshake`);
     }

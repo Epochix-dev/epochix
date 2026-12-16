@@ -67,7 +67,7 @@ describe("the dashboard reading what the extension's panel sends", () => {
 
   it('holds both recordings, with every message the bridge reads', () => {
     const types = new Set(GOLDEN.watched.map((m) => m.type));
-    for (const t of ['init', 'architecture', 'metrics', 'frame', 'milestone', 'warning', 'complete']) {
+    for (const t of ['init', 'architecture', 'metrics', 'frame', 'milestone', 'warning', 'complete', 'themeChange']) {
       expect(types.has(t), t).toBe(true);
     }
     expect(initOf(GOLDEN.reloaded).snapshot.length).toBeGreaterThan(0);
@@ -133,6 +133,16 @@ describe("the dashboard reading what the extension's panel sends", () => {
     replay(GOLDEN.reloaded);
     replay(GOLDEN.reloaded);
     expect(store.get().frames.map((f) => f.seq)).toEqual(framesOf(GOLDEN.reloaded).map((f) => f.seq));
+  });
+
+  it('follows the theme the panel sends when the setting changes', () => {
+    // The panel posts a themeChange when `epochix.theme` changes while it is
+    // open; the recording pins it to light, then dark.
+    const sent = ofType(GOLDEN.watched, 'themeChange').map((m) => m.theme);
+    expect(sent).toEqual(['light', 'dark']);
+    themes.length = 0;
+    replay(GOLDEN.watched);
+    expect(themes.slice(-sent.length)).toEqual(sent);
   });
 
   it('ignores a message from any other frame', () => {

@@ -112,6 +112,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 
+- **A theme changed while the VS Code panel is open is tested.** Changing
+  `epochix.theme` with a run open makes the panel send `themeChange`, which the
+  dashboard applies without being reopened. Neither side had run it: the
+  settings test checked only the theme the panel opens with. The panel's
+  recording (`panelMessages.golden.json`) now pins the setting to light, then
+  dark, and must hold one `themeChange` for each; the dashboard's bridge test
+  replays it and must apply both.
 - **The packaged-wheel job is measured.** The HTML export's inlining of the
   dashboard bundle runs only in CI's `packaged-assets` job, where the wheel's
   bundle is in place, and that job's Python was not measured, so the coverage
