@@ -107,8 +107,13 @@ def build_comparison(run_ids: list[str], store: RunStore, locale: str | None = N
         if traj is not None:
             metric = traj.primary_metric
             final = f"{traj.final_value:.4g}"
-            best_epoch, best_value = traj.best
-            best = f"{best_value:.4g} ({t('cover.epoch_n', locale, traj.counter)} {best_epoch:g})"
+            # No best where nothing says which way is better (RunTrajectory.best).
+            peak = traj.best
+            best = (
+                f"{peak[1]:.4g} ({t('cover.epoch_n', locale, traj.counter)} {peak[0]:g})"
+                if peak is not None
+                else "—"
+            )
             epochs = str(len(traj.values))
         elif run_frames:
             # One reading, or readings without epochs: no trajectory, but the
