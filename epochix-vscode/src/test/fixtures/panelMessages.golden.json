@@ -1956,6 +1956,14 @@
     "storySummary": "Far along: accuracy 95.8% at epoch 20, at or within 1% of the best this run has reached.",
     "crossValidation": null
    }
+  },
+  {
+   "type": "themeChange",
+   "theme": "light"
+  },
+  {
+   "type": "themeChange",
+   "theme": "dark"
   }
  ],
  "reloaded": [
