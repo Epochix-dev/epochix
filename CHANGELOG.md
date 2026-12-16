@@ -112,6 +112,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 
+- **The re-grade test no longer fails on macOS (issue 280).** The panel's
+  test host loads the real dashboard, whose own `ready` arrives whenever it
+  finishes loading, and on `ready` the panel sends the whole run again with its
+  grades as they stand. On a Mac it arrived after the test removed
+  `.epochix.yaml` and before that removal's re-grade, so the strict file's
+  grades were read as the answer. The product was right: the correct re-grade
+  followed. Only the test's own handshake now reaches the panel, as in
+  `panelMessages.test.ts`. A late `ready` sent on Windows at that moment
+  reproduced the failure exactly. A failure now prints a timeline of the
+  file's events and the panel's posts.
 - **A theme changed while the VS Code panel is open is tested.** Changing
   `epochix.theme` with a run open makes the panel send `themeChange`, which the
   dashboard applies without being reopened. Neither side had run it: the

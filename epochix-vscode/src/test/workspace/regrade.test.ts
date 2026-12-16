@@ -60,8 +60,8 @@ function thresholdsFile(): string {
 /**
  * What happened, in order, with the time and whether the thresholds file was
  * there at that moment: the test's own writes and removals, each file event
- * VS Code delivered for it, and each init or complete the panel posted. Printed
- * after the first test, so a run on any OS shows how its file events arrive.
+ * VS Code delivered for it, and each init or complete the panel posted. It is
+ * put in the failure message, which is how issue 280 was read.
  */
 const timeline: string[] = [];
 let t0 = Date.now();
@@ -89,7 +89,15 @@ async function opened(): Promise<{ panel: DashboardPanel; inner: Inner; sent: Ex
     sent.push(m);
     if (m.type === "init" || m.type === "complete") note(`panel posted ${m.type}${gradeOf(m)}`);
   };
-  inner._handleWebMessage({ type: "ready" });
+  // The test host loads the real dashboard, whose own ready arrives whenever it
+  // finishes loading, and on ready the panel sends the whole run again with its
+  // grades as they stand. On a Mac it arrived after the test removed the file
+  // and before that removal's re-grade, so the strict grades were read as the
+  // answer (issue 280). Only the test's own handshake reaches the panel, as in
+  // panelMessages.test.ts.
+  const handle = inner._handleWebMessage.bind(panel);
+  inner._handleWebMessage = () => undefined;
+  handle({ type: "ready" });
   // VS Code's file watcher takes a moment to start: a file written in the
   // first instant after the panel opens is not seen (as in
   // liveThresholds.test.ts). A person's save comes later than that.
@@ -195,9 +203,6 @@ suite("An open panel re-grades when .epochix.yaml changes", () => {
       "the panel did not re-grade when the file was removed",
     );
     const builtIn = since(sent, mark);
-    await pause(2000);
-    note("2 s later");
-    console.warn(`[regrade timeline]\n${timeline.join("\n")}`);
     assert.deepStrictEqual(
       builtIn.init?.map((f) => f.grade),
       frames.map((f) => f.grade),
