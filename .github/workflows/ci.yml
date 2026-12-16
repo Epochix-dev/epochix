@@ -325,6 +325,9 @@ jobs:
     # the real frameworks: without those, the Lightning and Hugging Face
     # callbacks read 0% while being run for real one job over.
     #
+    # And what `packaged-assets` executed with the wheel's dashboard bundle in
+    # place: the HTML export's inlining of it runs nowhere else.
+    #
     # Not measured, so not under the floor: tests/e2e and tests/browser (their
     # own jobs), the macOS- and Windows-only branches, and anything that needs
     # a service CI does not have (the LLM fallback's real Ollama call).
@@ -332,7 +335,7 @@ jobs:
     # The summary is the point: the files nothing executed, by name. Read it
     # when it changes. The floor (`fail_under` in pyproject.toml) only catches
     # a drop.
-    needs: integrations
+    needs: [integrations, packaged-assets]
     runs-on: ubuntu-latest
     # It takes about 11 minutes; the same suite as `test`, so the same hang.
     timeout-minutes: 30
@@ -352,13 +355,18 @@ jobs:
           pattern: coverage-integrations-*
           path: coverage-integrations
           merge-multiple: true
-      - name: Add what the integrations jobs executed
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: coverage-packaged-assets
+          path: coverage-integrations
+      - name: Add what the integrations and packaged-assets jobs executed
         run: |
           ls -l coverage-integrations
-          # Both rows, by name: a row that stopped uploading would otherwise
+          # Every part, by name: a part that stopped uploading would otherwise
           # only show up as a lower number.
           test -s coverage-integrations/coverage-integrations-latest
           test -s coverage-integrations/coverage-integrations-floor
+          test -s coverage-integrations/coverage-packaged-assets
           uv run --extra dev coverage combine --append coverage-integrations/*
       - name: Publish the number and what nothing executed
         run: |
@@ -368,7 +376,7 @@ jobs:
           # To a file first, not through a pipe: a step's shell has no
           # pipefail, so `script | tee` passes when the script fails.
           uv run --extra dev python scripts/coverage_summary.py coverage.json \
-            --measured "tests/unit and tests/integration on ubuntu, Python 3.12, plus both integrations rows" \
+            --measured "tests/unit and tests/integration on ubuntu, Python 3.12, plus both integrations rows and packaged-assets" \
             > coverage-summary.md
           cat coverage-summary.md
           cat coverage-summary.md >> "$GITHUB_STEP_SUMMARY"
@@ -422,8 +430,13 @@ jobs:
         env:
           EPOCHIX_DB: ":memory:"
           EPOCHIX_REQUIRE_PACKAGED_ASSETS: "1"
+          COVERAGE_FILE: coverage-packaged-assets
         run: |
-          uv run --extra dev pytest -m packaged_assets tests/unit tests/integration --junitxml=packaged.xml
+          # --cov: the HTML export's inlining of the bundle runs only here, so
+          # what this executes is handed to the `coverage` job, as the
+          # integrations rows are. No floor for a part (--cov-fail-under=0).
+          uv run --extra dev pytest -m packaged_assets tests/unit tests/integration --junitxml=packaged.xml \
+            --cov --cov-report= --cov-fail-under=0
           # pytest exits 0 when everything skips, and -m reports the modules
           # skipped at collection for a missing optional dependency (torch and
           # so on) as skips too. So judge the marked tests themselves: every
@@ -443,6 +456,12 @@ jobs:
           if bad or len(ran) < 5:
               sys.exit(f"::error::every packaged-asset test must pass here: {bad or 'fewer than 5 ran'}")
           PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: coverage-packaged-assets
+          path: coverage-packaged-assets
+          if-no-files-found: error
+          retention-days: 3
 
   e2e:
     # Full-pipeline tests (7 demo logs → parser → story engine → store → API).
