@@ -1,0 +1,2 @@
+{Counter} {epoch} : {metric} {value}, soit {delta} par rapport à la mesure précédente.
+{Counter} {epoch} : {metric} {value}.

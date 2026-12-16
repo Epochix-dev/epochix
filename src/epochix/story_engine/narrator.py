@@ -149,6 +149,39 @@ def narrate_single_reading(
     )
 
 
+def narrate_undirected(
+    epoch: float | None,
+    primary_value: float,
+    *,
+    delta: float | None,
+    run_id: str,
+    locale: str = "en",
+    metric: str | None = None,
+    counter: Counter | None = None,
+) -> str:
+    """Say what the reading is, and that it is not called better or worse.
+
+    For a metric whose direction nothing gives: not its name, not the
+    project's ``.epochix.yaml``. The phase stories and "past its best" read
+    a direction into every reading, and were told as if higher were better.
+    ``delta`` is the change since the reading before, or None at the first,
+    which a variant stating no change tells.
+    """
+    templates = _load_special("_undirected", locale, "{Counter} {epoch}: {metric} {value}.")
+    with_change = [t for t in templates if states_a_change(t)]
+    without = [t for t in templates if not states_a_change(t)]
+    picked = _pick((without if delta is None else with_change) or templates, run_id)
+    change = delta if delta is not None else 0.0
+    story = (
+        counter_words(picked, counter, locale)
+        .replace("{epoch}", str(int(epoch)) if epoch is not None else "?")
+        .replace("{value}", f"{primary_value:.4f}")
+        .replace("{delta}", f"{change:+.4f}" if change != 0 else "0")
+        .replace("{metric}", _display_metric(metric, locale))
+    )
+    return f"{story[:1].upper()}{story[1:]} {message('next_undirected', locale)}"
+
+
 def narrate_unsteady(
     epoch: float | None,
     primary_value: float,

@@ -1853,273 +1853,123 @@
     "frames": [
      [
       0.0,
-      [
-       "Polishing phase: validation metric 1.0000 at round 0.",
-       "Final touches: validation metric 1.0000 at round 0.",
-       "Final touches: validation metric 1.0000 at round 0.",
-       "Polishing phase: validation metric 1.0000 at round 0."
-      ]
+      "Round 0: validation metric 1.0000. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       1.0,
-      [
-       "Awakening: validation metric 1.0000 at round 1.",
-       "Round 1: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 1.",
-       "Round 1: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 1: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       2.0,
-      [
-       "Awakening: validation metric 1.0000 at round 2.",
-       "Round 2: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 2.",
-       "Round 2: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 2: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       3.0,
-      [
-       "Awakening: validation metric 1.0000 at round 3.",
-       "Round 3: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 3.",
-       "Round 3: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 3: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       4.0,
-      [
-       "Awakening: validation metric 1.0000 at round 4.",
-       "Round 4: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 4.",
-       "Round 4: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 4: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       5.0,
-      [
-       "Awakening: validation metric 1.0000 at round 5.",
-       "Round 5: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 5.",
-       "Round 5: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 5: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       6.0,
-      [
-       "Awakening: validation metric 1.0000 at round 6.",
-       "Round 6: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 6.",
-       "Round 6: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 6: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       7.0,
-      [
-       "Awakening: validation metric 1.0000 at round 7.",
-       "Round 7: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 7.",
-       "Round 7: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 7: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       8.0,
-      [
-       "Awakening: validation metric 1.0000 at round 8.",
-       "Round 8: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 8.",
-       "Round 8: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 8: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       9.0,
-      [
-       "Awakening: validation metric 1.0000 at round 9.",
-       "Round 9: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 9.",
-       "Round 9: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 9: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       10.0,
-      [
-       "Awakening: validation metric 1.0000 at round 10.",
-       "Round 10: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 10.",
-       "Round 10: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 10: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       11.0,
-      [
-       "Awakening: validation metric 1.0000 at round 11.",
-       "Round 11: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 11.",
-       "Round 11: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 11: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       12.0,
-      [
-       "Awakening: validation metric 1.0000 at round 12.",
-       "Round 12: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 12.",
-       "Round 12: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 12: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       13.0,
-      [
-       "Awakening: validation metric 1.0000 at round 13.",
-       "Round 13: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 13.",
-       "Round 13: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 13: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       14.0,
-      [
-       "Awakening: validation metric 1.0000 at round 14.",
-       "Round 14: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 14.",
-       "Round 14: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 14: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       15.0,
-      [
-       "Awakening: validation metric 1.0000 at round 15.",
-       "Round 15: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 15.",
-       "Round 15: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 15: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       16.0,
-      [
-       "Awakening: validation metric 1.0000 at round 16.",
-       "Round 16: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 16.",
-       "Round 16: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 16: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       17.0,
-      [
-       "Awakening: validation metric 1.0000 at round 17.",
-       "Round 17: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 17.",
-       "Round 17: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 17: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       18.0,
-      [
-       "Awakening: validation metric 1.0000 at round 18.",
-       "Round 18: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 18.",
-       "Round 18: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 18: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       19.0,
-      [
-       "Awakening: validation metric 1.0000 at round 19.",
-       "Round 19: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 19.",
-       "Round 19: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 19: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       20.0,
-      [
-       "Awakening: validation metric 1.0000 at round 20.",
-       "Round 20: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 20.",
-       "Round 20: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 20: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       21.0,
-      [
-       "Awakening: validation metric 1.0000 at round 21.",
-       "Round 21: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 21.",
-       "Round 21: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 21: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       22.0,
-      [
-       "Awakening: validation metric 1.0000 at round 22.",
-       "Round 22: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 22.",
-       "Round 22: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 22: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       23.0,
-      [
-       "Awakening: validation metric 1.0000 at round 23.",
-       "Round 23: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 23.",
-       "Round 23: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 23: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       24.0,
-      [
-       "Awakening: validation metric 1.0000 at round 24.",
-       "Round 24: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 24.",
-       "Round 24: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 24: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       25.0,
-      [
-       "Awakening: validation metric 1.0000 at round 25.",
-       "Round 25: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 25.",
-       "Round 25: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 25: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       26.0,
-      [
-       "Awakening: validation metric 1.0000 at round 26.",
-       "Round 26: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 26.",
-       "Round 26: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 26: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       27.0,
-      [
-       "Awakening: validation metric 1.0000 at round 27.",
-       "Round 27: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 27.",
-       "Round 27: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 27: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       28.0,
-      [
-       "Awakening: validation metric 1.0000 at round 28.",
-       "Round 28: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 28.",
-       "Round 28: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 28: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ],
      [
       29.0,
-      [
-       "Awakening: validation metric 1.0000 at round 29.",
-       "Round 29: validation metric 1.0000, in the Awakening phase.",
-       "Awakening: validation metric 1.0000 at round 29.",
-       "Round 29: validation metric 1.0000, in the Awakening phase."
-      ]
+      "Round 29: validation metric 1.0000, a change of 0 since the previous reading. Nothing says whether this metric is better higher or lower, so no reading is called better or worse than another. Its direction can be set under lower_better in .epochix.yaml."
      ]
     ],
     "warnings": [
@@ -2134,268 +1984,123 @@
     "frames": [
      [
       0.0,
-      "مرحلهٔ پالایش: metric اعتبارسنجی 1.0000 در دور 0."
+      "دور 0: metric اعتبارسنجی 1.0000. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       1.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 1.",
-       "دور 1: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 1.",
-       "دور 1: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 1: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       2.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 2.",
-       "دور 2: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 2.",
-       "دور 2: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 2: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       3.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 3.",
-       "دور 3: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 3.",
-       "دور 3: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 3: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       4.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 4.",
-       "دور 4: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 4.",
-       "دور 4: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 4: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       5.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 5.",
-       "دور 5: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 5.",
-       "دور 5: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 5: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       6.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 6.",
-       "دور 6: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 6.",
-       "دور 6: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 6: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       7.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 7.",
-       "دور 7: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 7.",
-       "دور 7: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 7: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       8.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 8.",
-       "دور 8: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 8.",
-       "دور 8: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 8: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       9.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 9.",
-       "دور 9: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 9.",
-       "دور 9: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 9: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       10.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 10.",
-       "دور 10: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 10.",
-       "دور 10: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 10: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       11.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 11.",
-       "دور 11: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 11.",
-       "دور 11: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 11: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       12.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 12.",
-       "دور 12: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 12.",
-       "دور 12: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 12: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       13.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 13.",
-       "دور 13: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 13.",
-       "دور 13: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 13: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       14.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 14.",
-       "دور 14: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 14.",
-       "دور 14: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 14: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       15.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 15.",
-       "دور 15: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 15.",
-       "دور 15: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 15: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       16.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 16.",
-       "دور 16: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 16.",
-       "دور 16: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 16: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       17.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 17.",
-       "دور 17: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 17.",
-       "دور 17: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 17: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       18.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 18.",
-       "دور 18: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 18.",
-       "دور 18: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 18: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       19.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 19.",
-       "دور 19: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 19.",
-       "دور 19: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 19: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       20.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 20.",
-       "دور 20: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 20.",
-       "دور 20: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 20: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       21.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 21.",
-       "دور 21: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 21.",
-       "دور 21: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 21: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       22.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 22.",
-       "دور 22: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 22.",
-       "دور 22: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 22: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       23.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 23.",
-       "دور 23: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 23.",
-       "دور 23: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 23: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       24.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 24.",
-       "دور 24: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 24.",
-       "دور 24: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 24: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       25.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 25.",
-       "دور 25: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 25.",
-       "دور 25: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 25: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       26.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 26.",
-       "دور 26: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 26.",
-       "دور 26: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 26: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       27.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 27.",
-       "دور 27: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 27.",
-       "دور 27: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 27: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       28.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 28.",
-       "دور 28: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 28.",
-       "دور 28: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 28: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ],
      [
       29.0,
-      [
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 29.",
-       "دور 29: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری.",
-       "بیداری: metric اعتبارسنجی 1.0000 در دور 29.",
-       "دور 29: metric اعتبارسنجی 1.0000، در مرحلهٔ بیداری."
-      ]
+      "دور 29: metric اعتبارسنجی 1.0000، با تغییر 0 نسبت به اندازه‌گیری قبلی. چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر lower_better در .epochix.yaml تعیین کرد."
      ]
     ],
     "warnings": [
@@ -2410,268 +2115,123 @@
     "frames": [
      [
       0.0,
-      "Phase de perfectionnement : metric de validation 1.0000 au tour 0."
+      "Tour 0 : metric de validation 1.0000. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       1.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 1.",
-       "Tour 1 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 1.",
-       "Tour 1 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 1 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       2.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 2.",
-       "Tour 2 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 2.",
-       "Tour 2 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 2 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       3.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 3.",
-       "Tour 3 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 3.",
-       "Tour 3 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 3 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       4.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 4.",
-       "Tour 4 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 4.",
-       "Tour 4 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 4 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       5.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 5.",
-       "Tour 5 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 5.",
-       "Tour 5 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 5 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       6.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 6.",
-       "Tour 6 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 6.",
-       "Tour 6 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 6 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       7.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 7.",
-       "Tour 7 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 7.",
-       "Tour 7 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 7 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       8.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 8.",
-       "Tour 8 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 8.",
-       "Tour 8 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 8 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       9.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 9.",
-       "Tour 9 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 9.",
-       "Tour 9 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 9 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       10.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 10.",
-       "Tour 10 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 10.",
-       "Tour 10 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 10 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       11.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 11.",
-       "Tour 11 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 11.",
-       "Tour 11 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 11 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       12.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 12.",
-       "Tour 12 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 12.",
-       "Tour 12 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 12 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       13.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 13.",
-       "Tour 13 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 13.",
-       "Tour 13 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 13 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       14.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 14.",
-       "Tour 14 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 14.",
-       "Tour 14 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 14 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       15.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 15.",
-       "Tour 15 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 15.",
-       "Tour 15 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 15 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       16.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 16.",
-       "Tour 16 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 16.",
-       "Tour 16 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 16 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       17.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 17.",
-       "Tour 17 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 17.",
-       "Tour 17 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 17 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       18.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 18.",
-       "Tour 18 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 18.",
-       "Tour 18 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 18 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       19.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 19.",
-       "Tour 19 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 19.",
-       "Tour 19 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 19 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       20.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 20.",
-       "Tour 20 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 20.",
-       "Tour 20 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 20 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       21.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 21.",
-       "Tour 21 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 21.",
-       "Tour 21 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 21 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       22.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 22.",
-       "Tour 22 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 22.",
-       "Tour 22 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 22 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       23.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 23.",
-       "Tour 23 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 23.",
-       "Tour 23 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 23 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       24.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 24.",
-       "Tour 24 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 24.",
-       "Tour 24 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 24 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       25.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 25.",
-       "Tour 25 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 25.",
-       "Tour 25 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 25 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       26.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 26.",
-       "Tour 26 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 26.",
-       "Tour 26 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 26 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       27.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 27.",
-       "Tour 27 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 27.",
-       "Tour 27 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 27 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       28.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 28.",
-       "Tour 28 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 28.",
-       "Tour 28 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 28 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ],
      [
       29.0,
-      [
-       "Éveil : metric de validation 1.0000 au tour 29.",
-       "Tour 29 : metric de validation 1.0000, en phase d'éveil.",
-       "Éveil : metric de validation 1.0000 au tour 29.",
-       "Tour 29 : metric de validation 1.0000, en phase d'éveil."
-      ]
+      "Tour 29 : metric de validation 1.0000, soit 0 par rapport à la mesure précédente. Rien n'indique si cette métrique est meilleure haute ou basse : aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être fixé sous lower_better dans .epochix.yaml."
      ]
     ],
     "warnings": [

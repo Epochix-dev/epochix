@@ -157,6 +157,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **A metric with no known direction is told, and no longer judged.** When
+  neither its name nor `.epochix.yaml` says whether a metric is better higher
+  or lower, the grade already stood aside, but the story read it as higher is
+  better: a falling metric was "worse than the best of 185.0000 at epoch 1",
+  a rising one reached its "Mastering phase", and the one recorded log told
+  on such a metric (`catboost_real_flat_auc.log`) had a "New best" milestone.
+  In both engines each reading is now told as its value and its change since
+  the one before, followed by a sentence saying no reading is called better
+  or worse and where the direction can be set (in English, French and Farsi);
+  no best, threshold, improvement, stall or past-peak is read from it, and
+  its phase does not advance on improvement. Bands set for the metric in
+  `.epochix.yaml` give it a direction by their order, as they already did for
+  its grade (`tests/unit/test_undirected_story.py`).
 - **A metric the caller names is told, and is not given its task's
   direction.** `parse(..., primary_metric=)`, `StoryCallback` and
   `LiveReporter` take the name of the metric a run is told by. A name epochix

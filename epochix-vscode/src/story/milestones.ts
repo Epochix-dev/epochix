@@ -46,6 +46,9 @@ export class MilestoneTracker {
     prev: number | null,
     metric: string,
     lowerBetter: boolean,
+    // Nothing says which way the metric is better: no reading is a best, a
+    // threshold crossed or an improvement (as in milestones.py).
+    undirected = false,
   ): Milestone[] {
     const fired: Milestone[] = [];
 
@@ -58,6 +61,7 @@ export class MilestoneTracker {
       this._crossed.clear();
       this._deltas = [];
     }
+    if (undirected) return fired;
 
     const isBest = lowerBetter
       ? this._best === -Infinity || value < this._best

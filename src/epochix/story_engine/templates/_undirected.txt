@@ -1,0 +1,2 @@
+{Counter} {epoch}: {metric} {value}, a change of {delta} since the previous reading.
+{Counter} {epoch}: {metric} {value}.
