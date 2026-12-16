@@ -158,8 +158,9 @@ Both are now measured in CI the same way (not yet released).
   - `visualizations/GradeCard.js` (20.7% of 29), `panels/JourneyPanel.js`
     (35.8% of 215) and `vscode-bridge.js` (40.3% of 62): tested in part, by
     the functions they export, not mounted whole. The bridge is now fed what
-    the real panel posts (`panelMessages.golden.json`): 90.8% (59 of 65);
-    only its `themeChange` case is not in a recording.
+    the real panel posts (`panelMessages.golden.json`): 90.8% (59 of 65).
+    Its `themeChange` case is now in the recording too: `epochix.theme`
+    changed while the panel is open (not yet released).
 
   The browser job is now measured too (not yet released): what Chromium
   runs of the dashboard in `tests/browser` is added to Vitest's figure by
