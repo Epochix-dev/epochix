@@ -5,7 +5,7 @@ from typing import Literal
 
 from epochix.enums import Grade, TaskType
 from epochix.story_engine.config_loader import LABEL_ALIASES as _LABEL_ALIASES
-from epochix.story_engine.config_loader import GradeConfig
+from epochix.story_engine.config_loader import GradeConfig, bands_lower_better
 
 # Default thresholds per task type.
 # For accuracy/mAP/F1: higher = better (threshold = minimum value for that grade).
@@ -272,6 +272,26 @@ _DIRECTION_BY_KEY: dict[str, bool] = {
     # fragment reaches it, so unpinned it took its task's default.
     "ep_rew_mean": False,
 }
+
+
+def metric_direction(
+    metric: str | None, task: TaskType | None = None, config: GradeConfig | None = None
+) -> bool | None:
+    """Whether lower is better for *metric*, or None when nothing says.
+
+    Its name first; where the name says nothing, the project's
+    ``.epochix.yaml``: a ``lower_better`` entry for the run's task, or the
+    order of the bands it sets for the metric. Never the task's default: that
+    is right for the task's headline metric and silently inverts any other.
+    """
+    named = metric_lower_better(metric)
+    if named is not None or config is None or task is None:
+        return named
+    stated = config.get_lower_better(task)
+    if stated is not None:
+        return stated
+    bands = config.bands_for(task, metric or "")
+    return bands_lower_better(bands) if bands else None
 
 
 def metric_lower_better(metric_name: str | None) -> bool | None:

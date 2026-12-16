@@ -26,12 +26,15 @@ from typing import TYPE_CHECKING, Any
 from epochix import cross_validation
 from epochix.i18n import is_rtl, t
 from epochix.normalizer.canonical_keys import is_recognised
-from epochix.story_engine.grade import metric_lower_better
+from epochix.story_engine.comparison import told_on
+from epochix.story_engine.config_loader import GradeConfig, active_grade_config
+from epochix.story_engine.grade import metric_direction
 from epochix.story_engine.messages import frames_counter, message, phase_name
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
+    from epochix.enums import TaskType
     from epochix.exporters.compare_export import Comparison
     from epochix.models import Counter, MetricEvent, Milestone, Run, StoryFrame
 
@@ -400,13 +403,29 @@ def _fmt(value: float) -> str:
     return f"{value:.4g}"
 
 
+def _told_metric(run: Run, frames: Sequence[StoryFrame]) -> str:
+    """The metric the run's story ended on, and so the one it was graded on."""
+    return told_on(frames) or run.primary_metric or ""
+
+
 def _best_and_final(
-    frames: Sequence[StoryFrame], lower_better: bool
+    frames: Sequence[StoryFrame], metric: str, lower_better: bool | None
 ) -> tuple[StoryFrame | None, StoryFrame | None]:
-    """The run's best frame and its last, by the primary metric."""
-    scored = [f for f in frames if f.primary_metric_value is not None]
+    """The best frame on *metric* and the last; no best when nothing says which way.
+
+    Only frames on *metric*: a story that starts on a training loss and moves
+    to a validation accuracy carries both, and the best of all of them put a
+    loss of 1.925 on the cover as the run's best validation accuracy.
+    """
+    scored = [
+        f
+        for f in frames
+        if f.primary_metric_value is not None and f.primary_metric in (metric, None)
+    ]
     if not scored:
         return None, None
+    if lower_better is None:
+        return None, scored[-1]
     best = (min if lower_better else max)(scored, key=lambda f: f.primary_metric_value)
     return best, scored[-1]
 
@@ -417,6 +436,7 @@ def _cover_facts(
     frames: Sequence[StoryFrame],
     events: Sequence[MetricEvent],
     locale: str = "en",
+    config: GradeConfig | None = None,
 ) -> None:
     """The evidence behind the grade, on the page that states it.
 
@@ -424,9 +444,9 @@ def _cover_facts(
     nothing that showed why the letter was that letter. A grade is the loudest
     claim this product makes and it was the least supported thing on the page.
     """
-    metric = run.primary_metric or ""
-    lower_better = metric_lower_better(metric) or False
-    best, final = _best_and_final(frames, lower_better)
+    metric = _told_metric(run, frames)
+    lower_better = metric_direction(metric, run.task_type, config)
+    best, final = _best_and_final(frames, metric, lower_better)
 
     epochs = sorted({e.epoch for e in events if e.epoch is not None})
     rows: list[tuple[str, str]] = []
@@ -490,6 +510,7 @@ def _epoch_table(
     frames: Sequence[StoryFrame],
     run: Run,
     locale: str = "en",
+    config: GradeConfig | None = None,
 ) -> None:
     """Every epoch, not only the three that changed phase.
 
@@ -500,9 +521,8 @@ def _epoch_table(
     if len(rows) < 2:
         return
 
-    metric = run.primary_metric or ""
-    lower_better = metric_lower_better(metric) or False
-    best, _ = _best_and_final(rows, lower_better)
+    metric = _told_metric(run, rows)
+    best, _ = _best_and_final(rows, metric, metric_direction(metric, run.task_type, config))
 
     # A step or a boosting round is not an epoch, and a row is a reading.
     counter = frames_counter(rows)
@@ -543,17 +563,22 @@ def _epoch_table(
 
     row_h = 5.5
     previous: float | None = None
+    previous_metric: str | None = None
     for frame in rows:
         if doc.get_y() + row_h > _H - _MARGIN:
             start_page(first=False)
         value = frame.primary_metric_value
-        delta = "" if previous is None else f"{value - previous:+.4g}"
-        previous = value
+        # A reading of another metric (the story's before it moved to this
+        # one) is named, and no change is measured across the move.
+        own = frame.primary_metric
+        other = own is not None and own != metric
+        delta = "" if previous is None or own != previous_metric else f"{value - previous:+.4g}"
+        previous, previous_metric = value, own
         is_best = best is not None and frame is best
 
         _text(doc, 9, _INK, "B" if is_best else "")
         doc.cell(22.0, 5.5, _s(doc, f"{frame.epoch:g}" if frame.epoch is not None else "-"))
-        doc.cell(34.0, 5.5, _s(doc, _fmt(value)))
+        doc.cell(34.0, 5.5, _s(doc, f"{_fmt(value)} ({own})" if other else _fmt(value)))
         doc.cell(26.0, 5.5, _s(doc, delta))
         doc.cell(34.0, 5.5, _s(doc, phase_name(frame.phase.value, locale) if frame.phase else ""))
         label = frame.grade.value if frame.grade else ""
@@ -678,8 +703,14 @@ def _final_metrics_table(
     events: Sequence[MetricEvent],
     locale: str,
     counter: str | None = None,
+    task: TaskType | None = None,
+    config: GradeConfig | None = None,
 ) -> None:
     """Every series with its final value, its best, and how far it moved.
+
+    A series whose direction nothing gives has no best: its largest reading
+    was shown as one, so a learning rate's and an epoch time's highest
+    values were each the run's "best".
 
     This was a bare list of numbers with nothing to compare them against — no
     best, no direction, no sense of whether 0.6012 was where the run started or
@@ -725,20 +756,22 @@ def _final_metrics_table(
     for key in sorted(series):
         points = series[key]
         first, final = points[0][1], points[-1][1]
-        lower_better = metric_lower_better(key) or False
-        best_epoch, best = (
-            min(points, key=lambda pt: pt[1]) if lower_better else max(points, key=lambda pt: pt[1])
-        )
-        at = (
-            f" ({t('cover.epoch_n', locale, counter)} {best_epoch:g})"
-            if best_epoch is not None
-            else ""
-        )
+        lower_better = metric_direction(key, task, config)
+        if lower_better is None:
+            best_text = "—"
+        else:
+            best_epoch, best = (min if lower_better else max)(points, key=lambda pt: pt[1])
+            at = (
+                f" ({t('cover.epoch_n', locale, counter)} {best_epoch:g})"
+                if best_epoch is not None
+                else ""
+            )
+            best_text = _fmt(best) + at
 
         _text(doc, 9, _INK)
         doc.cell(widths[0], 5.5, _s(doc, key))
         doc.cell(widths[1], 5.5, _s(doc, _fmt(final)))
-        doc.cell(widths[2], 5.5, _s(doc, _fmt(best) + at))
+        doc.cell(widths[2], 5.5, _s(doc, best_text))
         # Signed, and only when there is more than one reading: a single
         # measurement has not changed by zero, it has not changed at all.
         doc.cell(
@@ -1007,10 +1040,12 @@ def render_pdf(
         _text(doc, 13, _INK if drawable else _MUTED)
         doc.multi_cell(_W - _MARGIN * 4, 7, _s(doc, summary), align="C")
 
-    _cover_facts(doc, run, frames, events, locale)
+    # Which way a metric runs, where its name does not say, as its grade read it.
+    config = active_grade_config()
+    _cover_facts(doc, run, frames, events, locale, config)
 
     _charts_page(doc, events, locale)
-    _epoch_table(doc, frames, run, locale)
+    _epoch_table(doc, frames, run, locale, config)
     _cv_page(doc, run, locale)
 
     # ── One page per phase, in the order the run moved through them ──────
@@ -1093,7 +1128,7 @@ def render_pdf(
 
     counter = frames_counter(frames)
     _milestones_page(doc, milestones, locale, counter, in_own_language=drawable)
-    _final_metrics_table(doc, events, locale, counter)
+    _final_metrics_table(doc, events, locale, counter, run.task_type, config)
     _skills_and_model(doc, run, frames, locale)
 
     return bytes(doc.output())
