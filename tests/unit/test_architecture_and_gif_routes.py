@@ -101,6 +101,52 @@ def test_a_run_with_nothing_to_animate_is_a_400_not_a_500(client: TestClient) ->
     assert "animate" in res.json()["detail"]
 
 
+def test_the_metric_menu_lists_what_the_gif_can_animate(client: TestClient) -> None:
+    """``/gif/metrics`` builds the dashboard's metric menu, and no test called
+    it: the story's metric first, then every other series read at an epoch,
+    and each one it lists is one the GIF route draws."""
+    pytest.importorskip("PIL", reason="GIF export needs the 'gif' extra")
+
+    run_id = client.post("/api/runs", json={"name": "menu"}).json()["id"]
+    seq = 0
+    for epoch in range(1, 7):
+        for key, value in (
+            ("train_loss", 1.0 / epoch),
+            ("val_loss", 1.2 / epoch),
+            ("val_accuracy", 0.5 + 0.05 * epoch),
+        ):
+            seq += 1
+            client.post(
+                f"/api/runs/{run_id}/event",
+                json={
+                    "seq": seq,
+                    "epoch": epoch,
+                    "canonical_key": key,
+                    "raw_key": key,
+                    "value": value,
+                },
+            )
+    # Read at no epoch: nothing to draw it against, so not offered.
+    client.post(
+        f"/api/runs/{run_id}/event",
+        json={"seq": seq + 1, "canonical_key": "lr", "raw_key": "lr", "value": 0.001},
+    )
+
+    res = client.get(f"/api/export/{run_id}/gif/metrics")
+    assert res.status_code == 200
+    metrics = res.json()["metrics"]
+    frames = client.get(f"/api/snapshot/{run_id}").json()["frames"]
+    told = frames[-1]["primary_metric"]
+
+    assert metrics == [told, *sorted({"train_loss", "val_loss", "val_accuracy"} - {told})]
+    for metric in metrics:
+        drawn = client.get(f"/api/export/{run_id}/gif", params={"metric": metric})
+        assert drawn.status_code == 200, (metric, drawn.text)
+        assert drawn.content[:6] in (b"GIF87a", b"GIF89a")
+    assert client.get(f"/api/export/{run_id}/gif", params={"metric": "lr"}).status_code == 400
+    assert client.get("/api/export/does-not-exist/gif/metrics").status_code == 404
+
+
 def test_an_unknown_run_is_404(client: TestClient) -> None:
     assert client.get("/api/export/does-not-exist/gif").status_code == 404
 

@@ -112,6 +112,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 
+- **The GIF metric menu's route is called.** `GET /api/export/{run}/gif/metrics`
+  builds the dashboard's metric menu, and the coverage job listed it as never
+  entered. A run read on three metrics must list the story's metric first and
+  the rest in order, leave out a value read at no epoch, and offer only series
+  the GIF route then draws (`test_architecture_and_gif_routes.py`).
 - **A Lightning run that crashes is still written out and closed.** Lightning
   calls a callback's `on_exception`, not `on_train_end`, when a step raises,
   and `StoryCallback.on_exception` had never run. A real trainer whose
