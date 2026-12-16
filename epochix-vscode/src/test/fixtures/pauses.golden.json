@@ -144,7 +144,7 @@
 [60,65,"boosting",60]
 ]},
 "catboost_real_flat_auc.log":{"parser":"boosting","story":[
-[0.0,"val_metric",1.0,"I","polishing"],
+[0.0,"val_metric",1.0,"I","awakening"],
 [1.0,"val_metric",1.0,"I","awakening"],
 [2.0,"val_metric",1.0,"I","awakening"],
 [3.0,"val_metric",1.0,"I","awakening"],

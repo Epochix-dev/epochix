@@ -59,6 +59,7 @@ import {
   narrateSingleReading,
   narrateStalled,
   narrateRunningMean,
+  narrateUndirected,
   narrateUnsteady,
   message,
   displayMetric,
@@ -931,7 +932,11 @@ export class StandaloneEngine {
     // does, since it is right for the task's headline metric and silently
     // inverts every other one.
     const nameSays = metricLowerBetter(key);
-    const fileSays = this._gradeConfig?.lowerBetter[this._task];
+    const ownBands = this._gradeConfig ? bandsFor(this._gradeConfig, this._task, key) : null;
+    // Bands the file sets for this metric say it too, by their order.
+    const fileSays =
+      this._gradeConfig?.lowerBetter[this._task] ??
+      (ownBands ? (bandsLowerBetter(ownBands) ?? undefined) : undefined);
     const lowerBetter = nameSays ?? fileSays ?? false;
     // With neither, the direction above is a default, not a reading of the
     // log, so the run cannot be graded on improvement (as in the Python
@@ -940,9 +945,11 @@ export class StandaloneEngine {
     this._directionUnknown = directionUnknown;
 
     // Best so far, updated BEFORE the past-peak check, as in the Python engine.
+    // With no direction, no reading is a best (nor below one).
     const newBest =
-      this._best === null || (lowerBetter ? value < this._best : value > this._best);
-    if (newBest || this._best === null) {
+      !directionUnknown &&
+      (this._best === null || (lowerBetter ? value < this._best : value > this._best));
+    if (newBest) {
       this._best = value;
       this._bestEpoch = epoch;
     }
@@ -970,14 +977,16 @@ export class StandaloneEngine {
     // gradeByTrajectory reads it. Measured against 1 it was negative, and a
     // PSNR that climbed 20 to 32 was told it had made no progress.
     const noIdeal = hasNoIdeal(key);
+    // With no direction, a reading can be told, never set against another as
+    // better or worse: no improvement, phase, best or stall is read from it.
     const phaseBaseline =
-      incomparable
+      incomparable || directionUnknown
         ? value
         : this._primaryReadings < 2 && !lowerBetter && !noIdeal && value >= 0 && value <= 1
           ? 0.0
           : this._baseline;
     const phase: Phase = computePhase(clock, value, phaseBaseline, lowerBetter, null, noIdeal);
-    const rel = incomparable
+    const rel = incomparable || directionUnknown
       ? null
       : relativeImprovement(value, this._baseline, lowerBetter, null, noIdeal);
     // Honest advancement: the clock when the length is known, otherwise the
@@ -992,12 +1001,14 @@ export class StandaloneEngine {
     // As StoryEngine._emit: every reading of the story's metric, before the
     // frame is built; not the frame that closes a run on NaN.
     this._milestones.push(
-      ...this._tracker.check(epoch, this._ctx.seq, value, this._prevPrimary, key, lowerBetter),
+      ...this._tracker.check(
+        epoch, this._ctx.seq, value, this._prevPrimary, key, lowerBetter, directionUnknown,
+      ),
     );
     this._prevPrimary = value;
 
     let belowBest = false;
-    if (Math.abs(this._best) > 1e-9) {
+    if (this._best !== null && Math.abs(this._best) > 1e-9) {
       const drop = (lowerBetter ? value - this._best : this._best - value) / Math.abs(this._best);
       // Not for an unsteady metric: its best is its luckiest batch. Nor for a
       // running average: its best is its luckiest window.
@@ -1026,6 +1037,10 @@ export class StandaloneEngine {
       narrative = narrateRunningMean({
         epoch, value, metric: key, runId: this._runId, locale: this._locale, counter,
       });
+    } else if (directionUnknown) {
+      narrative = narrateUndirected({
+        epoch, value, delta, metric: key, runId: this._runId, locale: this._locale, counter,
+      });
     } else if (swing !== null) {
       narrative = narrateUnsteady({
         epoch, value, metric: key, turns: swing.turns, readings: swing.readings,
@@ -1037,12 +1052,12 @@ export class StandaloneEngine {
         epochsSeen: this._primaryReadings, runId: this._runId, locale: this._locale, counter,
         task: this._task,
       });
-    } else if (pastPeak) {
+    } else if (pastPeak && this._best !== null) {
       narrative = narratePastPeak({
         epoch, value, best: this._best, bestEpoch: this._bestEpoch, runId: this._runId,
         locale: this._locale, counter,
       });
-    } else if (belowBest) {
+    } else if (belowBest && this._best !== null) {
       narrative = narrateBelowBest({
         epoch, value, best: this._best, bestEpoch: this._bestEpoch, runId: this._runId,
         locale: this._locale, counter,
