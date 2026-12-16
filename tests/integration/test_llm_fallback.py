@@ -1,8 +1,9 @@
 """The opt-in LLM fallback parser.
 
 The response-parsing tests run everywhere. The end-to-end extraction test needs
-a real Ollama and only runs when EPOCHIX_LLM_URL is set (see the `llm` CI job /
-local Ollama), so the default suite stays offline.
+a real Ollama and only runs when EPOCHIX_LLM_URL is set (and EPOCHIX_LLM_MODEL
+names a model it has), so the default suite stays offline. No CI job has an
+Ollama: it is run by hand.
 
 Bug this pins: the Ollama call asked for `"format": "json"`, which only forces
 *some* valid JSON — models collapsed a multi-metric log to a single object, and

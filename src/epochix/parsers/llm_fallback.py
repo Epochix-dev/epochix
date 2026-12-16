@@ -35,6 +35,14 @@ logger = logging.getLogger(__name__)
 
 BLOCK_LINES = 20  # Lines submitted per LLM call
 
+# Seconds to wait for a local model's answer. A run's first block is the
+# model's first call, which loads it: with Ollama just started, an 8B model
+# (gemma4:e4b, 9.6 GB) did not answer within the 30 s this was, and the block's
+# metrics were dropped with only a logged warning. Loaded, it answered the same
+# four-line block well inside that. A load from disk cannot be reproduced in a
+# test (a reload comes from the OS file cache), so no test pins this number.
+OLLAMA_TIMEOUT = 300
+
 # Ollama/OpenAI structured-output schema. Passing the bare string "json" only
 # constrains the model to *some* valid JSON, and models routinely collapse to a
 # single object ({"key":…,"value":…}) instead of the array we ask for — so a
@@ -217,7 +225,7 @@ class LLMFallbackParser:
         )
         # Scheme allow-listed in `_checked_request` where `req` is built;
         # bandit cannot follow that across the call, hence the marker.
-        with urllib.request.urlopen(req, timeout=30) as resp:  # nosec B310
+        with urllib.request.urlopen(req, timeout=OLLAMA_TIMEOUT) as resp:  # nosec B310
             data = json.loads(resp.read().decode())
         raw = data.get("response", "[]")
         return self._parse_response(raw)
