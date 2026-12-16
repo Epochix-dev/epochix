@@ -1,0 +1,2 @@
+{counter} {epoch}: {metric} {value}، با تغییر {delta} نسبت به اندازه‌گیری قبلی.
+{counter} {epoch}: {metric} {value}.

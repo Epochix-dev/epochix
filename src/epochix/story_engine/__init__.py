@@ -38,6 +38,7 @@ from epochix.story_engine.narrator import (
     narrate_running_mean,
     narrate_single_reading,
     narrate_stalled,
+    narrate_undirected,
     narrate_unsteady,
 )
 from epochix.story_engine.phases import (
@@ -731,6 +732,10 @@ class StoryEngine:
             # episodes that got shorter, which is the goal in some
             # environments and failure in others.
             override = self.grade_config.get_lower_better(task) if self.grade_config else None
+            if override is None and self.grade_config:
+                # Bands the file sets for this metric say it too, by their order.
+                bands = self.grade_config.bands_for(task, primary_key)
+                override = bands_lower_better(bands) if bands else None
             lower_better = bool(override)
             direction_unknown = override is None
 
@@ -772,7 +777,11 @@ class StoryEngine:
         # how the metric is computed, not something read off the series.
         averaged = running_mean(event.raw_key)
         incomparable = swing is not None or averaged
-        if incomparable:
+        # With no direction, a reading can be told, never set against another
+        # as better or worse: no improvement, phase, best or stall is read
+        # from it. Told on the assumption that higher is better, a falling
+        # metric was "worse than the best" and a rising one "Mastering".
+        if incomparable or direction_unknown:
             phase_baseline = primary_value
 
         phase = compute_phase(
@@ -793,7 +802,7 @@ class StoryEngine:
             relative_improvement(
                 primary_value, self._baseline, lower_better=lower_better, unbounded=no_ideal
             )
-            if not incomparable
+            if not incomparable and not direction_unknown
             else None
         )
         advancement = progress if progress is not None else (rel if rel is not None else 0.0)
@@ -893,10 +902,13 @@ class StoryEngine:
         # is actually true when the metric has not meaningfully moved.
         # Track the run's own best so the story can't claim "peak form" while
         # sitting below a better earlier checkpoint.
-        new_best = self._best_primary is None or (
-            primary_value < self._best_primary
-            if lower_better
-            else primary_value > self._best_primary
+        new_best = not direction_unknown and (
+            self._best_primary is None
+            or (
+                primary_value < self._best_primary
+                if lower_better
+                else primary_value > self._best_primary
+            )
         )
         if new_best:
             self._best_primary = primary_value
@@ -952,6 +964,16 @@ class StoryEngine:
             narrative = narrate_running_mean(
                 epoch=event.epoch,
                 primary_value=primary_value,
+                run_id=self.run_id,
+                locale=self.locale,
+                metric=primary_key,
+                counter=counter,
+            )
+        elif direction_unknown:
+            narrative = narrate_undirected(
+                epoch=event.epoch,
+                primary_value=primary_value,
+                delta=delta,
                 run_id=self.run_id,
                 locale=self.locale,
                 metric=primary_key,
@@ -1022,7 +1044,8 @@ class StoryEngine:
             primary_value=primary_value,
             prev_value=self._prev_primary,
             metric=primary_key,
-            lower_better=lower_better,
+            lower_better=None if direction_unknown else lower_better,
+            undirected=direction_unknown,
         )
 
         # Gather warning inputs from latest history

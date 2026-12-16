@@ -240,6 +240,9 @@ MESSAGES: dict[str, dict[str, str]] = {
         "restart from a checkpoint saved at or before {counter} {last_epoch}.",
         "next_unsteady": "Next step: log a validation metric, or this one averaged over "
         "many batches, for readings that can be compared.",
+        "next_undirected": "Nothing says whether this metric is better higher or lower, "
+        "so no reading is called better or worse than another. Its direction can be "
+        "set under lower_better in .epochix.yaml.",
         "next_running_mean": "Next step: log a validation metric, or a loss averaged "
         "over batches no other reading shares, for readings that can be compared.",
         "warn_lr_drop": "Learning rate decreased from {old} to {new}.",
@@ -316,6 +319,9 @@ MESSAGES: dict[str, dict[str, str]] = {
         "و از نقطهٔ ذخیره‌ای در {counter} {last_epoch} یا پیش از آن دوباره شروع کنید.",
         "next_unsteady": "گام بعدی: یک سنجهٔ اعتبارسنجی ثبت کنید، یا میانگین همین سنجه "
         "روی دسته‌های بسیار را، تا خوانش‌ها با هم قابل مقایسه باشند.",
+        "next_undirected": "چیزی نمی‌گوید بالاتر بودن این سنجه بهتر است یا پایین‌تر بودنش، "
+        "پس هیچ خوانشی بهتر یا بدتر از دیگری خوانده نمی‌شود. جهت آن را می‌توان زیر "
+        "lower_better در .epochix.yaml تعیین کرد.",
         "next_running_mean": "گام بعدی: یک سنجهٔ اعتبارسنجی ثبت کنید، یا خطایی که روی "
         "دسته‌هایی میانگین گرفته شده که خوانش دیگری در آن‌ها شریک نیست، تا خوانش‌ها "
         "با هم قابل مقایسه باشند.",
@@ -402,6 +408,9 @@ MESSAGES: dict[str, dict[str, str]] = {
         "ou antérieur.",
         "next_unsteady": "Étape suivante : enregistrez une métrique de validation, ou "
         "celle-ci moyennée sur de nombreux lots, pour des mesures comparables entre elles.",
+        "next_undirected": "Rien n'indique si cette métrique est meilleure haute ou basse : "
+        "aucune mesure n'est dite meilleure ou pire qu'une autre. Son sens peut être "
+        "fixé sous lower_better dans .epochix.yaml.",
         "next_running_mean": "Étape suivante : enregistrez une métrique de validation, "
         "ou une perte moyennée sur des lots qu'aucune autre mesure ne partage, pour des "
         "mesures comparables entre elles.",
