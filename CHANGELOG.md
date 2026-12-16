@@ -112,6 +112,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tests
 
+- **The packaged-wheel job is measured.** The HTML export's inlining of the
+  dashboard bundle runs only in CI's `packaged-assets` job, where the wheel's
+  bundle is in place, and that job's Python was not measured, so the coverage
+  summary listed it as never run. The job now runs under coverage and hands
+  its data to the `coverage` job, which checks it arrived by name, as the
+  integrations rows do. `test_coverage_workflow.py` holds every job run under
+  `--cov` to being uploaded, waited for and combined.
 - **The GIF metric menu's route is called.** `GET /api/export/{run}/gif/metrics`
   builds the dashboard's metric menu, and the coverage job listed it as never
   entered. A run read on three metrics must list the story's metric first and
