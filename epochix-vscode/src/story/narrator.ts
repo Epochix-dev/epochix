@@ -234,6 +234,31 @@ export function narrateUnsteady(o: {
 }
 
 /**
+ * What the reading is, and that it is not called better or worse — mirrors
+ * narrate_undirected. For a metric whose direction nothing gives: not its
+ * name, not the project's .epochix.yaml. `delta` is the change since the
+ * reading before, or null at the first, which a variant stating no change
+ * tells.
+ */
+export function narrateUndirected(o: {
+  epoch: number | null; value: number; delta: number | null; metric: string; runId: string;
+  locale?: string; counter?: Counter | null;
+}): string {
+  const loc = resolveLocale(o.locale);
+  const templates = SPECIAL_TEMPLATES[loc].undirected;
+  const withChange = templates.filter((t) => statesAChange(t));
+  const without = templates.filter((t) => !statesAChange(t));
+  const chosen = o.delta === null ? without : withChange;
+  const change = o.delta ?? 0;
+  const story = counterWords(pick(chosen.length ? chosen : templates, o.runId), o.counter, loc)
+    .replace(/\{epoch\}/g, fmtEpoch(o.epoch))
+    .replace(/\{value\}/g, fixed(o.value, 4))
+    .replace(/\{delta\}/g, change !== 0 ? (change >= 0 ? "+" : "") + fixed(change, 4) : "0")
+    .replace(/\{metric\}/g, displayMetric(o.metric, loc));
+  return `${story.slice(0, 1).toUpperCase()}${story.slice(1)} ${message("next_undirected", loc)}`;
+}
+
+/**
  * What the reading is, and why it is not set against another — mirrors
  * narrate_running_mean. For a metric logged as a running average over the
  * last epoch's batches (steadiness.ts runningMean).

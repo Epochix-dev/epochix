@@ -159,9 +159,10 @@ grade_thresholds:
 # ── Direction ────────────────────────────────────────────────────────────────
 #
 # Only for a metric whose name does not say which way is better. epochix knows
-# that a loss or an error falls and an accuracy rises; for a name it does not
-# recognise in a run with no known task, it assumes higher is better unless
-# told otherwise here.
+# that a loss or an error falls and an accuracy rises; a name it does not
+# recognise is told reading by reading, with no reading called better or worse
+# than another and no grade from its improvement, unless its direction is given
+# here (or by the order of the bands set for it above).
 
 # lower_better:
 #   custom: true

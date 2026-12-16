@@ -155,15 +155,9 @@
   "final_phase": "awakening",
   "milestones": [
    {
-    "kind": "best_so_far",
-    "epoch": 0.0,
-    "value": 1.0,
-    "message": "New best: 1.0000"
-   },
-   {
     "kind": "training_complete",
     "epoch": 29.0,
-    "value": 1.0,
+    "value": null,
     "message": "Training completed."
    }
   ]

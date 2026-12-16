@@ -54,7 +54,13 @@ class MilestoneTracker:
         *,
         metric: str | None = None,
         lower_better: bool | None = None,
+        undirected: bool = False,
     ) -> list[Milestone]:
+        """The milestones this reading reaches.
+
+        *undirected*: nothing says which way the metric is better, so no
+        reading is a best, a threshold crossed or an improvement.
+        """
         fired: list[Milestone] = []
         lower = self._lower_better(lower_better)
 
@@ -67,6 +73,8 @@ class MilestoneTracker:
             self._best = float("-inf")
             self._crossed_thresholds.clear()
             self._deltas.clear()
+        if undirected:
+            return fired
 
         if lower:
             is_best = primary_value < self._best if self._best != float("-inf") else True
