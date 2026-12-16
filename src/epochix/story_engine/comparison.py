@@ -21,14 +21,17 @@ import statistics
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from epochix.story_engine.grade import metric_lower_better
+from epochix.story_engine.config_loader import active_grade_config
+from epochix.story_engine.grade import metric_direction, metric_lower_better
 from epochix.story_engine.messages import counter_words
 from epochix.story_engine.narrator import _load_special
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
+    from epochix.enums import TaskType
     from epochix.models import Counter, Run, StoryFrame
+    from epochix.story_engine.config_loader import GradeConfig
 
 # A gap must exceed this multiple of the runs' own median epoch-to-epoch
 # movement before it is called a difference. Two runs of the same config
@@ -50,10 +53,20 @@ class RunTrajectory:
     grade: str | None = None
     # What the first number of each pair counts (StoryFrame.counter).
     counter: Counter | None = None
+    # Which way is better where the metric's name does not say: the
+    # project's .epochix.yaml (grade.metric_direction), or None.
+    direction: bool | None = None
 
     @property
-    def lower_better(self) -> bool:
-        return metric_lower_better(self.primary_metric) is True
+    def lower_better(self) -> bool | None:
+        """True when lower is better, False when higher is, None when nothing says.
+
+        Read as higher-is-better when the name said nothing, so a run whose
+        metric fell was "past its peak" and the higher of two was ranked
+        ahead, on a metric where lower might be the goal.
+        """
+        named = metric_lower_better(self.primary_metric)
+        return named if named is not None else self.direction
 
     @property
     def final_value(self) -> float:
@@ -64,8 +77,10 @@ class RunTrajectory:
         return self.values[-1][0]
 
     @property
-    def best(self) -> tuple[float, float]:
-        """``(epoch, value)`` of this run's best point."""
+    def best(self) -> tuple[float, float] | None:
+        """``(epoch, value)`` of this run's best point; None with no direction."""
+        if self.lower_better is None:
+            return None
         key = min if self.lower_better else max
         return key(self.values, key=lambda ev: ev[1])
 
@@ -79,6 +94,8 @@ class RunTrajectory:
 
     def is_past_peak(self) -> bool:
         """True when the run ended meaningfully worse than its own best."""
+        if self.best is None:
+            return False
         best_epoch, best_value = self.best
         if best_epoch >= self.final_epoch:
             return False
@@ -87,7 +104,7 @@ class RunTrajectory:
 
     def was_still_improving(self) -> bool:
         """True when the closing epochs were still moving in the good direction."""
-        if len(self.values) < 4:
+        if len(self.values) < 4 or self.lower_better is None:
             return False
         window = self.values[-3:]
         change = window[0][1] - window[-1][1] if self.lower_better else window[-1][1] - window[0][1]
@@ -130,7 +147,9 @@ def narrate_comparison(runs: list[RunTrajectory], locale: str = "en") -> str:
         )
 
     lower_better = usable[0].lower_better
-    ranked = sorted(usable, key=lambda r: r.final_value, reverse=not lower_better)
+    # Highest first where nothing says which way is better: the gap is the
+    # same, and no order is stated from it.
+    ranked = sorted(usable, key=lambda r: r.final_value, reverse=lower_better is not True)
     winner, loser = ranked[0], ranked[-1]
 
     gap = abs(winner.final_value - loser.final_value)
@@ -162,6 +181,21 @@ def narrate_comparison(runs: list[RunTrajectory], locale: str = "en") -> str:
             metric=winner.primary_metric,
         )
 
+    if lower_better is None:
+        # Nothing says which way is better, so no run is ahead of another.
+        # The higher value was the winner, whatever the metric measured.
+        separator = "، " if locale == "fa" else ", "
+        return _fill(
+            _load_special(
+                "_compare_undirected",
+                locale,
+                "Nothing says whether {metric} is better higher or lower, so these runs "
+                "are not ranked. They finished at {finals}.",
+            )[0],
+            metric=winner.primary_metric,
+            finals=separator.join(f"{r.name} {_fmt(r.final_value)}" for r in usable),
+        )
+
     parts = [
         _fill(
             _load_special(
@@ -177,8 +211,9 @@ def narrate_comparison(runs: list[RunTrajectory], locale: str = "en") -> str:
         )
     ]
 
-    if loser.is_past_peak():
-        best_epoch, best_value = loser.best
+    peak = loser.best
+    if peak is not None and loser.is_past_peak():
+        best_epoch, best_value = peak
         recovered = abs(best_value - winner.final_value)
         parts.append(
             _fill(
@@ -239,6 +274,8 @@ def trajectory_from_frames(
     frames: list[object],
     grade: str | None = None,
     fallback_metric: str | None = None,
+    task: TaskType | None = None,
+    config: GradeConfig | None = None,
 ) -> RunTrajectory | None:
     """Build a trajectory from stored :class:`StoryFrame` records.
 
@@ -278,12 +315,14 @@ def trajectory_from_frames(
     if len(values) < 2:
         return None
     values.sort(key=lambda ev: ev[0])
+    metric = told or fallback_metric or ""
     return RunTrajectory(
         name=name,
-        primary_metric=told or fallback_metric or "",
+        primary_metric=metric,
         values=values,
         grade=grade,
         counter=counter,
+        direction=metric_direction(metric, task, config),
     )
 
 
@@ -308,8 +347,13 @@ def run_labels(runs: Sequence[Run]) -> list[str]:
 def run_trajectories(
     entries: Sequence[tuple[Run, Sequence[StoryFrame]]],
 ) -> list[RunTrajectory | None]:
-    """Each run's trajectory, labelled for a comparison; None where too short."""
+    """Each run's trajectory, labelled for a comparison; None where too short.
+
+    A metric whose name does not say which way is better takes its direction
+    from the project's ``.epochix.yaml``, as the story's grade does.
+    """
     labels = run_labels([run for run, _ in entries])
+    config = active_grade_config()
     return [
         trajectory_from_frames(
             label,
@@ -318,6 +362,8 @@ def run_trajectories(
             # Frames written before the metric name was stored on them carry a
             # value and no key; the run record still knows what it is.
             fallback_metric=run.primary_metric,
+            task=run.task_type,
+            config=config,
         )
         for (run, frames), label in zip(entries, labels, strict=True)
     ]

@@ -157,6 +157,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The PDF's best is the graded metric's best.** A story that starts on a
+  training loss and moves to a validation accuracy carries frames of both, and
+  the cover's best was taken over all of them: 16 corpus logs (Hugging Face,
+  MMEngine, timm, YOLO and others) stated a loss such as 1.925 as the run's
+  "best val_accuracy", with the gap "since best" measured from it, and the
+  epoch table listed the loss readings under the accuracy's heading with a
+  change measured across the switch. The best now comes from the frames on the
+  metric the run was graded on (`told_on`), and a reading of the earlier
+  metric names it ("1.925 (train_loss)").
+- **Comparisons and PDFs no longer rank a metric with no known direction.**
+  Where neither the name nor `.epochix.yaml` says whether higher or lower is
+  better, the higher of two runs "finished ahead", a falling run was "past its
+  peak", and the PDF named a learning rate's or an epoch time's largest
+  reading its "best". The comparison now says nothing ranks the runs and
+  gives each one's final value (in English, French and Farsi); its table, the
+  PDF's cover and its final-metrics table show no best. A `lower_better`
+  entry or bands in `.epochix.yaml` give the metric its direction, as they
+  already did for its grade (`grade.metric_direction`;
+  `tests/integration/test_reports_judge_the_graded_metric.py`).
 - **A metric the caller names is told, and is not given its task's
   direction.** `parse(..., primary_metric=)`, `StoryCallback` and
   `LiveReporter` take the name of the metric a run is told by. A name epochix
