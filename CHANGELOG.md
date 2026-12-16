@@ -169,6 +169,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The AI-model fallback waits for a local model to load.** A run's first
+  block of unreadable lines is the model's first call, which loads it. With
+  Ollama just started, an 8B model did not answer within the 30 seconds the call
+  allowed, and that block's metrics were dropped with only a logged warning.
+  The Ollama call now waits up to 300 seconds. The fallback's test against a
+  real model, which no CI job runs, now says so and names `EPOCHIX_LLM_MODEL`.
 - **The PDF's best is the graded metric's best.** A story that starts on a
   training loss and moves to a validation accuracy carries frames of both, and
   the cover's best was taken over all of them: 16 corpus logs (Hugging Face,
