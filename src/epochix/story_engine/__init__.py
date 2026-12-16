@@ -25,6 +25,7 @@ from epochix.story_engine.grade import (
     has_absolute_scale,
     has_no_ideal,
     impossible_reason,
+    metric_direction,
     metric_lower_better,
 )
 from epochix.story_engine.messages import counter_words, message
@@ -719,25 +720,18 @@ class StoryEngine:
         # answer said "lower is better" and an improving R2 run graded WORSE
         # than a worsening one. Trust the metric name whenever it is known and
         # fall back to the task only when it is not.
-        name_dir = metric_lower_better(event.canonical_key or self.primary_metric)
-        direction_unknown = False
-        if name_dir is not None:
-            lower_better = name_dir
-        else:
-            # Nothing says which way this name runs, unless the project's own
-            # thresholds file does. Not the task's default either: a task's
-            # story metrics all have a known direction, so a name without one
-            # is one the caller chose, and an RL run told on `ep_len_mean`
-            # took reinforcement's "higher is better" and was graded F for
-            # episodes that got shorter, which is the goal in some
-            # environments and failure in others.
-            override = self.grade_config.get_lower_better(task) if self.grade_config else None
-            if override is None and self.grade_config:
-                # Bands the file sets for this metric say it too, by their order.
-                bands = self.grade_config.bands_for(task, primary_key)
-                override = bands_lower_better(bands) if bands else None
-            lower_better = bool(override)
-            direction_unknown = override is None
+        # Its name, else the project's thresholds file: a lower_better entry
+        # or the order of the bands it sets. Not the task's default: a task's
+        # story metrics all have a known direction, so a name without one is
+        # one the caller chose, and an RL run told on `ep_len_mean` took
+        # reinforcement's "higher is better" and was graded F for episodes
+        # that got shorter, which is the goal in some environments and
+        # failure in others. The reports read it the same way
+        # (grade.metric_direction), so a run is not judged one way in its
+        # story and another in its comparison.
+        direction = metric_direction(primary_key, task, self.grade_config)
+        direction_unknown = direction is None
+        lower_better = bool(direction)
 
         # The phase is inferred from how far the metric has MOVED, which needs
         # at least two readings. With one, the baseline is the value itself, so
