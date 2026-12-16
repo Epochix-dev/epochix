@@ -197,7 +197,8 @@ npm --prefix epochix-vscode test    # launches a real VS Code host
 - **Coverage sees a child process only if it is told.** `[tool.coverage.run]`
   sat in pyproject and was run by nothing until 2026-11-10. CI's `coverage`
   job now measures the unit and integration suites and adds what the
-  `integrations` jobs execute; its summary names the files and functions
+  `integrations` and `packaged-assets` jobs execute (`test_coverage_workflow.py`
+  holds every measured job to it); its summary names the files and functions
   nothing ran. Read it: a file at 0% is an item for ROADMAP.md, not a test
   written for the number. The CLI tests start `python -m epochix`, which
   `patch = ["subprocess"]` measures through the `COVERAGE_*` environment
