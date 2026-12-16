@@ -148,6 +148,66 @@ def test_lightning_callback_drives_a_real_trainer(db: str) -> None:
     assert all(m.epoch is not None for m in metrics)
 
 
+def test_lightning_callback_closes_the_run_when_training_crashes(db: str) -> None:
+    """A run that raises mid-fit is still written out and closed.
+
+    Lightning calls ``on_exception``, not ``on_train_end``, when a step raises;
+    the callback's hook for it had never run. Without it the reporter's
+    pipeline is never closed, so the run is never finished.
+    """
+    pl = _import_lightning()
+    from torch.nn import functional as F  # noqa: N812
+    from torch.utils.data import DataLoader
+
+    from epochix.integrations.lightning import StoryCallback
+
+    crash_at = 2
+
+    class Crashes(pl.LightningModule):
+        def __init__(self) -> None:
+            super().__init__()
+            self.net = _net()
+
+        def training_step(self, batch: Any, _: int) -> Any:
+            if self.current_epoch == crash_at:
+                raise RuntimeError("out of memory, say")
+            x, y = batch
+            loss = F.cross_entropy(self.net(x), y)
+            self.log("train_loss", loss, on_epoch=True, on_step=False)
+            return loss
+
+        def validation_step(self, batch: Any, _: int) -> None:
+            x, y = batch
+            logits = self.net(x)
+            self.log("val_loss", F.cross_entropy(logits, y), on_epoch=True)
+            self.log("val_accuracy", (logits.argmax(1) == y).float().mean(), on_epoch=True)
+
+        def configure_optimizers(self) -> Any:
+            return torch.optim.SGD(self.parameters(), lr=0.01)
+
+    trainer = pl.Trainer(
+        max_epochs=EPOCHS,
+        callbacks=[StoryCallback(task="classification", name="pl-crash", open_browser=False)],
+        accelerator="cpu",
+        logger=False,
+        enable_checkpointing=False,
+        enable_model_summary=False,
+        enable_progress_bar=False,
+    )
+    with pytest.raises(RuntimeError, match="out of memory, say"):
+        trainer.fit(
+            Crashes(),
+            DataLoader(_blobs(400, 0), batch_size=64),
+            DataLoader(_blobs(200, 1), batch_size=64),
+        )
+
+    run, frames, _ = _only_run(db)
+    # The epochs that finished before the crash are told, and the run is closed.
+    assert [f.epoch for f in frames] == [float(i) for i in range(crash_at)]
+    assert run.finished_at is not None, "the crashed run was never finished"
+    assert run.final_grade == frames[-1].grade
+
+
 def test_hf_callback_drives_a_real_trainer(db: str) -> None:
     pytest.importorskip("transformers")
     pytest.importorskip("accelerate")
