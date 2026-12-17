@@ -686,7 +686,7 @@ wheels = [
 
 [[package]]
 name = "epochix"
-version = "0.7.44"
+version = "0.7.45"
 source = { editable = "." }
 dependencies = [
     { name = "aiofiles" },
