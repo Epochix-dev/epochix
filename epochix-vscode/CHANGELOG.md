@@ -14,7 +14,7 @@ which covers the extension too; entries here resume with 0.7.16.
 
 ---
 
-## [Unreleased]
+## [0.7.45] — 2026-12-16
 
 ### Added
 
@@ -47,6 +47,30 @@ which covers the extension too; entries here resume with 0.7.16.
   and memory are no longer metrics.
 - **A held-out prefix keeps its split on any spelling of a metric**:
   `val_top1` is validation accuracy, `val_roc_auc` validation AUC.
+- **A metric with no known direction is told, and no longer judged.** Where
+  neither its name nor `.epochix.yaml` says whether higher or lower is
+  better, each reading is told as its value and its change since the one
+  before; no best, improvement or past peak is read from it.
+- **A log opened without the Python engine is shown as finished.** The run's
+  end was posted before the dashboard was ready, and it was held as live with
+  no final grade; the panel now sends the end again after the dashboard
+  loads, and after a reload.
+- **The learning curve keeps its grade lines** when the dashboard loads after
+  the run already has frames: an opened log, or a reload.
+- **A detection run's Engineer charts draw only what its log printed**: the
+  three Ultralytics loss components, not their sum as a "train loss", and no
+  "overfitting gap" made of precision minus recall.
+- **Closing the dashboard takes its run's grade out of the status bar.**
+- **The page for a missing dashboard bundle gives commands that run** in
+  Windows PowerShell 5.1, from the repository's root, installing the
+  frontend's packages first.
+- **A run too long to re-read says so when `.epochix.yaml` changes**, in the
+  status bar, instead of doing nothing.
+
+### Removed
+
+- **Python 3.10.** The Python engine the extension starts now needs Python
+  3.11 or newer; pip on 3.10 keeps installing 0.7.44.
 
 ## [0.7.44] — 2026-12-05
 
