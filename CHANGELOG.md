@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **A release can be run again for a version already on Open VSX.** The
+  Marketplace step skipped a version it already had, and PyPI's retry skips
+  existing files, but `ovsx publish` had no such flag, so re-running a
+  release could only fail on "already published". v0.7.45's tag was moved
+  after the release went out, and the run it started could not pass. The step
+  now passes `--skip-duplicate`, and a test holds every publish step to
+  tolerating its version (`tests/unit/test_release_rerun_workflow.py`).
+
 ## [0.7.45] — 2026-12-16
 
 ### Added

@@ -239,12 +239,16 @@ jobs:
       # auto-created. create-namespace is idempotent-friendly here: if it
       # already exists we ignore the error and go straight to publish.
       # (Both calls require the Eclipse publisher agreement to be signed for
-      # this account, else Open VSX returns 403.)
+      # this account, else Open VSX returns 403.) --skip-duplicate, as on the
+      # Marketplace: re-running a release whose version is already on Open VSX
+      # (a re-pushed tag, a re-run after a partial success) passes instead of
+      # failing on "already published". v0.7.45's tag was moved after release,
+      # and the re-run could only have failed here.
       - name: Publish to Open VSX
         run: |
           OVSX="npx --prefix ${{ env.EXTENSION_DIR }} --no-install ovsx"
           $OVSX create-namespace epochix --pat "$OVSX_PAT" || echo "namespace already exists (or creation skipped)"
-          $OVSX publish ./vsix/*.vsix --pat "$OVSX_PAT"
+          $OVSX publish ./vsix/*.vsix --pat "$OVSX_PAT" --skip-duplicate
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
 
