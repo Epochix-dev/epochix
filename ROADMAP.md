@@ -16,7 +16,7 @@ taught live in [AGENTS.md](AGENTS.md).
   So it *should* work — but it has only been run on CUDA and CPU, and untested
   is not the same as supported. `epochix doctor` prints the result on whatever
   device it finds and asks for that line on an unverified backend. Needs
-  hardware we do not have.
+  hardware we do not have: help wanted in #295 (MPS) and #296 (ROCm).
 - **VS Code Marketplace verified publisher.** Eligibility opens around
   January 2027.
 
@@ -100,7 +100,7 @@ too (`mmengine_iter_real.log`, not yet released): it was read by nothing,
 and is now told by iteration. So is `Epoch(test)`, `runner.test()` after
 an epoch-counted run (`mmengine_real.log`, recorded again with it): claimed
 unread, as `Iter(test)` is. Left: Detectron2 is hard to install on Windows,
-so record it on Linux or leave it out and say so.
+so record it on Linux or leave it out and say so. Help wanted in #298.
 
 ### 3. What is left of the step-counted runs
 
@@ -113,8 +113,9 @@ tailed over SSH (#195), as it already was from a file. Not done, as
 `docs/parsers.md` ("Not read yet") says:
 
 - **MLX-LM** (`Iter 10: Train loss …, Learning Rate …` / `Iter 10: Val loss
-  …, Val took …s`) has not been recorded: it needs Apple silicon. Record it on
-  a Mac or leave it out.
+  …, Val took …s`) has not been recorded. Most people run it on Apple silicon,
+  which we do not have; MLX also publishes Linux and Windows builds, which we
+  have not tried. Help wanted in #297.
 
 ### 4. Code no test executes
 

@@ -68,6 +68,18 @@ browsers). A patch is mergeable when every check passes locally and in CI.
 - [ ] No new warnings from `ruff` / `mypy --strict`
 - [ ] No vendored binaries (`*.png`, `*.whl`, `*.vsix`) added without a reason
 
+## Help wanted: hardware we don't have
+
+Some things we cannot check ourselves, because we have no Mac, no AMD GPU and
+develop on Windows. Each has an issue labelled
+[help wanted](https://github.com/Epochix-dev/epochix/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+that gives the commands to run, what to send back, and what closes it. None
+needs a pull request.
+
+A training log has to be the console output of a real run, unedited, and
+recorded from a neutral folder such as `/tmp/epochix_demos`: the libraries
+print the paths they use, and the log is published. Never write one by hand.
+
 ## Reporting issues
 
 Please open an issue at <https://github.com/epochix-dev/epochix/issues>. For
