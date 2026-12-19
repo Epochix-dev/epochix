@@ -4147,5 +4147,135 @@
     "message": "Training completed."
    }
   ]
+ },
+ "detectron2_real.log": {
+  "path": "tests/fixtures/logs/detectron2_real.log",
+  "task": "detection",
+  "metric": "mAP50",
+  "frames": 17,
+  "last_value": 0.0018,
+  "keys": [
+   "bbox/AP75",
+   "bbox/APl",
+   "bbox/APm",
+   "bbox/APs",
+   "loss_box_reg",
+   "loss_cls",
+   "lr",
+   "mAP",
+   "mAP50",
+   "train_loss"
+  ],
+  "metric_from_epoch": 279.0,
+  "counter": "iteration",
+  "grade_note": "few_readings",
+  "cross_validation": null,
+  "final_grade": "F",
+  "final_grade_basis": "thresholds",
+  "final_phase": "awakening",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 19.0,
+    "value": 2.039,
+    "message": "New best: 2.0390"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 1499.0,
+    "value": 0.001,
+    "message": "Biggest single-reading improvement: 0.0010"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 1499.0,
+    "value": 0.0018,
+    "message": "Training completed."
+   }
+  ]
+ },
+ "detectron2_logfile_real.log": {
+  "path": "tests/fixtures/logs/detectron2_logfile_real.log",
+  "task": "detection",
+  "metric": "mAP50",
+  "frames": 17,
+  "last_value": 0.0018,
+  "keys": [
+   "bbox/AP75",
+   "bbox/APl",
+   "bbox/APm",
+   "bbox/APs",
+   "loss_box_reg",
+   "loss_cls",
+   "lr",
+   "mAP",
+   "mAP50",
+   "train_loss"
+  ],
+  "metric_from_epoch": 279.0,
+  "counter": "iteration",
+  "grade_note": "few_readings",
+  "cross_validation": null,
+  "final_grade": "F",
+  "final_grade_basis": "thresholds",
+  "final_phase": "awakening",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 19.0,
+    "value": 2.039,
+    "message": "New best: 2.0390"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 1499.0,
+    "value": 0.001,
+    "message": "Biggest single-reading improvement: 0.0010"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 1499.0,
+    "value": 0.0018,
+    "message": "Training completed."
+   }
+  ]
+ },
+ "mlx_lm_real.log": {
+  "path": "tests/fixtures/logs/mlx_lm_real.log",
+  "task": "custom",
+  "metric": "val_loss",
+  "frames": 5,
+  "last_value": 1.565,
+  "keys": [
+   "train_loss",
+   "val_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "iteration",
+  "grade_note": null,
+  "cross_validation": null,
+  "final_grade": "A-",
+  "final_grade_basis": "improvement",
+  "final_phase": "understanding",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 1.0,
+    "value": 3.146,
+    "message": "New best: 3.1460"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 50.0,
+    "value": 1.357,
+    "message": "Biggest single-reading improvement: 1.3570"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 200.0,
+    "value": 1.514,
+    "message": "Training completed."
+   }
+  ]
  }
 }

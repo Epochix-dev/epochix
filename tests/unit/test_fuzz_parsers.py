@@ -26,10 +26,12 @@ from hypothesis import strategies as st
 from epochix.models import RawMetric
 from epochix.parsers.accelerate import AccelerateParser
 from epochix.parsers.base import ParserContext
+from epochix.parsers.detectron2 import Detectron2Parser
 from epochix.parsers.fastai import FastAIParser
 from epochix.parsers.huggingface import HFParser
 from epochix.parsers.keras_tensorflow import KerasParser
 from epochix.parsers.metrics_file import MetricsFileParser
+from epochix.parsers.mlx_lm import MLXLMParser
 from epochix.parsers.mmengine import MMEngineParser
 from epochix.parsers.progress_meter import ProgressMeterParser
 from epochix.parsers.pytorch_lightning import PLParser
@@ -143,6 +145,8 @@ _ALL_PARSERS = [
     UniversalParser(),
     MetricsFileParser(),
     MMEngineParser(),
+    MLXLMParser(),
+    Detectron2Parser(),
     TrainerStateParser(),
 ]
 

@@ -13,10 +13,12 @@ __all__ = [
 from epochix.parsers import (  # noqa: E402, F401
     accelerate,
     boosting,
+    detectron2,
     fastai,
     huggingface,
     keras_tensorflow,
     metrics_file,
+    mlx_lm,
     mmengine,
     progress_meter,
     pytorch_lightning,

@@ -1,5 +1,51 @@
 {
  "logs": {
+  "tests/fixtures/logs/detectron2_logfile_real.log": [
+   [
+    "backbone",
+    "FPN",
+    "NECK",
+    "Feature pyramid",
+    "conv"
+   ],
+   [
+    "head",
+    "RetinaNetHead",
+    "ENCODER",
+    "Feature extractor",
+    "conv"
+   ],
+   [
+    "anchor_generator",
+    "DefaultAnchorGenerator",
+    "LAYER",
+    "Processing unit",
+    "generic"
+   ]
+  ],
+  "tests/fixtures/logs/detectron2_real.log": [
+   [
+    "backbone",
+    "FPN",
+    "NECK",
+    "Feature pyramid",
+    "conv"
+   ],
+   [
+    "head",
+    "RetinaNetHead",
+    "ENCODER",
+    "Feature extractor",
+    "conv"
+   ],
+   [
+    "anchor_generator",
+    "DefaultAnchorGenerator",
+    "LAYER",
+    "Processing unit",
+    "generic"
+   ]
+  ],
   "tests/fixtures/logs/resnet18_cifar10.log": [
    [
     "conv1",
@@ -283,6 +329,8 @@
     "conv"
    ]
   ],
+  "tests/fixtures/logs/detectron2_logfile_real.log": [],
+  "tests/fixtures/logs/detectron2_real.log": [],
   "tests/fixtures/logs/diffusers_lora_real.log": [],
   "tests/fixtures/logs/diverging_loss.log": [],
   "tests/fixtures/logs/empty.log": [],
@@ -340,6 +388,7 @@
   "tests/fixtures/logs/lightgbm_real_early_stopping.log": [],
   "tests/fixtures/logs/lightning_csvlogger_real.log": [],
   "tests/fixtures/logs/mixed_frameworks.log": [],
+  "tests/fixtures/logs/mlx_lm_real.log": [],
   "tests/fixtures/logs/mmengine_iter_real.log": [],
   "tests/fixtures/logs/mmengine_real.log": [],
   "tests/fixtures/logs/multiline_json.log": [],

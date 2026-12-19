@@ -9,7 +9,8 @@ A section whose ``**Recorded:**`` line names logs under ``tests/fixtures/logs``
 quotes them: every line of its samples must be in one of those logs, so a
 sample cannot be typed in the shape a parser expects and passed off as a
 library's output. Tabs are shown as spaces on the page, so runs of whitespace
-are compared as one space.
+are compared as one space, and colour codes are left out of the page, so they
+are left out of the log (MLX-LM colours its table even in a file).
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ _PARSER_LINE = re.compile(r"^\*\*Parser:\*\* `([a-z0-9_]{1,40})`$", re.MULTILINE
 _HEADING = re.compile(r"^#{2,3} .{1,120}$", re.MULTILINE)
 _FENCE = re.compile(r"^```[a-z]{0,12}\n(.*?)^```$", re.MULTILINE | re.DOTALL)
 _RECORDED = re.compile(r"^\*\*Recorded:\*\*(.*?)(?:\n\n|\Z)", re.MULTILINE | re.DOTALL)
+_COLOUR = re.compile(r"\x1b\[[0-9;]{0,20}m")
 _FIXTURE = re.compile(r"`(tests/fixtures/logs/[\w.\-]{1,80})`")
 
 
@@ -73,7 +75,8 @@ def test_recorded_samples_are_in_their_recordings() -> None:
         for rel in logs:
             path = ROOT / rel
             assert path.is_file(), f"{heading}: {rel} does not exist"
-            texts.append([_flat(line) for line in path.read_text(encoding="utf-8").splitlines()])
+            text = _COLOUR.sub("", path.read_text(encoding="utf-8"))
+            texts.append([_flat(line) for line in text.splitlines()])
         samples = [
             line for block in _FENCE.findall(body) for line in block.splitlines() if line.strip()
         ]

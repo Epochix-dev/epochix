@@ -1,0 +1,1070 @@
+Loading config detectron2/configs/quick_schedules/../COCO-Detection/../Base-RetinaNet.yaml with yaml.unsafe_load. Your machine may be at risk if the file contains malicious content.
+Command Line Args: Namespace(config_file='detectron2/configs/quick_schedules/retinanet_R_50_FPN_instant_test.yaml', resume=False, eval_only=False, num_gpus=1, num_machines=1, machine_rank=0, dist_url='tcp://127.0.0.1:49152', opts=['SOLVER.MAX_ITER', '1500', 'SOLVER.STEPS', '(1200,)', 'SOLVER.IMS_PER_BATCH', '2', 'SOLVER.BASE_LR', '0.0025', 'SOLVER.WARMUP_ITERS', '100', 'TEST.EVAL_PERIOD', '300', 'INPUT.MIN_SIZE_TRAIN', '(320,)', 'INPUT.MAX_SIZE_TRAIN', '533', 'INPUT.MIN_SIZE_TEST', '320', 'INPUT.MAX_SIZE_TEST', '533', 'MODEL.DEVICE', 'cpu', 'SEED', '3'])
+[12/19 22:46:08 detectron2]: Rank of current process: 0. World size: 1
+[12/19 22:46:08 detectron2]: Environment info:
+-------------------------------  ---------------------------------------------------------------
+sys.platform                     linux
+Python                           3.12.13 (main, Jun 24 2026, 02:08:01) [GCC 14.2.0]
+numpy                            2.5.5
+detectron2                       0.6 @/usr/local/lib/python3.12/site-packages/detectron2
+Compiler                         GCC 14.2
+CUDA compiler                    not available
+DETECTRON2_ENV_MODULE            <not set>
+PyTorch                          2.11.0+cpu @/usr/local/lib/python3.12/site-packages/torch
+PyTorch debug build              False
+torch._C._GLIBCXX_USE_CXX11_ABI  True
+GPU available                    No: torch.cuda.is_available() == False
+Pillow                           13.0.0
+torchvision                      0.26.0+cpu @/usr/local/lib/python3.12/site-packages/torchvision
+fvcore                           0.1.5.post20221221
+iopath                           0.1.9
+cv2                              Not found
+-------------------------------  ---------------------------------------------------------------
+PyTorch built with:
+  - GCC 13.3
+  - C++ Version: 201703
+  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications
+  - Intel(R) MKL-DNN v3.10.2 (Git Hash f1d471933dc852f956fd05389f9313c7148783d5)
+  - OpenMP 201511 (a.k.a. OpenMP 4.5)
+  - LAPACK is enabled (usually provided by MKL)
+  - NNPACK is enabled
+  - CPU capability usage: AVX2
+  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=70d99e998b4955e0049d13a98d77ae1b14db1f45, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOCUPTI -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.11.0, USE_CUDA=0, USE_CUDNN=OFF, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, 
+
+[12/19 22:46:08 detectron2]: Command line arguments: Namespace(config_file='detectron2/configs/quick_schedules/retinanet_R_50_FPN_instant_test.yaml', resume=False, eval_only=False, num_gpus=1, num_machines=1, machine_rank=0, dist_url='tcp://127.0.0.1:49152', opts=['SOLVER.MAX_ITER', '1500', 'SOLVER.STEPS', '(1200,)', 'SOLVER.IMS_PER_BATCH', '2', 'SOLVER.BASE_LR', '0.0025', 'SOLVER.WARMUP_ITERS', '100', 'TEST.EVAL_PERIOD', '300', 'INPUT.MIN_SIZE_TRAIN', '(320,)', 'INPUT.MAX_SIZE_TRAIN', '533', 'INPUT.MIN_SIZE_TEST', '320', 'INPUT.MAX_SIZE_TEST', '533', 'MODEL.DEVICE', 'cpu', 'SEED', '3'])
+[12/19 22:46:08 detectron2]: Contents of args.config_file=detectron2/configs/quick_schedules/retinanet_R_50_FPN_instant_test.yaml:
+_BASE_: "../COCO-Detection/retinanet_R_50_FPN_1x.yaml"
+MODEL:
+  WEIGHTS: "detectron2://ImageNetPretrained/MSRA/R-50.pkl"
+DATASETS:
+  TRAIN: ("coco_2017_val_100",)
+  TEST: ("coco_2017_val_100",)
+SOLVER:
+  BASE_LR: 0.005
+  STEPS: (30,)
+  MAX_ITER: 40
+  IMS_PER_BATCH: 4
+DATALOADER:
+  NUM_WORKERS: 2
+
+[12/19 22:46:08 detectron2]: Running with full config:
+CUDNN_BENCHMARK: false
+DATALOADER:
+  ASPECT_RATIO_GROUPING: true
+  FILTER_EMPTY_ANNOTATIONS: true
+  NUM_WORKERS: 2
+  REPEAT_SQRT: true
+  REPEAT_THRESHOLD: 0.0
+  SAMPLER_TRAIN: TrainingSampler
+DATASETS:
+  PRECOMPUTED_PROPOSAL_TOPK_TEST: 1000
+  PRECOMPUTED_PROPOSAL_TOPK_TRAIN: 2000
+  PROPOSAL_FILES_TEST: []
+  PROPOSAL_FILES_TRAIN: []
+  TEST:
+  - coco_2017_val_100
+  TRAIN:
+  - coco_2017_val_100
+FLOAT32_PRECISION: ''
+GLOBAL:
+  HACK: 1.0
+INPUT:
+  CROP:
+    ENABLED: false
+    SIZE:
+    - 0.9
+    - 0.9
+    TYPE: relative_range
+  FORMAT: BGR
+  MASK_FORMAT: polygon
+  MAX_SIZE_TEST: 533
+  MAX_SIZE_TRAIN: 533
+  MIN_SIZE_TEST: 320
+  MIN_SIZE_TRAIN:
+  - 320
+  MIN_SIZE_TRAIN_SAMPLING: choice
+  RANDOM_FLIP: horizontal
+MODEL:
+  ANCHOR_GENERATOR:
+    ANGLES:
+    - - -90
+      - 0
+      - 90
+    ASPECT_RATIOS:
+    - - 0.5
+      - 1.0
+      - 2.0
+    NAME: DefaultAnchorGenerator
+    OFFSET: 0.0
+    SIZES:
+    - - 32
+      - 40.31747359663594
+      - 50.79683366298238
+    - - 64
+      - 80.63494719327188
+      - 101.59366732596476
+    - - 128
+      - 161.26989438654377
+      - 203.18733465192952
+    - - 256
+      - 322.53978877308754
+      - 406.37466930385904
+    - - 512
+      - 645.0795775461751
+      - 812.7493386077181
+  BACKBONE:
+    FREEZE_AT: 2
+    NAME: build_retinanet_resnet_fpn_backbone
+  DEVICE: cpu
+  FPN:
+    FUSE_TYPE: sum
+    IN_FEATURES:
+    - res3
+    - res4
+    - res5
+    NORM: ''
+    OUT_CHANNELS: 256
+  KEYPOINT_ON: false
+  LOAD_PROPOSALS: false
+  MASK_ON: false
+  META_ARCHITECTURE: RetinaNet
+  PANOPTIC_FPN:
+    COMBINE:
+      ENABLED: true
+      INSTANCES_CONFIDENCE_THRESH: 0.5
+      OVERLAP_THRESH: 0.5
+      STUFF_AREA_LIMIT: 4096
+    INSTANCE_LOSS_WEIGHT: 1.0
+  PIXEL_MEAN:
+  - 103.53
+  - 116.28
+  - 123.675
+  PIXEL_STD:
+  - 1.0
+  - 1.0
+  - 1.0
+  PROPOSAL_GENERATOR:
+    MIN_SIZE: 0
+    NAME: RPN
+  RESNETS:
+    DEFORM_MODULATED: false
+    DEFORM_NUM_GROUPS: 1
+    DEFORM_ON_PER_STAGE:
+    - false
+    - false
+    - false
+    - false
+    DEPTH: 50
+    NORM: FrozenBN
+    NUM_GROUPS: 1
+    OUT_FEATURES:
+    - res3
+    - res4
+    - res5
+    RES2_OUT_CHANNELS: 256
+    RES5_DILATION: 1
+    STEM_OUT_CHANNELS: 64
+    STRIDE_IN_1X1: true
+    WIDTH_PER_GROUP: 64
+  RETINANET:
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_WEIGHTS: &id002
+    - 1.0
+    - 1.0
+    - 1.0
+    - 1.0
+    FOCAL_LOSS_ALPHA: 0.25
+    FOCAL_LOSS_GAMMA: 2.0
+    IN_FEATURES:
+    - p3
+    - p4
+    - p5
+    - p6
+    - p7
+    IOU_LABELS:
+    - 0
+    - -1
+    - 1
+    IOU_THRESHOLDS:
+    - 0.4
+    - 0.5
+    NMS_THRESH_TEST: 0.5
+    NORM: ''
+    NUM_CLASSES: 80
+    NUM_CONVS: 4
+    PRIOR_PROB: 0.01
+    SCORE_THRESH_TEST: 0.05
+    SMOOTH_L1_LOSS_BETA: 0.0
+    TOPK_CANDIDATES_TEST: 1000
+  ROI_BOX_CASCADE_HEAD:
+    BBOX_REG_WEIGHTS:
+    - &id001
+      - 10.0
+      - 10.0
+      - 5.0
+      - 5.0
+    - - 20.0
+      - 20.0
+      - 10.0
+      - 10.0
+    - - 30.0
+      - 30.0
+      - 15.0
+      - 15.0
+    IOUS:
+    - 0.5
+    - 0.6
+    - 0.7
+  ROI_BOX_HEAD:
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_LOSS_WEIGHT: 1.0
+    BBOX_REG_WEIGHTS: *id001
+    CLS_AGNOSTIC_BBOX_REG: false
+    CONV_DIM: 256
+    FC_DIM: 1024
+    FED_LOSS_FREQ_WEIGHT_POWER: 0.5
+    FED_LOSS_NUM_CLASSES: 50
+    NAME: ''
+    NORM: ''
+    NUM_CONV: 0
+    NUM_FC: 0
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+    SMOOTH_L1_BETA: 0.0
+    TRAIN_ON_PRED_BOXES: false
+    USE_FED_LOSS: false
+    USE_SIGMOID_CE: false
+  ROI_HEADS:
+    BATCH_SIZE_PER_IMAGE: 512
+    IN_FEATURES:
+    - res4
+    IOU_LABELS:
+    - 0
+    - 1
+    IOU_THRESHOLDS:
+    - 0.5
+    NAME: Res5ROIHeads
+    NMS_THRESH_TEST: 0.5
+    NUM_CLASSES: 80
+    POSITIVE_FRACTION: 0.25
+    PROPOSAL_APPEND_GT: true
+    SCORE_THRESH_TEST: 0.05
+  ROI_KEYPOINT_HEAD:
+    CONV_DIMS:
+    - 512
+    - 512
+    - 512
+    - 512
+    - 512
+    - 512
+    - 512
+    - 512
+    LOSS_WEIGHT: 1.0
+    MIN_KEYPOINTS_PER_IMAGE: 1
+    NAME: KRCNNConvDeconvUpsampleHead
+    NORMALIZE_LOSS_BY_VISIBLE_KEYPOINTS: true
+    NUM_KEYPOINTS: 17
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+  ROI_MASK_HEAD:
+    CLS_AGNOSTIC_MASK: false
+    CONV_DIM: 256
+    NAME: MaskRCNNConvUpsampleHead
+    NORM: ''
+    NUM_CONV: 0
+    POOLER_RESOLUTION: 14
+    POOLER_SAMPLING_RATIO: 0
+    POOLER_TYPE: ROIAlignV2
+  RPN:
+    BATCH_SIZE_PER_IMAGE: 256
+    BBOX_REG_LOSS_TYPE: smooth_l1
+    BBOX_REG_LOSS_WEIGHT: 1.0
+    BBOX_REG_WEIGHTS: *id002
+    BOUNDARY_THRESH: -1
+    CONV_DIMS:
+    - -1
+    HEAD_NAME: StandardRPNHead
+    IN_FEATURES:
+    - res4
+    IOU_LABELS:
+    - 0
+    - -1
+    - 1
+    IOU_THRESHOLDS:
+    - 0.3
+    - 0.7
+    LOSS_WEIGHT: 1.0
+    NMS_THRESH: 0.7
+    POSITIVE_FRACTION: 0.5
+    POST_NMS_TOPK_TEST: 1000
+    POST_NMS_TOPK_TRAIN: 2000
+    PRE_NMS_TOPK_TEST: 6000
+    PRE_NMS_TOPK_TRAIN: 12000
+    SMOOTH_L1_BETA: 0.0
+  SEM_SEG_HEAD:
+    COMMON_STRIDE: 4
+    CONVS_DIM: 128
+    IGNORE_VALUE: 255
+    IN_FEATURES:
+    - p2
+    - p3
+    - p4
+    - p5
+    LOSS_WEIGHT: 1.0
+    NAME: SemSegFPNHead
+    NORM: GN
+    NUM_CLASSES: 54
+  WEIGHTS: detectron2://ImageNetPretrained/MSRA/R-50.pkl
+OUTPUT_DIR: ./output
+SEED: 3
+SOLVER:
+  AMP:
+    ENABLED: false
+  BASE_LR: 0.0025
+  BASE_LR_END: 0.0
+  BIAS_LR_FACTOR: 1.0
+  CHECKPOINT_PERIOD: 5000
+  CLIP_GRADIENTS:
+    CLIP_TYPE: value
+    CLIP_VALUE: 1.0
+    ENABLED: false
+    NORM_TYPE: 2.0
+  GAMMA: 0.1
+  IMS_PER_BATCH: 2
+  LR_SCHEDULER_NAME: WarmupMultiStepLR
+  MAX_ITER: 1500
+  MOMENTUM: 0.9
+  NESTEROV: false
+  NUM_DECAYS: 3
+  REFERENCE_WORLD_SIZE: 0
+  RESCALE_INTERVAL: false
+  STEPS:
+  - 1200
+  WARMUP_FACTOR: 0.001
+  WARMUP_ITERS: 100
+  WARMUP_METHOD: linear
+  WEIGHT_DECAY: 0.0001
+  WEIGHT_DECAY_BIAS: null
+  WEIGHT_DECAY_NORM: 0.0
+TEST:
+  AUG:
+    ENABLED: false
+    FLIP: true
+    MAX_SIZE: 4000
+    MIN_SIZES:
+    - 400
+    - 500
+    - 600
+    - 700
+    - 800
+    - 900
+    - 1000
+    - 1100
+    - 1200
+  DETECTIONS_PER_IMAGE: 100
+  EVAL_PERIOD: 300
+  EXPECTED_RESULTS: []
+  KEYPOINT_OKS_SIGMAS: []
+  PRECISE_BN:
+    ENABLED: false
+    NUM_ITER: 200
+VERSION: 2
+VIS_PERIOD: 0
+
+[12/19 22:46:08 detectron2]: Full config saved to ./output/config.yaml
+[12/19 22:46:09 d2.engine.defaults]: Model:
+RetinaNet(
+  (backbone): FPN(
+    (fpn_lateral3): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral4): Conv2d(1024, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output4): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (fpn_lateral5): Conv2d(2048, 256, kernel_size=(1, 1), stride=(1, 1))
+    (fpn_output5): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (top_block): LastLevelP6P7(
+      (p6): Conv2d(2048, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+      (p7): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1))
+    )
+    (bottom_up): ResNet(
+      (stem): BasicStem(
+        (conv1): Conv2d(
+          3, 64, kernel_size=(7, 7), stride=(2, 2), padding=(3, 3), bias=False
+          (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+        )
+      )
+      (res2): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=64, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            64, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+        )
+      )
+      (res3): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            256, 128, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+        (3): BottleneckBlock(
+          (conv1): Conv2d(
+            512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=128, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            128, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+        )
+      )
+      (res4): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            512, 1024, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            512, 256, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (3): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (4): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+        (5): BottleneckBlock(
+          (conv1): Conv2d(
+            1024, 256, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=256, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            256, 1024, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=1024, eps=1e-05)
+          )
+        )
+      )
+      (res5): Sequential(
+        (0): BottleneckBlock(
+          (shortcut): Conv2d(
+            1024, 2048, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+          (conv1): Conv2d(
+            1024, 512, kernel_size=(1, 1), stride=(2, 2), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+        (1): BottleneckBlock(
+          (conv1): Conv2d(
+            2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+        (2): BottleneckBlock(
+          (conv1): Conv2d(
+            2048, 512, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv2): Conv2d(
+            512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=512, eps=1e-05)
+          )
+          (conv3): Conv2d(
+            512, 2048, kernel_size=(1, 1), stride=(1, 1), bias=False
+            (norm): FrozenBatchNorm2d(num_features=2048, eps=1e-05)
+          )
+        )
+      )
+    )
+  )
+  (head): RetinaNetHead(
+    (cls_subnet): Sequential(
+      (0): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): ReLU()
+      (2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (3): ReLU()
+      (4): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (5): ReLU()
+      (6): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (7): ReLU()
+    )
+    (bbox_subnet): Sequential(
+      (0): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): ReLU()
+      (2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (3): ReLU()
+      (4): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (5): ReLU()
+      (6): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (7): ReLU()
+    )
+    (cls_score): Conv2d(256, 720, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (bbox_pred): Conv2d(256, 36, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  )
+  (anchor_generator): DefaultAnchorGenerator(
+    (cell_anchors): BufferList()
+  )
+)
+[12/19 22:46:09 d2.data.datasets.coco]: Loaded 100 images in COCO format from datasets/coco/annotations/instances_val2017_100.json
+[12/19 22:46:09 d2.data.build]: Removed 2 images with no usable annotations. 98 images left.
+[12/19 22:46:09 d2.data.build]: Distribution of instances among all 80 categories:
+|   category    | #instances   |   category   | #instances   |   category    | #instances   |
+|:-------------:|:-------------|:------------:|:-------------|:-------------:|:-------------|
+|    person     | 341          |   bicycle    | 10           |      car      | 51           |
+|  motorcycle   | 23           |   airplane   | 0            |      bus      | 10           |
+|     train     | 2            |    truck     | 4            |     boat      | 13           |
+| traffic light | 9            | fire hydrant | 5            |   stop sign   | 1            |
+| parking meter | 0            |    bench     | 14           |     bird      | 13           |
+|      cat      | 2            |     dog      | 4            |     horse     | 5            |
+|     sheep     | 0            |     cow      | 1            |   elephant    | 3            |
+|     bear      | 6            |    zebra     | 16           |    giraffe    | 2            |
+|   backpack    | 8            |   umbrella   | 8            |    handbag    | 12           |
+|      tie      | 11           |   suitcase   | 0            |    frisbee    | 9            |
+|     skis      | 8            |  snowboard   | 1            |  sports ball  | 4            |
+|     kite      | 19           | baseball bat | 2            | baseball gl.. | 1            |
+|  skateboard   | 1            |  surfboard   | 3            | tennis racket | 9            |
+|    bottle     | 16           |  wine glass  | 5            |      cup      | 15           |
+|     fork      | 2            |    knife     | 0            |     spoon     | 1            |
+|     bowl      | 7            |    banana    | 1            |     apple     | 2            |
+|   sandwich    | 2            |    orange    | 0            |   broccoli    | 9            |
+|    carrot     | 4            |   hot dog    | 0            |     pizza     | 4            |
+|     donut     | 7            |     cake     | 0            |     chair     | 47           |
+|     couch     | 8            | potted plant | 1            |      bed      | 2            |
+| dining table  | 17           |    toilet    | 2            |      tv       | 3            |
+|    laptop     | 3            |    mouse     | 3            |    remote     | 4            |
+|   keyboard    | 2            |  cell phone  | 8            |   microwave   | 1            |
+|     oven      | 2            |   toaster    | 0            |     sink      | 2            |
+| refrigerator  | 1            |     book     | 19           |     clock     | 3            |
+|     vase      | 5            |   scissors   | 0            |  teddy bear   | 2            |
+|  hair drier   | 0            |  toothbrush  | 0            |               |              |
+|     total     | 841          |              |              |               |              |
+[12/19 22:46:09 d2.data.dataset_mapper]: [DatasetMapper] Augmentations used in training: [ResizeShortestEdge(short_edge_length=(320,), max_size=533, sample_style='choice'), RandomFlip()]
+[12/19 22:46:09 d2.data.build]: Using training sampler TrainingSampler
+[12/19 22:46:09 d2.data.common]: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 22:46:09 d2.data.common]: Serializing 98 elements to byte tensors and concatenating them all ...
+[12/19 22:46:09 d2.data.common]: Serialized dataset takes 0.46 MiB
+[12/19 22:46:09 d2.data.build]: Making batched data loader with batch_size=2
+[12/19 22:46:09 d2.checkpoint.detection_checkpoint]: [DetectionCheckpointer] Loading from detectron2://ImageNetPretrained/MSRA/R-50.pkl ...
+[12/19 22:46:09 fvcore.common.checkpoint]: [Checkpointer] Loading from cache/detectron2/ImageNetPretrained/MSRA/R-50.pkl ...
+[12/19 22:46:09 d2.checkpoint.c2_model_loading]: Renaming Caffe2 weights ......
+[12/19 22:46:09 d2.checkpoint.c2_model_loading]: Following weights matched with submodule backbone.bottom_up - Total num: 54
+WARNING [12/19 22:46:09 fvcore.common.checkpoint]: Some model parameters or buffers are not found in the checkpoint:
+backbone.fpn_lateral3.{bias, weight}
+backbone.fpn_lateral4.{bias, weight}
+backbone.fpn_lateral5.{bias, weight}
+backbone.fpn_output3.{bias, weight}
+backbone.fpn_output4.{bias, weight}
+backbone.fpn_output5.{bias, weight}
+backbone.top_block.p6.{bias, weight}
+backbone.top_block.p7.{bias, weight}
+head.bbox_pred.{bias, weight}
+head.bbox_subnet.0.{bias, weight}
+head.bbox_subnet.2.{bias, weight}
+head.bbox_subnet.4.{bias, weight}
+head.bbox_subnet.6.{bias, weight}
+head.cls_score.{bias, weight}
+head.cls_subnet.0.{bias, weight}
+head.cls_subnet.2.{bias, weight}
+head.cls_subnet.4.{bias, weight}
+head.cls_subnet.6.{bias, weight}
+WARNING [12/19 22:46:09 fvcore.common.checkpoint]: The checkpoint state_dict contains keys that are not used by the model:
+  fc1000.{bias, weight}
+  stem.conv1.bias
+[12/19 22:46:09 d2.engine.train_loop]: Starting training from iteration 0
+/usr/local/lib/python3.12/site-packages/torch/functional.py:505: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4381.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+[12/19 22:46:20 d2.utils.events]:  eta: 0:13:44  iter: 19  total_loss: 2.039  loss_cls: 1.154  loss_box_reg: 0.932    time: 0.5521  last_time: 0.6420  data_time: 0.0054  last_data_time: 0.0048   lr: 0.00047703  
+[12/19 22:46:33 d2.utils.events]:  eta: 0:14:06  iter: 39  total_loss: 1.834  loss_cls: 1.005  loss_box_reg: 0.6925    time: 0.6127  last_time: 0.5622  data_time: 0.0042  last_data_time: 0.0038   lr: 0.00097653  
+[12/19 22:46:53 d2.utils.events]:  eta: 0:13:58  iter: 59  total_loss: 1.944  loss_cls: 1.075  loss_box_reg: 0.8237    time: 0.7367  last_time: 0.5764  data_time: 0.0045  last_data_time: 0.0040   lr: 0.001476  
+[12/19 22:47:11 d2.utils.events]:  eta: 0:13:55  iter: 79  total_loss: 1.658  loss_cls: 0.9546  loss_box_reg: 0.7245    time: 0.7800  last_time: 1.5890  data_time: 0.0042  last_data_time: 0.0065   lr: 0.0019755  
+[12/19 22:47:36 d2.utils.events]:  eta: 0:14:15  iter: 99  total_loss: 1.644  loss_cls: 0.8985  loss_box_reg: 0.683    time: 0.8764  last_time: 0.5525  data_time: 0.0051  last_data_time: 0.0033   lr: 0.002475  
+[12/19 22:47:47 d2.utils.events]:  eta: 0:13:35  iter: 119  total_loss: 1.549  loss_cls: 0.789  loss_box_reg: 0.6938    time: 0.8231  last_time: 0.5387  data_time: 0.0039  last_data_time: 0.0049   lr: 0.0025  
+[12/19 22:48:02 d2.utils.events]:  eta: 0:13:25  iter: 139  total_loss: 1.566  loss_cls: 0.9669  loss_box_reg: 0.6527    time: 0.8111  last_time: 0.6236  data_time: 0.0044  last_data_time: 0.0048   lr: 0.0025  
+[12/19 22:48:19 d2.utils.events]:  eta: 0:13:29  iter: 159  total_loss: 2.135  loss_cls: 1.198  loss_box_reg: 0.8815    time: 0.8121  last_time: 0.5850  data_time: 0.0035  last_data_time: 0.0037   lr: 0.0025  
+[12/19 22:48:43 d2.utils.events]:  eta: 0:13:35  iter: 179  total_loss: 1.476  loss_cls: 0.8735  loss_box_reg: 0.6657    time: 0.8555  last_time: 4.0324  data_time: 0.0053  last_data_time: 0.0072   lr: 0.0025  
+[12/19 22:49:02 d2.utils.events]:  eta: 0:13:25  iter: 199  total_loss: 1.804  loss_cls: 1.067  loss_box_reg: 0.7551    time: 0.8653  last_time: 0.6446  data_time: 0.0046  last_data_time: 0.0042   lr: 0.0025  
+[12/19 22:49:27 d2.utils.events]:  eta: 0:13:10  iter: 219  total_loss: 1.78  loss_cls: 1.055  loss_box_reg: 0.7252    time: 0.9020  last_time: 1.7229  data_time: 0.0047  last_data_time: 0.0075   lr: 0.0025  
+[12/19 22:49:54 d2.utils.events]:  eta: 0:13:04  iter: 239  total_loss: 1.407  loss_cls: 0.866  loss_box_reg: 0.5118    time: 0.9402  last_time: 0.6007  data_time: 0.0052  last_data_time: 0.0065   lr: 0.0025  
+[12/19 22:50:31 d2.utils.events]:  eta: 0:13:06  iter: 259  total_loss: 1.695  loss_cls: 0.8758  loss_box_reg: 0.7989    time: 1.0087  last_time: 4.2333  data_time: 0.0057  last_data_time: 0.0089   lr: 0.0025  
+[12/19 22:51:06 d2.utils.events]:  eta: 0:13:04  iter: 279  total_loss: 1.76  loss_cls: 0.7767  loss_box_reg: 0.8421    time: 1.0627  last_time: 0.5903  data_time: 0.0051  last_data_time: 0.0058   lr: 0.0025  
+[12/19 22:51:19 d2.data.datasets.coco]: Loaded 100 images in COCO format from datasets/coco/annotations/instances_val2017_100.json
+[12/19 22:51:19 d2.data.dataset_mapper]: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(320, 320), max_size=533, sample_style='choice')]
+[12/19 22:51:19 d2.data.common]: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 22:51:19 d2.data.common]: Serializing 100 elements to byte tensors and concatenating them all ...
+[12/19 22:51:19 d2.data.common]: Serialized dataset takes 0.46 MiB
+[12/19 22:51:19 d2.evaluation.evaluator]: Start inference on 100 batches
+[12/19 22:51:21 d2.evaluation.evaluator]: Inference done 11/100. Dataloading: 0.0014 s/iter. Inference: 0.1450 s/iter. Eval: 0.0002 s/iter. Total: 0.1466 s/iter. ETA=0:00:13
+[12/19 22:51:26 d2.evaluation.evaluator]: Inference done 56/100. Dataloading: 0.0012 s/iter. Inference: 0.1156 s/iter. Eval: 0.0002 s/iter. Total: 0.1170 s/iter. ETA=0:00:05
+[12/19 22:51:31 d2.evaluation.evaluator]: Inference done 79/100. Dataloading: 0.0012 s/iter. Inference: 0.1478 s/iter. Eval: 0.0002 s/iter. Total: 0.1492 s/iter. ETA=0:00:03
+[12/19 22:51:34 d2.evaluation.evaluator]: Total inference time: 0:00:13.310568 (0.140111 s / iter per device, on 1 devices)
+[12/19 22:51:34 d2.evaluation.evaluator]: Total inference pure compute time: 0:00:13 (0.138269 s / iter per device, on 1 devices)
+[12/19 22:51:34 d2.evaluation.coco_evaluation]: Preparing results for COCO format ...
+[12/19 22:51:34 d2.evaluation.coco_evaluation]: Saving results to ./output/inference/coco_instances_results.json
+[12/19 22:51:34 d2.evaluation.coco_evaluation]: Evaluating predictions with unofficial COCO API...
+Loading and preparing results...
+DONE (t=0.01s)
+creating index...
+index created!
+[12/19 22:51:34 d2.evaluation.fast_eval_api]: Evaluate annotation type *bbox*
+[12/19 22:51:34 d2.evaluation.fast_eval_api]: COCOeval_opt.evaluate() finished in 0.40 seconds.
+[12/19 22:51:34 d2.evaluation.fast_eval_api]: Accumulating evaluation results...
+[12/19 22:51:34 d2.evaluation.fast_eval_api]: COCOeval_opt.accumulate() finished in 0.22 seconds.
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.001
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.003
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.001
+[12/19 22:51:34 d2.evaluation.coco_evaluation]: Evaluation results for bbox: 
+|  AP   |  AP50  |  AP75  |  APs  |  APm  |  APl  |
+|:-----:|:------:|:------:|:-----:|:-----:|:-----:|
+| 0.014 | 0.036  | 0.005  | 0.001 | 0.039 | 0.004 |
+[12/19 22:51:34 d2.evaluation.coco_evaluation]: Per-category bbox AP: 
+| category      | AP    | category     | AP    | category       | AP    |
+|:--------------|:------|:-------------|:------|:---------------|:------|
+| person        | 0.939 | bicycle      | 0.000 | car            | 0.000 |
+| motorcycle    | 0.000 | airplane     | nan   | bus            | 0.000 |
+| train         | 0.000 | truck        | 0.000 | boat           | 0.000 |
+| traffic light | 0.000 | fire hydrant | 0.000 | stop sign      | 0.000 |
+| parking meter | nan   | bench        | 0.000 | bird           | 0.000 |
+| cat           | 0.000 | dog          | 0.000 | horse          | 0.000 |
+| sheep         | nan   | cow          | 0.000 | elephant       | 0.000 |
+| bear          | 0.000 | zebra        | 0.000 | giraffe        | 0.000 |
+| backpack      | 0.000 | umbrella     | 0.000 | handbag        | 0.000 |
+| tie           | 0.000 | suitcase     | nan   | frisbee        | 0.000 |
+| skis          | 0.000 | snowboard    | 0.000 | sports ball    | 0.000 |
+| kite          | 0.000 | baseball bat | 0.000 | baseball glove | 0.000 |
+| skateboard    | 0.000 | surfboard    | 0.000 | tennis racket  | 0.000 |
+| bottle        | 0.000 | wine glass   | 0.000 | cup            | 0.000 |
+| fork          | 0.000 | knife        | nan   | spoon          | 0.000 |
+| bowl          | 0.000 | banana       | 0.000 | apple          | 0.000 |
+| sandwich      | 0.000 | orange       | nan   | broccoli       | 0.000 |
+| carrot        | 0.000 | hot dog      | nan   | pizza          | 0.000 |
+| donut         | 0.000 | cake         | nan   | chair          | 0.000 |
+| couch         | 0.000 | potted plant | 0.000 | bed            | 0.000 |
+| dining table  | 0.000 | toilet       | 0.000 | tv             | 0.000 |
+| laptop        | 0.000 | mouse        | 0.000 | remote         | 0.000 |
+| keyboard      | 0.000 | cell phone   | 0.000 | microwave      | 0.000 |
+| oven          | 0.000 | toaster      | nan   | sink           | 0.000 |
+| refrigerator  | 0.000 | book         | 0.000 | clock          | 0.000 |
+| vase          | 0.000 | scissors     | nan   | teddy bear     | 0.000 |
+| hair drier    | nan   | toothbrush   | nan   |                |       |
+[12/19 22:51:34 d2.engine.defaults]: Evaluation results for coco_2017_val_100 in csv format:
+[12/19 22:51:34 d2.evaluation.testing]: copypaste: Task: bbox
+[12/19 22:51:34 d2.evaluation.testing]: copypaste: AP,AP50,AP75,APs,APm,APl
+[12/19 22:51:34 d2.evaluation.testing]: copypaste: 0.0138,0.0359,0.0050,0.0006,0.0395,0.0036
+[12/19 22:51:34 d2.utils.events]:  eta: 0:12:50  iter: 299  total_loss: 1.839  loss_cls: 1.131  loss_box_reg: 0.6792    time: 1.0365  last_time: 1.1488  data_time: 0.0043  last_data_time: 0.0046   lr: 0.0025  
+[12/19 22:52:04 d2.utils.events]:  eta: 0:12:37  iter: 319  total_loss: 1.312  loss_cls: 0.686  loss_box_reg: 0.5962    time: 1.0632  last_time: 0.5743  data_time: 0.0047  last_data_time: 0.0023   lr: 0.0025  
+[12/19 22:52:33 d2.utils.events]:  eta: 0:12:25  iter: 339  total_loss: 1.853  loss_cls: 1.01  loss_box_reg: 0.7722    time: 1.0866  last_time: 0.6473  data_time: 0.0047  last_data_time: 0.0047   lr: 0.0025  
+[12/19 22:52:45 d2.utils.events]:  eta: 0:12:04  iter: 359  total_loss: 1.995  loss_cls: 1.019  loss_box_reg: 0.7679    time: 1.0588  last_time: 0.5117  data_time: 0.0041  last_data_time: 0.0049   lr: 0.0025  
+[12/19 22:52:56 d2.utils.events]:  eta: 0:11:43  iter: 379  total_loss: 1.934  loss_cls: 1.161  loss_box_reg: 0.8178    time: 1.0318  last_time: 0.5302  data_time: 0.0035  last_data_time: 0.0036   lr: 0.0025  
+[12/19 22:53:07 d2.utils.events]:  eta: 0:11:22  iter: 399  total_loss: 1.745  loss_cls: 0.9012  loss_box_reg: 0.7612    time: 1.0074  last_time: 0.5226  data_time: 0.0038  last_data_time: 0.0038   lr: 0.0025  
+[12/19 22:53:18 d2.utils.events]:  eta: 0:11:07  iter: 419  total_loss: 1.865  loss_cls: 1.164  loss_box_reg: 0.7219    time: 0.9874  last_time: 0.6203  data_time: 0.0040  last_data_time: 0.0038   lr: 0.0025  
+[12/19 22:53:29 d2.utils.events]:  eta: 0:10:49  iter: 439  total_loss: 1.644  loss_cls: 1.018  loss_box_reg: 0.6258    time: 0.9671  last_time: 0.5202  data_time: 0.0039  last_data_time: 0.0051   lr: 0.0025  
+[12/19 22:53:41 d2.utils.events]:  eta: 0:10:33  iter: 459  total_loss: 1.876  loss_cls: 1.059  loss_box_reg: 0.7688    time: 0.9499  last_time: 0.5772  data_time: 0.0037  last_data_time: 0.0039   lr: 0.0025  
+[12/19 22:53:52 d2.utils.events]:  eta: 0:10:17  iter: 479  total_loss: 1.518  loss_cls: 0.8457  loss_box_reg: 0.6994    time: 0.9329  last_time: 0.5366  data_time: 0.0042  last_data_time: 0.0023   lr: 0.0025  
+[12/19 22:54:03 d2.utils.events]:  eta: 0:10:03  iter: 499  total_loss: 1.793  loss_cls: 0.9138  loss_box_reg: 0.9258    time: 0.9176  last_time: 0.5291  data_time: 0.0037  last_data_time: 0.0038   lr: 0.0025  
+[12/19 22:54:14 d2.utils.events]:  eta: 0:09:48  iter: 519  total_loss: 1.264  loss_cls: 0.6844  loss_box_reg: 0.4613    time: 0.9035  last_time: 0.5320  data_time: 0.0037  last_data_time: 0.0034   lr: 0.0025  
+[12/19 22:54:24 d2.utils.events]:  eta: 0:09:33  iter: 539  total_loss: 1.744  loss_cls: 0.9157  loss_box_reg: 0.6972    time: 0.8895  last_time: 0.5004  data_time: 0.0038  last_data_time: 0.0045   lr: 0.0025  
+[12/19 22:54:35 d2.utils.events]:  eta: 0:09:19  iter: 559  total_loss: 1.92  loss_cls: 0.9886  loss_box_reg: 0.7672    time: 0.8770  last_time: 0.5735  data_time: 0.0038  last_data_time: 0.0025   lr: 0.0025  
+[12/19 22:54:46 d2.utils.events]:  eta: 0:09:06  iter: 579  total_loss: 1.899  loss_cls: 1.013  loss_box_reg: 0.8124    time: 0.8664  last_time: 0.4223  data_time: 0.0035  last_data_time: 0.0041   lr: 0.0025  
+[12/19 22:54:57 d2.data.datasets.coco]: Loaded 100 images in COCO format from datasets/coco/annotations/instances_val2017_100.json
+[12/19 22:54:57 d2.data.dataset_mapper]: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(320, 320), max_size=533, sample_style='choice')]
+[12/19 22:54:57 d2.data.common]: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 22:54:57 d2.data.common]: Serializing 100 elements to byte tensors and concatenating them all ...
+[12/19 22:54:57 d2.data.common]: Serialized dataset takes 0.46 MiB
+[12/19 22:54:57 d2.evaluation.evaluator]: Start inference on 100 batches
+[12/19 22:54:59 d2.evaluation.evaluator]: Inference done 11/100. Dataloading: 0.0009 s/iter. Inference: 0.0861 s/iter. Eval: 0.0000 s/iter. Total: 0.0870 s/iter. ETA=0:00:07
+[12/19 22:55:04 d2.evaluation.evaluator]: Inference done 64/100. Dataloading: 0.0012 s/iter. Inference: 0.0929 s/iter. Eval: 0.0000 s/iter. Total: 0.0941 s/iter. ETA=0:00:03
+[12/19 22:55:07 d2.evaluation.evaluator]: Total inference time: 0:00:09.151639 (0.096333 s / iter per device, on 1 devices)
+[12/19 22:55:07 d2.evaluation.evaluator]: Total inference pure compute time: 0:00:08 (0.094723 s / iter per device, on 1 devices)
+[12/19 22:55:07 d2.evaluation.coco_evaluation]: Preparing results for COCO format ...
+[12/19 22:55:07 d2.evaluation.coco_evaluation]: Saving results to ./output/inference/coco_instances_results.json
+[12/19 22:55:07 d2.evaluation.coco_evaluation]: Evaluating predictions with unofficial COCO API...
+WARNING [12/19 22:55:07 d2.evaluation.coco_evaluation]: No predictions from the model!
+[12/19 22:55:07 d2.engine.defaults]: Evaluation results for coco_2017_val_100 in csv format:
+[12/19 22:55:07 d2.evaluation.testing]: copypaste: Task: bbox
+[12/19 22:55:07 d2.evaluation.testing]: copypaste: AP,AP50,AP75,APs,APm,APl
+[12/19 22:55:07 d2.evaluation.testing]: copypaste: nan,nan,nan,nan,nan,nan
+[12/19 22:55:07 d2.utils.events]:  eta: 0:08:52  iter: 599  total_loss: 1.861  loss_cls: 1.077  loss_box_reg: 0.7938    time: 0.8557  last_time: 0.5164  data_time: 0.0041  last_data_time: 0.0022   lr: 0.0025  
+[12/19 22:55:22 d2.utils.events]:  eta: 0:08:42  iter: 619  total_loss: 1.784  loss_cls: 1.054  loss_box_reg: 0.6981    time: 0.8523  last_time: 0.5658  data_time: 0.0045  last_data_time: 0.0059   lr: 0.0025  
+[12/19 22:55:34 d2.utils.events]:  eta: 0:08:30  iter: 639  total_loss: 1.431  loss_cls: 0.8542  loss_box_reg: 0.5596    time: 0.8443  last_time: 0.5611  data_time: 0.0043  last_data_time: 0.0053   lr: 0.0025  
+[12/19 22:55:46 d2.utils.events]:  eta: 0:08:18  iter: 659  total_loss: 1.957  loss_cls: 1.077  loss_box_reg: 0.7504    time: 0.8365  last_time: 0.6147  data_time: 0.0043  last_data_time: 0.0048   lr: 0.0025  
+[12/19 22:55:58 d2.utils.events]:  eta: 0:08:06  iter: 679  total_loss: 1.407  loss_cls: 0.8136  loss_box_reg: 0.5651    time: 0.8298  last_time: 0.5810  data_time: 0.0044  last_data_time: 0.0038   lr: 0.0025  
+[12/19 22:56:10 d2.utils.events]:  eta: 0:07:53  iter: 699  total_loss: 1.754  loss_cls: 1.065  loss_box_reg: 0.6756    time: 0.8225  last_time: 0.5683  data_time: 0.0038  last_data_time: 0.0042   lr: 0.0025  
+[12/19 22:56:21 d2.utils.events]:  eta: 0:07:40  iter: 719  total_loss: 1.299  loss_cls: 0.7984  loss_box_reg: 0.5105    time: 0.8155  last_time: 0.4540  data_time: 0.0038  last_data_time: 0.0032   lr: 0.0025  
+[12/19 22:56:32 d2.utils.events]:  eta: 0:07:27  iter: 739  total_loss: 1.949  loss_cls: 1.238  loss_box_reg: 0.7301    time: 0.8083  last_time: 0.5289  data_time: 0.0038  last_data_time: 0.0028   lr: 0.0025  
+[12/19 22:56:43 d2.utils.events]:  eta: 0:07:14  iter: 759  total_loss: 1.676  loss_cls: 0.9371  loss_box_reg: 0.6114    time: 0.8015  last_time: 0.5473  data_time: 0.0036  last_data_time: 0.0027   lr: 0.0025  
+[12/19 22:56:54 d2.utils.events]:  eta: 0:07:00  iter: 779  total_loss: 1.417  loss_cls: 0.8355  loss_box_reg: 0.501    time: 0.7950  last_time: 0.5173  data_time: 0.0035  last_data_time: 0.0047   lr: 0.0025  
+[12/19 22:57:05 d2.utils.events]:  eta: 0:06:47  iter: 799  total_loss: 1.233  loss_cls: 0.7403  loss_box_reg: 0.5532    time: 0.7890  last_time: 0.5635  data_time: 0.0035  last_data_time: 0.0039   lr: 0.0025  
+[12/19 22:57:16 d2.utils.events]:  eta: 0:06:34  iter: 819  total_loss: 1.804  loss_cls: 0.9392  loss_box_reg: 0.8006    time: 0.7833  last_time: 0.5098  data_time: 0.0038  last_data_time: 0.0050   lr: 0.0025  
+[12/19 22:57:27 d2.utils.events]:  eta: 0:06:22  iter: 839  total_loss: 1.261  loss_cls: 0.7279  loss_box_reg: 0.5161    time: 0.7778  last_time: 0.5825  data_time: 0.0039  last_data_time: 0.0051   lr: 0.0025  
+[12/19 22:57:38 d2.utils.events]:  eta: 0:06:09  iter: 859  total_loss: 1.236  loss_cls: 0.6244  loss_box_reg: 0.6145    time: 0.7725  last_time: 0.4985  data_time: 0.0038  last_data_time: 0.0035   lr: 0.0025  
+[12/19 22:57:49 d2.utils.events]:  eta: 0:05:57  iter: 879  total_loss: 1.54  loss_cls: 0.8128  loss_box_reg: 0.5949    time: 0.7671  last_time: 0.6561  data_time: 0.0036  last_data_time: 0.0053   lr: 0.0025  
+[12/19 22:58:00 d2.data.datasets.coco]: Loaded 100 images in COCO format from datasets/coco/annotations/instances_val2017_100.json
+[12/19 22:58:00 d2.data.dataset_mapper]: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(320, 320), max_size=533, sample_style='choice')]
+[12/19 22:58:00 d2.data.common]: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 22:58:00 d2.data.common]: Serializing 100 elements to byte tensors and concatenating them all ...
+[12/19 22:58:00 d2.data.common]: Serialized dataset takes 0.46 MiB
+[12/19 22:58:00 d2.evaluation.evaluator]: Start inference on 100 batches
+[12/19 22:58:02 d2.evaluation.evaluator]: Inference done 11/100. Dataloading: 0.0009 s/iter. Inference: 0.0921 s/iter. Eval: 0.0002 s/iter. Total: 0.0932 s/iter. ETA=0:00:08
+[12/19 22:58:07 d2.evaluation.evaluator]: Inference done 62/100. Dataloading: 0.0010 s/iter. Inference: 0.0967 s/iter. Eval: 0.0002 s/iter. Total: 0.0980 s/iter. ETA=0:00:03
+[12/19 22:58:10 d2.evaluation.evaluator]: Total inference time: 0:00:09.256024 (0.097432 s / iter per device, on 1 devices)
+[12/19 22:58:10 d2.evaluation.evaluator]: Total inference pure compute time: 0:00:09 (0.095882 s / iter per device, on 1 devices)
+[12/19 22:58:10 d2.evaluation.coco_evaluation]: Preparing results for COCO format ...
+[12/19 22:58:10 d2.evaluation.coco_evaluation]: Saving results to ./output/inference/coco_instances_results.json
+[12/19 22:58:10 d2.evaluation.coco_evaluation]: Evaluating predictions with unofficial COCO API...
+Loading and preparing results...
+DONE (t=0.01s)
+creating index...
+index created!
+[12/19 22:58:10 d2.evaluation.fast_eval_api]: Evaluate annotation type *bbox*
+[12/19 22:58:10 d2.evaluation.fast_eval_api]: COCOeval_opt.evaluate() finished in 0.15 seconds.
+[12/19 22:58:10 d2.evaluation.fast_eval_api]: Accumulating evaluation results...
+[12/19 22:58:11 d2.evaluation.fast_eval_api]: COCOeval_opt.accumulate() finished in 0.10 seconds.
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.001
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.000
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.001
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.001
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.001
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.003
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.001
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.007
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.008
+[12/19 22:58:11 d2.evaluation.coco_evaluation]: Evaluation results for bbox: 
+|  AP   |  AP50  |  AP75  |  APs  |  APm  |  APl  |
+|:-----:|:------:|:------:|:-----:|:-----:|:-----:|
+| 0.025 | 0.086  | 0.004  | 0.041 | 0.092 | 0.071 |
+[12/19 22:58:11 d2.evaluation.coco_evaluation]: Per-category bbox AP: 
+| category      | AP    | category     | AP    | category       | AP    |
+|:--------------|:------|:-------------|:------|:---------------|:------|
+| person        | 1.702 | bicycle      | 0.000 | car            | 0.000 |
+| motorcycle    | 0.000 | airplane     | nan   | bus            | 0.000 |
+| train         | 0.000 | truck        | 0.000 | boat           | 0.000 |
+| traffic light | 0.000 | fire hydrant | 0.000 | stop sign      | 0.000 |
+| parking meter | nan   | bench        | 0.000 | bird           | 0.000 |
+| cat           | 0.000 | dog          | 0.000 | horse          | 0.000 |
+| sheep         | nan   | cow          | 0.000 | elephant       | 0.000 |
+| bear          | 0.000 | zebra        | 0.000 | giraffe        | 0.000 |
+| backpack      | 0.000 | umbrella     | 0.000 | handbag        | 0.000 |
+| tie           | 0.000 | suitcase     | nan   | frisbee        | 0.000 |
+| skis          | 0.000 | snowboard    | 0.000 | sports ball    | 0.000 |
+| kite          | 0.000 | baseball bat | 0.000 | baseball glove | 0.000 |
+| skateboard    | 0.000 | surfboard    | 0.000 | tennis racket  | 0.000 |
+| bottle        | 0.000 | wine glass   | 0.000 | cup            | 0.000 |
+| fork          | 0.000 | knife        | nan   | spoon          | 0.000 |
+| bowl          | 0.000 | banana       | 0.000 | apple          | 0.000 |
+| sandwich      | 0.000 | orange       | nan   | broccoli       | 0.000 |
+| carrot        | 0.000 | hot dog      | nan   | pizza          | 0.000 |
+| donut         | 0.000 | cake         | nan   | chair          | 0.000 |
+| couch         | 0.000 | potted plant | 0.000 | bed            | 0.000 |
+| dining table  | 0.000 | toilet       | 0.000 | tv             | 0.000 |
+| laptop        | 0.000 | mouse        | 0.000 | remote         | 0.000 |
+| keyboard      | 0.000 | cell phone   | 0.000 | microwave      | 0.000 |
+| oven          | 0.000 | toaster      | nan   | sink           | 0.000 |
+| refrigerator  | 0.000 | book         | 0.000 | clock          | 0.000 |
+| vase          | 0.000 | scissors     | nan   | teddy bear     | 0.000 |
+| hair drier    | nan   | toothbrush   | nan   |                |       |
+[12/19 22:58:11 d2.engine.defaults]: Evaluation results for coco_2017_val_100 in csv format:
+[12/19 22:58:11 d2.evaluation.testing]: copypaste: Task: bbox
+[12/19 22:58:11 d2.evaluation.testing]: copypaste: AP,AP50,AP75,APs,APm,APl
+[12/19 22:58:11 d2.evaluation.testing]: copypaste: 0.0250,0.0863,0.0044,0.0411,0.0915,0.0707
+[12/19 22:58:11 d2.utils.events]:  eta: 0:05:46  iter: 899  total_loss: 1.623  loss_cls: 0.8916  loss_box_reg: 0.6634    time: 0.7624  last_time: 0.6237  data_time: 0.0036  last_data_time: 0.0004   lr: 0.0025  
+[12/19 22:58:22 d2.utils.events]:  eta: 0:05:34  iter: 919  total_loss: 1.275  loss_cls: 0.6767  loss_box_reg: 0.5525    time: 0.7580  last_time: 0.4896  data_time: 0.0038  last_data_time: 0.0041   lr: 0.0025  
+[12/19 22:58:33 d2.utils.events]:  eta: 0:05:22  iter: 939  total_loss: 1.602  loss_cls: 0.813  loss_box_reg: 0.5841    time: 0.7536  last_time: 0.5351  data_time: 0.0035  last_data_time: 0.0037   lr: 0.0025  
+[12/19 22:58:44 d2.utils.events]:  eta: 0:05:10  iter: 959  total_loss: 1.621  loss_cls: 0.8899  loss_box_reg: 0.7054    time: 0.7491  last_time: 0.5526  data_time: 0.0039  last_data_time: 0.0037   lr: 0.0025  
+[12/19 22:58:55 d2.utils.events]:  eta: 0:04:58  iter: 979  total_loss: 1.348  loss_cls: 0.7532  loss_box_reg: 0.5944    time: 0.7449  last_time: 0.5257  data_time: 0.0037  last_data_time: 0.0039   lr: 0.0025  
+[12/19 22:59:05 d2.utils.events]:  eta: 0:04:46  iter: 999  total_loss: 1.387  loss_cls: 0.7393  loss_box_reg: 0.6443    time: 0.7408  last_time: 0.5347  data_time: 0.0037  last_data_time: 0.0035   lr: 0.0025  
+[12/19 22:59:16 d2.utils.events]:  eta: 0:04:35  iter: 1019  total_loss: 1.344  loss_cls: 0.6736  loss_box_reg: 0.6705    time: 0.7369  last_time: 0.5203  data_time: 0.0040  last_data_time: 0.0038   lr: 0.0025  
+[12/19 22:59:27 d2.utils.events]:  eta: 0:04:23  iter: 1039  total_loss: 1.422  loss_cls: 0.663  loss_box_reg: 0.6358    time: 0.7335  last_time: 0.5929  data_time: 0.0039  last_data_time: 0.0036   lr: 0.0025  
+[12/19 22:59:38 d2.utils.events]:  eta: 0:04:11  iter: 1059  total_loss: 1.506  loss_cls: 0.9162  loss_box_reg: 0.5773    time: 0.7298  last_time: 0.5839  data_time: 0.0040  last_data_time: 0.0026   lr: 0.0025  
+[12/19 22:59:49 d2.utils.events]:  eta: 0:03:59  iter: 1079  total_loss: 1.321  loss_cls: 0.6878  loss_box_reg: 0.6324    time: 0.7266  last_time: 0.5298  data_time: 0.0039  last_data_time: 0.0038   lr: 0.0025  
+[12/19 23:00:00 d2.utils.events]:  eta: 0:03:47  iter: 1099  total_loss: 1.2  loss_cls: 0.5981  loss_box_reg: 0.4817    time: 0.7236  last_time: 0.6168  data_time: 0.0037  last_data_time: 0.0025   lr: 0.0025  
+[12/19 23:00:12 d2.utils.events]:  eta: 0:03:35  iter: 1119  total_loss: 1.255  loss_cls: 0.7597  loss_box_reg: 0.5195    time: 0.7206  last_time: 0.5578  data_time: 0.0038  last_data_time: 0.0066   lr: 0.0025  
+[12/19 23:00:22 d2.utils.events]:  eta: 0:03:24  iter: 1139  total_loss: 1.744  loss_cls: 0.9783  loss_box_reg: 0.7109    time: 0.7174  last_time: 0.5967  data_time: 0.0039  last_data_time: 0.0036   lr: 0.0025  
+[12/19 23:00:34 d2.utils.events]:  eta: 0:03:12  iter: 1159  total_loss: 1.484  loss_cls: 0.8756  loss_box_reg: 0.4959    time: 0.7147  last_time: 0.5042  data_time: 0.0038  last_data_time: 0.0027   lr: 0.0025  
+[12/19 23:00:45 d2.utils.events]:  eta: 0:03:00  iter: 1179  total_loss: 1.49  loss_cls: 0.9408  loss_box_reg: 0.5573    time: 0.7121  last_time: 0.5025  data_time: 0.0039  last_data_time: 0.0038   lr: 0.0025  
+[12/19 23:00:56 d2.data.datasets.coco]: Loaded 100 images in COCO format from datasets/coco/annotations/instances_val2017_100.json
+[12/19 23:00:56 d2.data.dataset_mapper]: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(320, 320), max_size=533, sample_style='choice')]
+[12/19 23:00:56 d2.data.common]: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 23:00:56 d2.data.common]: Serializing 100 elements to byte tensors and concatenating them all ...
+[12/19 23:00:56 d2.data.common]: Serialized dataset takes 0.46 MiB
+[12/19 23:00:56 d2.evaluation.evaluator]: Start inference on 100 batches
+[12/19 23:00:57 d2.evaluation.evaluator]: Inference done 11/100. Dataloading: 0.0010 s/iter. Inference: 0.0870 s/iter. Eval: 0.0000 s/iter. Total: 0.0881 s/iter. ETA=0:00:07
+[12/19 23:01:02 d2.evaluation.evaluator]: Inference done 63/100. Dataloading: 0.0012 s/iter. Inference: 0.0951 s/iter. Eval: 0.0000 s/iter. Total: 0.0964 s/iter. ETA=0:00:03
+[12/19 23:01:06 d2.evaluation.evaluator]: Total inference time: 0:00:08.942990 (0.094137 s / iter per device, on 1 devices)
+[12/19 23:01:06 d2.evaluation.evaluator]: Total inference pure compute time: 0:00:08 (0.092486 s / iter per device, on 1 devices)
+[12/19 23:01:06 d2.evaluation.coco_evaluation]: Preparing results for COCO format ...
+[12/19 23:01:06 d2.evaluation.coco_evaluation]: Saving results to ./output/inference/coco_instances_results.json
+[12/19 23:01:06 d2.evaluation.coco_evaluation]: Evaluating predictions with unofficial COCO API...
+WARNING [12/19 23:01:06 d2.evaluation.coco_evaluation]: No predictions from the model!
+[12/19 23:01:06 d2.engine.defaults]: Evaluation results for coco_2017_val_100 in csv format:
+[12/19 23:01:06 d2.evaluation.testing]: copypaste: Task: bbox
+[12/19 23:01:06 d2.evaluation.testing]: copypaste: AP,AP50,AP75,APs,APm,APl
+[12/19 23:01:06 d2.evaluation.testing]: copypaste: nan,nan,nan,nan,nan,nan
+[12/19 23:01:06 d2.utils.events]:  eta: 0:02:48  iter: 1199  total_loss: 1.353  loss_cls: 0.8641  loss_box_reg: 0.5301    time: 0.7094  last_time: 0.6170  data_time: 0.0038  last_data_time: 0.0023   lr: 0.0025  
+[12/19 23:01:17 d2.utils.events]:  eta: 0:02:36  iter: 1219  total_loss: 1.605  loss_cls: 0.9429  loss_box_reg: 0.5679    time: 0.7070  last_time: 0.5186  data_time: 0.0037  last_data_time: 0.0050   lr: 0.00025  
+[12/19 23:01:28 d2.utils.events]:  eta: 0:02:25  iter: 1239  total_loss: 1.624  loss_cls: 1.011  loss_box_reg: 0.5597    time: 0.7048  last_time: 0.5608  data_time: 0.0036  last_data_time: 0.0038   lr: 0.00025  
+[12/19 23:01:40 d2.utils.events]:  eta: 0:02:13  iter: 1259  total_loss: 1.573  loss_cls: 1.049  loss_box_reg: 0.5439    time: 0.7028  last_time: 0.5240  data_time: 0.0034  last_data_time: 0.0036   lr: 0.00025  
+[12/19 23:01:51 d2.utils.events]:  eta: 0:02:02  iter: 1279  total_loss: 1.404  loss_cls: 0.9032  loss_box_reg: 0.4966    time: 0.7004  last_time: 0.5572  data_time: 0.0038  last_data_time: 0.0061   lr: 0.00025  
+[12/19 23:02:02 d2.utils.events]:  eta: 0:01:50  iter: 1299  total_loss: 1.399  loss_cls: 0.9763  loss_box_reg: 0.4468    time: 0.6981  last_time: 0.4835  data_time: 0.0035  last_data_time: 0.0035   lr: 0.00025  
+[12/19 23:02:13 d2.utils.events]:  eta: 0:01:39  iter: 1319  total_loss: 1.393  loss_cls: 0.8714  loss_box_reg: 0.4815    time: 0.6957  last_time: 0.4948  data_time: 0.0039  last_data_time: 0.0035   lr: 0.00025  
+[12/19 23:02:24 d2.utils.events]:  eta: 0:01:27  iter: 1339  total_loss: 1.198  loss_cls: 0.8524  loss_box_reg: 0.387    time: 0.6934  last_time: 0.5732  data_time: 0.0037  last_data_time: 0.0025   lr: 0.00025  
+[12/19 23:02:35 d2.utils.events]:  eta: 0:01:16  iter: 1359  total_loss: 1.295  loss_cls: 0.8683  loss_box_reg: 0.4694    time: 0.6913  last_time: 0.5656  data_time: 0.0035  last_data_time: 0.0022   lr: 0.00025  
+[12/19 23:02:45 d2.utils.events]:  eta: 0:01:05  iter: 1379  total_loss: 1.711  loss_cls: 1.099  loss_box_reg: 0.5714    time: 0.6891  last_time: 0.4950  data_time: 0.0037  last_data_time: 0.0038   lr: 0.00025  
+[12/19 23:02:56 d2.utils.events]:  eta: 0:00:54  iter: 1399  total_loss: 1.262  loss_cls: 0.834  loss_box_reg: 0.3957    time: 0.6868  last_time: 0.6024  data_time: 0.0036  last_data_time: 0.0037   lr: 0.00025  
+[12/19 23:03:07 d2.utils.events]:  eta: 0:00:43  iter: 1419  total_loss: 1.591  loss_cls: 0.8778  loss_box_reg: 0.5829    time: 0.6850  last_time: 0.6063  data_time: 0.0034  last_data_time: 0.0034   lr: 0.00025  
+[12/19 23:03:18 d2.utils.events]:  eta: 0:00:32  iter: 1439  total_loss: 1.452  loss_cls: 0.83  loss_box_reg: 0.5494    time: 0.6830  last_time: 0.6244  data_time: 0.0038  last_data_time: 0.0048   lr: 0.00025  
+[12/19 23:03:29 d2.utils.events]:  eta: 0:00:21  iter: 1459  total_loss: 1.364  loss_cls: 0.9434  loss_box_reg: 0.4863    time: 0.6811  last_time: 0.5031  data_time: 0.0037  last_data_time: 0.0047   lr: 0.00025  
+[12/19 23:03:40 d2.utils.events]:  eta: 0:00:10  iter: 1479  total_loss: 1.452  loss_cls: 0.8388  loss_box_reg: 0.474    time: 0.6795  last_time: 0.7038  data_time: 0.0037  last_data_time: 0.0052   lr: 0.00025  
+[12/19 23:03:52 fvcore.common.checkpoint]: Saving checkpoint to ./output/model_final.pth
+[12/19 23:03:52 d2.utils.events]:  eta: 0:00:00  iter: 1499  total_loss: 1.381  loss_cls: 0.9168  loss_box_reg: 0.5387    time: 0.6781  last_time: 0.5618  data_time: 0.0035  last_data_time: 0.0026   lr: 0.00025  
+[12/19 23:03:52 d2.engine.hooks]: Overall training speed: 1498 iterations in 0:16:55 (0.6781 s / it)
+[12/19 23:03:52 d2.engine.hooks]: Total training time: 0:17:41 (0:00:45 on hooks)
+[12/19 23:03:52 d2.data.datasets.coco]: Loaded 100 images in COCO format from datasets/coco/annotations/instances_val2017_100.json
+[12/19 23:03:52 d2.data.dataset_mapper]: [DatasetMapper] Augmentations used in inference: [ResizeShortestEdge(short_edge_length=(320, 320), max_size=533, sample_style='choice')]
+[12/19 23:03:52 d2.data.common]: Serializing the dataset using: <class 'detectron2.data.common._TorchSerializedList'>
+[12/19 23:03:52 d2.data.common]: Serializing 100 elements to byte tensors and concatenating them all ...
+[12/19 23:03:52 d2.data.common]: Serialized dataset takes 0.46 MiB
+[12/19 23:03:52 d2.evaluation.evaluator]: Start inference on 100 batches
+[12/19 23:03:53 d2.evaluation.evaluator]: Inference done 11/100. Dataloading: 0.0009 s/iter. Inference: 0.0911 s/iter. Eval: 0.0001 s/iter. Total: 0.0922 s/iter. ETA=0:00:08
+[12/19 23:03:58 d2.evaluation.evaluator]: Inference done 62/100. Dataloading: 0.0011 s/iter. Inference: 0.0970 s/iter. Eval: 0.0002 s/iter. Total: 0.0983 s/iter. ETA=0:00:03
+[12/19 23:04:02 d2.evaluation.evaluator]: Total inference time: 0:00:09.145239 (0.096266 s / iter per device, on 1 devices)
+[12/19 23:04:02 d2.evaluation.evaluator]: Total inference pure compute time: 0:00:08 (0.094551 s / iter per device, on 1 devices)
+[12/19 23:04:02 d2.evaluation.coco_evaluation]: Preparing results for COCO format ...
+[12/19 23:04:02 d2.evaluation.coco_evaluation]: Saving results to ./output/inference/coco_instances_results.json
+[12/19 23:04:02 d2.evaluation.coco_evaluation]: Evaluating predictions with unofficial COCO API...
+Loading and preparing results...
+DONE (t=0.01s)
+creating index...
+index created!
+[12/19 23:04:02 d2.evaluation.fast_eval_api]: Evaluate annotation type *bbox*
+[12/19 23:04:02 d2.evaluation.fast_eval_api]: COCOeval_opt.evaluate() finished in 0.15 seconds.
+[12/19 23:04:02 d2.evaluation.fast_eval_api]: Accumulating evaluation results...
+[12/19 23:04:02 d2.evaluation.fast_eval_api]: COCOeval_opt.accumulate() finished in 0.09 seconds.
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.001
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.002
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.001
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.002
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.002
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.000
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.001
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.003
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.004
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.003
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.012
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.002
+[12/19 23:04:02 d2.evaluation.coco_evaluation]: Evaluation results for bbox: 
+|  AP   |  AP50  |  AP75  |  APs  |  APm  |  APl  |
+|:-----:|:------:|:------:|:-----:|:-----:|:-----:|
+| 0.076 | 0.183  | 0.083  | 0.215 | 0.190 | 0.010 |
+[12/19 23:04:02 d2.evaluation.coco_evaluation]: Per-category bbox AP: 
+| category      | AP    | category     | AP    | category       | AP    |
+|:--------------|:------|:-------------|:------|:---------------|:------|
+| person        | 1.999 | bicycle      | 0.000 | car            | 0.015 |
+| motorcycle    | 2.970 | airplane     | nan   | bus            | 0.000 |
+| train         | 0.000 | truck        | 0.000 | boat           | 0.000 |
+| traffic light | 0.000 | fire hydrant | 0.000 | stop sign      | 0.000 |
+| parking meter | nan   | bench        | 0.050 | bird           | 0.000 |
+| cat           | 0.000 | dog          | 0.000 | horse          | 0.000 |
+| sheep         | nan   | cow          | 0.000 | elephant       | 0.000 |
+| bear          | 0.000 | zebra        | 0.000 | giraffe        | 0.000 |
+| backpack      | 0.000 | umbrella     | 0.000 | handbag        | 0.000 |
+| tie           | 0.000 | suitcase     | nan   | frisbee        | 0.000 |
+| skis          | 0.000 | snowboard    | 0.000 | sports ball    | 0.000 |
+| kite          | 0.000 | baseball bat | 0.000 | baseball glove | 0.000 |
+| skateboard    | 0.000 | surfboard    | 0.000 | tennis racket  | 0.000 |
+| bottle        | 0.000 | wine glass   | 0.000 | cup            | 0.000 |
+| fork          | 0.000 | knife        | nan   | spoon          | 0.000 |
+| bowl          | 0.000 | banana       | 0.000 | apple          | 0.000 |
+| sandwich      | 0.000 | orange       | nan   | broccoli       | 0.000 |
+| carrot        | 0.000 | hot dog      | nan   | pizza          | 0.000 |
+| donut         | 0.000 | cake         | nan   | chair          | 0.131 |
+| couch         | 0.000 | potted plant | 0.000 | bed            | 0.000 |
+| dining table  | 0.000 | toilet       | 0.000 | tv             | 0.000 |
+| laptop        | 0.000 | mouse        | 0.000 | remote         | 0.000 |
+| keyboard      | 0.000 | cell phone   | 0.000 | microwave      | 0.000 |
+| oven          | 0.000 | toaster      | nan   | sink           | 0.000 |
+| refrigerator  | 0.000 | book         | 0.000 | clock          | 0.000 |
+| vase          | 0.000 | scissors     | nan   | teddy bear     | 0.000 |
+| hair drier    | nan   | toothbrush   | nan   |                |       |
+[12/19 23:04:02 d2.engine.defaults]: Evaluation results for coco_2017_val_100 in csv format:
+[12/19 23:04:02 d2.evaluation.testing]: copypaste: Task: bbox
+[12/19 23:04:02 d2.evaluation.testing]: copypaste: AP,AP50,AP75,APs,APm,APl
+[12/19 23:04:02 d2.evaluation.testing]: copypaste: 0.0759,0.1830,0.0829,0.2148,0.1897,0.0103

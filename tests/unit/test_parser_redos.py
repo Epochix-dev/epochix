@@ -13,8 +13,10 @@ import time
 import pytest
 
 from epochix.parsers.base import ParserContext
+from epochix.parsers.detectron2 import Detectron2Parser
 from epochix.parsers.keras_tensorflow import KerasParser
 from epochix.parsers.metrics_file import MetricsFileParser
+from epochix.parsers.mlx_lm import MLXLMParser
 from epochix.parsers.mmengine import MMEngineParser
 from epochix.parsers.progress_meter import ProgressMeterParser
 from epochix.parsers.pytorch_lightning import PLParser
@@ -30,6 +32,8 @@ _PARSERS = [
     StepBarParser,
     MetricsFileParser,
     MMEngineParser,
+    MLXLMParser,
+    Detectron2Parser,
     TrainerStateParser,
 ]
 
@@ -65,6 +69,18 @@ _LINES = {
     "mmengine_name": lambda n: (
         "12/07 11:34:10 - mmengine - INFO - Epoch(val) [1][10/10]  " + "a" * (25_000 * n)
     ),
+    # A Detectron2 row whose pairs never end, or whose name never does; its
+    # evaluation's names and values; an MLX-LM row that runs on.
+    "detectron2_pairs": lambda n: (
+        "[12/19 22:46:20 d2.utils.events]:  iter: 19 " + " loss: 1.0" * (5_000 * n)
+    ),
+    "detectron2_name": lambda n: (
+        "[12/19 22:46:20 d2.utils.events]:  iter: 19  " + "a" * (25_000 * n)
+    ),
+    "detectron2_copypaste": lambda n: (
+        "[12/19 22:46:20 d2.evaluation.testing]: copypaste: " + "AP," * (5_000 * n)
+    ),
+    "mlx_spaces": lambda n: "    10    2.695 ▼ " + " " * (25_000 * n) + "x",
     # A trainer_state.json key: a long name, or a value with no end.
     "json_name": lambda n: '  "' + "x" * (25_000 * n) + '": 1,',
     "json_value": lambda n: '  "loss": ' + "9" * (25_000 * n) + " ,",

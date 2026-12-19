@@ -29,6 +29,8 @@ import { ProgressMeterParser } from "../../parsers/progressMeter";
 import { StableBaselines3Parser } from "../../parsers/stableBaselines3";
 import { MetricsFileParser } from "../../parsers/metricsFile";
 import { TrainerStateParser } from "../../parsers/trainerState";
+import { Detectron2Parser } from "../../parsers/detectron2";
+import { MLXLMParser } from "../../parsers/mlxLm";
 import { MMEngineParser } from "../../parsers/mmengine";
 import { PytorchLightningParser } from "../../parsers/pytorchLightning";
 import { StepBarParser } from "../../parsers/stepBar";
@@ -63,6 +65,8 @@ const PARSERS: Record<string, () => Parser> = {
   metrics_file: () => new MetricsFileParser(),
   trainer_state: () => new TrainerStateParser(),
   mmengine: () => new MMEngineParser(),
+  mlx_lm: () => new MLXLMParser(),
+  detectron2: () => new Detectron2Parser(),
   progress_meter: () => new ProgressMeterParser(),
   stable_baselines3: () => new StableBaselines3Parser(),
   step_bar: () => new StepBarParser(),

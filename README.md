@@ -215,7 +215,7 @@ trainer = pl.Trainer(callbacks=[StoryCallback()])
 
 | | |
 |---|---|
-| **14 log parsers** | PyTorch Lightning · Keras/TF · HuggingFace (its console and its **`trainer_state.json`**) · YOLO (its console and its **`results.csv`**) · FastAI · Accelerate · **Gradient boosting** (XGBoost/LightGBM/CatBoost) · **Stable-Baselines3** (PPO, DQN, …) · PyTorch example meters (and **timm**) · **MMEngine** · a run-long step bar (diffusers LoRA) · Universal — plus an opt-in **LLM fallback** (Ollama/OpenAI) for formats none of them recognise |
+| **16 log parsers** | PyTorch Lightning · Keras/TF · HuggingFace (its console and its **`trainer_state.json`**) · YOLO (its console and its **`results.csv`**) · FastAI · Accelerate · **Gradient boosting** (XGBoost/LightGBM/CatBoost) · **Stable-Baselines3** (PPO, DQN, …) · PyTorch example meters (and **timm**) · **MMEngine** · **Detectron2** · **MLX-LM** · a run-long step bar (diffusers LoRA) · Universal — plus an opt-in **LLM fallback** (Ollama/OpenAI) for formats none of them recognise |
 | **9 task types** | Classification · Detection · **Segmentation** · Regression · Biometric · Gaze · NLP · Generative · Reinforcement learning |
 | **5 training phases** | Awakening → Learning → Understanding → Mastering → Polishing |
 | **11 letter grades** | A+ through F, task-specific thresholds, configurable via `.epochix.yaml` |
@@ -289,10 +289,11 @@ useful thing you can send us** — working or broken, it settles the question.
 Post it on the issue for [Apple Silicon (MPS)](https://github.com/Epochix-dev/epochix/issues/295) or
 [AMD (ROCm)](https://github.com/Epochix-dev/epochix/issues/296).
 
-We also need two training logs recorded on machines we don't have:
-[MLX-LM](https://github.com/Epochix-dev/epochix/issues/297), ideally on a Mac, and
-[Detectron2](https://github.com/Epochix-dev/epochix/issues/298), on Linux. Each issue gives the commands to run and
-what to send back; we write the parser.
+Two formats are read from logs we recorded on a Linux CPU, and want checking
+against the hardware people use them on:
+[MLX-LM](https://github.com/Epochix-dev/epochix/issues/297) on a Mac and
+[Detectron2](https://github.com/Epochix-dev/epochix/issues/298) on an NVIDIA GPU. Each issue gives the commands to
+run and what to send back.
 
 ---
 

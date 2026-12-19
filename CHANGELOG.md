@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Detectron2's logs are read.** The fallback parser picked up the losses
+  but no iteration, and listed `eta`, `time` and `max_mem` as metrics. A new
+  parser reads the `iter: N  total_loss: …` rows, told by iteration, and each
+  evaluation's `copypaste:` rows: the boxes' `AP` and `AP50` as `mAP` and
+  `mAP50`, the others under their own names (`bbox/AP75`). Both the console
+  and the run's `output/log.txt` are read, each recorded from the same run (a
+  RetinaNet on Detectron2's 100-image COCO sample, on a CPU). An evaluation
+  does not say at which iteration it ran; it is told at the last one the log
+  stated, up to 20 short. A GPU's rows add `max_mem`, which no recording here
+  has (#298). Both engines.
+- **MLX-LM's training table is read**: the training and the validation loss,
+  by iteration. The documentation described its layout as `Iter 10: Train
+  loss …`; MLX-LM 0.32.2 really prints a table, coloured even when redirected
+  to a file, and that is what was recorded (on Linux, MLX's CPU build; a log
+  from a Mac is still wanted, #297). The test loss after training is not read
+  as a point of the run. Both engines.
+
 ### Fixed
 
 - **A release can be run again for a version already on Open VSX.** The

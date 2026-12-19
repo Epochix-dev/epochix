@@ -88,6 +88,13 @@ export interface ParserContext {
    *  (Python's extra["trainer_state_in_history"], ["trainer_state_entry"]). */
   trainerStateInHistory: boolean;
   trainerStateEntry: Record<string, unknown> | null;
+  /** Detectron2: under a record that opened a block (configuration, a table);
+   *  the task of the evaluation being read, and its names once printed
+   *  (Python's extra["detectron2_block"], ["detectron2_task"],
+   *  ["detectron2_names"]). */
+  detectron2Block: boolean;
+  detectron2Task: string | null;
+  detectron2Names: string | null;
   /** Set by a parser that puts something other than an epoch in
    *  `currentEpoch` — a boosting round, an iteration, a step — naming what it
    *  is. Cleared after every line: it says what THIS line counted by, so the
@@ -142,6 +149,9 @@ export function makeContext(): ParserContext {
     metricsFileHeader: null,
     trainerStateInHistory: false,
     trainerStateEntry: null,
+    detectron2Block: false,
+    detectron2Task: null,
+    detectron2Names: null,
     countedBy: null,
     pytestReport: false,
     lineClaimed: false,
