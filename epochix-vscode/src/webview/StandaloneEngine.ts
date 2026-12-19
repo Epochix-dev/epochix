@@ -88,6 +88,8 @@ import { ProgressMeterParser } from "../parsers/progressMeter";
 import { StableBaselines3Parser } from "../parsers/stableBaselines3";
 import { MetricsFileParser } from "../parsers/metricsFile";
 import { TrainerStateParser } from "../parsers/trainerState";
+import { Detectron2Parser } from "../parsers/detectron2";
+import { MLXLMParser } from "../parsers/mlxLm";
 import { MMEngineParser } from "../parsers/mmengine";
 import { isStepBar, StepBarParser, stepBarRedraws } from "../parsers/stepBar";
 
@@ -336,6 +338,8 @@ function makeParsers(): Parser[] {
     new MetricsFileParser(),
     new TrainerStateParser(),
     new MMEngineParser(),
+    new MLXLMParser(),
+    new Detectron2Parser(),
     new StepBarParser(),
     new UniversalParser(),
   ].sort((a, b) => b.priority - a.priority);

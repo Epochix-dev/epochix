@@ -6411,6 +6411,994 @@
     "warnings": []
    }
   },
+  "detectron2_logfile_real.log": {
+   "en": {
+    "frames": [
+     [
+      19.0,
+      [
+       "Awakening: training loss 2.0390 at iteration 19.",
+       "Iteration 19: training loss 2.0390, in the Awakening phase.",
+       "Awakening: training loss 2.0390 at iteration 19.",
+       "Iteration 19: training loss 2.0390, in the Awakening phase."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "The run is under way: training loss 1.8340 at iteration 39.",
+       "Iteration 39: training loss 1.8340, a change of -0.2050 since the previous reading.",
+       "Learning phase: training loss stands at 1.8340 at iteration 39.",
+       "The run is under way: training loss 1.8340 at iteration 39."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "Iteration 59: 1.9440, more than 1% off the best of 1.8340 at iteration 39.",
+       "1.9440 at iteration 59, more than 1% off the best of 1.8340 (iteration 39).",
+       "Iteration 59: 1.9440, more than 1% off the best of 1.8340 at iteration 39.",
+       "1.9440 at iteration 59, more than 1% off the best of 1.8340 (iteration 39)."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "The run is under way: training loss 1.6580 at iteration 79.",
+       "Iteration 79: training loss 1.6580, a change of -0.2860 since the previous reading.",
+       "Learning phase: training loss stands at 1.6580 at iteration 79.",
+       "The run is under way: training loss 1.6580 at iteration 79."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "The run is under way: training loss 1.6440 at iteration 99.",
+       "Iteration 99: training loss 1.6440, a change of -0.0140 since the previous reading.",
+       "Learning phase: training loss stands at 1.6440 at iteration 99.",
+       "The run is under way: training loss 1.6440 at iteration 99."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "The run is under way: training loss 1.5490 at iteration 119.",
+       "Iteration 119: training loss 1.5490, a change of -0.0950 since the previous reading.",
+       "Learning phase: training loss stands at 1.5490 at iteration 119.",
+       "The run is under way: training loss 1.5490 at iteration 119."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "Iteration 139: 1.5660, more than 1% off the best of 1.5490 at iteration 119.",
+       "1.5660 at iteration 139, more than 1% off the best of 1.5490 (iteration 119).",
+       "Iteration 139: 1.5660, more than 1% off the best of 1.5490 at iteration 119.",
+       "1.5660 at iteration 139, more than 1% off the best of 1.5490 (iteration 119)."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "Iteration 159: 2.1350, more than 1% off the best of 1.5490 at iteration 119.",
+       "2.1350 at iteration 159, more than 1% off the best of 1.5490 (iteration 119).",
+       "Iteration 159: 2.1350, more than 1% off the best of 1.5490 at iteration 119.",
+       "2.1350 at iteration 159, more than 1% off the best of 1.5490 (iteration 119)."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "The run is under way: training loss 1.4760 at iteration 179.",
+       "Iteration 179: training loss 1.4760, a change of -0.6590 since the previous reading.",
+       "Learning phase: training loss stands at 1.4760 at iteration 179.",
+       "The run is under way: training loss 1.4760 at iteration 179."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "Iteration 199: 1.8040, more than 1% off the best of 1.4760 at iteration 179.",
+       "1.8040 at iteration 199, more than 1% off the best of 1.4760 (iteration 179).",
+       "Iteration 199: 1.8040, more than 1% off the best of 1.4760 at iteration 179.",
+       "1.8040 at iteration 199, more than 1% off the best of 1.4760 (iteration 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "Iteration 219: 1.7800, more than 1% off the best of 1.4760 at iteration 179.",
+       "1.7800 at iteration 219, more than 1% off the best of 1.4760 (iteration 179).",
+       "Iteration 219: 1.7800, more than 1% off the best of 1.4760 at iteration 179.",
+       "1.7800 at iteration 219, more than 1% off the best of 1.4760 (iteration 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "The run is under way: training loss 1.4070 at iteration 239.",
+       "Iteration 239: training loss 1.4070, a change of -0.3730 since the previous reading.",
+       "Learning phase: training loss stands at 1.4070 at iteration 239.",
+       "The run is under way: training loss 1.4070 at iteration 239."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "Iteration 259: 1.6950, more than 1% off the best of 1.4070 at iteration 239.",
+       "1.6950 at iteration 259, more than 1% off the best of 1.4070 (iteration 239).",
+       "Iteration 259: 1.6950, more than 1% off the best of 1.4070 at iteration 239.",
+       "1.6950 at iteration 259, more than 1% off the best of 1.4070 (iteration 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Iteration 279: 1.7600, more than 1% off the best of 1.4070 at iteration 239.",
+       "1.7600 at iteration 279, more than 1% off the best of 1.4070 (iteration 239).",
+       "Iteration 279: 1.7600, more than 1% off the best of 1.4070 at iteration 239.",
+       "1.7600 at iteration 279, more than 1% off the best of 1.4070 (iteration 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Awakening: mAP50 0.0% at iteration 279.",
+       "Iteration 279: mAP50 0.0%, in the Awakening phase.",
+       "Awakening: mAP50 0.0% at iteration 279.",
+       "Iteration 279: mAP50 0.0%, in the Awakening phase."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Awakening: mAP50 0.1% at iteration 879.",
+       "Iteration 879: mAP50 0.1%, in the Awakening phase.",
+       "Awakening: mAP50 0.1% at iteration 879.",
+       "Iteration 879: mAP50 0.1%, in the Awakening phase."
+      ]
+     ],
+     [
+      1499.0,
+      [
+       "Iteration 1499: the metric has barely moved — 0.0004 to 0.0018 over 3 readings. The model is not learning yet. Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "After 3 readings the metric sits at 0.0018, essentially where it started (0.0004). Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "No meaningful progress yet: 0.0004 to 0.0018 across 3 readings. This usually points to a setup problem rather than a model that needs more time. Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "Iteration 1499: the metric has barely moved — 0.0004 to 0.0018 over 3 readings. The model is not learning yet. Next step: check the learning rate first, then the data pipeline and the label mapping."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "lr_drop",
+      1499.0,
+      "Learning rate decreased from 2.50e-03 to 2.50e-04."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      19.0,
+      [
+       "بیداری: loss آموزشی 2.0390 در تکرار 19.",
+       "تکرار 19: loss آموزشی 2.0390، در مرحلهٔ بیداری.",
+       "بیداری: loss آموزشی 2.0390 در تکرار 19.",
+       "تکرار 19: loss آموزشی 2.0390، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.8340 در تکرار 39.",
+       "تکرار 39: loss آموزشی 1.8340، با تغییر -0.2050 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.8340 در تکرار 39.",
+       "تکرار 39: loss آموزشی 1.8340، با تغییر -0.2050 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "تکرار 59: 1.9440، بیش از ۱٪ دور از بهترین مقدار 1.8340 در تکرار 39.",
+       "1.9440 در تکرار 59، بیش از ۱٪ دور از بهترین مقدار 1.8340 (تکرار 39).",
+       "تکرار 59: 1.9440، بیش از ۱٪ دور از بهترین مقدار 1.8340 در تکرار 39.",
+       "1.9440 در تکرار 59، بیش از ۱٪ دور از بهترین مقدار 1.8340 (تکرار 39)."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.6580 در تکرار 79.",
+       "تکرار 79: loss آموزشی 1.6580، با تغییر -0.2860 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.6580 در تکرار 79.",
+       "تکرار 79: loss آموزشی 1.6580، با تغییر -0.2860 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.6440 در تکرار 99.",
+       "تکرار 99: loss آموزشی 1.6440، با تغییر -0.0140 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.6440 در تکرار 99.",
+       "تکرار 99: loss آموزشی 1.6440، با تغییر -0.0140 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.5490 در تکرار 119.",
+       "تکرار 119: loss آموزشی 1.5490، با تغییر -0.0950 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.5490 در تکرار 119.",
+       "تکرار 119: loss آموزشی 1.5490، با تغییر -0.0950 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "تکرار 139: 1.5660، بیش از ۱٪ دور از بهترین مقدار 1.5490 در تکرار 119.",
+       "1.5660 در تکرار 139، بیش از ۱٪ دور از بهترین مقدار 1.5490 (تکرار 119).",
+       "تکرار 139: 1.5660، بیش از ۱٪ دور از بهترین مقدار 1.5490 در تکرار 119.",
+       "1.5660 در تکرار 139، بیش از ۱٪ دور از بهترین مقدار 1.5490 (تکرار 119)."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "تکرار 159: 2.1350، بیش از ۱٪ دور از بهترین مقدار 1.5490 در تکرار 119.",
+       "2.1350 در تکرار 159، بیش از ۱٪ دور از بهترین مقدار 1.5490 (تکرار 119).",
+       "تکرار 159: 2.1350، بیش از ۱٪ دور از بهترین مقدار 1.5490 در تکرار 119.",
+       "2.1350 در تکرار 159، بیش از ۱٪ دور از بهترین مقدار 1.5490 (تکرار 119)."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.4760 در تکرار 179.",
+       "تکرار 179: loss آموزشی 1.4760، با تغییر -0.6590 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.4760 در تکرار 179.",
+       "تکرار 179: loss آموزشی 1.4760، با تغییر -0.6590 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "تکرار 199: 1.8040، بیش از ۱٪ دور از بهترین مقدار 1.4760 در تکرار 179.",
+       "1.8040 در تکرار 199، بیش از ۱٪ دور از بهترین مقدار 1.4760 (تکرار 179).",
+       "تکرار 199: 1.8040، بیش از ۱٪ دور از بهترین مقدار 1.4760 در تکرار 179.",
+       "1.8040 در تکرار 199، بیش از ۱٪ دور از بهترین مقدار 1.4760 (تکرار 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "تکرار 219: 1.7800، بیش از ۱٪ دور از بهترین مقدار 1.4760 در تکرار 179.",
+       "1.7800 در تکرار 219، بیش از ۱٪ دور از بهترین مقدار 1.4760 (تکرار 179).",
+       "تکرار 219: 1.7800، بیش از ۱٪ دور از بهترین مقدار 1.4760 در تکرار 179.",
+       "1.7800 در تکرار 219، بیش از ۱٪ دور از بهترین مقدار 1.4760 (تکرار 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.4070 در تکرار 239.",
+       "تکرار 239: loss آموزشی 1.4070، با تغییر -0.3730 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.4070 در تکرار 239.",
+       "تکرار 239: loss آموزشی 1.4070، با تغییر -0.3730 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "تکرار 259: 1.6950، بیش از ۱٪ دور از بهترین مقدار 1.4070 در تکرار 239.",
+       "1.6950 در تکرار 259، بیش از ۱٪ دور از بهترین مقدار 1.4070 (تکرار 239).",
+       "تکرار 259: 1.6950، بیش از ۱٪ دور از بهترین مقدار 1.4070 در تکرار 239.",
+       "1.6950 در تکرار 259، بیش از ۱٪ دور از بهترین مقدار 1.4070 (تکرار 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "تکرار 279: 1.7600، بیش از ۱٪ دور از بهترین مقدار 1.4070 در تکرار 239.",
+       "1.7600 در تکرار 279، بیش از ۱٪ دور از بهترین مقدار 1.4070 (تکرار 239).",
+       "تکرار 279: 1.7600، بیش از ۱٪ دور از بهترین مقدار 1.4070 در تکرار 239.",
+       "1.7600 در تکرار 279، بیش از ۱٪ دور از بهترین مقدار 1.4070 (تکرار 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "بیداری: mAP50 0.0% در تکرار 279.",
+       "تکرار 279: mAP50 0.0%، در مرحلهٔ بیداری.",
+       "بیداری: mAP50 0.0% در تکرار 279.",
+       "تکرار 279: mAP50 0.0%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "بیداری: mAP50 0.1% در تکرار 879.",
+       "تکرار 879: mAP50 0.1%، در مرحلهٔ بیداری.",
+       "بیداری: mAP50 0.1% در تکرار 879.",
+       "تکرار 879: mAP50 0.1%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      1499.0,
+      [
+       "تکرار 1499: سنجه تقریباً تغییری نکرده — از 0.0004 به 0.0018 در 3 خوانش. مدل هنوز چیزی یاد نگرفته است. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "پس از 3 خوانش، سنجه روی 0.0018 مانده؛ تقریباً همان‌جا که شروع شد (0.0004). گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "هنوز پیشرفت معناداری دیده نمی‌شود: از 0.0004 به 0.0018 در 3 خوانش. این معمولاً نشانهٔ اشکال در تنظیمات است، نه نیاز مدل به زمان بیشتر. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "تکرار 1499: سنجه تقریباً تغییری نکرده — از 0.0004 به 0.0018 در 3 خوانش. مدل هنوز چیزی یاد نگرفته است. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "lr_drop",
+      1499.0,
+      "نرخ یادگیری از 2.50e-03 به 2.50e-04 کاهش یافت."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      19.0,
+      [
+       "Éveil : loss d'entraînement 2.0390 à l'itération 19.",
+       "Itération 19 : loss d'entraînement 2.0390, en phase d'éveil.",
+       "Éveil : loss d'entraînement 2.0390 à l'itération 19.",
+       "Itération 19 : loss d'entraînement 2.0390, en phase d'éveil."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.8340 à l'itération 39.",
+       "Itération 39 : loss d'entraînement 1.8340, soit -0.2050 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.8340 à l'itération 39.",
+       "Itération 39 : loss d'entraînement 1.8340, soit -0.2050 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "Itération 59 : 1.9440, à plus de 1 % du meilleur score de 1.8340 à l'itération 39.",
+       "1.9440 à l'itération 59, à plus de 1 % du meilleur score de 1.8340 (itération 39).",
+       "Itération 59 : 1.9440, à plus de 1 % du meilleur score de 1.8340 à l'itération 39.",
+       "1.9440 à l'itération 59, à plus de 1 % du meilleur score de 1.8340 (itération 39)."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.6580 à l'itération 79.",
+       "Itération 79 : loss d'entraînement 1.6580, soit -0.2860 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.6580 à l'itération 79.",
+       "Itération 79 : loss d'entraînement 1.6580, soit -0.2860 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.6440 à l'itération 99.",
+       "Itération 99 : loss d'entraînement 1.6440, soit -0.0140 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.6440 à l'itération 99.",
+       "Itération 99 : loss d'entraînement 1.6440, soit -0.0140 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.5490 à l'itération 119.",
+       "Itération 119 : loss d'entraînement 1.5490, soit -0.0950 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.5490 à l'itération 119.",
+       "Itération 119 : loss d'entraînement 1.5490, soit -0.0950 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "Itération 139 : 1.5660, à plus de 1 % du meilleur score de 1.5490 à l'itération 119.",
+       "1.5660 à l'itération 139, à plus de 1 % du meilleur score de 1.5490 (itération 119).",
+       "Itération 139 : 1.5660, à plus de 1 % du meilleur score de 1.5490 à l'itération 119.",
+       "1.5660 à l'itération 139, à plus de 1 % du meilleur score de 1.5490 (itération 119)."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "Itération 159 : 2.1350, à plus de 1 % du meilleur score de 1.5490 à l'itération 119.",
+       "2.1350 à l'itération 159, à plus de 1 % du meilleur score de 1.5490 (itération 119).",
+       "Itération 159 : 2.1350, à plus de 1 % du meilleur score de 1.5490 à l'itération 119.",
+       "2.1350 à l'itération 159, à plus de 1 % du meilleur score de 1.5490 (itération 119)."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.4760 à l'itération 179.",
+       "Itération 179 : loss d'entraînement 1.4760, soit -0.6590 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.4760 à l'itération 179.",
+       "Itération 179 : loss d'entraînement 1.4760, soit -0.6590 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "Itération 199 : 1.8040, à plus de 1 % du meilleur score de 1.4760 à l'itération 179.",
+       "1.8040 à l'itération 199, à plus de 1 % du meilleur score de 1.4760 (itération 179).",
+       "Itération 199 : 1.8040, à plus de 1 % du meilleur score de 1.4760 à l'itération 179.",
+       "1.8040 à l'itération 199, à plus de 1 % du meilleur score de 1.4760 (itération 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "Itération 219 : 1.7800, à plus de 1 % du meilleur score de 1.4760 à l'itération 179.",
+       "1.7800 à l'itération 219, à plus de 1 % du meilleur score de 1.4760 (itération 179).",
+       "Itération 219 : 1.7800, à plus de 1 % du meilleur score de 1.4760 à l'itération 179.",
+       "1.7800 à l'itération 219, à plus de 1 % du meilleur score de 1.4760 (itération 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.4070 à l'itération 239.",
+       "Itération 239 : loss d'entraînement 1.4070, soit -0.3730 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.4070 à l'itération 239.",
+       "Itération 239 : loss d'entraînement 1.4070, soit -0.3730 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "Itération 259 : 1.6950, à plus de 1 % du meilleur score de 1.4070 à l'itération 239.",
+       "1.6950 à l'itération 259, à plus de 1 % du meilleur score de 1.4070 (itération 239).",
+       "Itération 259 : 1.6950, à plus de 1 % du meilleur score de 1.4070 à l'itération 239.",
+       "1.6950 à l'itération 259, à plus de 1 % du meilleur score de 1.4070 (itération 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Itération 279 : 1.7600, à plus de 1 % du meilleur score de 1.4070 à l'itération 239.",
+       "1.7600 à l'itération 279, à plus de 1 % du meilleur score de 1.4070 (itération 239).",
+       "Itération 279 : 1.7600, à plus de 1 % du meilleur score de 1.4070 à l'itération 239.",
+       "1.7600 à l'itération 279, à plus de 1 % du meilleur score de 1.4070 (itération 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Éveil : mAP50 0.0% à l'itération 279.",
+       "Itération 279 : mAP50 0.0%, en phase d'éveil.",
+       "Éveil : mAP50 0.0% à l'itération 279.",
+       "Itération 279 : mAP50 0.0%, en phase d'éveil."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Éveil : mAP50 0.1% à l'itération 879.",
+       "Itération 879 : mAP50 0.1%, en phase d'éveil.",
+       "Éveil : mAP50 0.1% à l'itération 879.",
+       "Itération 879 : mAP50 0.1%, en phase d'éveil."
+      ]
+     ],
+     [
+      1499.0,
+      [
+       "Itération 1499 : la métrique a à peine bougé — de 0.0004 à 0.0018 en 3 mesures. Le modèle n'apprend pas encore. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Après 3 mesures, la métrique reste à 0.0018, quasiment son point de départ (0.0004). Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Aucun progrès significatif : de 0.0004 à 0.0018 sur 3 mesures. Cela indique généralement un problème de configuration plutôt qu'un modèle ayant besoin de plus de temps. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Itération 1499 : la métrique a à peine bougé — de 0.0004 à 0.0018 en 3 mesures. Le modèle n'apprend pas encore. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "lr_drop",
+      1499.0,
+      "Le taux d'apprentissage est passé de 2.50e-03 à 2.50e-04."
+     ]
+    ]
+   }
+  },
+  "detectron2_real.log": {
+   "en": {
+    "frames": [
+     [
+      19.0,
+      [
+       "Awakening: training loss 2.0390 at iteration 19.",
+       "Iteration 19: training loss 2.0390, in the Awakening phase.",
+       "Awakening: training loss 2.0390 at iteration 19.",
+       "Iteration 19: training loss 2.0390, in the Awakening phase."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "The run is under way: training loss 1.8340 at iteration 39.",
+       "Iteration 39: training loss 1.8340, a change of -0.2050 since the previous reading.",
+       "Learning phase: training loss stands at 1.8340 at iteration 39.",
+       "The run is under way: training loss 1.8340 at iteration 39."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "Iteration 59: 1.9440, more than 1% off the best of 1.8340 at iteration 39.",
+       "1.9440 at iteration 59, more than 1% off the best of 1.8340 (iteration 39).",
+       "Iteration 59: 1.9440, more than 1% off the best of 1.8340 at iteration 39.",
+       "1.9440 at iteration 59, more than 1% off the best of 1.8340 (iteration 39)."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "The run is under way: training loss 1.6580 at iteration 79.",
+       "Iteration 79: training loss 1.6580, a change of -0.2860 since the previous reading.",
+       "Learning phase: training loss stands at 1.6580 at iteration 79.",
+       "The run is under way: training loss 1.6580 at iteration 79."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "The run is under way: training loss 1.6440 at iteration 99.",
+       "Iteration 99: training loss 1.6440, a change of -0.0140 since the previous reading.",
+       "Learning phase: training loss stands at 1.6440 at iteration 99.",
+       "The run is under way: training loss 1.6440 at iteration 99."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "The run is under way: training loss 1.5490 at iteration 119.",
+       "Iteration 119: training loss 1.5490, a change of -0.0950 since the previous reading.",
+       "Learning phase: training loss stands at 1.5490 at iteration 119.",
+       "The run is under way: training loss 1.5490 at iteration 119."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "Iteration 139: 1.5660, more than 1% off the best of 1.5490 at iteration 119.",
+       "1.5660 at iteration 139, more than 1% off the best of 1.5490 (iteration 119).",
+       "Iteration 139: 1.5660, more than 1% off the best of 1.5490 at iteration 119.",
+       "1.5660 at iteration 139, more than 1% off the best of 1.5490 (iteration 119)."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "Iteration 159: 2.1350, more than 1% off the best of 1.5490 at iteration 119.",
+       "2.1350 at iteration 159, more than 1% off the best of 1.5490 (iteration 119).",
+       "Iteration 159: 2.1350, more than 1% off the best of 1.5490 at iteration 119.",
+       "2.1350 at iteration 159, more than 1% off the best of 1.5490 (iteration 119)."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "The run is under way: training loss 1.4760 at iteration 179.",
+       "Iteration 179: training loss 1.4760, a change of -0.6590 since the previous reading.",
+       "Learning phase: training loss stands at 1.4760 at iteration 179.",
+       "The run is under way: training loss 1.4760 at iteration 179."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "Iteration 199: 1.8040, more than 1% off the best of 1.4760 at iteration 179.",
+       "1.8040 at iteration 199, more than 1% off the best of 1.4760 (iteration 179).",
+       "Iteration 199: 1.8040, more than 1% off the best of 1.4760 at iteration 179.",
+       "1.8040 at iteration 199, more than 1% off the best of 1.4760 (iteration 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "Iteration 219: 1.7800, more than 1% off the best of 1.4760 at iteration 179.",
+       "1.7800 at iteration 219, more than 1% off the best of 1.4760 (iteration 179).",
+       "Iteration 219: 1.7800, more than 1% off the best of 1.4760 at iteration 179.",
+       "1.7800 at iteration 219, more than 1% off the best of 1.4760 (iteration 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "The run is under way: training loss 1.4070 at iteration 239.",
+       "Iteration 239: training loss 1.4070, a change of -0.3730 since the previous reading.",
+       "Learning phase: training loss stands at 1.4070 at iteration 239.",
+       "The run is under way: training loss 1.4070 at iteration 239."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "Iteration 259: 1.6950, more than 1% off the best of 1.4070 at iteration 239.",
+       "1.6950 at iteration 259, more than 1% off the best of 1.4070 (iteration 239).",
+       "Iteration 259: 1.6950, more than 1% off the best of 1.4070 at iteration 239.",
+       "1.6950 at iteration 259, more than 1% off the best of 1.4070 (iteration 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Iteration 279: 1.7600, more than 1% off the best of 1.4070 at iteration 239.",
+       "1.7600 at iteration 279, more than 1% off the best of 1.4070 (iteration 239).",
+       "Iteration 279: 1.7600, more than 1% off the best of 1.4070 at iteration 239.",
+       "1.7600 at iteration 279, more than 1% off the best of 1.4070 (iteration 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Awakening: mAP50 0.0% at iteration 279.",
+       "Iteration 279: mAP50 0.0%, in the Awakening phase.",
+       "Awakening: mAP50 0.0% at iteration 279.",
+       "Iteration 279: mAP50 0.0%, in the Awakening phase."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Awakening: mAP50 0.1% at iteration 879.",
+       "Iteration 879: mAP50 0.1%, in the Awakening phase.",
+       "Awakening: mAP50 0.1% at iteration 879.",
+       "Iteration 879: mAP50 0.1%, in the Awakening phase."
+      ]
+     ],
+     [
+      1499.0,
+      [
+       "Iteration 1499: the metric has barely moved — 0.0004 to 0.0018 over 3 readings. The model is not learning yet. Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "After 3 readings the metric sits at 0.0018, essentially where it started (0.0004). Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "No meaningful progress yet: 0.0004 to 0.0018 across 3 readings. This usually points to a setup problem rather than a model that needs more time. Next step: check the learning rate first, then the data pipeline and the label mapping.",
+       "Iteration 1499: the metric has barely moved — 0.0004 to 0.0018 over 3 readings. The model is not learning yet. Next step: check the learning rate first, then the data pipeline and the label mapping."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "lr_drop",
+      1499.0,
+      "Learning rate decreased from 2.50e-03 to 2.50e-04."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      19.0,
+      [
+       "بیداری: loss آموزشی 2.0390 در تکرار 19.",
+       "تکرار 19: loss آموزشی 2.0390، در مرحلهٔ بیداری.",
+       "بیداری: loss آموزشی 2.0390 در تکرار 19.",
+       "تکرار 19: loss آموزشی 2.0390، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.8340 در تکرار 39.",
+       "تکرار 39: loss آموزشی 1.8340، با تغییر -0.2050 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.8340 در تکرار 39.",
+       "تکرار 39: loss آموزشی 1.8340، با تغییر -0.2050 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "تکرار 59: 1.9440، بیش از ۱٪ دور از بهترین مقدار 1.8340 در تکرار 39.",
+       "1.9440 در تکرار 59، بیش از ۱٪ دور از بهترین مقدار 1.8340 (تکرار 39).",
+       "تکرار 59: 1.9440، بیش از ۱٪ دور از بهترین مقدار 1.8340 در تکرار 39.",
+       "1.9440 در تکرار 59، بیش از ۱٪ دور از بهترین مقدار 1.8340 (تکرار 39)."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.6580 در تکرار 79.",
+       "تکرار 79: loss آموزشی 1.6580، با تغییر -0.2860 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.6580 در تکرار 79.",
+       "تکرار 79: loss آموزشی 1.6580، با تغییر -0.2860 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.6440 در تکرار 99.",
+       "تکرار 99: loss آموزشی 1.6440، با تغییر -0.0140 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.6440 در تکرار 99.",
+       "تکرار 99: loss آموزشی 1.6440، با تغییر -0.0140 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.5490 در تکرار 119.",
+       "تکرار 119: loss آموزشی 1.5490، با تغییر -0.0950 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.5490 در تکرار 119.",
+       "تکرار 119: loss آموزشی 1.5490، با تغییر -0.0950 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "تکرار 139: 1.5660، بیش از ۱٪ دور از بهترین مقدار 1.5490 در تکرار 119.",
+       "1.5660 در تکرار 139، بیش از ۱٪ دور از بهترین مقدار 1.5490 (تکرار 119).",
+       "تکرار 139: 1.5660، بیش از ۱٪ دور از بهترین مقدار 1.5490 در تکرار 119.",
+       "1.5660 در تکرار 139، بیش از ۱٪ دور از بهترین مقدار 1.5490 (تکرار 119)."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "تکرار 159: 2.1350، بیش از ۱٪ دور از بهترین مقدار 1.5490 در تکرار 119.",
+       "2.1350 در تکرار 159، بیش از ۱٪ دور از بهترین مقدار 1.5490 (تکرار 119).",
+       "تکرار 159: 2.1350، بیش از ۱٪ دور از بهترین مقدار 1.5490 در تکرار 119.",
+       "2.1350 در تکرار 159، بیش از ۱٪ دور از بهترین مقدار 1.5490 (تکرار 119)."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.4760 در تکرار 179.",
+       "تکرار 179: loss آموزشی 1.4760، با تغییر -0.6590 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.4760 در تکرار 179.",
+       "تکرار 179: loss آموزشی 1.4760، با تغییر -0.6590 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "تکرار 199: 1.8040، بیش از ۱٪ دور از بهترین مقدار 1.4760 در تکرار 179.",
+       "1.8040 در تکرار 199، بیش از ۱٪ دور از بهترین مقدار 1.4760 (تکرار 179).",
+       "تکرار 199: 1.8040، بیش از ۱٪ دور از بهترین مقدار 1.4760 در تکرار 179.",
+       "1.8040 در تکرار 199، بیش از ۱٪ دور از بهترین مقدار 1.4760 (تکرار 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "تکرار 219: 1.7800، بیش از ۱٪ دور از بهترین مقدار 1.4760 در تکرار 179.",
+       "1.7800 در تکرار 219، بیش از ۱٪ دور از بهترین مقدار 1.4760 (تکرار 179).",
+       "تکرار 219: 1.7800، بیش از ۱٪ دور از بهترین مقدار 1.4760 در تکرار 179.",
+       "1.7800 در تکرار 219، بیش از ۱٪ دور از بهترین مقدار 1.4760 (تکرار 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.4070 در تکرار 239.",
+       "تکرار 239: loss آموزشی 1.4070، با تغییر -0.3730 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.4070 در تکرار 239.",
+       "تکرار 239: loss آموزشی 1.4070، با تغییر -0.3730 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "تکرار 259: 1.6950، بیش از ۱٪ دور از بهترین مقدار 1.4070 در تکرار 239.",
+       "1.6950 در تکرار 259، بیش از ۱٪ دور از بهترین مقدار 1.4070 (تکرار 239).",
+       "تکرار 259: 1.6950، بیش از ۱٪ دور از بهترین مقدار 1.4070 در تکرار 239.",
+       "1.6950 در تکرار 259، بیش از ۱٪ دور از بهترین مقدار 1.4070 (تکرار 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "تکرار 279: 1.7600، بیش از ۱٪ دور از بهترین مقدار 1.4070 در تکرار 239.",
+       "1.7600 در تکرار 279، بیش از ۱٪ دور از بهترین مقدار 1.4070 (تکرار 239).",
+       "تکرار 279: 1.7600، بیش از ۱٪ دور از بهترین مقدار 1.4070 در تکرار 239.",
+       "1.7600 در تکرار 279، بیش از ۱٪ دور از بهترین مقدار 1.4070 (تکرار 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "بیداری: mAP50 0.0% در تکرار 279.",
+       "تکرار 279: mAP50 0.0%، در مرحلهٔ بیداری.",
+       "بیداری: mAP50 0.0% در تکرار 279.",
+       "تکرار 279: mAP50 0.0%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "بیداری: mAP50 0.1% در تکرار 879.",
+       "تکرار 879: mAP50 0.1%، در مرحلهٔ بیداری.",
+       "بیداری: mAP50 0.1% در تکرار 879.",
+       "تکرار 879: mAP50 0.1%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      1499.0,
+      [
+       "تکرار 1499: سنجه تقریباً تغییری نکرده — از 0.0004 به 0.0018 در 3 خوانش. مدل هنوز چیزی یاد نگرفته است. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "پس از 3 خوانش، سنجه روی 0.0018 مانده؛ تقریباً همان‌جا که شروع شد (0.0004). گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "هنوز پیشرفت معناداری دیده نمی‌شود: از 0.0004 به 0.0018 در 3 خوانش. این معمولاً نشانهٔ اشکال در تنظیمات است، نه نیاز مدل به زمان بیشتر. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را.",
+       "تکرار 1499: سنجه تقریباً تغییری نکرده — از 0.0004 به 0.0018 در 3 خوانش. مدل هنوز چیزی یاد نگرفته است. گام بعدی: ابتدا نرخ یادگیری را بررسی کنید، سپس خط دادهٔ ورودی و نگاشت برچسب‌ها را."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "lr_drop",
+      1499.0,
+      "نرخ یادگیری از 2.50e-03 به 2.50e-04 کاهش یافت."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      19.0,
+      [
+       "Éveil : loss d'entraînement 2.0390 à l'itération 19.",
+       "Itération 19 : loss d'entraînement 2.0390, en phase d'éveil.",
+       "Éveil : loss d'entraînement 2.0390 à l'itération 19.",
+       "Itération 19 : loss d'entraînement 2.0390, en phase d'éveil."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.8340 à l'itération 39.",
+       "Itération 39 : loss d'entraînement 1.8340, soit -0.2050 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.8340 à l'itération 39.",
+       "Itération 39 : loss d'entraînement 1.8340, soit -0.2050 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "Itération 59 : 1.9440, à plus de 1 % du meilleur score de 1.8340 à l'itération 39.",
+       "1.9440 à l'itération 59, à plus de 1 % du meilleur score de 1.8340 (itération 39).",
+       "Itération 59 : 1.9440, à plus de 1 % du meilleur score de 1.8340 à l'itération 39.",
+       "1.9440 à l'itération 59, à plus de 1 % du meilleur score de 1.8340 (itération 39)."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.6580 à l'itération 79.",
+       "Itération 79 : loss d'entraînement 1.6580, soit -0.2860 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.6580 à l'itération 79.",
+       "Itération 79 : loss d'entraînement 1.6580, soit -0.2860 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.6440 à l'itération 99.",
+       "Itération 99 : loss d'entraînement 1.6440, soit -0.0140 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.6440 à l'itération 99.",
+       "Itération 99 : loss d'entraînement 1.6440, soit -0.0140 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.5490 à l'itération 119.",
+       "Itération 119 : loss d'entraînement 1.5490, soit -0.0950 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.5490 à l'itération 119.",
+       "Itération 119 : loss d'entraînement 1.5490, soit -0.0950 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "Itération 139 : 1.5660, à plus de 1 % du meilleur score de 1.5490 à l'itération 119.",
+       "1.5660 à l'itération 139, à plus de 1 % du meilleur score de 1.5490 (itération 119).",
+       "Itération 139 : 1.5660, à plus de 1 % du meilleur score de 1.5490 à l'itération 119.",
+       "1.5660 à l'itération 139, à plus de 1 % du meilleur score de 1.5490 (itération 119)."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "Itération 159 : 2.1350, à plus de 1 % du meilleur score de 1.5490 à l'itération 119.",
+       "2.1350 à l'itération 159, à plus de 1 % du meilleur score de 1.5490 (itération 119).",
+       "Itération 159 : 2.1350, à plus de 1 % du meilleur score de 1.5490 à l'itération 119.",
+       "2.1350 à l'itération 159, à plus de 1 % du meilleur score de 1.5490 (itération 119)."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.4760 à l'itération 179.",
+       "Itération 179 : loss d'entraînement 1.4760, soit -0.6590 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.4760 à l'itération 179.",
+       "Itération 179 : loss d'entraînement 1.4760, soit -0.6590 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "Itération 199 : 1.8040, à plus de 1 % du meilleur score de 1.4760 à l'itération 179.",
+       "1.8040 à l'itération 199, à plus de 1 % du meilleur score de 1.4760 (itération 179).",
+       "Itération 199 : 1.8040, à plus de 1 % du meilleur score de 1.4760 à l'itération 179.",
+       "1.8040 à l'itération 199, à plus de 1 % du meilleur score de 1.4760 (itération 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "Itération 219 : 1.7800, à plus de 1 % du meilleur score de 1.4760 à l'itération 179.",
+       "1.7800 à l'itération 219, à plus de 1 % du meilleur score de 1.4760 (itération 179).",
+       "Itération 219 : 1.7800, à plus de 1 % du meilleur score de 1.4760 à l'itération 179.",
+       "1.7800 à l'itération 219, à plus de 1 % du meilleur score de 1.4760 (itération 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.4070 à l'itération 239.",
+       "Itération 239 : loss d'entraînement 1.4070, soit -0.3730 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.4070 à l'itération 239.",
+       "Itération 239 : loss d'entraînement 1.4070, soit -0.3730 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "Itération 259 : 1.6950, à plus de 1 % du meilleur score de 1.4070 à l'itération 239.",
+       "1.6950 à l'itération 259, à plus de 1 % du meilleur score de 1.4070 (itération 239).",
+       "Itération 259 : 1.6950, à plus de 1 % du meilleur score de 1.4070 à l'itération 239.",
+       "1.6950 à l'itération 259, à plus de 1 % du meilleur score de 1.4070 (itération 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Itération 279 : 1.7600, à plus de 1 % du meilleur score de 1.4070 à l'itération 239.",
+       "1.7600 à l'itération 279, à plus de 1 % du meilleur score de 1.4070 (itération 239).",
+       "Itération 279 : 1.7600, à plus de 1 % du meilleur score de 1.4070 à l'itération 239.",
+       "1.7600 à l'itération 279, à plus de 1 % du meilleur score de 1.4070 (itération 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Éveil : mAP50 0.0% à l'itération 279.",
+       "Itération 279 : mAP50 0.0%, en phase d'éveil.",
+       "Éveil : mAP50 0.0% à l'itération 279.",
+       "Itération 279 : mAP50 0.0%, en phase d'éveil."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Éveil : mAP50 0.1% à l'itération 879.",
+       "Itération 879 : mAP50 0.1%, en phase d'éveil.",
+       "Éveil : mAP50 0.1% à l'itération 879.",
+       "Itération 879 : mAP50 0.1%, en phase d'éveil."
+      ]
+     ],
+     [
+      1499.0,
+      [
+       "Itération 1499 : la métrique a à peine bougé — de 0.0004 à 0.0018 en 3 mesures. Le modèle n'apprend pas encore. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Après 3 mesures, la métrique reste à 0.0018, quasiment son point de départ (0.0004). Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Aucun progrès significatif : de 0.0004 à 0.0018 sur 3 mesures. Cela indique généralement un problème de configuration plutôt qu'un modèle ayant besoin de plus de temps. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes.",
+       "Itération 1499 : la métrique a à peine bougé — de 0.0004 à 0.0018 en 3 mesures. Le modèle n'apprend pas encore. Étape suivante : vérifiez d'abord le taux d'apprentissage, puis le pipeline de données et le mappage des étiquettes."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "lr_drop",
+      1499.0,
+      "Le taux d'apprentissage est passé de 2.50e-03 à 2.50e-04."
+     ]
+    ]
+   }
+  },
   "diffusers_lora_real.log": {
    "en": {
     "frames": [
@@ -27146,6 +28134,158 @@
        "Époque 4 : précision 80.1%, soit +5.6 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
        "L'entraînement est en cours : précision 80.1% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
        "Époque 4 : précision 80.1%, soit +5.6 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ]
+    ],
+    "warnings": []
+   }
+  },
+  "mlx_lm_real.log": {
+   "en": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Awakening: validation loss 3.1460 at iteration 1.",
+       "Iteration 1: validation loss 3.1460, in the Awakening phase.",
+       "Awakening: validation loss 3.1460 at iteration 1.",
+       "Iteration 1: validation loss 3.1460, in the Awakening phase."
+      ]
+     ],
+     [
+      50.0,
+      [
+       "Understanding phase: validation loss 1.7890 at iteration 50.",
+       "Iteration 50: validation loss 1.7890, a change of -1.3570 since the previous reading.",
+       "The run is taking shape: validation loss 1.7890 at iteration 50.",
+       "Understanding phase: validation loss 1.7890 at iteration 50."
+      ]
+     ],
+     [
+      100.0,
+      [
+       "Iteration 100: 1.9470, more than 1% off the best of 1.7890 at iteration 50.",
+       "1.9470 at iteration 100, more than 1% off the best of 1.7890 (iteration 50).",
+       "Iteration 100: 1.9470, more than 1% off the best of 1.7890 at iteration 50.",
+       "1.9470 at iteration 100, more than 1% off the best of 1.7890 (iteration 50)."
+      ]
+     ],
+     [
+      150.0,
+      [
+       "Understanding phase: validation loss 1.5140 at iteration 150.",
+       "Iteration 150: validation loss 1.5140, a change of -0.4330 since the previous reading.",
+       "The run is taking shape: validation loss 1.5140 at iteration 150.",
+       "Understanding phase: validation loss 1.5140 at iteration 150."
+      ]
+     ],
+     [
+      200.0,
+      [
+       "Iteration 200: 1.5650, more than 1% off the best of 1.5140 at iteration 150.",
+       "1.5650 at iteration 200, more than 1% off the best of 1.5140 (iteration 150).",
+       "Iteration 200: 1.5650, more than 1% off the best of 1.5140 at iteration 150.",
+       "1.5650 at iteration 200, more than 1% off the best of 1.5140 (iteration 150)."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fa": {
+    "frames": [
+     [
+      1.0,
+      [
+       "بیداری: loss اعتبارسنجی 3.1460 در تکرار 1.",
+       "تکرار 1: loss اعتبارسنجی 3.1460، در مرحلهٔ بیداری.",
+       "بیداری: loss اعتبارسنجی 3.1460 در تکرار 1.",
+       "تکرار 1: loss اعتبارسنجی 3.1460، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      50.0,
+      [
+       "مرحلهٔ درک: loss اعتبارسنجی 1.7890 در تکرار 50.",
+       "تکرار 50: loss اعتبارسنجی 1.7890، با تغییر -1.3570 نسبت به اندازه‌گیری قبلی.",
+       "مرحلهٔ درک: loss اعتبارسنجی 1.7890 در تکرار 50.",
+       "تکرار 50: loss اعتبارسنجی 1.7890، با تغییر -1.3570 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      100.0,
+      [
+       "تکرار 100: 1.9470، بیش از ۱٪ دور از بهترین مقدار 1.7890 در تکرار 50.",
+       "1.9470 در تکرار 100، بیش از ۱٪ دور از بهترین مقدار 1.7890 (تکرار 50).",
+       "تکرار 100: 1.9470، بیش از ۱٪ دور از بهترین مقدار 1.7890 در تکرار 50.",
+       "1.9470 در تکرار 100، بیش از ۱٪ دور از بهترین مقدار 1.7890 (تکرار 50)."
+      ]
+     ],
+     [
+      150.0,
+      [
+       "مرحلهٔ درک: loss اعتبارسنجی 1.5140 در تکرار 150.",
+       "تکرار 150: loss اعتبارسنجی 1.5140، با تغییر -0.4330 نسبت به اندازه‌گیری قبلی.",
+       "مرحلهٔ درک: loss اعتبارسنجی 1.5140 در تکرار 150.",
+       "تکرار 150: loss اعتبارسنجی 1.5140، با تغییر -0.4330 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      200.0,
+      [
+       "تکرار 200: 1.5650، بیش از ۱٪ دور از بهترین مقدار 1.5140 در تکرار 150.",
+       "1.5650 در تکرار 200، بیش از ۱٪ دور از بهترین مقدار 1.5140 (تکرار 150).",
+       "تکرار 200: 1.5650، بیش از ۱٪ دور از بهترین مقدار 1.5140 در تکرار 150.",
+       "1.5650 در تکرار 200، بیش از ۱٪ دور از بهترین مقدار 1.5140 (تکرار 150)."
+      ]
+     ]
+    ],
+    "warnings": []
+   },
+   "fr": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Éveil : loss de validation 3.1460 à l'itération 1.",
+       "Itération 1 : loss de validation 3.1460, en phase d'éveil.",
+       "Éveil : loss de validation 3.1460 à l'itération 1.",
+       "Itération 1 : loss de validation 3.1460, en phase d'éveil."
+      ]
+     ],
+     [
+      50.0,
+      [
+       "Phase de compréhension : loss de validation 1.7890 à l'itération 50.",
+       "Itération 50 : loss de validation 1.7890, soit -1.3570 par rapport à la mesure précédente.",
+       "Phase de compréhension : loss de validation 1.7890 à l'itération 50.",
+       "Itération 50 : loss de validation 1.7890, soit -1.3570 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      100.0,
+      [
+       "Itération 100 : 1.9470, à plus de 1 % du meilleur score de 1.7890 à l'itération 50.",
+       "1.9470 à l'itération 100, à plus de 1 % du meilleur score de 1.7890 (itération 50).",
+       "Itération 100 : 1.9470, à plus de 1 % du meilleur score de 1.7890 à l'itération 50.",
+       "1.9470 à l'itération 100, à plus de 1 % du meilleur score de 1.7890 (itération 50)."
+      ]
+     ],
+     [
+      150.0,
+      [
+       "Phase de compréhension : loss de validation 1.5140 à l'itération 150.",
+       "Itération 150 : loss de validation 1.5140, soit -0.4330 par rapport à la mesure précédente.",
+       "Phase de compréhension : loss de validation 1.5140 à l'itération 150.",
+       "Itération 150 : loss de validation 1.5140, soit -0.4330 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      200.0,
+      [
+       "Itération 200 : 1.5650, à plus de 1 % du meilleur score de 1.5140 à l'itération 150.",
+       "1.5650 à l'itération 200, à plus de 1 % du meilleur score de 1.5140 (itération 150).",
+       "Itération 200 : 1.5650, à plus de 1 % du meilleur score de 1.5140 à l'itération 150.",
+       "1.5650 à l'itération 200, à plus de 1 % du meilleur score de 1.5140 (itération 150)."
       ]
      ]
     ],

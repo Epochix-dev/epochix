@@ -35,10 +35,12 @@ from epochix.models import RawMetric
 from epochix.parsers.accelerate import AccelerateParser
 from epochix.parsers.base import COUNTED_BY, LINE_CLAIMED, BaseParser, ParserContext
 from epochix.parsers.boosting import BoostingParser
+from epochix.parsers.detectron2 import Detectron2Parser
 from epochix.parsers.fastai import FastAIParser
 from epochix.parsers.huggingface import HFParser
 from epochix.parsers.keras_tensorflow import KerasParser
 from epochix.parsers.metrics_file import MetricsFileParser
+from epochix.parsers.mlx_lm import MLXLMParser
 from epochix.parsers.mmengine import MMEngineParser
 from epochix.parsers.progress_meter import ProgressMeterParser
 from epochix.parsers.pytorch_lightning import PLParser
@@ -52,10 +54,12 @@ from epochix.parsers.universal import UniversalParser
 PORTED = (
     AccelerateParser,
     BoostingParser,
+    Detectron2Parser,
     FastAIParser,
     HFParser,
     KerasParser,
     MetricsFileParser,
+    MLXLMParser,
     MMEngineParser,
     PLParser,
     ProgressMeterParser,

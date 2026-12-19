@@ -30,10 +30,12 @@ def test_the_built_ins_are_all_there() -> None:
     assert names >= {
         "accelerate",
         "boosting",
+        "detectron2",
         "fastai",
         "huggingface",
         "keras_tensorflow",
         "metrics_file",
+        "mlx_lm",
         "mmengine",
         "pytorch_lightning",
         "trainer_state",

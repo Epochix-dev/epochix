@@ -117,10 +117,12 @@ def test_parsers_golden_reaches_every_port() -> None:
     ported = {
         "accelerate",
         "boosting",
+        "detectron2",
         "fastai",
         "huggingface",
         "keras_tensorflow",
         "metrics_file",
+        "mlx_lm",
         "mmengine",
         "progress_meter",
         "pytorch_lightning",

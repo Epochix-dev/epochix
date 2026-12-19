@@ -19,7 +19,7 @@ import * as vscode from "vscode";
 import { stepBarRedraws } from "../../parsers/stepBar";
 import { COUNTER_FORMS, LOCALES, type Counter } from "../../story/narratives.generated";
 import { TerminalFeed } from "../../terminal/TerminalFeed";
-import { isTraining } from "../../terminal/TrainingDetector";
+import { isTraining, stripAnsi } from "../../terminal/TrainingDetector";
 import { StandaloneEngine } from "../../webview/StandaloneEngine";
 import type { StoryFrameMsg } from "../../webview/messages";
 
@@ -140,6 +140,23 @@ suite("Runs that count steps", () => {
     assert.deepStrictEqual(losses.map((m) => [m.epoch, m.value]), [
       [1, 3.0771], [2, 1.8044], [3, 1.0758], [4, 0.9261],
     ]);
+  });
+
+  test("MLX-LM's table and Detectron2's row each open the dashboard", () => {
+    // One line at a time: a terminal's tail may hold no header, and none of
+    // the configuration Detectron2 prints first.
+    const line = (name: string, has: string) => {
+      const found = fixture(name).split("\n").find((l) => stripAnsi(l).includes(has));
+      assert.ok(found, `${name} has no line with ${has}`);
+      return found;
+    };
+    for (const text of [
+      line("mlx_lm_real.log", "tok/s"),
+      line("mlx_lm_real.log", "▼"),
+      line("detectron2_real.log", "iter: 19 "),
+    ]) {
+      assert.strictEqual(isTraining(text), true, text);
+    }
   });
 
   test("timm's training row opens the dashboard", () => {

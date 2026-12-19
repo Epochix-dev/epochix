@@ -14,6 +14,16 @@ which covers the extension too; entries here resume with 0.7.16.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Detectron2's logs are read**, the console's and `output/log.txt`: the
+  losses by iteration, and each evaluation's results (`mAP`, `mAP50`).
+- **MLX-LM's training table is read**: the training and validation loss, by
+  iteration. Both open the dashboard when run in a terminal: a Detectron2 row
+  and MLX-LM's table name no epoch, and the detector looked for one.
+
 ## [0.7.45] — 2026-12-16
 
 ### Added

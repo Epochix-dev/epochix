@@ -45,6 +45,14 @@ const STRONG_PATTERNS: RegExp[] = [
   // (parsers/progressMeter.ts). No "epoch" anywhere, and only a loss and a
   // learning rate to go on: a timm run scored 0.30 and never opened.
   /^Train: \d{1,7} \[[ \t]{0,9}\d{1,9}\/\d{1,9} \([ \t]{0,3}\d{1,3}%\)\][ \t]{1,8}Loss:[ \t]/m,
+  // MLX-LM's table (parsers/mlxLm.ts): its header, or a row of it,
+  // "    10    2.695 ▼       25      0.9k". No epoch, and a loss with no name
+  // beside it: the recorded run never opened the dashboard.
+  /^[ \t]{0,8}iter[ \t]{1,8}train_loss[ \t]{1,8}tok\/s[ \t]{1,8}tokens/m,
+  /^[ \t]{0,12}\d{1,9}[ \t]{1,8}\d{1,9}\.\d{3} [▼▲][ \t]{1,12}[\d,]{1,12}[ \t]{1,12}[\d,.]{1,14}k/m,
+  // Detectron2's row (parsers/detectron2.ts): a loss and a learning rate are
+  // two signals of the three needed.
+  /^\[\d{2}\/\d{2} \d{2}:\d{2}:\d{2} d2\.[\w.]{1,80}\]:[^\r\n]{0,80}? iter: \d{1,9} {1,4}total_loss: \d/m,
 ];
 
 // Supporting signals — need several of these

@@ -99,8 +99,13 @@ read, and `eta` is a clock. MMEngine's iteration-counted loop is recorded
 too (`mmengine_iter_real.log`, not yet released): it was read by nothing,
 and is now told by iteration. So is `Epoch(test)`, `runner.test()` after
 an epoch-counted run (`mmengine_real.log`, recorded again with it): claimed
-unread, as `Iter(test)` is. Left: Detectron2 is hard to install on Windows,
-so record it on Linux or leave it out and say so. Help wanted in #298.
+unread, as `Iter(test)` is.
+
+Detectron2 is done too (not yet released): recorded in a Linux container on
+the CPU (`detectron2_real.log`, and the `output/log.txt` the run wrote,
+`detectron2_logfile_real.log`), with a parser of its own, `detectron2`. It is
+told by iteration, and its evaluations as `mAP50`. A GPU's rows add `max_mem`,
+which the parser skips but no recording here shows. Help wanted in #298.
 
 ### 3. What is left of the step-counted runs
 
@@ -109,13 +114,14 @@ kohya-ss `sd-scripts` run (0.7.42, #195) are read, from recordings. Since
 0.7.42 the three that count steps (nanoGPT and both LoRA runs) are told by
 step, not as epochs; the ImageNet example has epochs (#194). A bar redrawn
 over the whole run is read as it is drawn when piped to `epochix -` or
-tailed over SSH (#195), as it already was from a file. Not done, as
-`docs/parsers.md` ("Not read yet") says:
+tailed over SSH (#195), as it already was from a file. The last one:
 
-- **MLX-LM** (`Iter 10: Train loss …, Learning Rate …` / `Iter 10: Val loss
-  …, Val took …s`) has not been recorded. Most people run it on Apple silicon,
-  which we do not have; MLX also publishes Linux and Windows builds, which we
-  have not tried. Help wanted in #297.
+- **MLX-LM** is done (not yet released). MLX-LM 0.32.2 was recorded in a Linux
+  container on MLX's CPU build (`mlx_lm_real.log`); it imports Unix's
+  `resource`, so it does not start on Windows. This file described its layout
+  as `Iter 10: Train loss …, Learning Rate …`; it really prints a table. Read
+  by a parser of its own, `mlx_lm`. A log from a Mac is still wanted, to check
+  that it is the same: #297.
 
 ### 4. Code no test executes
 

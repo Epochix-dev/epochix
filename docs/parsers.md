@@ -312,6 +312,85 @@ line the logger stamps (`Exp name: …`, `Saving checkpoint at 5 epochs`).
 
 ---
 
+## Detectron2
+
+**Parser:** `detectron2`
+
+`tools/train_net.py` and any `DefaultTrainer`, from the console or from the
+run's `output/log.txt`.
+
+**Auto-detection:** two or more lines stamped by Detectron2's logger,
+`[MM/DD HH:MM:SS d2.…]: ` on the console or `[MM/DD HH:MM:SS] d2.… INFO: ` in
+`log.txt`.
+
+**Sample:**
+
+```
+[12/19 22:51:06 d2.utils.events]:  eta: 0:13:04  iter: 279  total_loss: 1.76  loss_cls: 0.7767  loss_box_reg: 0.8421    time: 1.0627  last_time: 0.5903  data_time: 0.0051  last_data_time: 0.0058   lr: 0.0025
+[12/19 22:51:34 d2.evaluation.testing]: copypaste: Task: bbox
+[12/19 22:51:34 d2.evaluation.testing]: copypaste: AP,AP50,AP75,APs,APm,APl
+[12/19 22:51:34 d2.evaluation.testing]: copypaste: 0.0138,0.0359,0.0050,0.0006,0.0395,0.0036
+```
+
+**What is read:** from an `iter:` row, the losses (each the median of the last
+20 iterations, as Detectron2 smooths them) and the learning rate, at the
+iteration printed; `total_loss` is told as the training loss. From an
+evaluation's `copypaste:` rows, every result. `AP` and `AP50` of the boxes are
+`mAP` and `mAP50`; the others keep their task in their name (`bbox/AP75`,
+`segm/AP`), as in Detectron2's own `metrics.json`. They are percentages and
+are stored as fractions, an AP of 0.8% too. A `nan` is no reading.
+
+An evaluation does not say at which iteration it ran, and prints just before
+that iteration's own row, so it is told at the last iteration the log stated,
+up to one logging interval (20) short. The one after training is exact.
+
+**What is not:** `eta`, the timers and `max_mem`; the configuration, the
+environment and the model the run prints before it starts; the evaluation's
+own tables, which hold the same numbers again.
+
+**Recorded:** Detectron2 0.6's `train_net.py`, a RetinaNet on its own 100-image
+COCO sample, on a CPU: the console (`tests/fixtures/logs/detectron2_real.log`)
+and the `log.txt` of the same run
+(`tests/fixtures/logs/detectron2_logfile_real.log`). No log from a GPU has been
+checked; its rows add `max_mem`.
+[One is wanted](https://github.com/Epochix-dev/epochix/issues/298).
+
+---
+
+## MLX-LM
+
+**Parser:** `mlx_lm`
+
+Fine-tuning with `mlx_lm.lora`.
+
+**Auto-detection:** the table's header, `iter   train_loss     tok/s     tokens`.
+
+**Sample:**
+
+```
+  iter   train_loss     tok/s     tokens
+     1    val 3.146    26.84s
+    10    2.695 ▼       25      0.9k
+    40    2.144 ▲       22      3.9k
+```
+
+**What is read:** the training loss (the mean since the last report) and, from
+a `val` row, the validation loss, each at its iteration.
+
+**What is not:** the tokens per second and the tokens trained so far; the
+`Test loss … Test ppl …` line that `--test` prints after training, the
+finished model evaluated and no point in the run; the box of settings above
+the table; the checkpoints saved.
+
+**Recorded:** MLX-LM 0.32.2 (`tests/fixtures/logs/mlx_lm_real.log`), on Linux
+with MLX's CPU build. The table is printed by the same Python code on a Mac,
+but no log from one has been checked:
+[one is wanted](https://github.com/Epochix-dev/epochix/issues/297). Older
+releases are described as printing `Iter 10: Train loss ..., Learning Rate
+...`; no such log was recorded, and the parser does not read it.
+
+---
+
 ## Stable-Baselines3
 
 **Parser:** `stable_baselines3`
@@ -533,13 +612,10 @@ candidate, every fold in its mean.
 
 ## Not read yet
 
-- **MLX-LM** (`Iter 10: Train loss ..., Learning Rate ..., It/sec ...`) has
-  not been recorded: most people run it on Apple silicon, which we do not
-  have. Its layout is not in the tests, and nothing here was written for it.
-  [A recording is wanted](https://github.com/Epochix-dev/epochix/issues/297).
-- **Detectron2** (`eta: ...  iter: 19  total_loss: ...`) has not been recorded
-  either. The fallback parser picks up its losses, but not the iteration, and
-  lists `eta` as a metric. [A recording is wanted](https://github.com/Epochix-dev/epochix/issues/298).
+Every format this page once listed here has been recorded and has a parser.
+If yours is read badly, [open an issue](https://github.com/Epochix-dev/epochix/issues)
+with a few real lines of it: a parser here is written from a recording, never
+from a description.
 
 ---
 
