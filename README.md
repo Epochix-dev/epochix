@@ -286,8 +286,13 @@ activations    working (2 of 2 layers captured)
 
 **If you are on an M-series Mac or an AMD card, that output is the single most
 useful thing you can send us** — working or broken, it settles the question.
-Paste it into an issue:
-<https://github.com/Epochix-dev/epochix/issues/new>
+Post it on the issue for [Apple Silicon (MPS)](https://github.com/Epochix-dev/epochix/issues/295) or
+[AMD (ROCm)](https://github.com/Epochix-dev/epochix/issues/296).
+
+We also need two training logs recorded on machines we don't have:
+[MLX-LM](https://github.com/Epochix-dev/epochix/issues/297), ideally on a Mac, and
+[Detectron2](https://github.com/Epochix-dev/epochix/issues/298), on Linux. Each issue gives the commands to run and
+what to send back; we write the parser.
 
 ---
 

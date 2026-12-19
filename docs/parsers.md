@@ -534,8 +534,12 @@ candidate, every fold in its mean.
 ## Not read yet
 
 - **MLX-LM** (`Iter 10: Train loss ..., Learning Rate ..., It/sec ...`) has
-  not been recorded: it needs Apple silicon. Its layout is not in the tests,
-  and nothing here was written for it.
+  not been recorded: most people run it on Apple silicon, which we do not
+  have. Its layout is not in the tests, and nothing here was written for it.
+  [A recording is wanted](https://github.com/Epochix-dev/epochix/issues/297).
+- **Detectron2** (`eta: ...  iter: 19  total_loss: ...`) has not been recorded
+  either. The fallback parser picks up its losses, but not the iteration, and
+  lists `eta` as a metric. [A recording is wanted](https://github.com/Epochix-dev/epochix/issues/298).
 
 ---
 
