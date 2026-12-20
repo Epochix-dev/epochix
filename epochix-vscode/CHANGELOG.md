@@ -14,7 +14,7 @@ which covers the extension too; entries here resume with 0.7.16.
 
 ---
 
-## [Unreleased]
+## [0.7.46] — 2026-12-19
 
 ### Added
 
