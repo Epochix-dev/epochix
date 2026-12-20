@@ -141,9 +141,17 @@ class MilestoneTracker:
         return fired
 
     def finalize(
-        self, seq: int, epoch: float | None, counter: Counter | None = None
+        self,
+        seq: int,
+        epoch: float | None,
+        counter: Counter | None = None,
+        stopped_on: str | None = None,
     ) -> list[Milestone]:
         """Call at end-of-run to emit biggest_jump + training_complete.
+
+        A log that ends in an uncaught exception (*stopped_on*, crash.py) ends
+        on training_stopped, naming it, instead: "Training completed." was said
+        of a run that died of `FloatingPointError` at iteration 992.
 
         The biggest jump is only known at the end, but it happened at one
         reading, and carries that reading's seq and epoch. It was stamped with
@@ -173,10 +181,12 @@ class MilestoneTracker:
             Milestone(
                 run_id=self.run_id,
                 seq=seq + 1,
-                kind="training_complete",
+                kind="training_complete" if stopped_on is None else "training_stopped",
                 epoch=epoch,
                 value=self._best if self._best != float("-inf") else None,
-                message=message("ms_complete", self.locale),
+                message=message("ms_complete", self.locale)
+                if stopped_on is None
+                else message("ms_stopped", self.locale, error=stopped_on),
             )
         )
         return result

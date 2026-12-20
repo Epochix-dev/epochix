@@ -17,6 +17,7 @@ from epochix.models import (
 )
 from epochix.normalizer.canonical_keys import canonicalize_key, is_recognised
 from epochix.story_engine.config_loader import GradeConfig, bands_lower_better
+from epochix.story_engine.crash import CrashWatch
 from epochix.story_engine.grade import (
     compute_grade,
     grade_bands,
@@ -367,6 +368,8 @@ class StoryEngine:
     # A MetricEvent's value is a FiniteFloat, so a NaN can never travel as one
     # — the pipeline hands it over here instead.
     _non_finite: tuple[str, float | None] | None = field(default=None, init=False)
+    # Whether the log ends in an uncaught exception: the last milestone says so.
+    _crash: CrashWatch = field(default_factory=CrashWatch, init=False)
     # Set when the divergence frame has gone out, so the end-of-stream call
     # cannot publish it a second time.
     _divergence_emitted: bool = field(default=False, init=False)
@@ -584,6 +587,14 @@ class StoryEngine:
     def has_logged(self, name: str) -> bool:
         """Whether the run has reported a metric under *name* (raw or canonical)."""
         return name in self._seen_raw_keys or name in self._seen_keys
+
+    def note_line(self, line: str, *, read: bool) -> None:
+        """Every line of the log, and whether a reading came from it.
+
+        For the milestone the run ends on: a log whose last traceback no
+        reading followed stopped on that exception (crash.py).
+        """
+        self._crash.feed(line, read=read)
 
     def note_non_finite(self, key: str, epoch: float | None) -> None:
         """Record that the log reported a non-numeric value (NaN/inf) for *key*.
@@ -1205,4 +1216,4 @@ class StoryEngine:
         if self._milestones is None:
             return []
         counter = self._prev_frame.counter if self._prev_frame is not None else None
-        return self._milestones.finalize(last_seq, last_epoch, counter)
+        return self._milestones.finalize(last_seq, last_epoch, counter, self._crash.error)

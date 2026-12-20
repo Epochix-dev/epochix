@@ -22,6 +22,7 @@ const MILESTONE_EMOJIS = {
   divergence:        '💥',
   divergence_cleared: '✅',
   training_complete: '🎓',
+  training_stopped:  '⛔',
 };
 
 export class TimelineStory {
@@ -33,6 +34,8 @@ export class TimelineStory {
     this._el = container;
     this._i18n = i18n;
     this._seen = new Set();
+    /** @type {Element | null} the run's last card: complete, or stopped */
+    this._endCard = null;
     this._userScrolled = false;
     this._setupScrollDetection();
   }
@@ -61,8 +64,9 @@ export class TimelineStory {
     for (const m of s.milestones) {
       // The card below says the run finished, from the run's own record. The
       // engine's training_complete milestone said it again, so a finished run
-      // ended on two "Training complete" cards.
-      if (m.kind === 'training_complete') continue;
+      // ended on two "Training complete" cards. A crashed run's
+      // training_stopped is that card too.
+      if (m.kind === 'training_complete' || m.kind === 'training_stopped') continue;
       const key = `m:${m.kind}:${m.epoch}`;
       if (!this._seen.has(key)) {
         this._seen.add(key);
@@ -80,15 +84,25 @@ export class TimelineStory {
     // `!s.live && s.run`, and a page sets the run a moment before it marks it
     // live: every live run opened in the dashboard read "Training complete"
     // while it was still training.
-    if (s.run?.finished_at && !this._seen.has('complete')) {
+    // A log that ends in an uncaught exception has a finished record and a
+    // training_stopped milestone: its training did not complete, and the card
+    // said it had. The milestone comes before the record in both the server's
+    // stream and the panel's; should it come after, the card is replaced.
+    const stopped = s.milestones.find((m) => m.kind === 'training_stopped');
+    if (s.run?.finished_at && (!this._seen.has('complete') || (stopped && !this._seen.has('stopped')))) {
       this._seen.add('complete');
+      if (stopped) this._seen.add('stopped');
+      this._endCard?.remove();
       this._appendCard({
-        emoji: '🎓',
-        title: this._i18n.training_complete ?? 'Training complete',
-        message: s.run.story_summary ?? '',
+        emoji: stopped ? MILESTONE_EMOJIS.training_stopped : '🎓',
+        title: stopped
+          ? this._i18n.training_stopped ?? 'Training stopped'
+          : this._i18n.training_complete ?? 'Training complete',
+        message: [stopped?.message, s.run.story_summary].filter(Boolean).join(' '),
         epoch: null,
-        warning: false,
+        warning: Boolean(stopped),
       });
+      this._endCard = this._el.lastElementChild;
     }
 
     if (!this._userScrolled) {

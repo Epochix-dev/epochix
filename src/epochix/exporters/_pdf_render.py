@@ -18,6 +18,7 @@ appendix.
 from __future__ import annotations
 
 import importlib.util
+import re
 import unicodedata
 from itertools import pairwise
 from pathlib import Path
@@ -791,6 +792,10 @@ _MILESTONE_MESSAGES = {
     "training_complete": "ms_complete",
 }
 
+# The error a crashed run stopped on is not a field of the milestone; it ends
+# the stored sentence in every language (": {error}."), and is read from there.
+_STOPPED_ON = re.compile(r": ([A-Za-z_][\w.]{0,120}?)\.$")
+
 
 def milestone_in_english(m: Milestone, counter: Counter | None) -> str | None:
     """A milestone's sentence in English, from what it holds.
@@ -804,6 +809,11 @@ def milestone_in_english(m: Milestone, counter: Counter | None) -> str | None:
     if m.kind.startswith("first_above_"):
         pct = m.kind.removeprefix("first_above_")
         return message("ms_crossed", "en", pct=pct, value=value)
+    if m.kind == "training_stopped":
+        named = _STOPPED_ON.search(m.message)
+        if named is None:
+            return message("ms_stopped_unnamed", "en")
+        return message("ms_stopped", "en", error=named.group(1))
     key = _MILESTONE_MESSAGES.get(m.kind)
     return None if key is None else message(key, "en", counter, value=value)
 

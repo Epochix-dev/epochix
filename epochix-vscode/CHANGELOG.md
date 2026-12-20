@@ -21,6 +21,9 @@ which covers the extension too; entries here resume with 0.7.16.
 - **A diverged Detectron2 run says so**, at the iteration it broke, instead
   of being told as finished. A printed dict's `'loss_cls': np.float64(nan)`
   is read as the NaN it is.
+- **A run whose log ends in a crash ends on "Training stopped on an error"**,
+  naming the exception, not on "Training completed.", and the timeline's last
+  card says so.
 
 ## [0.7.46] — 2026-12-19
 

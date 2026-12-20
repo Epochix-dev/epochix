@@ -20,6 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Detectron2's error (its logger prints it before the last row, which said
   979), and a metric the engine does not know is named in the sentence
   (`loss cls`), not "custom". Both engines.
+- **A run whose log ends in a crash no longer ends on "Training completed."**
+  That milestone was added wherever a log ended, so the run above, and
+  `interrupted.log`'s `KeyboardInterrupt`, were both told as completed. A log
+  whose last Python traceback no reading followed now ends on
+  `training_stopped`: "Training stopped on an error: FloatingPointError." The
+  dashboard's last card says "Training stopped", and the reports carry it.
+  Detectron2's own caught traceback, printed before its last row, is not
+  taken for the stop. Both engines, all three languages.
 
 ## [0.7.46] — 2026-12-19
 

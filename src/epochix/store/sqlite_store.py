@@ -526,9 +526,9 @@ class RunStore:
     def append_milestones(self, milestones: list[Milestone]) -> None:
         """Store milestones that belong to no frame: the ones a run ends with.
 
-        ``biggest_jump`` and ``training_complete`` are only known when the
-        stream ends, and were published to an open page and never stored, so
-        no report and no page opened later had them.
+        ``biggest_jump`` and ``training_complete`` (or ``training_stopped``)
+        are only known when the stream ends, and were published to an open
+        page and never stored, so no report and no page opened later had them.
         """
         if not milestones:
             return
