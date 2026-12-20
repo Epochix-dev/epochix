@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [Unreleased]
+## [0.7.46] — 2026-12-19
 
 ### Added
 
@@ -26,7 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   loss …`; MLX-LM 0.32.2 really prints a table, coloured even when redirected
   to a file, and that is what was recorded (on Linux, MLX's CPU build; a log
   from a Mac is still wanted, #297). The test loss after training is not read
-  as a point of the run. Both engines.
+  as a point of the run. Both engines. Neither format names an epoch, so an
+  MLX-LM run in a VS Code terminal never opened the dashboard; the detector
+  now knows both layouts.
 
 ### Fixed
 
