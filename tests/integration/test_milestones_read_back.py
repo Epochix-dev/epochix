@@ -116,6 +116,9 @@ def _told(path: Path) -> tuple[list[StoryFrame], list[Milestone]]:
     return store.get_story_frames("c"), store.get_milestones("c")
 
 
+ENDS = ("training_complete", "training_stopped")
+
+
 @pytest.mark.parametrize("name", sorted(LOGS))
 def test_every_log_reads_its_milestones_back_onto_their_frames(name: str) -> None:
     frames, milestones = _told(LOGS[name])
@@ -124,9 +127,10 @@ def test_every_log_reads_its_milestones_back_onto_their_frames(name: str) -> Non
         return
     by_seq = {f.seq: f for f in frames}
     kinds = [m.kind for m in milestones]
-    assert kinds.count("training_complete") == 1, kinds
+    # A run ends on one of two: a log that ends in a crash stopped (crash.py).
+    assert sum(kinds.count(end) for end in ENDS) == 1, kinds
     for m in milestones:
-        if m.kind == "training_complete":
+        if m.kind in ENDS:
             assert m.seq not in by_seq
             continue
         frame = by_seq.get(m.seq)

@@ -20,6 +20,7 @@
     "lr_drop": "Learning rate reduced",
     "divergence": "Training diverged",
     "divergence_cleared": "Loss recovered",
+    "training_stopped": "Training stopped",
     "training_complete": "Training complete"
   },
   "labels": {

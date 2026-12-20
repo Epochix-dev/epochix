@@ -73,6 +73,7 @@ import type {
 } from "./messages";
 import { parseArchitecture, type ArchLayer } from "../story/architecture";
 import { MilestoneTracker } from "../story/milestones";
+import { CrashWatch } from "../story/crash";
 import {
   ON_SCALE,
   PREFERRED_KEYS,
@@ -407,6 +408,8 @@ export class StandaloneEngine {
   // Set once, at the first `key: nan`. A MetricEvent-style value cannot carry
   // NaN (the parsers will not read it), so the raw line is checked instead.
   private _diverged = false;
+  // Whether the log ends in an uncaught exception: the last milestone says so.
+  private readonly _crash = new CrashWatch();
   // Inputs to the pathology checks, mirroring story_engine/warnings.py.
   private _trainLosses: number[] = [];
   private _valLosses: number[] = [];
@@ -603,13 +606,16 @@ export class StandaloneEngine {
     if (this._frames.length === 0) return null;
     const last = this._frames[this._frames.length - 1];
     // The milestones a run ends with, once: the biggest jump, at the reading
-    // it happened, and training_complete. Python's pipeline calls finalize
+    // it happened, and training_complete (training_stopped after a crash).
+    // Python's pipeline calls finalize
     // with the last seq and the epoch of the last frame that had one.
     if (!this._finalized) {
       this._finalized = true;
       const last = this._frames[this._frames.length - 1];
       this._milestones.push(
-        ...this._tracker.finalize(this._ctx.seq, this._lastEpoch(), last?.counter ?? null),
+        ...this._tracker.finalize(
+          this._ctx.seq, this._lastEpoch(), last?.counter ?? null, this._crash.error,
+        ),
       );
     }
     return {
@@ -738,6 +744,7 @@ export class StandaloneEngine {
     // What the number these readings are stamped with counts: the story names
     // a step a step and a boosting round a round, not an epoch.
     this._counter = counterAfter(this._ctx, slot, this._counter);
+    this._crash.feed(line, metrics.length > 0);
 
     // `loss: nan` never reaches the parsers — none of them reads a non-number.
     // Checked on the raw line, requiring `:` or `=` so prose cannot trip it.

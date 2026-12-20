@@ -82,10 +82,12 @@ describe('milestone titles', () => {
     ...[...py.matchAll(/kind="(\w+)"/g)].map((m) => m[1]),
     ...[25, 50, 75, 90].map((n) => `first_above_${n}`), // built with an f-string
     ...[...ts.matchAll(/kind: "(\w+)"/g)].map((m) => m[1]),
+    // The run's last milestone is one of two, chosen in one expression.
+    ...[...(py + ts).matchAll(/"(training_\w+)"/g)].map((m) => m[1]),
   ]);
 
   it('finds the kinds it is checking', () => {
-    for (const k of ['best_so_far', 'biggest_jump', 'training_complete', 'divergence']) {
+    for (const k of ['best_so_far', 'biggest_jump', 'training_complete', 'training_stopped', 'divergence']) {
       expect(kinds.has(k), k).toBe(true);
     }
   });

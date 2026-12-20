@@ -106,8 +106,15 @@ export class MilestoneTracker {
    * end, but it carries the seq and epoch of the reading where it happened;
    * of equal gains, the first. `counter` is what the run counts by: the
    * biggest "single-epoch" improvement of a boosting run was a reading's.
+   * A log that ends in an uncaught exception (`stoppedOn`, crash.ts) ends on
+   * training_stopped, naming it, not on "Training completed.".
    */
-  finalize(seq: number, epoch: number | null, counter: Counter | null = null): Milestone[] {
+  finalize(
+    seq: number,
+    epoch: number | null,
+    counter: Counter | null = null,
+    stoppedOn: string | null = null,
+  ): Milestone[] {
     const result: Milestone[] = [];
     let best: [number, number, number | null] | null = null;
     for (const d of this._deltas) if (best === null || d[0] > best[0]) best = d;
@@ -121,10 +128,12 @@ export class MilestoneTracker {
     }
     result.push({
       seq: seq + 1,
-      kind: "training_complete",
+      kind: stoppedOn === null ? "training_complete" : "training_stopped",
       epoch,
       value: this._best === -Infinity ? null : this._best,
-      message: message("ms_complete", this._locale),
+      message: stoppedOn === null
+        ? message("ms_complete", this._locale)
+        : message("ms_stopped", this._locale, { error: stoppedOn }),
     });
     return result;
   }

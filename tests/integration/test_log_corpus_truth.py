@@ -178,10 +178,19 @@ def test_the_milestones(name: str) -> None:
 def test_the_milestone_expectations_are_not_empty() -> None:
     """The comparison above passes vacuously if every list is empty."""
     kinds = {m["kind"] for t in TRUTH.values() for m in t["milestones"]}
-    assert {"best_so_far", "first_above_90", "biggest_jump", "training_complete"} <= kinds
-    # One story per told run, and its end said once.
+    assert {
+        "best_so_far",
+        "first_above_90",
+        "biggest_jump",
+        "training_complete",
+        "training_stopped",
+    } <= kinds
+    # One story per told run, and its end said once: completed, or stopped on
+    # an error.
     for name, t in TRUTH.items():
-        ends = [m for m in t["milestones"] if m["kind"] == "training_complete"]
+        ends = [
+            m for m in t["milestones"] if m["kind"] in ("training_complete", "training_stopped")
+        ]
         assert len(ends) == (1 if t["frames"] else 0), name
         assert len({m["kind"] for m in t["milestones"]}) == len(t["milestones"]), name
 

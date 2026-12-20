@@ -273,6 +273,7 @@ def _emit_line(
     # What the number these readings are stamped with counts: the story names
     # a step a step and a boosting round a round, not an epoch.
     engine.counter = counter_after(ctx, slot, engine.counter)
+    engine.note_line(text, read=bool(raw_metrics))
 
     # No parser can return this as a metric, so look for it on the raw line.
     non_finite = _NON_FINITE_ASSIGNMENT.search(text)

@@ -20,6 +20,7 @@
     "lr_drop": "Taux d'apprentissage réduit",
     "divergence": "Divergence de l'entraînement",
     "divergence_cleared": "Perte redescendue",
+    "training_stopped": "Entraînement arrêté",
     "training_complete": "Entraînement terminé"
   },
   "labels": {

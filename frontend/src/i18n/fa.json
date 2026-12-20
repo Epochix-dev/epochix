@@ -20,6 +20,7 @@
     "lr_drop": "کاهش نرخ یادگیری",
     "divergence": "واگرایی آموزش",
     "divergence_cleared": "خطا دوباره کاهش یافت",
+    "training_stopped": "آموزش متوقف شد",
     "training_complete": "آموزش کامل شد"
   },
   "labels": {

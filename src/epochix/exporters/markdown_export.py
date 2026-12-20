@@ -76,6 +76,7 @@ _MILESTONE_EMOJI: dict[str, str] = {
     "lr_drop": "📉",
     "divergence": "💥",
     "training_complete": "🎓",
+    "training_stopped": "⛔",
 }
 
 

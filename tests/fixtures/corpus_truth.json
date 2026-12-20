@@ -1554,10 +1554,10 @@
     "message": "Crossed 50%: 0.5210"
    },
    {
-    "kind": "training_complete",
+    "kind": "training_stopped",
     "epoch": 3.0,
     "value": 0.521,
-    "message": "Training completed."
+    "message": "Training stopped on an error: KeyboardInterrupt."
    }
   ]
  },
@@ -4311,10 +4311,10 @@
     "message": "New best: 2.2240"
    },
    {
-    "kind": "training_complete",
+    "kind": "training_stopped",
     "epoch": 879.0,
     "value": 0.0,
-    "message": "Training completed."
+    "message": "Training stopped on an error: FloatingPointError."
    }
   ]
  }
