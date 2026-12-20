@@ -64,18 +64,18 @@ pipeline.
 
 ### 1. Read the metrics files libraries write
 
-Ultralytics' `results.csv` is read (not yet released; CHANGELOG.md, under
-Unreleased): a reader that takes a file by its header, a first row naming an
-`epoch` column, and maps each later row through the normaliser. Two recorded
-runs' files sit beside their console logs in the corpus, and a test holds each
-to its console, reading for reading, and the 30-epoch run to the same story.
+Ultralytics' `results.csv` is read (0.7.45): a reader that takes a file by its
+header, a first row naming an `epoch` column, and maps each later row through
+the normaliser. Two recorded runs' files sit beside their console logs in the
+corpus, and a test holds each to its console, reading for reading, and the
+30-epoch run to the same story.
 
 Keras's and PyTorch Lightning's `CSVLogger` files are read too, each
-recorded with its console and held to it the same way (not yet released).
+recorded with its console and held to it the same way (0.7.45).
 
 The Hugging Face `Trainer`'s `trainer_state.json` is read by a parser of its
 own (JSON, not CSV), recorded with the console output of the same run and
-held to it the same way (not yet released). Nothing of this item is left.
+held to it the same way (0.7.45). Nothing of this item is left.
 
 ### 2. timm and MMEngine
 
@@ -88,7 +88,7 @@ accuracy/top1: …`): accuracy read, but no epochs seen, and `eta` and `memory`
 listed as metrics. Detectron2's layout (`eta: …  iter: 19  total_loss: …
 max_mem: 3000M`) fared the same: no iteration read, `eta` a metric.
 
-timm and MMEngine are done (not yet released). timm's `train.py` was
+timm and MMEngine are done (0.7.45). timm's `train.py` was
 recorded (`timm_real.log`; the current script prints `Test: loss: … top1: …
 top5: …`, not `Acc@1`) and is read by the PyTorch example's meter parser, the
 same meters with a colon. MMEngine's own getting-started example was recorded
@@ -96,7 +96,7 @@ same meters with a colon. MMEngine's own getting-started example was recorded
 environment does not have) and has a parser of its own, `mmengine`: every line is stamped by
 one logger, so the stamp decides; `time`, `data_time` and `memory` are not
 read, and `eta` is a clock. MMEngine's iteration-counted loop is recorded
-too (`mmengine_iter_real.log`, not yet released): it was read by nothing,
+too (`mmengine_iter_real.log`, 0.7.45): it was read by nothing,
 and is now told by iteration. So is `Epoch(test)`, `runner.test()` after
 an epoch-counted run (`mmengine_real.log`, recorded again with it): claimed
 unread, as `Iter(test)` is.
@@ -150,9 +150,9 @@ functions need a running Ollama, which CI does not have. Reading standard
 input (`python train.py | epochix`) had never run either; it is small, so it
 now has a test (`test_stdin_pipe.py`).
 
-Both are now measured in CI the same way (not yet released).
+Both are now measured in CI the same way (0.7.45).
 
-- **The frontend: measured (not yet released).** `test-frontend` runs the
+- **The frontend: measured (0.7.45).** `test-frontend` runs the
   suite under coverage over all of `src/` (the generated tables left out),
   holds a floor set just under the first measurement, and publishes the same
   three lists as the Python job. First measurement, 2026-12-12: 51.38% of
@@ -169,9 +169,9 @@ Both are now measured in CI the same way (not yet released).
     the functions they export, not mounted whole. The bridge is now fed what
     the real panel posts (`panelMessages.golden.json`): 90.8% (59 of 65).
     Its `themeChange` case is now in the recording too: `epochix.theme`
-    changed while the panel is open (not yet released).
+    changed while the panel is open (0.7.45).
 
-  The browser job is now measured too (not yet released): what Chromium
+  The browser job is now measured too (0.7.45): what Chromium
   runs of the dashboard in `tests/browser` is added to Vitest's figure by
   source line (`tests/browser/conftest.py`, `scripts/browser_coverage.mjs`,
   `coverage_summary.py --browser`), with a floor of 92%. Combined
@@ -197,7 +197,7 @@ Both are now measured in CI the same way (not yet released).
   were never run either: nothing in the dashboard tears a panel down, and
   the only callers were two Vitest tests. They are deleted, with the fields
   only they read, not tested.
-- **The extension: measured (not yet released).** `test-vscode` runs the
+- **The extension: measured (0.7.45).** `test-vscode` runs the
   suite under coverage inside the extension host (`npm run coverage`,
   `scripts/coverage.mjs`), and publishes the same lists with a floor of 95%.
   The code runs from two builds of one source tree: the tests import the
@@ -210,7 +210,7 @@ Both are now measured in CI the same way (not yet released).
   line of a file, comments included. First measurement, in CI (ubuntu),
   2026-12-13: 95.95%, 7,518 of 7,835 lines in 56 files, the generated tables
   left out (96.04% on Windows). Everything it named now runs in a test or is
-  gone (not yet released), and two of them were bugs:
+  gone (0.7.45), and two of them were bugs:
   - `DashboardPanel._regrade`, the open panel's re-grade when `.epochix.yaml`
     changes, runs in a second test host with a folder of its own; a run too
     long to keep did nothing, silently (#241).
@@ -237,7 +237,7 @@ example lines copied from those recordings, not typed, and a test that fails
 when a parser in the registry has no section, so the next one cannot be left
 out the same way.
 
-Done (not yet released): a gradient boosting section and a scikit-learn one,
+Done (0.7.45): a gradient boosting section and a scikit-learn one,
 their samples quoted from the recordings. Each section names its parser, and
 `test_parser_docs.py` fails on a registered parser with no section and on a
 sample line that is not in the recording its section names. Nothing of this
@@ -253,7 +253,7 @@ section needs a layout of its own and the Farsi shaping the rest of the PDF
 already does, in all three languages, and a test that every stored milestone
 appears in the PDF of a corpus run.
 
-Done (not yet released): a milestones page after the phases, in the run's
+Done (0.7.45): a milestones page after the phases, in the run's
 language, each milestone under when it was reached.
 `test_pdf_milestones.py` holds every corpus log's English PDF to its stored
 milestones, and a sample in French and in a Farsi run that cannot be drawn;
