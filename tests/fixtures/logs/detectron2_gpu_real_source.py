@@ -9,6 +9,10 @@ and an evaluation every 300; the images keep the config's own sizes. On a GPU
 every row ends with the memory it used (`max_mem`), which the CPU log does not
 have.
 
+The run did not finish: its loss climbed from iteration 519 and became NaN at
+992, where Detectron2 stopped with `FloatingPointError`. It is kept as it ran,
+the failure being what a GPU log here had to show.
+
 Recorded on Linux in Docker, on an RTX 5080 Laptop GPU passed through.
 Detectron2 was built without NVIDIA's compiler, so its own CUDA kernels are
 absent; this model does not call them.
