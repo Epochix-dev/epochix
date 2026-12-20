@@ -340,6 +340,11 @@ evaluation's `copypaste:` rows, every result. `AP` and `AP50` of the boxes are
 `segm/AP`), as in Detectron2's own `metrics.json`. They are percentages and
 are stored as fractions, an AP of 0.8% too. A `nan` is no reading.
 
+A run whose loss becomes NaN stops on `FloatingPointError: Loss became infinite
+or NaN at iteration=992!` and the losses it could not log
+(`'loss_cls': np.float64(nan)`); the story says the run diverged at that
+iteration.
+
 An evaluation does not say at which iteration it ran, and prints just before
 that iteration's own row, so it is told at the last iteration the log stated,
 up to one logging interval (20) short. The one after training is exact.
@@ -351,9 +356,9 @@ own tables, which hold the same numbers again.
 **Recorded:** Detectron2 0.6's `train_net.py`, a RetinaNet on its own 100-image
 COCO sample, on a CPU: the console (`tests/fixtures/logs/detectron2_real.log`)
 and the `log.txt` of the same run
-(`tests/fixtures/logs/detectron2_logfile_real.log`). No log from a GPU has been
-checked; its rows add `max_mem`.
-[One is wanted](https://github.com/Epochix-dev/epochix/issues/298).
+(`tests/fixtures/logs/detectron2_logfile_real.log`). On a GPU, the same settings
+at the config's image sizes (`tests/fixtures/logs/detectron2_gpu_real.log`):
+every row ends with `max_mem`, and the run diverged at iteration 992.
 
 ---
 

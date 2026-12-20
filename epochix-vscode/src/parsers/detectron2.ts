@@ -11,7 +11,8 @@
  * `copypaste` rows give its task, its names and its values, percentages told
  * as fractions, at the last iteration the log stated; `nan` is no reading.
  * Every other stamped line, the block under one that ends in ":" or "...",
- * and the COCO evaluator's unstamped summary are claimed. The rationale is in the Python file.
+ * and the COCO evaluator's unstamped summary are claimed. A diverged run's
+ * `FloatingPointError: … at iteration=992!` sets the count it broke at. The rationale is in the Python file.
  */
 import { claim, countBy, type Parser, type ParserContext, type RawMetric } from "./base";
 
@@ -22,6 +23,7 @@ const ITER = /(?:^|\s)iter: (\d{1,9})(?=\s|$)/;
 const PAIR = /(?<=\s)([A-Za-z][\w/.@-]{0,63}): ([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d{1,4})?)(?=\s|$)/g;
 const COCO = /^ Average (?:Precision|Recall) {1,8}\((?:AP|AR)\) @\[/;
 const COPYPASTE = "copypaste: ";
+const DIVERGED = /^FloatingPointError: Loss became infinite or NaN at iteration=(\d{1,9})!/;
 const TASK = /^Task: ([\w-]{1,40})$/;
 const NUMBER = /^-?\d+\.\d+$/;
 const TIMERS = new Set(["iter", "time", "last_time", "data_time", "last_data_time"]);
@@ -50,6 +52,14 @@ export class Detectron2Parser implements Parser {
   parseLine(line: string, ctx: ParserContext): RawMetric[] {
     const stamp = STAMP.exec(line);
     if (stamp === null) {
+      // A diverged run's error names the iteration it broke at, and Detectron2
+      // prints it before the row of the last iterations.
+      const diverged = DIVERGED.exec(line);
+      if (diverged !== null) {
+        ctx.currentStep = parseInt(diverged[1], 10);
+        countBy(ctx, "iteration", parseInt(diverged[1], 10));
+        return claim(ctx);
+      }
       // The rest of a record that opened a block: configuration, tables.
       return ctx.detectron2Block || COCO.test(line) ? claim(ctx) : [];
     }

@@ -116,11 +116,12 @@ function detectTask(keys: ReadonlySet<string>, rawKeys: ReadonlySet<string>): Ta
   return "custom";
 }
 
-// A metric explicitly assigned a non-number: `loss: nan`, `val_loss=inf`.
+// A metric explicitly assigned a non-number: `loss: nan`, `val_loss=inf`,
+// `'loss_cls': np.float64(nan)` (a printed dict, Detectron2's on divergence).
 // Mirrors _NON_FINITE_ASSIGNMENT in pipeline.py. Bounded quantifier: an
 // unbounded `\w+` before a delimiter is O(n^2) on a long line.
 const NON_FINITE_ASSIGNMENT =
-  /\b([A-Za-z_]\w{0,63})\s*[:=]\s*[-+]?(?:nan|inf(?:inity)?)\b/i;
+  /\b([A-Za-z_]\w{0,63})['"]?\s*[:=]\s*(?:[A-Za-z_][\w.]{0,30}\()?[-+]?(?:nan|inf(?:inity)?)\b/i;
 
 
 /**
@@ -754,7 +755,12 @@ export class StandaloneEngine {
     const frames = this._handleRounds(metrics);
     if (nonFinite !== null && !this._diverged) {
       if (!this._taskDetected) frames.push(...this._drainWarmup(true));
-      const frame = this._divergenceFrame(canonicalise(nonFinite[1]), this._ctx.currentEpoch);
+      // A name we do not know is told under its own name, as Python stores it.
+      const known = canonicalise(nonFinite[1]);
+      const frame = this._divergenceFrame(
+        known === "custom" ? nonFinite[1] : known,
+        this._ctx.currentEpoch,
+      );
       if (frame !== null) frames.push(this._emit(frame));
     }
     return frames;

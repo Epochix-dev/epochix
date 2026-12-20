@@ -289,11 +289,10 @@ useful thing you can send us** — working or broken, it settles the question.
 Post it on the issue for [Apple Silicon (MPS)](https://github.com/Epochix-dev/epochix/issues/295) or
 [AMD (ROCm)](https://github.com/Epochix-dev/epochix/issues/296).
 
-Two formats are read from logs we recorded on a Linux CPU, and want checking
-against the hardware people use them on:
-[MLX-LM](https://github.com/Epochix-dev/epochix/issues/297) on a Mac and
-[Detectron2](https://github.com/Epochix-dev/epochix/issues/298) on an NVIDIA GPU. Each issue gives the commands to
-run and what to send back.
+One format is read from a log we recorded on Linux's CPU build and wants
+checking on the hardware people use it on:
+[MLX-LM](https://github.com/Epochix-dev/epochix/issues/297) on a Mac. The issue gives the commands to run and what
+to send back.
 
 ---
 

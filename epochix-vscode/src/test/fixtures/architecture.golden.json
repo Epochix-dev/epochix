@@ -1,5 +1,28 @@
 {
  "logs": {
+  "tests/fixtures/logs/detectron2_gpu_real.log": [
+   [
+    "backbone",
+    "FPN",
+    "NECK",
+    "Feature pyramid",
+    "conv"
+   ],
+   [
+    "head",
+    "RetinaNetHead",
+    "ENCODER",
+    "Feature extractor",
+    "conv"
+   ],
+   [
+    "anchor_generator",
+    "DefaultAnchorGenerator",
+    "LAYER",
+    "Processing unit",
+    "generic"
+   ]
+  ],
   "tests/fixtures/logs/detectron2_logfile_real.log": [
    [
     "backbone",
@@ -329,6 +352,7 @@
     "conv"
    ]
   ],
+  "tests/fixtures/logs/detectron2_gpu_real.log": [],
   "tests/fixtures/logs/detectron2_logfile_real.log": [],
   "tests/fixtures/logs/detectron2_real.log": [],
   "tests/fixtures/logs/diffusers_lora_real.log": [],

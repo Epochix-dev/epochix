@@ -104,8 +104,10 @@ unread, as `Iter(test)` is.
 Detectron2 is done too (not yet released): recorded in a Linux container on
 the CPU (`detectron2_real.log`, and the `output/log.txt` the run wrote,
 `detectron2_logfile_real.log`), with a parser of its own, `detectron2`. It is
-told by iteration, and its evaluations as `mAP50`. A GPU's rows add `max_mem`,
-which the parser skips but no recording here shows. Help wanted in #298.
+told by iteration, and its evaluations as `mAP50`. A GPU run was recorded too
+(`detectron2_gpu_real.log`, not yet released): `max_mem` on every row, and a
+loss that became NaN at iteration 992, which no engine noticed in that form
+until then.
 
 ### 3. What is left of the step-counted runs
 

@@ -154,6 +154,16 @@ class TestTheSentinelDoesNotMisreadProse:
         for line in ("loss: nan", "val_loss=inf", "loss = -inf", "Loss: NaN", "x=infinity"):
             assert _NON_FINITE_ASSIGNMENT.search(line), f"missed {line!r}"
 
+    def test_it_reads_a_printed_dict(self) -> None:
+        """Detectron2's last words on a diverged run
+        (tests/fixtures/logs/detectron2_gpu_real.log): a quoted name, a NumPy
+        number."""
+        line = "loss_dict = {'loss_cls': np.float64(nan), 'loss_box_reg': np.float64(nan)}"
+        found = _NON_FINITE_ASSIGNMENT.search(line)
+        assert found is not None
+        assert found.group(1) == "loss_cls"
+        assert _NON_FINITE_ASSIGNMENT.search('{"loss": tensor(inf)}').group(1) == "loss"  # type: ignore[union-attr]
+
     def test_it_ignores_prose_and_identifiers(self) -> None:
         for line in (
             "Namespace(infer=True)",
@@ -163,6 +173,8 @@ class TestTheSentinelDoesNotMisreadProse:
             "INFO: dataset shape (60000, 28, 28)",
             "loss: 0.4",
             "to infinity and beyond",
+            "x = infer(3)",
+            "loss_dict = {'loss': np.float64(0.5)}",
         ):
             assert not _NON_FINITE_ASSIGNMENT.search(line), f"false positive on {line!r}"
 

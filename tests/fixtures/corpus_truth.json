@@ -4277,5 +4277,45 @@
     "message": "Training completed."
    }
   ]
+ },
+ "detectron2_gpu_real.log": {
+  "path": "tests/fixtures/logs/detectron2_gpu_real.log",
+  "task": "detection",
+  "metric": "mAP50",
+  "frames": 46,
+  "last_value": 0.0,
+  "keys": [
+   "bbox/AP75",
+   "bbox/APl",
+   "bbox/APm",
+   "bbox/APs",
+   "loss_box_reg",
+   "loss_cls",
+   "lr",
+   "mAP",
+   "mAP50",
+   "train_loss"
+  ],
+  "metric_from_epoch": 879.0,
+  "counter": "iteration",
+  "grade_note": null,
+  "cross_validation": null,
+  "final_grade": "F",
+  "final_grade_basis": null,
+  "final_phase": "awakening",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 19.0,
+    "value": 2.224,
+    "message": "New best: 2.2240"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 879.0,
+    "value": 0.0,
+    "message": "Training completed."
+   }
+  ]
  }
 }
