@@ -1,9 +1,10 @@
 """Detectron2's logger, line by line (parsers/detectron2.py).
 
-The lines are copied from the recorded run
-(tests/fixtures/logs/detectron2_real.log, and detectron2_logfile_real.log, the
-log.txt the same run wrote). Where a test needs a line no recording has, a
-GPU's `max_mem` or another task's results, it changes a recorded line and says
+The lines are copied from the recorded runs
+(tests/fixtures/logs/detectron2_real.log on a CPU, and
+detectron2_logfile_real.log, the log.txt the same run wrote;
+detectron2_gpu_real.log on a GPU, which diverged). Where a test needs a line no
+recording has, another task's results, it changes a recorded line and says
 so. The lines are fed to the parser directly, so they are recorded for the
 extension's replay (parsers.golden.json): each test starts from an empty
 context.
@@ -29,6 +30,7 @@ from epochix.store.sqlite_store import RunStore
 LOGS = Path(__file__).resolve().parents[1] / "fixtures" / "logs"
 LOG = LOGS / "detectron2_real.log"
 FILE_LOG = LOGS / "detectron2_logfile_real.log"
+GPU_LOG = LOGS / "detectron2_gpu_real.log"
 
 ROW = (
     "[12/19 22:46:20 d2.utils.events]:  eta: 0:13:44  iter: 19  total_loss: 2.039  "
@@ -40,6 +42,13 @@ TESTING = "[12/19 22:51:34 d2.evaluation.testing]: copypaste: "
 TASK = TESTING + "Task: bbox"
 NAMES = TESTING + "AP,AP50,AP75,APs,APm,APl"
 VALUES = TESTING + "0.0138,0.0359,0.0050,0.0006,0.0395,0.0036"
+# The GPU run: `max_mem` ends every row, and the run broke at iteration 992.
+GPU_ROW = (
+    "[12/20 22:04:57 d2.utils.events]:  eta: 0:03:43  iter: 19  total_loss: 2.224  "
+    "loss_cls: 1.335  loss_box_reg: 0.8602    time: 0.1655  last_time: 0.1616  "
+    "data_time: 0.0051  last_data_time: 0.0032   lr: 0.00047703  max_mem: 3273M"
+)
+DIVERGED = "FloatingPointError: Loss became infinite or NaN at iteration=992!"
 COCO = " Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.000"
 
 
@@ -50,12 +59,9 @@ def _read(line: str, ctx: ParserContext) -> tuple[list[RawMetric], bool]:
     return got, bool(ctx.extra.pop(LINE_CLAIMED, False))
 
 
-# A GPU's row, as Detectron2 prints it: the recorded row with max_mem added.
-@pytest.mark.parametrize(
-    "row", [ROW, FILE_ROW, ROW + "max_mem: 3000M"], ids=["console", "log.txt", "gpu"]
-)
+@pytest.mark.parametrize("row", [ROW, FILE_ROW], ids=["console", "log.txt"])
 def test_a_row_gives_its_losses_and_learning_rate_at_its_iteration(row: str) -> None:
-    """Not eta, the four timers or the memory."""
+    """Not eta or the four timers."""
     ctx = ParserContext(run_id="t")
     got, _ = _read(row, ctx)
     assert [(m.key, m.value) for m in got] == [
@@ -65,6 +71,27 @@ def test_a_row_gives_its_losses_and_learning_rate_at_its_iteration(row: str) -> 
         ("lr", 0.00047703),
     ]
     assert {(m.epoch, m.step) for m in got} == {(19.0, 19)}
+    assert ctx.extra.get("counted_by") == "iteration"
+
+
+def test_a_gpu_row_is_read_without_its_memory() -> None:
+    ctx = ParserContext(run_id="t")
+    got, _ = _read(GPU_ROW, ctx)
+    assert [(m.key, m.value) for m in got] == [
+        ("train_loss", 2.224),
+        ("loss_cls", 1.335),
+        ("loss_box_reg", 0.8602),
+        ("lr", 0.00047703),
+    ]
+
+
+def test_a_diverged_run_is_counted_at_the_iteration_it_broke() -> None:
+    """The logger prints the error before the row of the last iterations, so
+    the last row read said 979."""
+    ctx = ParserContext(run_id="t")
+    _read(GPU_ROW.replace("iter: 19 ", "iter: 979 "), ctx)
+    assert _read(DIVERGED, ctx) == ([], True)
+    assert (ctx.current_epoch, ctx.current_step) == (992.0, 992)
     assert ctx.extra.get("counted_by") == "iteration"
 
 
@@ -181,6 +208,23 @@ def test_the_recorded_run_chooses_this_parser_and_is_told_by_iteration() -> None
     frames = store.get_story_frames("d")
     assert frames[-1].primary_metric == "mAP50"
     assert all("epoch" not in f.narrative.lower() for f in frames)
+
+
+def test_the_gpu_run_that_diverged_says_so_at_the_iteration_it_broke() -> None:
+    """It ended `loss_dict = {'loss_cls': np.float64(nan), ...}`, and was told
+    as a finished run graded B+."""
+    store = _store(GPU_LOG)
+    events = store.get_metric_events("d")
+    # Every row was read, max_mem on each, and none of it is a metric.
+    text = GPU_LOG.read_text("utf-8")
+    assert text.count("max_mem: ") == 50
+    assert len([e for e in events if e.canonical_key == "train_loss"]) == 50
+    assert not [e for e in events if "mem" in e.canonical_key]
+    last = store.get_story_frames("d")[-1]
+    assert last.grade.value == "F"
+    # Every wording of the divergence names the iteration and the metric.
+    assert "992" in last.narrative
+    assert "loss cls" in last.narrative
 
 
 def test_the_runs_log_file_is_told_as_its_console() -> None:

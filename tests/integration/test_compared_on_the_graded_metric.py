@@ -57,9 +57,9 @@ TIMM = "timm_real.log"
 # Six rows of training loss (iterations 10 to 60) before the first validation
 # at 64, then five results of `val_accuracy`.
 MMENGINE_ITER = "mmengine_iter_real.log"
-# Fourteen rows of training loss before the first evaluation, then the three
-# evaluations that found anything, on `mAP50`.
-DETECTRON2 = ("detectron2_real.log", "detectron2_logfile_real.log")
+# Rows of training loss before the first evaluation that found anything, then
+# `mAP50`: fourteen rows and three results on the CPU, 44 and one on the GPU.
+DETECTRON2 = ("detectron2_real.log", "detectron2_logfile_real.log", "detectron2_gpu_real.log")
 # The logs where the majority metric is not the graded one.
 MAJORITY_WAS_WRONG = {LATE, TIMM, MMENGINE_ITER, *DETECTION, *DETECTRON2}
 

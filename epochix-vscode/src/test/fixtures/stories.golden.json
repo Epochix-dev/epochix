@@ -6411,6 +6411,1283 @@
     "warnings": []
    }
   },
+  "detectron2_gpu_real.log": {
+   "en": {
+    "frames": [
+     [
+      19.0,
+      [
+       "Awakening: training loss 2.2240 at iteration 19.",
+       "Iteration 19: training loss 2.2240, in the Awakening phase.",
+       "Awakening: training loss 2.2240 at iteration 19.",
+       "Iteration 19: training loss 2.2240, in the Awakening phase."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "The run is under way: training loss 1.9030 at iteration 39.",
+       "Iteration 39: training loss 1.9030, a change of -0.3210 since the previous reading.",
+       "Learning phase: training loss stands at 1.9030 at iteration 39.",
+       "The run is under way: training loss 1.9030 at iteration 39."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "The run is under way: training loss 1.4860 at iteration 59.",
+       "Iteration 59: training loss 1.4860, a change of -0.4170 since the previous reading.",
+       "Learning phase: training loss stands at 1.4860 at iteration 59.",
+       "The run is under way: training loss 1.4860 at iteration 59."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "The run is under way: training loss 1.4470 at iteration 79.",
+       "Iteration 79: training loss 1.4470, a change of -0.0390 since the previous reading.",
+       "Learning phase: training loss stands at 1.4470 at iteration 79.",
+       "The run is under way: training loss 1.4470 at iteration 79."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "Iteration 99: 1.7320, more than 1% off the best of 1.4470 at iteration 79.",
+       "1.7320 at iteration 99, more than 1% off the best of 1.4470 (iteration 79).",
+       "Iteration 99: 1.7320, more than 1% off the best of 1.4470 at iteration 79.",
+       "1.7320 at iteration 99, more than 1% off the best of 1.4470 (iteration 79)."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "Iteration 119: 1.5500, more than 1% off the best of 1.4470 at iteration 79.",
+       "1.5500 at iteration 119, more than 1% off the best of 1.4470 (iteration 79).",
+       "Iteration 119: 1.5500, more than 1% off the best of 1.4470 at iteration 79.",
+       "1.5500 at iteration 119, more than 1% off the best of 1.4470 (iteration 79)."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "Iteration 139: 1.5190, worse than the best of 1.4470 at iteration 79. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 79 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.4470 at iteration 79, now 1.5190. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 79 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 139: performance has slipped from 1.4470 (iteration 79) to 1.5190, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 79 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 139: 1.5190, worse than the best of 1.4470 at iteration 79. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 79 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "Iteration 159: 2.2050, worse than the best of 1.4470 at iteration 79. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 79 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.4470 at iteration 79, now 2.2050. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 79 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 159: performance has slipped from 1.4470 (iteration 79) to 2.2050, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 79 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 159: 2.2050, worse than the best of 1.4470 at iteration 79. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 79 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "Understanding phase: training loss 1.3190 at iteration 179.",
+       "Iteration 179: training loss 1.3190, a change of -0.8860 since the previous reading.",
+       "The run is taking shape: training loss 1.3190 at iteration 179.",
+       "Understanding phase: training loss 1.3190 at iteration 179."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "Iteration 199: 1.8070, more than 1% off the best of 1.3190 at iteration 179.",
+       "1.8070 at iteration 199, more than 1% off the best of 1.3190 (iteration 179).",
+       "Iteration 199: 1.8070, more than 1% off the best of 1.3190 at iteration 179.",
+       "1.8070 at iteration 199, more than 1% off the best of 1.3190 (iteration 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "Iteration 219: 1.4860, more than 1% off the best of 1.3190 at iteration 179.",
+       "1.4860 at iteration 219, more than 1% off the best of 1.3190 (iteration 179).",
+       "Iteration 219: 1.4860, more than 1% off the best of 1.3190 at iteration 179.",
+       "1.4860 at iteration 219, more than 1% off the best of 1.3190 (iteration 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "Understanding phase: training loss 1.2020 at iteration 239.",
+       "Iteration 239: training loss 1.2020, a change of -0.2840 since the previous reading.",
+       "The run is taking shape: training loss 1.2020 at iteration 239.",
+       "Understanding phase: training loss 1.2020 at iteration 239."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "Iteration 259: 1.7740, more than 1% off the best of 1.2020 at iteration 239.",
+       "1.7740 at iteration 259, more than 1% off the best of 1.2020 (iteration 239).",
+       "Iteration 259: 1.7740, more than 1% off the best of 1.2020 at iteration 239.",
+       "1.7740 at iteration 259, more than 1% off the best of 1.2020 (iteration 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Iteration 279: 1.6310, more than 1% off the best of 1.2020 at iteration 239.",
+       "1.6310 at iteration 279, more than 1% off the best of 1.2020 (iteration 239).",
+       "Iteration 279: 1.6310, more than 1% off the best of 1.2020 at iteration 239.",
+       "1.6310 at iteration 279, more than 1% off the best of 1.2020 (iteration 239)."
+      ]
+     ],
+     [
+      299.0,
+      [
+       "Iteration 299: 1.9180, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.9180. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 299: performance has slipped from 1.2020 (iteration 239) to 1.9180, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 299: 1.9180, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      319.0,
+      [
+       "Iteration 319: 1.4070, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.4070. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 319: performance has slipped from 1.2020 (iteration 239) to 1.4070, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 319: 1.4070, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      339.0,
+      [
+       "Iteration 339: 1.7970, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.7970. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 339: performance has slipped from 1.2020 (iteration 239) to 1.7970, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 339: 1.7970, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      359.0,
+      [
+       "Iteration 359: 1.5000, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.5000. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 359: performance has slipped from 1.2020 (iteration 239) to 1.5000, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 359: 1.5000, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      379.0,
+      [
+       "Iteration 379: 1.9640, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.9640. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 379: performance has slipped from 1.2020 (iteration 239) to 1.9640, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 379: 1.9640, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      399.0,
+      [
+       "Iteration 399: 1.5470, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.5470. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 399: performance has slipped from 1.2020 (iteration 239) to 1.5470, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 399: 1.5470, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      419.0,
+      [
+       "Iteration 419: 1.7480, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.7480. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 419: performance has slipped from 1.2020 (iteration 239) to 1.7480, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 419: 1.7480, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      439.0,
+      [
+       "Iteration 439: 1.3080, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.3080. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 439: performance has slipped from 1.2020 (iteration 239) to 1.3080, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 439: 1.3080, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      459.0,
+      [
+       "Iteration 459: 1.7850, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.7850. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 459: performance has slipped from 1.2020 (iteration 239) to 1.7850, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 459: 1.7850, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      479.0,
+      [
+       "Iteration 479: 1.4390, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.4390. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 479: performance has slipped from 1.2020 (iteration 239) to 1.4390, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 479: 1.4390, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      499.0,
+      [
+       "Iteration 499: 1.7950, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.2020 at iteration 239, now 1.7950. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 499: performance has slipped from 1.2020 (iteration 239) to 1.7950, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 499: 1.7950, worse than the best of 1.2020 at iteration 239. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 239 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      519.0,
+      [
+       "Understanding phase: training loss 1.0900 at iteration 519.",
+       "Iteration 519: training loss 1.0900, a change of -0.7050 since the previous reading.",
+       "The run is taking shape: training loss 1.0900 at iteration 519.",
+       "Understanding phase: training loss 1.0900 at iteration 519."
+      ]
+     ],
+     [
+      539.0,
+      [
+       "Iteration 539: 1.2890, more than 1% off the best of 1.0900 at iteration 519.",
+       "1.2890 at iteration 539, more than 1% off the best of 1.0900 (iteration 519).",
+       "Iteration 539: 1.2890, more than 1% off the best of 1.0900 at iteration 519.",
+       "1.2890 at iteration 539, more than 1% off the best of 1.0900 (iteration 519)."
+      ]
+     ],
+     [
+      559.0,
+      [
+       "Iteration 559: 1.4850, more than 1% off the best of 1.0900 at iteration 519.",
+       "1.4850 at iteration 559, more than 1% off the best of 1.0900 (iteration 519).",
+       "Iteration 559: 1.4850, more than 1% off the best of 1.0900 at iteration 519.",
+       "1.4850 at iteration 559, more than 1% off the best of 1.0900 (iteration 519)."
+      ]
+     ],
+     [
+      579.0,
+      [
+       "Iteration 579: 1.6160, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.6160. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 579: performance has slipped from 1.0900 (iteration 519) to 1.6160, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 579: 1.6160, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      599.0,
+      [
+       "Iteration 599: 1.8780, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.8780. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 599: performance has slipped from 1.0900 (iteration 519) to 1.8780, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 599: 1.8780, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      619.0,
+      [
+       "Iteration 619: 1.7980, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.7980. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 619: performance has slipped from 1.0900 (iteration 519) to 1.7980, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 619: 1.7980, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      639.0,
+      [
+       "Iteration 639: 1.4060, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.4060. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 639: performance has slipped from 1.0900 (iteration 519) to 1.4060, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 639: 1.4060, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      659.0,
+      [
+       "Iteration 659: 1.8250, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.8250. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 659: performance has slipped from 1.0900 (iteration 519) to 1.8250, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 659: 1.8250, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      679.0,
+      [
+       "Iteration 679: 1.2700, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.2700. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 679: performance has slipped from 1.0900 (iteration 519) to 1.2700, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 679: 1.2700, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      699.0,
+      [
+       "Iteration 699: 1.8620, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.8620. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 699: performance has slipped from 1.0900 (iteration 519) to 1.8620, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 699: 1.8620, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      719.0,
+      [
+       "Iteration 719: 1.1850, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.1850. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 719: performance has slipped from 1.0900 (iteration 519) to 1.1850, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 719: 1.1850, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      739.0,
+      [
+       "Iteration 739: 1.7290, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.7290. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 739: performance has slipped from 1.0900 (iteration 519) to 1.7290, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 739: 1.7290, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      759.0,
+      [
+       "Iteration 759: 1.3710, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.3710. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 759: performance has slipped from 1.0900 (iteration 519) to 1.3710, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 759: 1.3710, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      779.0,
+      [
+       "Iteration 779: 1.3640, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.3640. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 779: performance has slipped from 1.0900 (iteration 519) to 1.3640, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 779: 1.3640, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      799.0,
+      [
+       "Iteration 799: 1.5130, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.5130. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 799: performance has slipped from 1.0900 (iteration 519) to 1.5130, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 799: 1.5130, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      819.0,
+      [
+       "Iteration 819: 1.9830, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.9830. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 819: performance has slipped from 1.0900 (iteration 519) to 1.9830, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 819: 1.9830, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      839.0,
+      [
+       "Iteration 839: 1.2210, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.2210. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 839: performance has slipped from 1.0900 (iteration 519) to 1.2210, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 839: 1.2210, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      859.0,
+      [
+       "Iteration 859: 1.4500, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.4500. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 859: performance has slipped from 1.0900 (iteration 519) to 1.4500, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 859: 1.4500, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Iteration 879: 1.3460, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 1.0900 at iteration 519, now 1.3460. None of the last three readings has come within 1% of it. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 879: performance has slipped from 1.0900 (iteration 519) to 1.3460, and has stayed more than 1% below that best for the last three readings. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Iteration 879: 1.3460, worse than the best of 1.0900 at iteration 519. The run is below its best, by more than 1% for the last three readings — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from iteration 519 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Awakening: mAP50 0.0% at iteration 879.",
+       "Iteration 879: mAP50 0.0%, in the Awakening phase.",
+       "Awakening: mAP50 0.0% at iteration 879.",
+       "Iteration 879: mAP50 0.0%, in the Awakening phase."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Iteration 992: loss cls became undefined (NaN). The run diverged — the last usable reading was 0.0000 at iteration 879. Next step: lower the learning rate or clip the gradients, and restart from a checkpoint saved at or before iteration 879.",
+       "loss cls stopped being a number at iteration 992. Training diverged; the last real value was 0.0000 at iteration 879. Next step: lower the learning rate or clip the gradients, and restart from a checkpoint saved at or before iteration 879.",
+       "The run diverged at iteration 992: loss cls is no longer a number. Nothing after iteration 879 (0.0000) can be read. Next step: lower the learning rate or clip the gradients, and restart from a checkpoint saved at or before iteration 879.",
+       "Iteration 992: loss cls became undefined (NaN). The run diverged — the last usable reading was 0.0000 at iteration 879. Next step: lower the learning rate or clip the gradients, and restart from a checkpoint saved at or before iteration 879."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "divergence",
+      992.0,
+      "The value of loss cls became undefined (NaN or infinite). A lower learning rate or gradient clipping may help."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      19.0,
+      [
+       "بیداری: loss آموزشی 2.2240 در تکرار 19.",
+       "تکرار 19: loss آموزشی 2.2240، در مرحلهٔ بیداری.",
+       "بیداری: loss آموزشی 2.2240 در تکرار 19.",
+       "تکرار 19: loss آموزشی 2.2240، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.9030 در تکرار 39.",
+       "تکرار 39: loss آموزشی 1.9030، با تغییر -0.3210 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.9030 در تکرار 39.",
+       "تکرار 39: loss آموزشی 1.9030، با تغییر -0.3210 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.4860 در تکرار 59.",
+       "تکرار 59: loss آموزشی 1.4860، با تغییر -0.4170 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.4860 در تکرار 59.",
+       "تکرار 59: loss آموزشی 1.4860، با تغییر -0.4170 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "آموزش در جریان است: loss آموزشی 1.4470 در تکرار 79.",
+       "تکرار 79: loss آموزشی 1.4470، با تغییر -0.0390 نسبت به اندازه‌گیری قبلی.",
+       "آموزش در جریان است: loss آموزشی 1.4470 در تکرار 79.",
+       "تکرار 79: loss آموزشی 1.4470، با تغییر -0.0390 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "تکرار 99: 1.7320، بیش از ۱٪ دور از بهترین مقدار 1.4470 در تکرار 79.",
+       "1.7320 در تکرار 99، بیش از ۱٪ دور از بهترین مقدار 1.4470 (تکرار 79).",
+       "تکرار 99: 1.7320، بیش از ۱٪ دور از بهترین مقدار 1.4470 در تکرار 79.",
+       "1.7320 در تکرار 99، بیش از ۱٪ دور از بهترین مقدار 1.4470 (تکرار 79)."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "تکرار 119: 1.5500، بیش از ۱٪ دور از بهترین مقدار 1.4470 در تکرار 79.",
+       "1.5500 در تکرار 119، بیش از ۱٪ دور از بهترین مقدار 1.4470 (تکرار 79).",
+       "تکرار 119: 1.5500، بیش از ۱٪ دور از بهترین مقدار 1.4470 در تکرار 79.",
+       "1.5500 در تکرار 119، بیش از ۱٪ دور از بهترین مقدار 1.4470 (تکرار 79)."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "تکرار 139: 1.5190، بدتر از بهترین مقدار 1.4470 در تکرار 79. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 79 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.4470 در تکرار 79، اکنون 1.5190. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 79 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 139: عملکرد از 1.4470 (تکرار 79) به 1.5190 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 79 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 139: 1.5190، بدتر از بهترین مقدار 1.4470 در تکرار 79. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 79 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "تکرار 159: 2.2050، بدتر از بهترین مقدار 1.4470 در تکرار 79. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 79 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.4470 در تکرار 79، اکنون 2.2050. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 79 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 159: عملکرد از 1.4470 (تکرار 79) به 2.2050 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 79 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 159: 2.2050، بدتر از بهترین مقدار 1.4470 در تکرار 79. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 79 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "مرحلهٔ درک: loss آموزشی 1.3190 در تکرار 179.",
+       "تکرار 179: loss آموزشی 1.3190، با تغییر -0.8860 نسبت به اندازه‌گیری قبلی.",
+       "مرحلهٔ درک: loss آموزشی 1.3190 در تکرار 179.",
+       "تکرار 179: loss آموزشی 1.3190، با تغییر -0.8860 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "تکرار 199: 1.8070، بیش از ۱٪ دور از بهترین مقدار 1.3190 در تکرار 179.",
+       "1.8070 در تکرار 199، بیش از ۱٪ دور از بهترین مقدار 1.3190 (تکرار 179).",
+       "تکرار 199: 1.8070، بیش از ۱٪ دور از بهترین مقدار 1.3190 در تکرار 179.",
+       "1.8070 در تکرار 199، بیش از ۱٪ دور از بهترین مقدار 1.3190 (تکرار 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "تکرار 219: 1.4860، بیش از ۱٪ دور از بهترین مقدار 1.3190 در تکرار 179.",
+       "1.4860 در تکرار 219، بیش از ۱٪ دور از بهترین مقدار 1.3190 (تکرار 179).",
+       "تکرار 219: 1.4860، بیش از ۱٪ دور از بهترین مقدار 1.3190 در تکرار 179.",
+       "1.4860 در تکرار 219، بیش از ۱٪ دور از بهترین مقدار 1.3190 (تکرار 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "مرحلهٔ درک: loss آموزشی 1.2020 در تکرار 239.",
+       "تکرار 239: loss آموزشی 1.2020، با تغییر -0.2840 نسبت به اندازه‌گیری قبلی.",
+       "مرحلهٔ درک: loss آموزشی 1.2020 در تکرار 239.",
+       "تکرار 239: loss آموزشی 1.2020، با تغییر -0.2840 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "تکرار 259: 1.7740، بیش از ۱٪ دور از بهترین مقدار 1.2020 در تکرار 239.",
+       "1.7740 در تکرار 259، بیش از ۱٪ دور از بهترین مقدار 1.2020 (تکرار 239).",
+       "تکرار 259: 1.7740، بیش از ۱٪ دور از بهترین مقدار 1.2020 در تکرار 239.",
+       "1.7740 در تکرار 259، بیش از ۱٪ دور از بهترین مقدار 1.2020 (تکرار 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "تکرار 279: 1.6310، بیش از ۱٪ دور از بهترین مقدار 1.2020 در تکرار 239.",
+       "1.6310 در تکرار 279، بیش از ۱٪ دور از بهترین مقدار 1.2020 (تکرار 239).",
+       "تکرار 279: 1.6310، بیش از ۱٪ دور از بهترین مقدار 1.2020 در تکرار 239.",
+       "1.6310 در تکرار 279، بیش از ۱٪ دور از بهترین مقدار 1.2020 (تکرار 239)."
+      ]
+     ],
+     [
+      299.0,
+      [
+       "تکرار 299: 1.9180، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.9180. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 299: عملکرد از 1.2020 (تکرار 239) به 1.9180 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 299: 1.9180، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      319.0,
+      [
+       "تکرار 319: 1.4070، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.4070. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 319: عملکرد از 1.2020 (تکرار 239) به 1.4070 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 319: 1.4070، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      339.0,
+      [
+       "تکرار 339: 1.7970، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.7970. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 339: عملکرد از 1.2020 (تکرار 239) به 1.7970 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 339: 1.7970، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      359.0,
+      [
+       "تکرار 359: 1.5000، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.5000. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 359: عملکرد از 1.2020 (تکرار 239) به 1.5000 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 359: 1.5000، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      379.0,
+      [
+       "تکرار 379: 1.9640، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.9640. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 379: عملکرد از 1.2020 (تکرار 239) به 1.9640 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 379: 1.9640، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      399.0,
+      [
+       "تکرار 399: 1.5470، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.5470. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 399: عملکرد از 1.2020 (تکرار 239) به 1.5470 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 399: 1.5470، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      419.0,
+      [
+       "تکرار 419: 1.7480، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.7480. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 419: عملکرد از 1.2020 (تکرار 239) به 1.7480 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 419: 1.7480، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      439.0,
+      [
+       "تکرار 439: 1.3080، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.3080. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 439: عملکرد از 1.2020 (تکرار 239) به 1.3080 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 439: 1.3080، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      459.0,
+      [
+       "تکرار 459: 1.7850، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.7850. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 459: عملکرد از 1.2020 (تکرار 239) به 1.7850 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 459: 1.7850، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      479.0,
+      [
+       "تکرار 479: 1.4390، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.4390. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 479: عملکرد از 1.2020 (تکرار 239) به 1.4390 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 479: 1.4390، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      499.0,
+      [
+       "تکرار 499: 1.7950، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.2020 در تکرار 239، اکنون 1.7950. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 499: عملکرد از 1.2020 (تکرار 239) به 1.7950 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 499: 1.7950، بدتر از بهترین مقدار 1.2020 در تکرار 239. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 239 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      519.0,
+      [
+       "مرحلهٔ درک: loss آموزشی 1.0900 در تکرار 519.",
+       "تکرار 519: loss آموزشی 1.0900، با تغییر -0.7050 نسبت به اندازه‌گیری قبلی.",
+       "مرحلهٔ درک: loss آموزشی 1.0900 در تکرار 519.",
+       "تکرار 519: loss آموزشی 1.0900، با تغییر -0.7050 نسبت به اندازه‌گیری قبلی."
+      ]
+     ],
+     [
+      539.0,
+      [
+       "تکرار 539: 1.2890، بیش از ۱٪ دور از بهترین مقدار 1.0900 در تکرار 519.",
+       "1.2890 در تکرار 539، بیش از ۱٪ دور از بهترین مقدار 1.0900 (تکرار 519).",
+       "تکرار 539: 1.2890، بیش از ۱٪ دور از بهترین مقدار 1.0900 در تکرار 519.",
+       "1.2890 در تکرار 539، بیش از ۱٪ دور از بهترین مقدار 1.0900 (تکرار 519)."
+      ]
+     ],
+     [
+      559.0,
+      [
+       "تکرار 559: 1.4850، بیش از ۱٪ دور از بهترین مقدار 1.0900 در تکرار 519.",
+       "1.4850 در تکرار 559، بیش از ۱٪ دور از بهترین مقدار 1.0900 (تکرار 519).",
+       "تکرار 559: 1.4850، بیش از ۱٪ دور از بهترین مقدار 1.0900 در تکرار 519.",
+       "1.4850 در تکرار 559، بیش از ۱٪ دور از بهترین مقدار 1.0900 (تکرار 519)."
+      ]
+     ],
+     [
+      579.0,
+      [
+       "تکرار 579: 1.6160، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.6160. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 579: عملکرد از 1.0900 (تکرار 519) به 1.6160 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 579: 1.6160، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      599.0,
+      [
+       "تکرار 599: 1.8780، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.8780. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 599: عملکرد از 1.0900 (تکرار 519) به 1.8780 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 599: 1.8780، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      619.0,
+      [
+       "تکرار 619: 1.7980، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.7980. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 619: عملکرد از 1.0900 (تکرار 519) به 1.7980 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 619: 1.7980، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      639.0,
+      [
+       "تکرار 639: 1.4060، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.4060. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 639: عملکرد از 1.0900 (تکرار 519) به 1.4060 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 639: 1.4060، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      659.0,
+      [
+       "تکرار 659: 1.8250، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.8250. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 659: عملکرد از 1.0900 (تکرار 519) به 1.8250 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 659: 1.8250، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      679.0,
+      [
+       "تکرار 679: 1.2700، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.2700. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 679: عملکرد از 1.0900 (تکرار 519) به 1.2700 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 679: 1.2700، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      699.0,
+      [
+       "تکرار 699: 1.8620، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.8620. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 699: عملکرد از 1.0900 (تکرار 519) به 1.8620 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 699: 1.8620، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      719.0,
+      [
+       "تکرار 719: 1.1850، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.1850. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 719: عملکرد از 1.0900 (تکرار 519) به 1.1850 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 719: 1.1850، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      739.0,
+      [
+       "تکرار 739: 1.7290، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.7290. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 739: عملکرد از 1.0900 (تکرار 519) به 1.7290 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 739: 1.7290، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      759.0,
+      [
+       "تکرار 759: 1.3710، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.3710. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 759: عملکرد از 1.0900 (تکرار 519) به 1.3710 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 759: 1.3710، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      779.0,
+      [
+       "تکرار 779: 1.3640، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.3640. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 779: عملکرد از 1.0900 (تکرار 519) به 1.3640 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 779: 1.3640، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      799.0,
+      [
+       "تکرار 799: 1.5130، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.5130. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 799: عملکرد از 1.0900 (تکرار 519) به 1.5130 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 799: 1.5130، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      819.0,
+      [
+       "تکرار 819: 1.9830، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.9830. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 819: عملکرد از 1.0900 (تکرار 519) به 1.9830 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 819: 1.9830، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      839.0,
+      [
+       "تکرار 839: 1.2210، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.2210. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 839: عملکرد از 1.0900 (تکرار 519) به 1.2210 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 839: 1.2210، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      859.0,
+      [
+       "تکرار 859: 1.4500، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.4500. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 859: عملکرد از 1.0900 (تکرار 519) به 1.4500 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 859: 1.4500، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "تکرار 879: 1.3460، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 1.0900 در تکرار 519، اکنون 1.3460. تکرارهای بعدی به آن نرسیده‌اند و هیچ‌یک از سه خوانش اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 879: عملکرد از 1.0900 (تکرار 519) به 1.3460 افت کرده و در سه خوانش اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "تکرار 879: 1.3460، بدتر از بهترین مقدار 1.0900 در تکرار 519. آموزش در سه خوانش اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ تکرار 519 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "بیداری: mAP50 0.0% در تکرار 879.",
+       "تکرار 879: mAP50 0.0%، در مرحلهٔ بیداری.",
+       "بیداری: mAP50 0.0% در تکرار 879.",
+       "تکرار 879: mAP50 0.0%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "تکرار 992: loss cls تعریف‌نشده شد (NaN). اجرا واگرا شد — آخرین مقدار قابل استفاده 0.0000 در تکرار 879 بود. گام بعدی: نرخ یادگیری را کاهش دهید یا گرادیان‌ها را برش دهید، و از نقطهٔ ذخیره‌ای در تکرار 879 یا پیش از آن دوباره شروع کنید.",
+       "loss cls در تکرار 992 دیگر عدد نیست. آموزش واگرا شد؛ آخرین مقدار واقعی 0.0000 در تکرار 879 بود. گام بعدی: نرخ یادگیری را کاهش دهید یا گرادیان‌ها را برش دهید، و از نقطهٔ ذخیره‌ای در تکرار 879 یا پیش از آن دوباره شروع کنید.",
+       "اجرا در تکرار 992 واگرا شد: loss cls دیگر عدد نیست. هیچ چیزی پس از تکرار 879 (0.0000) خواندنی نیست. گام بعدی: نرخ یادگیری را کاهش دهید یا گرادیان‌ها را برش دهید، و از نقطهٔ ذخیره‌ای در تکرار 879 یا پیش از آن دوباره شروع کنید.",
+       "تکرار 992: loss cls تعریف‌نشده شد (NaN). اجرا واگرا شد — آخرین مقدار قابل استفاده 0.0000 در تکرار 879 بود. گام بعدی: نرخ یادگیری را کاهش دهید یا گرادیان‌ها را برش دهید، و از نقطهٔ ذخیره‌ای در تکرار 879 یا پیش از آن دوباره شروع کنید."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "divergence",
+      992.0,
+      "مقدار loss cls تعریف‌نشده شد (NaN یا بی‌نهایت). نرخ یادگیری پایین‌تر یا برش گرادیان ممکن است کمک کند."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      19.0,
+      [
+       "Éveil : loss d'entraînement 2.2240 à l'itération 19.",
+       "Itération 19 : loss d'entraînement 2.2240, en phase d'éveil.",
+       "Éveil : loss d'entraînement 2.2240 à l'itération 19.",
+       "Itération 19 : loss d'entraînement 2.2240, en phase d'éveil."
+      ]
+     ],
+     [
+      39.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.9030 à l'itération 39.",
+       "Itération 39 : loss d'entraînement 1.9030, soit -0.3210 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.9030 à l'itération 39.",
+       "Itération 39 : loss d'entraînement 1.9030, soit -0.3210 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      59.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.4860 à l'itération 59.",
+       "Itération 59 : loss d'entraînement 1.4860, soit -0.4170 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.4860 à l'itération 59.",
+       "Itération 59 : loss d'entraînement 1.4860, soit -0.4170 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      79.0,
+      [
+       "L'entraînement est en cours : loss d'entraînement 1.4470 à l'itération 79.",
+       "Itération 79 : loss d'entraînement 1.4470, soit -0.0390 par rapport à la mesure précédente.",
+       "L'entraînement est en cours : loss d'entraînement 1.4470 à l'itération 79.",
+       "Itération 79 : loss d'entraînement 1.4470, soit -0.0390 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      99.0,
+      [
+       "Itération 99 : 1.7320, à plus de 1 % du meilleur score de 1.4470 à l'itération 79.",
+       "1.7320 à l'itération 99, à plus de 1 % du meilleur score de 1.4470 (itération 79).",
+       "Itération 99 : 1.7320, à plus de 1 % du meilleur score de 1.4470 à l'itération 79.",
+       "1.7320 à l'itération 99, à plus de 1 % du meilleur score de 1.4470 (itération 79)."
+      ]
+     ],
+     [
+      119.0,
+      [
+       "Itération 119 : 1.5500, à plus de 1 % du meilleur score de 1.4470 à l'itération 79.",
+       "1.5500 à l'itération 119, à plus de 1 % du meilleur score de 1.4470 (itération 79).",
+       "Itération 119 : 1.5500, à plus de 1 % du meilleur score de 1.4470 à l'itération 79.",
+       "1.5500 à l'itération 119, à plus de 1 % du meilleur score de 1.4470 (itération 79)."
+      ]
+     ],
+     [
+      139.0,
+      [
+       "Itération 139 : 1.5190, moins bon que le meilleur score de 1.4470 à l'itération 79. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 79 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.4470 à l'itération 79, maintenant 1.5190. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 79 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 139 : la performance est passée de 1.4470 (itération 79) à 1.5190, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 79 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 139 : 1.5190, moins bon que le meilleur score de 1.4470 à l'itération 79. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 79 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      159.0,
+      [
+       "Itération 159 : 2.2050, moins bon que le meilleur score de 1.4470 à l'itération 79. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 79 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.4470 à l'itération 79, maintenant 2.2050. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 79 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 159 : la performance est passée de 1.4470 (itération 79) à 2.2050, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 79 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 159 : 2.2050, moins bon que le meilleur score de 1.4470 à l'itération 79. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 79 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      179.0,
+      [
+       "Phase de compréhension : loss d'entraînement 1.3190 à l'itération 179.",
+       "Itération 179 : loss d'entraînement 1.3190, soit -0.8860 par rapport à la mesure précédente.",
+       "Phase de compréhension : loss d'entraînement 1.3190 à l'itération 179.",
+       "Itération 179 : loss d'entraînement 1.3190, soit -0.8860 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      199.0,
+      [
+       "Itération 199 : 1.8070, à plus de 1 % du meilleur score de 1.3190 à l'itération 179.",
+       "1.8070 à l'itération 199, à plus de 1 % du meilleur score de 1.3190 (itération 179).",
+       "Itération 199 : 1.8070, à plus de 1 % du meilleur score de 1.3190 à l'itération 179.",
+       "1.8070 à l'itération 199, à plus de 1 % du meilleur score de 1.3190 (itération 179)."
+      ]
+     ],
+     [
+      219.0,
+      [
+       "Itération 219 : 1.4860, à plus de 1 % du meilleur score de 1.3190 à l'itération 179.",
+       "1.4860 à l'itération 219, à plus de 1 % du meilleur score de 1.3190 (itération 179).",
+       "Itération 219 : 1.4860, à plus de 1 % du meilleur score de 1.3190 à l'itération 179.",
+       "1.4860 à l'itération 219, à plus de 1 % du meilleur score de 1.3190 (itération 179)."
+      ]
+     ],
+     [
+      239.0,
+      [
+       "Phase de compréhension : loss d'entraînement 1.2020 à l'itération 239.",
+       "Itération 239 : loss d'entraînement 1.2020, soit -0.2840 par rapport à la mesure précédente.",
+       "Phase de compréhension : loss d'entraînement 1.2020 à l'itération 239.",
+       "Itération 239 : loss d'entraînement 1.2020, soit -0.2840 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      259.0,
+      [
+       "Itération 259 : 1.7740, à plus de 1 % du meilleur score de 1.2020 à l'itération 239.",
+       "1.7740 à l'itération 259, à plus de 1 % du meilleur score de 1.2020 (itération 239).",
+       "Itération 259 : 1.7740, à plus de 1 % du meilleur score de 1.2020 à l'itération 239.",
+       "1.7740 à l'itération 259, à plus de 1 % du meilleur score de 1.2020 (itération 239)."
+      ]
+     ],
+     [
+      279.0,
+      [
+       "Itération 279 : 1.6310, à plus de 1 % du meilleur score de 1.2020 à l'itération 239.",
+       "1.6310 à l'itération 279, à plus de 1 % du meilleur score de 1.2020 (itération 239).",
+       "Itération 279 : 1.6310, à plus de 1 % du meilleur score de 1.2020 à l'itération 239.",
+       "1.6310 à l'itération 279, à plus de 1 % du meilleur score de 1.2020 (itération 239)."
+      ]
+     ],
+     [
+      299.0,
+      [
+       "Itération 299 : 1.9180, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.9180. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 299 : la performance est passée de 1.2020 (itération 239) à 1.9180, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 299 : 1.9180, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      319.0,
+      [
+       "Itération 319 : 1.4070, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.4070. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 319 : la performance est passée de 1.2020 (itération 239) à 1.4070, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 319 : 1.4070, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      339.0,
+      [
+       "Itération 339 : 1.7970, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.7970. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 339 : la performance est passée de 1.2020 (itération 239) à 1.7970, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 339 : 1.7970, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      359.0,
+      [
+       "Itération 359 : 1.5000, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.5000. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 359 : la performance est passée de 1.2020 (itération 239) à 1.5000, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 359 : 1.5000, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      379.0,
+      [
+       "Itération 379 : 1.9640, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.9640. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 379 : la performance est passée de 1.2020 (itération 239) à 1.9640, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 379 : 1.9640, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      399.0,
+      [
+       "Itération 399 : 1.5470, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.5470. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 399 : la performance est passée de 1.2020 (itération 239) à 1.5470, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 399 : 1.5470, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      419.0,
+      [
+       "Itération 419 : 1.7480, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.7480. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 419 : la performance est passée de 1.2020 (itération 239) à 1.7480, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 419 : 1.7480, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      439.0,
+      [
+       "Itération 439 : 1.3080, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.3080. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 439 : la performance est passée de 1.2020 (itération 239) à 1.3080, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 439 : 1.3080, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      459.0,
+      [
+       "Itération 459 : 1.7850, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.7850. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 459 : la performance est passée de 1.2020 (itération 239) à 1.7850, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 459 : 1.7850, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      479.0,
+      [
+       "Itération 479 : 1.4390, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.4390. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 479 : la performance est passée de 1.2020 (itération 239) à 1.4390, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 479 : 1.4390, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      499.0,
+      [
+       "Itération 499 : 1.7950, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.2020 à l'itération 239, maintenant 1.7950. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 499 : la performance est passée de 1.2020 (itération 239) à 1.7950, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 499 : 1.7950, moins bon que le meilleur score de 1.2020 à l'itération 239. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 239 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      519.0,
+      [
+       "Phase de compréhension : loss d'entraînement 1.0900 à l'itération 519.",
+       "Itération 519 : loss d'entraînement 1.0900, soit -0.7050 par rapport à la mesure précédente.",
+       "Phase de compréhension : loss d'entraînement 1.0900 à l'itération 519.",
+       "Itération 519 : loss d'entraînement 1.0900, soit -0.7050 par rapport à la mesure précédente."
+      ]
+     ],
+     [
+      539.0,
+      [
+       "Itération 539 : 1.2890, à plus de 1 % du meilleur score de 1.0900 à l'itération 519.",
+       "1.2890 à l'itération 539, à plus de 1 % du meilleur score de 1.0900 (itération 519).",
+       "Itération 539 : 1.2890, à plus de 1 % du meilleur score de 1.0900 à l'itération 519.",
+       "1.2890 à l'itération 539, à plus de 1 % du meilleur score de 1.0900 (itération 519)."
+      ]
+     ],
+     [
+      559.0,
+      [
+       "Itération 559 : 1.4850, à plus de 1 % du meilleur score de 1.0900 à l'itération 519.",
+       "1.4850 à l'itération 559, à plus de 1 % du meilleur score de 1.0900 (itération 519).",
+       "Itération 559 : 1.4850, à plus de 1 % du meilleur score de 1.0900 à l'itération 519.",
+       "1.4850 à l'itération 559, à plus de 1 % du meilleur score de 1.0900 (itération 519)."
+      ]
+     ],
+     [
+      579.0,
+      [
+       "Itération 579 : 1.6160, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.6160. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 579 : la performance est passée de 1.0900 (itération 519) à 1.6160, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 579 : 1.6160, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      599.0,
+      [
+       "Itération 599 : 1.8780, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.8780. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 599 : la performance est passée de 1.0900 (itération 519) à 1.8780, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 599 : 1.8780, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      619.0,
+      [
+       "Itération 619 : 1.7980, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.7980. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 619 : la performance est passée de 1.0900 (itération 519) à 1.7980, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 619 : 1.7980, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      639.0,
+      [
+       "Itération 639 : 1.4060, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.4060. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 639 : la performance est passée de 1.0900 (itération 519) à 1.4060, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 639 : 1.4060, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      659.0,
+      [
+       "Itération 659 : 1.8250, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.8250. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 659 : la performance est passée de 1.0900 (itération 519) à 1.8250, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 659 : 1.8250, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      679.0,
+      [
+       "Itération 679 : 1.2700, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.2700. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 679 : la performance est passée de 1.0900 (itération 519) à 1.2700, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 679 : 1.2700, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      699.0,
+      [
+       "Itération 699 : 1.8620, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.8620. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 699 : la performance est passée de 1.0900 (itération 519) à 1.8620, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 699 : 1.8620, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      719.0,
+      [
+       "Itération 719 : 1.1850, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.1850. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 719 : la performance est passée de 1.0900 (itération 519) à 1.1850, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 719 : 1.1850, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      739.0,
+      [
+       "Itération 739 : 1.7290, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.7290. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 739 : la performance est passée de 1.0900 (itération 519) à 1.7290, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 739 : 1.7290, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      759.0,
+      [
+       "Itération 759 : 1.3710, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.3710. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 759 : la performance est passée de 1.0900 (itération 519) à 1.3710, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 759 : 1.3710, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      779.0,
+      [
+       "Itération 779 : 1.3640, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.3640. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 779 : la performance est passée de 1.0900 (itération 519) à 1.3640, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 779 : 1.3640, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      799.0,
+      [
+       "Itération 799 : 1.5130, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.5130. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 799 : la performance est passée de 1.0900 (itération 519) à 1.5130, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 799 : 1.5130, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      819.0,
+      [
+       "Itération 819 : 1.9830, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.9830. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 819 : la performance est passée de 1.0900 (itération 519) à 1.9830, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 819 : 1.9830, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      839.0,
+      [
+       "Itération 839 : 1.2210, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.2210. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 839 : la performance est passée de 1.0900 (itération 519) à 1.2210, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 839 : 1.2210, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      859.0,
+      [
+       "Itération 859 : 1.4500, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.4500. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 859 : la performance est passée de 1.0900 (itération 519) à 1.4500, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 859 : 1.4500, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Itération 879 : 1.3460, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 1.0900 à l'itération 519, maintenant 1.3460. Les itérations suivantes ne l'ont pas égalé : aucune des trois dernières mesures n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 879 : la performance est passée de 1.0900 (itération 519) à 1.3460, et reste à plus de 1 % sous ce meilleur score sur les trois dernières mesures. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Itération 879 : 1.3460, moins bon que le meilleur score de 1.0900 à l'itération 519. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières mesures — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'itération 519 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Éveil : mAP50 0.0% à l'itération 879.",
+       "Itération 879 : mAP50 0.0%, en phase d'éveil.",
+       "Éveil : mAP50 0.0% à l'itération 879.",
+       "Itération 879 : mAP50 0.0%, en phase d'éveil."
+      ]
+     ],
+     [
+      879.0,
+      [
+       "Itération 992 : loss cls est devenu indéfini (NaN). L'entraînement a divergé — la dernière valeur exploitable était 0.0000 à l'itération 879. Étape suivante : réduisez le taux d'apprentissage ou écrêtez les gradients, et reprenez depuis un point de contrôle de l'itération 879 ou antérieur.",
+       "loss cls n'est plus un nombre à l'itération 992. L'entraînement a divergé ; la dernière valeur réelle était 0.0000 à l'itération 879. Étape suivante : réduisez le taux d'apprentissage ou écrêtez les gradients, et reprenez depuis un point de contrôle de l'itération 879 ou antérieur.",
+       "L'entraînement a divergé à l'itération 992 : loss cls n'est plus un nombre. Rien après l'itération 879 (0.0000) n'est lisible. Étape suivante : réduisez le taux d'apprentissage ou écrêtez les gradients, et reprenez depuis un point de contrôle de l'itération 879 ou antérieur.",
+       "Itération 992 : loss cls est devenu indéfini (NaN). L'entraînement a divergé — la dernière valeur exploitable était 0.0000 à l'itération 879. Étape suivante : réduisez le taux d'apprentissage ou écrêtez les gradients, et reprenez depuis un point de contrôle de l'itération 879 ou antérieur."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "divergence",
+      992.0,
+      "La valeur de loss cls est devenue indéfinie (NaN ou infinie). Un taux d'apprentissage plus bas ou un écrêtage des gradients peut aider."
+     ]
+    ]
+   }
+  },
   "detectron2_logfile_real.log": {
    "en": {
     "frames": [

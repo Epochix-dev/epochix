@@ -135,8 +135,14 @@ _LLM_MAX_LINES = 400
 # embedded HTML run data valid JSON. Without this the parser never matched the
 # line, `normalize()` never saw it, and a run whose loss went to NaN at epoch 4
 # was reported as "Grade: B+, the model makes steady progress".
+#
+# A printed dict quotes its names, and NumPy wraps its numbers: Detectron2
+# stops a diverged run with `loss_dict = {'loss_cls': np.float64(nan), ...}`
+# (tests/fixtures/logs/detectron2_gpu_real.log). Read as `name: nan` only, the
+# recorded run was told as finished, graded B+.
 _NON_FINITE_ASSIGNMENT = re.compile(
-    r"\b([A-Za-z_]\w{0,63})\s*[:=]\s*[-+]?(?:nan|inf(?:inity)?)\b",
+    r"\b([A-Za-z_]\w{0,63})['\"]?\s*[:=]\s*(?:[A-Za-z_][\w.]{0,30}\()?"
+    r"[-+]?(?:nan|inf(?:inity)?)\b",
     re.IGNORECASE,
 )
 
@@ -279,7 +285,9 @@ def _emit_line(
         # its first round. It has to be a name we recognise or one this run has
         # already reported.
         if is_recognised(key) or engine.has_logged(name):
-            engine.note_non_finite(key, ctx.current_epoch)
+            # A name we do not know is told under its own name, as normalize()
+            # stores it: Detectron2's `loss_cls` broke as "custom".
+            engine.note_non_finite(name if key == "custom" else key, ctx.current_epoch)
         else:
             non_finite = None
 

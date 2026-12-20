@@ -30,6 +30,10 @@ before it starts (`BASE_LR: 0.0025`, several hundred lines) as readings.
   reports; any other result keeps its task in its name, as Detectron2's own
   `metrics.json` does (`bbox/AP75`, `segm/AP`). A `nan` (no predictions yet,
   or no object of that size) is not a reading.
+* A diverged run stops on `FloatingPointError: Loss became infinite or NaN at
+  iteration=992!` (detectron2_gpu_real.log). Detectron2's logger prints that
+  traceback before the row of the last iterations, so the count is taken from
+  the line: the NaN under it broke at 992, not at the last row read (979).
 * An evaluation never says at which iteration it ran, and is printed just
   before that iteration's own row. It is told at the last count the log
   stated, which can be up to a logging interval (20) short of it.
@@ -65,6 +69,7 @@ _PAIR = re.compile(
 # fractions of 1, cut to three digits.
 _COCO = re.compile(r"^ Average (?:Precision|Recall) {1,8}\((?:AP|AR)\) @\[")
 _COPYPASTE = "copypaste: "
+_DIVERGED = re.compile(r"^FloatingPointError: Loss became infinite or NaN at iteration=(\d{1,9})!")
 _TASK = re.compile(r"^Task: ([\w-]{1,40})$")
 _NUMBER = re.compile(r"^-?\d+\.\d+$")
 # How long an iteration took and its data loading.
@@ -94,6 +99,11 @@ class Detectron2Parser:
     def parse_line(self, line: str, ctx: ParserContext) -> list[RawMetric]:
         stamp = _STAMP.match(line)
         if stamp is None:
+            diverged = _DIVERGED.match(line)
+            if diverged is not None:
+                ctx.current_step = int(diverged.group(1))
+                count_by(ctx, "iteration", float(diverged.group(1)))
+                return claim(ctx)
             # The rest of a record that opened a block: configuration, tables.
             return claim(ctx) if ctx.extra.get(_BLOCK) or _COCO.match(line) else []
         message = line[stamp.end() :].rstrip()

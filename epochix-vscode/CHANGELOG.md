@@ -14,6 +14,14 @@ which covers the extension too; entries here resume with 0.7.16.
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **A diverged Detectron2 run says so**, at the iteration it broke, instead
+  of being told as finished. A printed dict's `'loss_cls': np.float64(nan)`
+  is read as the NaN it is.
+
 ## [0.7.46] — 2026-12-19
 
 ### Added

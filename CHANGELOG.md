@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **A diverged Detectron2 run says so.** A real run on a GPU
+  (`detectron2_gpu_real.log`) had its loss become NaN at iteration 992, and
+  Detectron2 stopped with `loss_dict = {'loss_cls': np.float64(nan), ...}`.
+  NaN was looked for only as `name: nan`, so the run was told as finished,
+  graded B+. A printed dict's quoted name and a wrapped number such as
+  `np.float64(nan)` are now read too, the iteration is taken from
+  Detectron2's error (its logger prints it before the last row, which said
+  979), and a metric the engine does not know is named in the sentence
+  (`loss cls`), not "custom". Both engines.
+
 ## [0.7.46] — 2026-12-19
 
 ### Added
