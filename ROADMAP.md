@@ -101,13 +101,12 @@ and is now told by iteration. So is `Epoch(test)`, `runner.test()` after
 an epoch-counted run (`mmengine_real.log`, recorded again with it): claimed
 unread, as `Iter(test)` is.
 
-Detectron2 is done too (not yet released): recorded in a Linux container on
+Detectron2 is done too (0.7.46): recorded in a Linux container on
 the CPU (`detectron2_real.log`, and the `output/log.txt` the run wrote,
 `detectron2_logfile_real.log`), with a parser of its own, `detectron2`. It is
 told by iteration, and its evaluations as `mAP50`. A GPU run was recorded too
-(`detectron2_gpu_real.log`, not yet released): `max_mem` on every row, and a
-loss that became NaN at iteration 992, which no engine noticed in that form
-until then.
+(`detectron2_gpu_real.log`, 0.7.47): `max_mem` on every row, and a loss that
+became NaN at iteration 992, which no engine noticed in that form until then.
 
 ### 3. What is left of the step-counted runs
 
@@ -118,7 +117,7 @@ step, not as epochs; the ImageNet example has epochs (#194). A bar redrawn
 over the whole run is read as it is drawn when piped to `epochix -` or
 tailed over SSH (#195), as it already was from a file. The last one:
 
-- **MLX-LM** is done (not yet released). MLX-LM 0.32.2 was recorded in a Linux
+- **MLX-LM** is done (0.7.46). MLX-LM 0.32.2 was recorded in a Linux
   container on MLX's CPU build (`mlx_lm_real.log`); it imports Unix's
   `resource`, so it does not start on Windows. This file described its layout
   as `Iter 10: Train loss …, Learning Rate …`; it really prints a table. Read
