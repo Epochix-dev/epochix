@@ -473,10 +473,7 @@ def test_behind_a_proxy_that_refuses_websockets_the_run_is_live_over_sse(
                 page.on("pageerror", lambda err: page_errors.append(str(err)))
                 page.on("request", lambda req: requested.append(req.url))
                 page.goto(f"http://127.0.0.1:{proxy.port}/v/{run_id}")
-                page.wait_for_function(
-                    "document.getElementById('connection-dot').classList.contains('live')",
-                    timeout=20_000,
-                )
+                _dot_is_live(page)
                 assert proxy.refused >= 1, "the page never tried the WebSocket"
                 assert any("/sse/live/" in u for u in requested), requested
 
@@ -493,10 +490,7 @@ def test_behind_a_proxy_that_refuses_websockets_the_run_is_live_over_sse(
 
                 cli.write(*(epoch_line(e, of=8) for e in range(6, 9)))
                 assert cli.finish() == 0
-                page.wait_for_function(
-                    "!document.getElementById('connection-dot').classList.contains('live')",
-                    timeout=20_000,
-                )
+                _dot_is_live(page, live=False)
             finally:
                 browser.close()  # type: ignore[attr-defined]
     finally:
@@ -523,8 +517,11 @@ def _links(page: object) -> list[str]:
 
 
 def _dot_is_live(page: object, live: bool = True) -> None:
-    check = "document.getElementById('connection-dot').classList.contains('live')"
-    page.wait_for_function(check if live else f"!{check}", timeout=20_000)  # type: ignore[attr-defined]
+    # `?.`: just after a click from the run list the page has no dot yet, and a
+    # condition that throws ends the wait instead of being tried again.
+    check = "document.getElementById('connection-dot')?.classList.contains('live')"
+    want = "true" if live else "false"
+    page.wait_for_function(f"{check} === {want}", timeout=20_000)  # type: ignore[attr-defined]
 
 
 @pytest.mark.parametrize("via", ["websocket", "sse"])
