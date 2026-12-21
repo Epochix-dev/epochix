@@ -6,8 +6,8 @@
  * shape a Stable-Baselines3 table had to Epochix before the SB3 parser read
  * it (that parser needs the section rows, `| rollout/ |`), and the notice's
  * tests used the real SB3 recording for it until then. A recorded training
- * layout that nothing reads would be better; none is in the repository now
- * (ROADMAP.md, "timm and MMEngine", are the likely ones).
+ * layout that nothing reads would be better; none is in the repository now:
+ * timm and MMEngine, the likely ones, have been read since 0.7.45.
  *
  * `loss` stands beside a different value in every table, so the notice has a
  * recognised name to quote; `value_loss` beside another.
