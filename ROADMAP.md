@@ -17,6 +17,11 @@ taught live in [AGENTS.md](AGENTS.md).
   is not the same as supported. `epochix doctor` prints the result on whatever
   device it finds and asks for that line on an unverified backend. Needs
   hardware we do not have: help wanted in #295 (MPS) and #296 (ROCm).
+- **Check MLX-LM's layout on a Mac.** The `mlx_lm` parser reads a run
+  recorded in a Linux container on MLX's CPU build (`mlx_lm_real.log`);
+  MLX-LM imports Unix's `resource`, so it does not start on Windows. A log
+  from a Mac would show whether Apple's own build prints the same table: help
+  wanted in #297.
 - **VS Code Marketplace verified publisher.** Eligibility opens around
   January 2027.
 
@@ -24,241 +29,36 @@ taught live in [AGENTS.md](AGENTS.md).
 
 ## Open
 
-From an audit on 2026-11-10 (0.7.40 plus the idle-sniff fix that followed it).
-The engine is sound on what it reads; the gap is what it does not read. Two of
-the audit's items shipped in 0.7.41 (2026-11-22) and are not listed: runs that
-count steps (nanoGPT, the PyTorch ImageNet example, a diffusers LoRA bar), and
-a notice when a watched terminal's command is seen and not told. So did
-everything the first coverage run found unexecuted (item 4). 0.7.42
-(2026-11-23) shipped two of the three parts left in item 3: a kohya-ss run,
-and a step bar read as it is drawn over a pipe or SSH. 0.7.43, the same day,
-shipped one fix that was on no list here: a run is told it is past its best
-only after three readings in a row more than 1% off it (#197). 0.7.44
-(2026-12-05) shipped three more, which are not listed. Reinforcement
-learning: Stable-Baselines3, with PPO and DQN runs recorded. The one-engine
-spike: running the Python engine in the extension through Pyodide was
-measured and rejected, and a golden of what a quiet live stream is told now
-holds the two engines' pipelines together
-([design/one-engine-spike.md](design/one-engine-spike.md)).
-And a page that tells a pasted log's story in the browser
-([docs/try/](docs/try/index.html), at epochix.dev/try/): the extension's
-engine bundled from its own sources, its bundle held to `corpus_truth.json`
-over the whole corpus, and a browser test that fails on any request after
-load. It shows the grade, phase, story sentence and learning curve; the full
-dashboard in a browser is a separate question, and #214 says what it would
-take.
+From an audit on 2026-11-10 (0.7.40). It is worked through: what it found
+shipped between 0.7.41 and 0.7.47, and [CHANGELOG.md](CHANGELOG.md) says what
+each release changed. The formats it found unread are read, each from a
+recording: runs that count steps (nanoGPT, the PyTorch ImageNet example, a
+diffusers LoRA bar, kohya-ss `sd-scripts`, MLX-LM), reinforcement learning
+(Stable-Baselines3), the metrics files libraries write (Ultralytics'
+`results.csv`, Keras's and PyTorch Lightning's `CSVLogger`, the Hugging Face
+`Trainer`'s `trainer_state.json`), timm, MMEngine and Detectron2, on a CPU and
+on a GPU. Everything the first coverage run found unexecuted runs in a test,
+and the dashboard, its browser tests and the VS Code extension are measured
+the same way. The parser docs have a section for every registered parser, and
+the PDF report lists a run's milestones. What is left needs hardware we do not
+have (above), or is the item below.
 
-Two kinds of evidence appear below, and they are not the same:
+Two kinds of evidence appear in an item, and they are not the same:
 
 - **Measured** — `epochix check` run on a real file.
 - **Probe** — `epochix check` run on a few lines *typed from memory* of a
   library's layout. A probe says where to look. It is not a fixture and must
-  not become one: each of those items starts by recording a real run from a
-  neutral folder ([AGENTS.md](AGENTS.md), "A demo or a 'real' fixture is a
-  recording"), and the recording decides everything, the probe nothing.
+  not become one: an item that reads a new format starts by recording a real
+  run from a neutral folder ([AGENTS.md](AGENTS.md), "A demo or a 'real'
+  fixture is a recording"), and the recording decides everything, the probe
+  nothing.
 
-Every item ends in a fixture listed in `tests/fixtures/logs/README.md` with
-its script, an entry in `corpus_truth.json`, both engines changed
-(`make gen-ts-tables`), and one test that runs the real file through the
-pipeline.
+An item that reads a new format ends in a fixture listed in
+`tests/fixtures/logs/README.md` with its script, an entry in
+`corpus_truth.json`, both engines changed (`make gen-ts-tables`), and one test
+that runs the real file through the pipeline.
 
-### 1. Read the metrics files libraries write
-
-Ultralytics' `results.csv` is read (0.7.45): a reader that takes a file by its
-header, a first row naming an `epoch` column, and maps each later row through
-the normaliser. Two recorded runs' files sit beside their console logs in the
-corpus, and a test holds each to its console, reading for reading, and the
-30-epoch run to the same story.
-
-Keras's and PyTorch Lightning's `CSVLogger` files are read too, each
-recorded with its console and held to it the same way (0.7.45).
-
-The Hugging Face `Trainer`'s `trainer_state.json` is read by a parser of its
-own (JSON, not CSV), recorded with the console output of the same run and
-held to it the same way (0.7.45). Nothing of this item is left.
-
-### 2. timm and MMEngine
-
-**Probe.** Lines in timm's layout (`Train: 0 [1250/1251 (100%)]  Loss: …
-LR: …` and `Test: [48/48]  … Acc@1: …  Acc@5: …`): no epochs seen, `Acc@1`
-not read, and the epoch counter after `Train:` listed as a metric named
-`Train`. Lines in MMEngine's layout (`… - mmengine - INFO - Epoch(train)
-[1][391/391]  lr: …  eta: 1:23:45  …  loss: …`, then `Epoch(val) [1][79/79]
-accuracy/top1: …`): accuracy read, but no epochs seen, and `eta` and `memory`
-listed as metrics. Detectron2's layout (`eta: …  iter: 19  total_loss: …
-max_mem: 3000M`) fared the same: no iteration read, `eta` a metric.
-
-timm and MMEngine are done (0.7.45). timm's `train.py` was
-recorded (`timm_real.log`; the current script prints `Test: loss: … top1: …
-top5: …`, not `Acc@1`) and is read by the PyTorch example's meter parser, the
-same meters with a colon. MMEngine's own getting-started example was recorded
-(`mmengine_real.log`; mmpretrain needs `mmcv`, which the recording
-environment does not have) and has a parser of its own, `mmengine`: every line is stamped by
-one logger, so the stamp decides; `time`, `data_time` and `memory` are not
-read, and `eta` is a clock. MMEngine's iteration-counted loop is recorded
-too (`mmengine_iter_real.log`, 0.7.45): it was read by nothing,
-and is now told by iteration. So is `Epoch(test)`, `runner.test()` after
-an epoch-counted run (`mmengine_real.log`, recorded again with it): claimed
-unread, as `Iter(test)` is.
-
-Detectron2 is done too (0.7.46): recorded in a Linux container on
-the CPU (`detectron2_real.log`, and the `output/log.txt` the run wrote,
-`detectron2_logfile_real.log`), with a parser of its own, `detectron2`. It is
-told by iteration, and its evaluations as `mAP50`. A GPU run was recorded too
-(`detectron2_gpu_real.log`, 0.7.47): `max_mem` on every row, and a loss that
-became NaN at iteration 992, which no engine noticed in that form until then.
-
-### 3. What is left of the step-counted runs
-
-nanoGPT, the PyTorch ImageNet example, a diffusers LoRA bar (0.7.41) and a
-kohya-ss `sd-scripts` run (0.7.42, #195) are read, from recordings. Since
-0.7.42 the three that count steps (nanoGPT and both LoRA runs) are told by
-step, not as epochs; the ImageNet example has epochs (#194). A bar redrawn
-over the whole run is read as it is drawn when piped to `epochix -` or
-tailed over SSH (#195), as it already was from a file. The last one:
-
-- **MLX-LM** is done (0.7.46). MLX-LM 0.32.2 was recorded in a Linux
-  container on MLX's CPU build (`mlx_lm_real.log`); it imports Unix's
-  `resource`, so it does not start on Windows. This file described its layout
-  as `Iter 10: Train loss …, Learning Rate …`; it really prints a table. Read
-  by a parser of its own, `mlx_lm`. A log from a Mac is still wanted, to check
-  that it is the same: #297.
-
-### 4. Code no test executes
-
-**Measured.** Coverage ran for the first time on 2026-11-10 (CI job
-`coverage`: `tests/unit` and `tests/integration` on ubuntu and Python 3.12,
-plus what both `integrations` rows execute with the real frameworks): 85.93%,
-5,980 of 6,959 statements, and no file at 0%. The job's summary names every
-file at 0%, every module under 50% and every function never entered; the
-floor (`fail_under = 85.5` in `pyproject.toml`) only catches a drop. The
-per-module figures below are from that run.
-
-Everything the list showed now has a test that runs it the way a person
-would, shipped in 0.7.41: the plugin groups (#169), `export(parse(log))`
-(#160), the Jupyter magics (#172), the five commands (#171, and #169 for
-`export`), the two tests that skipped in every job (#170, now run against
-the wheel) and `GET /api/raw` (#177). Running them found most of 0.7.41's
-fixes.
-
-Not findings: the Lightning and Hugging Face callbacks, the TensorBoard and
-W&B importers and the torch hooks in `sdk/activations.py` read 0% to 45%
-without the frameworks installed and are run by the `integrations` jobs,
-whose data the `coverage` job adds. The LLM fallback's three request
-functions need a running Ollama, which CI does not have. Reading standard
-input (`python train.py | epochix`) had never run either; it is small, so it
-now has a test (`test_stdin_pipe.py`).
-
-Both are now measured in CI the same way (0.7.45).
-
-- **The frontend: measured (0.7.45).** `test-frontend` runs the
-  suite under coverage over all of `src/` (the generated tables left out),
-  holds a floor set just under the first measurement, and publishes the same
-  three lists as the Python job. First measurement, 2026-12-12: 51.38% of
-  statements (1,815 of 3,532), 46.2% of branches, 61% of functions, 52.54% of
-  lines. What it names:
-  - `main.js`, 0% of 376 statements: the dashboard's entry point. The
-    `browser` job loads it in three real browsers, unmeasured, as the
-    integrations jobs once ran the callbacks; it is not unexecuted code.
-  - `visualizations/BrainCanvas.js`, 1.3% of 604: it draws on a 2D canvas,
-    which jsdom does not have, and is mounted only by `HeroPanel` (41.3%),
-    which only `main.js` mounts. The browser job renders it, unmeasured.
-  - `visualizations/GradeCard.js` (20.7% of 29), `panels/JourneyPanel.js`
-    (35.8% of 215) and `vscode-bridge.js` (40.3% of 62): tested in part, by
-    the functions they export, not mounted whole. The bridge is now fed what
-    the real panel posts (`panelMessages.golden.json`): 90.8% (59 of 65).
-    Its `themeChange` case is now in the recording too: `epochix.theme`
-    changed while the panel is open (0.7.45).
-
-  The browser job is now measured too (0.7.45): what Chromium
-  runs of the dashboard in `tests/browser` is added to Vitest's figure by
-  source line (`tests/browser/conftest.py`, `scripts/browser_coverage.mjs`,
-  `coverage_summary.py --browser`), with a floor of 92%. Combined
-  measurement, 2026-12-15: 92.69% of statements (3,181 of 3,432), after the
-  teardown nothing called was deleted (below). The files
-  above, with the browser: `main.js` 87.2% (328 of 376),
-  `visualizations/BrainCanvas.js` 93.0% (562 of 604), `GradeCard.js` 93.1%,
-  `JourneyPanel.js` 91.2%, `HeroPanel.js` 89.3%. (The first reading,
-  74.49%, lost what a page ran before the test navigated the same tab
-  elsewhere, and named the export download as never run.) Browser tests now
-  export a GIF through its metric menu, see an export fail, pick two runs on
-  the landing page to compare (which found the Compare bar shown when
-  nothing was ticked), and open two recordings whose logs print their
-  models (a Keras CNN; a GRU encoder-decoder with attention), hovering their
-  neurons (every earlier browser test opened a log without a model summary,
-  so the network was only ever drawn empty), and hover the learning curve,
-  whose readout of the last epoch is checked against the log.
-  `vscode-bridge.js` runs only inside VS Code's webview, which no browser
-  test opens; Vitest now replays the real panel's messages through it
-  (above).
-
-  Every panel's `unmount`, `BrainCanvas.stop` and `WarningStrip.destroy`
-  were never run either: nothing in the dashboard tears a panel down, and
-  the only callers were two Vitest tests. They are deleted, with the fields
-  only they read, not tested.
-- **The extension: measured (0.7.45).** `test-vscode` runs the
-  suite under coverage inside the extension host (`npm run coverage`,
-  `scripts/coverage.mjs`), and publishes the same lists with a floor of 95%.
-  The code runs from two builds of one source tree: the tests import the
-  engine and parsers from tsc's `out/`, and the extension runs from esbuild's
-  bundle. c8 combined the two wrongly (`extension.ts`, which only the bundle
-  runs, read every line covered), so each is reported on its own and
-  `scripts/coverage_summary.py` combines them by source line. A function
-  esbuild left out of the bundle is decided by the build that holds it:
-  inside the bundle's module c8 had counted its lines as run. c8 counts every
-  line of a file, comments included. First measurement, in CI (ubuntu),
-  2026-12-13: 95.95%, 7,518 of 7,835 lines in 56 files, the generated tables
-  left out (96.04% on Windows). Everything it named now runs in a test or is
-  gone (0.7.45), and two of them were bugs:
-  - `DashboardPanel._regrade`, the open panel's re-grade when `.epochix.yaml`
-    changes, runs in a second test host with a folder of its own; a run too
-    long to keep did nothing, silently (#241).
-  - `StatusBar.clear()`, documented as called when the dashboard closes, was
-    called by nothing: a closed run's grade stayed in the status bar (#261).
-  - Every way `sidecar/which.ts` finds an installed epochix runs (#253); the
-    page for a missing webview bundle is drawn, and gave a command PowerShell
-    5.1 rejects (#255); the terminal notice's message and button, and the
-    drawing of a model deeper than 24 layers, run (#261).
-  - `grader.ts`'s `gradeRank` and `TerminalFeed.reset()` had no caller and
-    are gone.
-
-  With both test hosts measured, 97.25% on Windows (7,643 of 7,859 lines);
-  no function of 3 statements or more is left unentered. `webview/messages.ts`
-  is loaded by no test: it holds only types.
-
-### 5. The parser docs leave out four libraries
-
-**Measured.** `docs/parsers.md` ("Supported Frameworks") has no section for
-XGBoost, LightGBM, CatBoost or scikit-learn's `GridSearchCV`; none of the four
-names appears anywhere under `docs/`. All four are read, and
-`tests/fixtures/logs/` holds real recordings of each. Add the sections with
-example lines copied from those recordings, not typed, and a test that fails
-when a parser in the registry has no section, so the next one cannot be left
-out the same way.
-
-Done (0.7.45): a gradient boosting section and a scikit-learn one,
-their samples quoted from the recordings. Each section names its parser, and
-`test_parser_docs.py` fails on a registered parser with no section and on a
-sample line that is not in the recording its section names. Nothing of this
-item is left.
-
-### 6. The PDF report has no milestones
-
-**Measured.** Since 0.7.41 a run's milestones are stored and read back, and
-the HTML and Markdown reports list them with their epochs. The PDF lists
-none: `pdf_export.py` and `_pdf_render.py` never read them, and its
-docstrings, which promised a section, were corrected instead (#174). A
-section needs a layout of its own and the Farsi shaping the rest of the PDF
-already does, in all three languages, and a test that every stored milestone
-appears in the PDF of a corpus run.
-
-Done (0.7.45): a milestones page after the phases, in the run's
-language, each milestone under when it was reached.
-`test_pdf_milestones.py` holds every corpus log's English PDF to its stored
-milestones, and a sample in French and in a Farsi run that cannot be drawn;
-`test_pdf_persian.py` reads the Farsi page back. Nothing of this item is left.
-
-### 7. A `%%epochix` cell test hung once on Windows
+### 1. A `%%epochix` cell test hung once on Windows
 
 **Measured.** On `main` at 89d6d6f (2026-11-30), `test (windows-latest,
 3.10)` ran 1,783 tests and then nothing until GitHub cancelled it at six
