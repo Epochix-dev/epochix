@@ -13,7 +13,9 @@ name: macOS
 #   - on a PR labelled `macos`, for a change you expect to differ on a Mac
 #     (paths, sockets, terminals, browsers), and on a PR that changes this file.
 #
-# A red run outside a PR opens one issue, or adds to the open one.
+# A test that fails outside a PR opens one issue, or adds to the open one. A run
+# is also red when GitHub had no Mac for a job: that opens no issue, and the
+# `waited` job names what never ran.
 on:
   push:
     branches: [main]
@@ -51,7 +53,7 @@ jobs:
             exit 0
           fi
           files=$(gh pr view "$PR" --json files --jq '.files[].path')
-          if printf '%s\n' "$files" | grep -qxE '\.github/workflows/(macos|browser)\.yml'; then
+          if printf '%s\n' "$files" | grep -qxE '\.github/workflows/(macos|browser|waited)\.yml'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -125,7 +127,15 @@ jobs:
         run: npm test
         working-directory: epochix-vscode
 
+  waited:
+    needs: [decide, test, browser, vscode]
+    if: always() && needs.decide.outputs.run == 'true'
+    permissions:
+      actions: read
+    uses: ./.github/workflows/waited.yml
+
   report:
+    # Not `waited`: a summary that could not be written is not a broken test.
     needs: [decide, test, browser, vscode]
     if: failure() && github.event_name != 'pull_request'
     runs-on: ubuntu-latest

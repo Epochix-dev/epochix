@@ -1,0 +1,32 @@
+name: Jobs that never got a machine
+
+# GitHub does not always have a Mac to give. A job that waits too long for one
+# is cancelled before its first step, and a cancelled job turns its run red with
+# no test having failed. This says so on the run's own page. One definition,
+# called by macos.yml and newest-deps-macos.yml once their macOS jobs are over.
+on:
+  workflow_call:
+
+permissions:
+  actions: read
+
+jobs:
+  name-them:
+    name: never got a machine
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # A called workflow's run is its caller's, so these are the caller's jobs.
+      JOBS: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100
+    steps:
+      - name: Name the jobs that never started
+        run: |
+          waited=$(gh api "$JOBS" --jq '.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0) | .name')
+          if [ -n "$waited" ]; then
+            # Not "no Mac was free": a run cancelled by hand ends the same way.
+            echo "::warning::These jobs never got a machine, so they tested nothing: $(echo "$waited" | paste -sd ';' -)"
+            { echo "These jobs never got a machine, so they tested nothing:"; echo; echo "$waited" | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Every job got a machine." >> "$GITHUB_STEP_SUMMARY"
+          fi

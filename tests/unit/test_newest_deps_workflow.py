@@ -6,14 +6,10 @@ still pass, and would be testing the lock under a name that says otherwise.
 
 from __future__ import annotations
 
-import os
 import re
-import shutil
-import subprocess
 from pathlib import Path
 from typing import Any
 
-import pytest
 import yaml
 
 ROOT = Path(__file__).parents[2]
@@ -85,17 +81,6 @@ def test_dependabot_moves_the_lock() -> None:
 # ── macOS, in a run of its own ────────────────────────────────────────────────
 
 
-def _bash() -> str | None:
-    found = shutil.which("bash")
-    # Windows' System32 bash is WSL, which may have no distribution at all.
-    if found is None or "system32" in found.lower():
-        git_bash = (
-            Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "Git" / "bin" / "bash.exe"
-        )
-        return str(git_bash) if git_bash.is_file() else None
-    return found
-
-
 def test_a_missing_mac_cannot_fail_the_weekly_run() -> None:
     """Three weekly runs were red with every test that ran passing: no Mac was free."""
     for name, job in JOBS.items():
@@ -137,43 +122,11 @@ def test_no_workflow_finds_another_ones_issue() -> None:
         assert [other for other in titles if one.lower() in other.lower()] == [one]
 
 
-@pytest.mark.parametrize(
-    "waited", ["", "tests (macos-latest, 3.11)\ntests (macos-latest, 3.13)"], ids=["none", "both"]
-)
-def test_the_run_names_what_never_got_a_mac(tmp_path: Path, waited: str) -> None:
-    job = MAC_JOBS["waited"]
-    assert job["needs"] == "tests"
-    assert job["if"] == "always()"
-    bash = _bash()
-    if bash is None:
-        pytest.skip("no bash to run the step with")
-    (step,) = job["steps"]
-    script = tmp_path / "waited.sh"
-    script.write_text(step["run"], encoding="utf-8", newline="\n")
-    fake = tmp_path / "bin"
-    fake.mkdir()
-    # `gh api ... --jq ...` answers the names of the jobs that never started.
-    (fake / "gh").write_text('#!/bin/sh\nprintf "%s" "$FAKE_JOBS"\n', "utf-8", newline="\n")
-    (fake / "gh").chmod(0o755)
-    summary = tmp_path / "summary"
-    env = {
-        **os.environ,
-        "PATH": f"{fake}{os.pathsep}{os.environ['PATH']}",
-        "JOBS": "unused",
-        "FAKE_JOBS": waited,
-        "GITHUB_STEP_SUMMARY": str(summary),
+def test_the_run_names_what_never_got_a_mac() -> None:
+    """The step itself is run by test_macos_workflow.py."""
+    assert MAC_JOBS["waited"] == {
+        "needs": "tests",
+        "if": "always()",
+        "permissions": {"actions": "read"},
+        "uses": "./.github/workflows/waited.yml",
     }
-    done = subprocess.run(  # noqa: S603
-        [bash, "-e", str(script)], env=env, capture_output=True, text=True, timeout=60, check=False
-    )
-    assert done.returncode == 0, done.stderr
-    told = summary.read_text(encoding="utf-8")
-    if not waited:
-        assert told.strip() == "Every macOS job got a machine."
-        assert "::warning::" not in done.stdout
-        return
-    assert "never ran" in told
-    for name in waited.splitlines():
-        assert f"- {name}" in told
-        assert name in done.stdout
-    assert done.stdout.startswith("::warning::")

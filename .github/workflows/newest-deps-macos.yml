@@ -17,6 +17,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/newest-deps-macos.yml"
+      - ".github/workflows/waited.yml"
 
 permissions:
   contents: read
@@ -49,26 +50,11 @@ jobs:
       - run: uv run --extra dev pytest tests/e2e
 
   waited:
-    # A job that never got a machine is cancelled before its first step.
     needs: tests
     if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
     permissions:
       actions: read
-    env:
-      GH_TOKEN: ${{ github.token }}
-      JOBS: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100
-    steps:
-      - name: Name the jobs that never got a Mac
-        run: |
-          waited=$(gh api "$JOBS" --jq '.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0) | .name')
-          if [ -n "$waited" ]; then
-            echo "::warning::No Mac was free, so these never ran: $(echo "$waited" | paste -sd ';' -)"
-            { echo "No Mac was free, so these never ran:"; echo; echo "$waited" | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "Every macOS job got a machine." >> "$GITHUB_STEP_SUMMARY"
-          fi
+    uses: ./.github/workflows/waited.yml
 
   report:
     # failure() is false for a job that was only cancelled, so a missing Mac
