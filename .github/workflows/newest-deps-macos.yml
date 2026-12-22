@@ -1,0 +1,95 @@
+name: Newest dependencies (macOS)
+
+# newest-deps.yml's tests on macOS, in a run of their own. GitHub does not
+# always have a Mac to give: on 2026-12-07, 12-14 and 12-21 every test that ran
+# passed, and the weekly run was red all the same, because a job that waited 15
+# minutes for a machine is cancelled and a cancelled job fails its run. A real
+# breakage would have looked no different.
+#
+# So a red run here means one of two things, and it says which:
+#
+#   - a test failed on a Mac: the `report` job opens an issue, or adds to it;
+#   - no Mac was free: no issue, and the `waited` job names what never ran.
+on:
+  schedule:
+    - cron: "41 5 * * 6"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/newest-deps-macos.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    name: tests (macos-latest, ${{ matrix.python }})
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        # Only an explicit bash sets pipefail, which the `| tee` below needs.
+        shell: bash
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    # The same steps as newest-deps.yml's tests job; a test compares them.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv python install ${{ matrix.python }}
+      - name: Move the lock to the newest versions, and say what moved
+        run: uv lock --upgrade 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: uv run --extra dev pytest tests/unit tests/integration
+        env:
+          EPOCHIX_DB: ":memory:"
+      - run: uv run --extra dev pytest tests/e2e
+
+  waited:
+    # A job that never got a machine is cancelled before its first step.
+    needs: tests
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      JOBS: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100
+    steps:
+      - name: Name the jobs that never got a Mac
+        run: |
+          waited=$(gh api "$JOBS" --jq '.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0) | .name')
+          if [ -n "$waited" ]; then
+            echo "::warning::No Mac was free, so these never ran: $(echo "$waited" | paste -sd ';' -)"
+            { echo "No Mac was free, so these never ran:"; echo; echo "$waited" | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Every macOS job got a machine." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  report:
+    # failure() is false for a job that was only cancelled, so a missing Mac
+    # opens nothing. The title must not contain another workflow's, or its
+    # search would find this issue.
+    needs: tests
+    if: failure() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TITLE: The newest dependencies fail on a Mac
+    steps:
+      - name: Open the issue, or add this run to the open one
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "Still failing: $RUN_URL"
+          else
+            gh issue create --title "$TITLE" --label dependencies --body "A release upstream fails the tests on macOS. The run lists what moved in the lock: $RUN_URL"
+          fi
