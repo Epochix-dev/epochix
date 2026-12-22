@@ -34,6 +34,7 @@ def _load(name: str) -> dict[str, Any]:
 CI = _load("ci.yml")
 MAC = _load("macos.yml")
 BROWSER = _load("browser.yml")
+WAITED = _load("waited.yml")
 
 
 def _pytest_runs(job: dict[str, Any]) -> list[str]:
@@ -125,7 +126,8 @@ def test_every_mac_job_waits_for_the_decision() -> None:
 
 def test_a_red_mac_run_is_reported() -> None:
     report = MAC["jobs"]["report"]
-    assert set(report["needs"]) == set(MAC["jobs"]) - {"report"}
+    # A summary that could not be written is not a broken test.
+    assert set(report["needs"]) == set(MAC["jobs"]) - {"report", "waited"}
     assert "failure()" in report["if"]
     assert "github.event_name != 'pull_request'" in report["if"]
     assert report["permissions"] == {"issues": "write"}
@@ -188,7 +190,7 @@ def test_a_pr_runs_when_labelled_macos(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "changed", [".github/workflows/macos.yml", ".github/workflows/browser.yml"]
+    "changed", [f".github/workflows/{name}.yml" for name in ("macos", "browser", "waited")]
 )
 def test_a_pr_that_changes_the_mac_jobs_runs_them(tmp_path: Path, changed: str) -> None:
     files = f"src/epochix/cli.py\n{changed}\n"
@@ -198,3 +200,61 @@ def test_a_pr_that_changes_the_mac_jobs_runs_them(tmp_path: Path, changed: str) 
 def test_any_other_pr_waits_for_main(tmp_path: Path) -> None:
     files = "src/epochix/cli.py\n.github/workflows/ci.yml\n"
     assert _decide(tmp_path, event="pull_request", files=files) == "run=false"
+
+
+# ── the jobs that never got a machine ─────────────────────────────────────────
+
+
+def test_a_red_run_names_the_jobs_that_never_got_a_mac() -> None:
+    """Two runs on 2026-12-16 were red with no test failed, and nothing said so."""
+    waited = MAC["jobs"]["waited"]
+    assert waited["uses"] == "./.github/workflows/waited.yml"
+    # After every macOS job, however it ended; and not on a PR that ran none.
+    assert set(waited["needs"]) == {"decide", "test", "browser", "vscode"}
+    assert waited["if"] == "always() && needs.decide.outputs.run == 'true'"
+    assert waited["permissions"] == {"actions": "read"}
+    assert "workflow_call" in WAITED["on"]
+
+
+@pytest.mark.parametrize(
+    "waited",
+    ["", "test (macos-latest, 3.11)\nbrowser / browser (macos-latest)"],
+    ids=["none", "two"],
+)
+def test_the_summary_names_what_never_ran(tmp_path: Path, waited: str) -> None:
+    bash = _bash()
+    if bash is None:
+        pytest.skip("no bash to run the step with")
+    (job,) = WAITED["jobs"].values()
+    (step,) = job["steps"]
+    script = tmp_path / "waited.sh"
+    script.write_text(step["run"], encoding="utf-8", newline="\n")
+    fake = tmp_path / "bin"
+    fake.mkdir()
+    # `gh api ... --jq ...` answers the names of the jobs that never started.
+    (fake / "gh").write_text(
+        '#!/bin/sh\nprintf "%s" "$FAKE_JOBS"\n', encoding="utf-8", newline="\n"
+    )
+    (fake / "gh").chmod(0o755)
+    summary = tmp_path / "summary"
+    env = {
+        **os.environ,
+        "PATH": f"{fake}{os.pathsep}{os.environ['PATH']}",
+        "JOBS": "unused",
+        "FAKE_JOBS": waited,
+        "GITHUB_STEP_SUMMARY": str(summary),
+    }
+    done = subprocess.run(  # noqa: S603
+        [bash, "-e", str(script)], env=env, capture_output=True, text=True, timeout=60, check=False
+    )
+    assert done.returncode == 0, done.stderr
+    told = summary.read_text(encoding="utf-8")
+    if not waited:
+        assert told.strip() == "Every job got a machine."
+        assert done.stdout == ""
+        return
+    assert "never got a machine" in told
+    assert done.stdout.startswith("::warning::")
+    for name in waited.splitlines():
+        assert f"- {name}\n" in told
+        assert name in done.stdout

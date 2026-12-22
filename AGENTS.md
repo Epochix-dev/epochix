@@ -212,8 +212,7 @@ npm --prefix epochix-vscode test    # launches a real VS Code host
   they fail. Fix what it finds; never commit its lock. macOS runs the same
   steps in `newest-deps-macos.yml`: a job GitHub finds no Mac for is cancelled
   and fails its run, which turned the weekly run red three weeks in a row with
-  every test passing. A red macOS run with no issue means no Mac was free; the
-  run's summary names what never ran.
+  every test passing.
 - **macOS is tested after a change lands, not before.** Its runners queued
   15-18 minutes and were cancelled on four PRs in one afternoon, and no user
   runs on a Mac yet. `macos.yml` runs ci.yml's tests (oldest and newest
@@ -222,6 +221,9 @@ npm --prefix epochix-vscode test    # launches a real VS Code host
   on a PR labelled `macos`; a red run opens one issue. Label a PR `macos` when
   it touches paths, sockets, terminals or the browser.
   `test_macos_workflow.py` keeps each macOS job running ci.yml's command.
+  A red macOS run that opened no issue usually means GitHub had no Mac free:
+  its summary names the jobs that never got a machine (`waited.yml`, shared by
+  both macOS workflows).
 - **Throughput from separate CI runs cannot be compared.** GitHub's runners come
   in at least two speeds: the same code reads ~30k or ~45k lines/sec on the
   universal parser depending on which it got. `scripts/compare_benchmarks.py`
