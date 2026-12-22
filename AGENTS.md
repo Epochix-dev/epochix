@@ -209,7 +209,11 @@ npm --prefix epochix-vscode test    # launches a real VS Code host
   so a fresh `pip install` can differ from everything CI runs: pytest 9.2 and
   Typer 0.27 were both found by accident. `newest-deps.yml` runs the tests
   weekly on an upgraded lock, off the PR path, and keeps one issue open while
-  they fail. Fix what it finds; never commit its lock.
+  they fail. Fix what it finds; never commit its lock. macOS runs the same
+  steps in `newest-deps-macos.yml`: a job GitHub finds no Mac for is cancelled
+  and fails its run, which turned the weekly run red three weeks in a row with
+  every test passing. A red macOS run with no issue means no Mac was free; the
+  run's summary names what never ran.
 - **macOS is tested after a change lands, not before.** Its runners queued
   15-18 minutes and were cancelled on four PRs in one afternoon, and no user
   runs on a Mac yet. `macos.yml` runs ci.yml's tests (oldest and newest
