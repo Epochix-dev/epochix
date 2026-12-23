@@ -97,7 +97,8 @@ markdown_extensions:
   - tables
   - toc:
       title: On this page
-      permalink: true
+      permalink: "#"
+      permalink_title: Link to this section
 
 extra:
   social:

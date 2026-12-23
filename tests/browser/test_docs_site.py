@@ -200,6 +200,27 @@ def test_get_started_shows_the_steps_for_the_place_picked(site: str, browser_nam
     assert all(px <= 0 for px in sideways.values()), sideways
 
 
+def test_a_section_links_to_itself_and_the_page_title_does_not(site: str) -> None:  # noqa: F811
+    with sync_playwright() as pw:
+        browser = _launch(pw, "chromium")
+        try:
+            page = browser.new_page(viewport={"width": 1300, "height": 900})
+            marks = {}
+            for path in ("quickstart", "cli", "api"):
+                page.goto(f"{site}/{path}/")
+                marks[path] = set(page.locator(".headerlink").all_text_contents())
+            page.goto(f"{site}/quickstart/")
+            on_title = page.locator("h1 .headerlink").is_visible()
+            page.hover("#what-youll-see")
+            page.click("#what-youll-see .headerlink")
+            address = page.evaluate("location.hash")
+        finally:
+            browser.close()
+    assert marks == {"quickstart": {"#"}, "cli": {"#"}, "api": {"#"}}
+    assert not on_title
+    assert address == "#what-youll-see"
+
+
 @pytest.mark.parametrize("width", [1440, 390])
 def test_the_try_page_s_header_is_the_site_s(site: str, width: int) -> None:  # noqa: F811
     with sync_playwright() as pw:

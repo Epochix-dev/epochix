@@ -166,7 +166,11 @@ html .md-footer-meta.md-typeset a:hover { color: var(--ex-teal); }
 .md-typeset a { text-underline-offset: 0.18em; }
 .md-typeset p a:not(.md-button),
 .md-typeset li a:not(.md-button) { text-decoration: underline; text-decoration-thickness: 1px; }
-.md-typeset .headerlink { text-decoration: none !important; }
+/* A heading's link to itself: quiet until pointed at, and none on the page's
+   own title, whose address is the page's. */
+.md-typeset .headerlink { margin-left: 0.35rem; color: var(--ex-muted); font-weight: 400; text-decoration: none !important; }
+.md-typeset .headerlink:is(:hover, :focus) { color: var(--ex-teal); }
+.md-typeset h1 > .headerlink { display: none; }
 
 .md-typeset pre > code { border-radius: var(--ex-radius); border: 1px solid var(--ex-rule); }
 .md-typeset code { border-radius: 0.2rem; }
