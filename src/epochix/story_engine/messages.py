@@ -212,6 +212,18 @@ MESSAGES: dict[str, dict[str, str]] = {
         "warn_divergence_unsteady": "Training loss changed direction {turns} times in its "
         "last {readings} readings and typically differs by {step} from one to the next, "
         "so one jump does not show that it is diverging.",
+        "warn_train_loss_spike": "Training loss jumped from {old} to {new} in one "
+        "reading, more than 1.5 times the highest of the 5 readings before it ({high}). Next "
+        "step: check the data and the learning rate at that point; gradient clipping limits "
+        "such jumps.",
+        "warn_train_loss_spike_cleared": "Training loss is back at {new}, no higher "
+        "than the {high} it reached before the jump, so the jump did not last.",
+        "warn_val_loss_spike": "Validation loss jumped from {old} to {new} in one "
+        "reading, more than 1.5 times the highest of the 5 readings before it ({high}). Next "
+        "step: check the data and the learning rate at that point; gradient clipping limits "
+        "such jumps.",
+        "warn_val_loss_spike_cleared": "Validation loss is back at {new}, no higher "
+        "than the {high} it reached before the jump, so the jump did not last.",
         "warn_overfit": "Validation loss has risen for two readings in a row while "
         "training loss kept falling, so the model may be memorising "
         "its training data. Next step: stop at the best validation "
@@ -296,6 +308,17 @@ MESSAGES: dict[str, dict[str, str]] = {
         "{best}. نرخ یادگیری پایین‌تر یا برش گرادیان ممکن است کمک کند.",
         "warn_divergence_cleared": "خطای آموزش به {new} رسید، پایین‌تر از {best} "
         "پیش از افزایش؛ پس افزایش دوام نیاورد.",
+        "warn_train_loss_spike": "خطای آموزش در یک اندازه‌گیری از {old} به {new} جهید، "
+        "بیش از ۱٫۵ برابر بالاترین مقدار ۵ اندازه‌گیری پیش از آن ({high}). گام بعدی: داده‌ها و "
+        "نرخ یادگیری را در آن نقطه بررسی کنید؛ برش گرادیان چنین جهش‌هایی را محدود می‌کند.",
+        "warn_train_loss_spike_cleared": "خطای آموزش به {new} بازگشت، نه بالاتر از "
+        "{high} که پیش از جهش به آن رسیده بود؛ پس جهش دوام نیاورد.",
+        "warn_val_loss_spike": "خطای اعتبارسنجی در یک اندازه‌گیری از {old} به {new} "
+        "جهید، بیش از ۱٫۵ برابر بالاترین مقدار ۵ اندازه‌گیری پیش از آن ({high}). گام بعدی: "
+        "داده‌ها و نرخ یادگیری را در آن نقطه بررسی کنید؛ برش گرادیان چنین جهش‌هایی را محدود "
+        "می‌کند.",
+        "warn_val_loss_spike_cleared": "خطای اعتبارسنجی به {new} بازگشت، نه بالاتر از "
+        "{high} که پیش از جهش به آن رسیده بود؛ پس جهش دوام نیاورد.",
         "warn_overfit": "خطای اعتبارسنجی دو اندازه‌گیری پیاپی افزایش یافته، در حالی "
         "که خطای آموزش همچنان کاهش می‌یافت؛ شاید مدل داده‌های "
         "آموزشی را حفظ می‌کند. گام بعدی: در بهترین {counter_of} اعتبارسنجی "
@@ -383,6 +406,18 @@ MESSAGES: dict[str, dict[str, str]] = {
         "gradients peut aider.",
         "warn_divergence_cleared": "La perte d'entraînement est redescendue à {new}, sous "
         "les {best} atteints avant la hausse : la hausse n'a pas duré.",
+        "warn_train_loss_spike": "La perte d'entraînement a bondi de {old} à {new} en "
+        "une mesure, soit plus de 1,5 fois la plus haute des 5 mesures précédentes ({high}). "
+        "Étape suivante : vérifier les données et le taux d'apprentissage à ce moment ; "
+        "l'écrêtage des gradients limite ces bonds.",
+        "warn_train_loss_spike_cleared": "La perte d'entraînement est revenue à {new}, "
+        "pas plus haut que les {high} atteints avant le bond : le bond n'a pas duré.",
+        "warn_val_loss_spike": "La perte de validation a bondi de {old} à {new} en une "
+        "mesure, soit plus de 1,5 fois la plus haute des 5 mesures précédentes ({high}). Étape "
+        "suivante : vérifier les données et le taux d'apprentissage à ce moment ; l'écrêtage "
+        "des gradients limite ces bonds.",
+        "warn_val_loss_spike_cleared": "La perte de validation est revenue à {new}, pas "
+        "plus haut que les {high} atteints avant le bond : le bond n'a pas duré.",
         "warn_overfit": "La perte de validation a augmenté deux mesures de suite "
         "alors que la perte d'entraînement continuait de baisser : "
         "le modèle mémorise peut-être ses données d'entraînement. "

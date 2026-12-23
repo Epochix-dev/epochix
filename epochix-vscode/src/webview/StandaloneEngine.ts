@@ -42,6 +42,8 @@ import {
   DIVERGE_GROWTH,
   LR_DROP_RATIO,
   OVERFIT_WINDOW,
+  SPIKE_GROWTH,
+  SPIKE_WINDOW,
   PAST_PEAK_READINGS,
   PAST_PEAK_REL_DROP,
   PLATEAU_DELTA,
@@ -428,6 +430,11 @@ export class StandaloneEngine {
   /** The reading a standing divergence warning was raised on and the highest
    *  before it, while the warning rests on one reading's jump. */
   private _divergenceAt: [number, number | null] | null = null;
+  /** The loss a standing spike warning is about, and the highest of the readings
+   *  before the jump: back at it, the jump did not last. */
+  private _spikeMark: [string, number] | null = null;
+  /** How many readings of each loss have been looked at for a spike. */
+  private _spikeSeen = new Map<string, number>();
   private _allMetrics: RawMetric[] = [];
   private _frames: StoryFrameMsg[] = [];
   private _milestones: MilestoneMsg[] = [];
@@ -1293,6 +1300,10 @@ export class StandaloneEngine {
       }
     }
 
+    // A jump short of a divergence: training loss first, as in Python.
+    this._checkSpikes("train_loss", t, epoch);
+    this._checkSpikes("val_loss", v, epoch);
+
     // Overfitting: validation loss rising while training loss falls.
     if (t.length >= OVERFIT_WINDOW && v.length >= OVERFIT_WINDOW) {
       const tw = t.slice(-OVERFIT_WINDOW);
@@ -1376,6 +1387,44 @@ export class StandaloneEngine {
       }
       this._lrPrev = lr;
     }
+  }
+
+  /**
+   * A loss that jumped, and one that came back from its jump. Mirrors
+   * WarningDetector._spikes in story_engine/warnings.py, where the reasons and
+   * the measurement behind the threshold are written down.
+   */
+  private _checkSpikes(name: string, readings: number[], epoch: number | null): void {
+    for (let i = this._spikeSeen.get(name) ?? 0; i < readings.length; i++) {
+      const x = readings[i];
+      if (this._spikeMark !== null) {
+        const [marked, before] = this._spikeMark;
+        if (marked === name && x <= before) {
+          this._spikeMark = null;
+          this._warnings.push({
+            kind: "loss_spike_cleared",
+            epoch,
+            message: message(`warn_${name}_spike_cleared`, this._locale, {
+              new: lossText(x), high: lossText(before),
+            }),
+          });
+        }
+        continue;
+      }
+      if (i < SPIKE_WINDOW || this._seenMilestones.has("divergence_warning")) continue;
+      const high = Math.max(...readings.slice(i - SPIKE_WINDOW, i));
+      if (high <= 0 || x <= high * SPIKE_GROWTH) continue;
+      if (unsteady(readings.slice(Math.max(0, i + 1 - UNSTEADY_WINDOW), i + 1)) !== null) continue;
+      this._spikeMark = [name, high];
+      this._warnings.push({
+        kind: "loss_spike",
+        epoch,
+        message: message(`warn_${name}_spike`, this._locale, {
+          old: lossText(readings[i - 1]), new: lossText(x), high: lossText(high),
+        }),
+      });
+    }
+    this._spikeSeen.set(name, readings.length);
   }
 }
 

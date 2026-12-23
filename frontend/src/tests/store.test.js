@@ -290,6 +290,17 @@ describe('divergence_cleared', () => {
   });
 });
 
+describe('loss_spike_cleared', () => {
+  beforeEach(resetStore);
+
+  it('withdraws the spike and leaves a divergence standing', () => {
+    pushWarning({ kind: 'loss_spike', epoch: 7, message: 'Training loss jumped from 0.4 to 1.5.' });
+    pushWarning({ kind: 'divergence', epoch: 8, message: 'Training loss reached 12.' });
+    pushWarning({ kind: 'loss_spike_cleared', epoch: 9, message: 'Training loss is back at 0.4.' });
+    expect(store.get().warnings).toEqual(['Training loss reached 12.']);
+  });
+});
+
 describe('plateau_cleared', () => {
   beforeEach(resetStore);
 

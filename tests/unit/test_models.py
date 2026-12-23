@@ -255,6 +255,9 @@ class TestWarning:
             "plateau",
             "plateau_cleared",
             "divergence",
+            "divergence_cleared",
+            "loss_spike",
+            "loss_spike_cleared",
             "lr_drop",
         ):
             w = Warning(kind=kind, message="msg")  # type: ignore[arg-type]

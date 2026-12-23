@@ -1067,6 +1067,8 @@ class StoryEngine:
             direction_known=not direction_unknown,
             train_swing=unsteady(self._metric_history.get("train_loss", ())),
             counter=counter,
+            train_readings=self._metric_history.get("train_loss", ()),
+            val_readings=self._metric_history.get("val_loss", ()),
         )
 
         # Build skill dimensions (radar data)

@@ -4317,5 +4317,131 @@
     "message": "Training stopped on an error: FloatingPointError."
    }
   ]
+ },
+ "loss_spike_data_real.log": {
+  "path": "tests/fixtures/logs/loss_spike_data_real.log",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 30,
+  "last_value": 0.96,
+  "keys": [
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "epoch",
+  "grade_note": null,
+  "cross_validation": null,
+  "final_grade": "A+",
+  "final_grade_basis": "thresholds",
+  "final_phase": "mastering",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 1.0,
+    "value": 0.5133,
+    "message": "New best: 0.5133"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 1.0,
+    "value": 0.5133,
+    "message": "Crossed 25%: 0.5133"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 1.0,
+    "value": 0.5133,
+    "message": "Crossed 50%: 0.5133"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 2.0,
+    "value": 0.1734,
+    "message": "Biggest single-epoch improvement: 0.1734"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 3.0,
+    "value": 0.8267,
+    "message": "Crossed 75%: 0.8267"
+   },
+   {
+    "kind": "first_above_90",
+    "epoch": 5.0,
+    "value": 0.9044,
+    "message": "Crossed 90%: 0.9044"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 30.0,
+    "value": 0.9622,
+    "message": "Training completed."
+   }
+  ]
+ },
+ "loss_spike_lr_real.log": {
+  "path": "tests/fixtures/logs/loss_spike_lr_real.log",
+  "task": "classification",
+  "metric": "val_accuracy",
+  "frames": 30,
+  "last_value": 0.4733,
+  "keys": [
+   "train_loss",
+   "val_accuracy",
+   "val_loss"
+  ],
+  "metric_from_epoch": 1.0,
+  "counter": "epoch",
+  "grade_note": null,
+  "cross_validation": null,
+  "final_grade": "F",
+  "final_grade_basis": "thresholds",
+  "final_phase": "learning",
+  "milestones": [
+   {
+    "kind": "best_so_far",
+    "epoch": 1.0,
+    "value": 0.5133,
+    "message": "New best: 0.5133"
+   },
+   {
+    "kind": "first_above_25",
+    "epoch": 1.0,
+    "value": 0.5133,
+    "message": "Crossed 25%: 0.5133"
+   },
+   {
+    "kind": "first_above_50",
+    "epoch": 1.0,
+    "value": 0.5133,
+    "message": "Crossed 50%: 0.5133"
+   },
+   {
+    "kind": "biggest_jump",
+    "epoch": 2.0,
+    "value": 0.1734,
+    "message": "Biggest single-epoch improvement: 0.1734"
+   },
+   {
+    "kind": "first_above_75",
+    "epoch": 3.0,
+    "value": 0.8267,
+    "message": "Crossed 75%: 0.8267"
+   },
+   {
+    "kind": "first_above_90",
+    "epoch": 5.0,
+    "value": 0.9044,
+    "message": "Crossed 90%: 0.9044"
+   },
+   {
+    "kind": "training_complete",
+    "epoch": 30.0,
+    "value": 0.9422,
+    "message": "Training completed."
+   }
+  ]
  }
 }

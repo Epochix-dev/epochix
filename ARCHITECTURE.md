@@ -778,6 +778,7 @@ Detected milestones (each fires at most once per run):
 | `plateau`                  | <1% movement over the last 5 readings; withdrawn when it moves again |
 | `lr_drop`                  | learning rate decreased                  |
 | `divergence`               | loss NaN or >10× previous                |
+| `loss_spike`               | train or validation loss >1.5× the highest of the 5 readings before it; withdrawn when it is back |
 | `training_complete`        | end-of-stream                            |
 
 ### 10.7 Warning System

@@ -14,6 +14,15 @@ which covers the extension too; entries here resume with 0.7.16.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **A jump in the loss is warned about, even when it is not a divergence.** A
+  training or validation loss more than 1.5 times the highest of the 5
+  readings before it raises a warning with both values, withdrawn once the
+  loss is back where it was. Until now only a tenfold jump was mentioned.
+
 ## [0.7.47] — 2026-12-20
 
 ### Fixed

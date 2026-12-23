@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import math
 from collections import deque
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from typing import Literal
 
 from epochix.models import Counter, Warning
 from epochix.story_engine.messages import message
 from epochix.story_engine.narrator import _display_metric
-from epochix.story_engine.steadiness import Swing
+from epochix.story_engine.steadiness import UNSTEADY_WINDOW, Swing, unsteady
 
 WarningKind = Literal[
     "overfit",
@@ -18,6 +18,8 @@ WarningKind = Literal[
     "plateau_cleared",
     "divergence",
     "divergence_cleared",
+    "loss_spike",
+    "loss_spike_cleared",
     "lr_drop",
 ]
 
@@ -31,6 +33,15 @@ _PLATEAU_DELTA = 0.01
 # epochs before it finally prints `nan`, and `nan` itself never reaches this
 # detector because the log parser will not read a non-numeric value.
 _DIVERGE_GROWTH = 10.0
+# A spike: one reading above this many times the highest of the readings just
+# before it. Short of a divergence, and until it was looked for nothing said a
+# word about it: a run that lost two thirds of its accuracy to one epoch at a
+# bad learning rate (loss_spike_lr_real.log, 0.25 -> 2.43) was under the 10x
+# rule. The highest of several, not the reading before, so that a lucky low
+# reading does not make the next ordinary one a spike. Measured over every
+# train and validation loss in the corpus, no steady one exceeds 1.27 times.
+_SPIKE_GROWTH = 1.5
+_SPIKE_WINDOW = 5
 # A learning rate below this share of the one before it was cut by a schedule.
 _LR_DROP_RATIO = 0.6
 
@@ -80,6 +91,11 @@ class WarningDetector:
     # The reading a standing divergence warning was raised on and the highest
     # reading before it, while the warning rests on one reading's jump.
     _divergence_at: tuple[float, float | None] | None = field(default=None, init=False)
+    # The loss a standing spike warning is about, and the highest of the
+    # readings before the jump: back at it, the jump did not last.
+    _spike_mark: tuple[str, float] | None = field(default=None, init=False)
+    # How many readings of each loss have been looked at for a spike.
+    _spike_seen: dict[str, int] = field(default_factory=dict, init=False)
     _fired: set[str] = field(default_factory=set, init=False)
     # Every reading of the primary metric so far, as its first, lowest and
     # highest: "progress has slowed" presupposes progress, and a metric that
@@ -117,6 +133,60 @@ class WarningDetector:
         )
         return "warn_plateau" if direction_known and not unmoved else "warn_plateau_measured"
 
+    def _spikes(self, name: str, readings: Sequence[float], epoch: float | None) -> list[Warning]:
+        """A loss that jumped, and one that came back from its jump.
+
+        Each reading once, in order. The first few are passed over: until
+        `_SPIKE_WINDOW` readings stand before it, neither the reference nor
+        whether the loss is a steady one can be told. An unsteady loss
+        (steadiness.py) jumps as a matter of course, so none of its readings
+        is a spike. One spike stands at a time, and none is raised beside a
+        divergence, which already says it.
+        """
+        said: list[Warning] = []
+        for i in range(self._spike_seen.get(name, 0), len(readings)):
+            value = readings[i]
+            if self._spike_mark is not None:
+                marked, high = self._spike_mark
+                if marked == name and value <= high:
+                    self._spike_mark = None
+                    said.append(
+                        Warning(
+                            kind="loss_spike_cleared",
+                            epoch=epoch,
+                            message=message(
+                                f"warn_{name}_spike_cleared",
+                                self.locale,
+                                new=loss_text(value),
+                                high=loss_text(high),
+                            ),
+                        )
+                    )
+                continue
+            if i < _SPIKE_WINDOW or "divergence" in self._fired:
+                continue
+            high = max(readings[i - _SPIKE_WINDOW : i])
+            if high <= 0 or value <= high * _SPIKE_GROWTH:
+                continue
+            if unsteady(readings[max(0, i + 1 - UNSTEADY_WINDOW) : i + 1]) is not None:
+                continue
+            self._spike_mark = (name, high)
+            said.append(
+                Warning(
+                    kind="loss_spike",
+                    epoch=epoch,
+                    message=message(
+                        f"warn_{name}_spike",
+                        self.locale,
+                        old=loss_text(readings[i - 1]),
+                        new=loss_text(value),
+                        high=loss_text(high),
+                    ),
+                )
+            )
+        self._spike_seen[name] = len(readings)
+        return said
+
     def update(
         self,
         epoch: float | None,
@@ -128,6 +198,8 @@ class WarningDetector:
         direction_known: bool = True,
         train_swing: Swing | None = None,
         counter: Counter | None = None,
+        train_readings: Sequence[float] = (),
+        val_readings: Sequence[float] = (),
     ) -> list[Warning]:
         warnings: list[Warning] = []
 
@@ -249,6 +321,12 @@ class WarningDetector:
                 self._high_train_loss is None or train_loss > self._high_train_loss
             ):
                 self._high_train_loss = train_loss
+
+        # A jump short of a divergence. Read from every reading rather than the
+        # frame's latest, which is the same one twice when a frame arrives
+        # between two readings of a loss.
+        warnings += self._spikes("train_loss", train_readings, epoch)
+        warnings += self._spikes("val_loss", val_readings, epoch)
 
         # Overfitting: val_loss rising while train_loss falling for N epochs
         if (

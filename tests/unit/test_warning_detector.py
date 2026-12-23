@@ -554,3 +554,132 @@ class TestPlateauSaysOnlyWhatItMeasured:
             assert text, locale
             assert text != table["warn_plateau"], locale
             assert len(text) < len(table["warn_plateau"]) / 2, (locale, "it carries advice")
+
+
+class TestLossSpike:
+    """A jump short of a divergence, and the way back from it."""
+
+    STEADY = [1.0, 0.8, 0.6, 0.5, 0.45, 0.4]
+
+    @staticmethod
+    def _warn(train: list[float], val: list[float] | None = None, locale: str = "en") -> list:
+        """The detector fed as the engine feeds it: one frame per reading."""
+        det = WarningDetector(locale=locale)
+        out = []
+        for n in range(1, len(train) + 1):
+            seen_val = (val or [])[:n]
+            out += det.update(
+                epoch=float(n),
+                train_loss=train[n - 1],
+                val_loss=seen_val[-1] if seen_val else None,
+                train_readings=train[:n],
+                val_readings=seen_val,
+            )
+        return [w for w in out if w.kind.startswith(("loss_spike", "divergence"))]
+
+    def _fired(self, train: list[float], val: list[float] | None = None) -> list[tuple]:
+        return [(w.epoch, w.kind) for w in self._warn(train, val)]
+
+    def test_a_jump_is_raised_and_withdrawn_when_the_loss_is_back(self) -> None:
+        # The highest of the five readings before the jump is 0.8.
+        got = self._fired([*self.STEADY, 1.5, 0.9, 0.8, 0.4])
+        assert got == [(7.0, "loss_spike"), (9.0, "loss_spike_cleared")]
+
+    def test_a_loss_that_never_comes_back_keeps_its_warning(self) -> None:
+        from epochix.story_engine.warnings import standing_warnings
+
+        warned = self._warn([*self.STEADY, 2.5, 2.4, 2.3, 2.2])
+        assert [w.kind for w in standing_warnings(warned)] == ["loss_spike"]
+
+    def test_a_rise_at_the_threshold_is_not_a_spike(self) -> None:
+        assert self._fired([*self.STEADY, 0.8 * 1.5]) == []
+
+    def test_it_waits_for_enough_readings_to_compare_with(self) -> None:
+        assert self._fired([0.5, 0.4, 0.3, 0.2, 1.5, 0.2]) == []
+
+    def test_a_second_jump_is_raised_again(self) -> None:
+        got = self._fired([*self.STEADY, 1.5, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 1.0])
+        assert [k for _e, k in got] == ["loss_spike", "loss_spike_cleared", "loss_spike"]
+
+    def test_a_divergence_is_not_said_twice(self) -> None:
+        got = self._fired([*self.STEADY, 40.0])
+        assert got == [(7.0, "divergence")]
+
+    def test_a_validation_loss_alone_is_named(self) -> None:
+        train = [*self.STEADY, 0.38, 0.36]
+        warned = self._warn(train, [*self.STEADY, 1.5, 0.5])
+        assert [w.kind for w in warned] == ["loss_spike", "loss_spike_cleared"]
+        assert all(w.message.startswith("Validation loss") for w in warned)
+
+    def test_both_losses_jumping_is_one_warning(self) -> None:
+        losses = [*self.STEADY, 1.5, 0.4]
+        warned = self._warn(losses, losses)
+        assert [w.kind for w in warned] == ["loss_spike", "loss_spike_cleared"]
+        assert all(w.message.startswith("Training loss") for w in warned)
+
+    def test_a_loss_that_always_swings_has_no_spikes(self) -> None:
+        assert self._fired([0.1, 0.02, 0.09, 0.03, 0.1, 0.02, 0.18, 0.02, 0.2]) == []
+
+    def test_a_negative_loss_is_not_measured_by_ratio(self) -> None:
+        assert self._fired([-1.0, -2.0, -3.0, -4.0, -5.0, -6.0, -1.0]) == []
+
+    def test_a_reading_between_two_frames_is_seen_once(self) -> None:
+        """Two frames on one loss reading: the jump is raised once."""
+        det = WarningDetector()
+        readings = [*self.STEADY, 1.5]
+        kinds = [_kinds(det.update(epoch=e, train_readings=readings)) for e in (7.0, 8.0)]
+        assert kinds == [["loss_spike"], []]
+
+    def test_every_language_states_the_threshold_and_the_numbers(self) -> None:
+        from epochix.story_engine import warnings as w
+        from epochix.story_engine.messages import MESSAGES
+
+        assert set(MESSAGES) == {"en", "fr", "fa"}, "a new locale needs its numbers checked"
+        assert (w._SPIKE_GROWTH, w._SPIKE_WINDOW) == (1.5, 5)
+        stated = {"en": ("1.5 times", "5 readings"), "fr": ("1,5 fois", "5 mesures")}
+        stated["fa"] = ("۱٫۵ برابر", "۵ اندازه‌گیری")
+        for locale, phrases in stated.items():
+            for key in ("warn_train_loss_spike", "warn_val_loss_spike"):
+                for phrase in phrases:
+                    assert phrase in MESSAGES[locale][key], (locale, key)
+            jumped, calm = [*self.STEADY, 1.5, 0.7], [*self.STEADY, 0.4, 0.4]
+            for train, val in ((jumped, None), (calm, jumped)):
+                said = [x.message for x in self._warn(train, val, locale)]
+                assert "0.4" in said[0] and "1.5" in said[0] and "0.8" in said[0], said
+                assert "0.7" in said[1] and "0.8" in said[1], said
+                assert all("{" not in s for s in said), said
+
+
+class TestLossSpikeOnRecordedRuns:
+    """The journey: two real runs through the pipeline, and what then stands."""
+
+    @staticmethod
+    def _run(name: str) -> tuple[list[tuple], list[str], str]:
+        import asyncio
+
+        from epochix.exporters.markdown_export import build_markdown
+        from epochix.ingester.file_batch import FileBatchIngester
+        from epochix.pipeline import run_pipeline
+        from epochix.server.hub import Hub
+        from epochix.store.sqlite_store import RunStore
+        from epochix.story_engine.warnings import standing_warnings
+
+        log = Path(__file__).resolve().parents[1] / "fixtures" / "logs" / name
+        store = RunStore(":memory:")
+        ingester = FileBatchIngester("c", str(log))
+        asyncio.run(run_pipeline(ingester=ingester, run_id="c", store=store, hub=Hub()))
+        said = [w for f in store.get_story_frames("c") for w in f.warnings]
+        spikes = [(w.epoch, w.kind) for w in said if w.kind.startswith("loss_spike")]
+        return spikes, [w.kind for w in standing_warnings(said)], build_markdown("c", store)
+
+    def test_one_bad_batch_of_data_is_raised_and_withdrawn(self) -> None:
+        spikes, standing, report = self._run("loss_spike_data_real.log")
+        assert spikes == [(18.0, "loss_spike"), (19.0, "loss_spike_cleared")]
+        assert "loss_spike" not in standing
+        assert "jumped from" not in report
+
+    def test_a_run_the_learning_rate_broke_keeps_its_warning(self) -> None:
+        spikes, standing, report = self._run("loss_spike_lr_real.log")
+        assert spikes == [(18.0, "loss_spike")]
+        assert "loss_spike" in standing
+        assert "Training loss jumped from 0.2493 to 2.433 in one reading" in report

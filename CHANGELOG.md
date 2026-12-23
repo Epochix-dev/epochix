@@ -17,6 +17,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on, the warnings still standing and the last value of every metric, for a
   sweep, a CI job or a coding agent to act on. A field the log gives no answer
   for is `null`.
+- **A jump in the loss is warned about, even when it is not a divergence.** The
+  only jump Epochix spoke of was tenfold. A run whose loss went from 0.25 to
+  2.43 in one epoch, because its learning rate was wrong for that epoch, got
+  no warning at all. A training or validation loss more than 1.5 times the
+  highest of the 5 readings before it now raises `loss_spike`, with both
+  values, in all three languages, in the dashboard, the reports and VS Code.
+  It is withdrawn once the loss is back where it was. A loss that swings from
+  one reading to the next as a matter of course raises none; over every
+  steady loss in the recorded logs, the largest ordinary rise is 1.27 times.
 
 ### Fixed
 
