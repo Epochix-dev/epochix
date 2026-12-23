@@ -101,10 +101,7 @@ markdown_extensions:
       permalink_title: Link to this section
 
 extra:
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/epochix-dev/epochix
-    - icon: fontawesome/brands/python
-      link: https://pypi.org/project/epochix/
+  # The footer's links are in overrides/partials/copyright.html.
+  generator: false
 
 copyright: "Copyright &copy; 2026 Epochix Team — Apache-2.0 License"

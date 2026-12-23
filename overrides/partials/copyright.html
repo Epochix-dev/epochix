@@ -1,0 +1,40 @@
+{# The footer: where everything is, on every page. The theme includes this
+   partial for its copyright line; that line is the last row here. #}
+{% set repo = config.repo_url %}
+<div class="ex-foot">
+  <div class="ex-foot__brand">
+    <p><strong>Epochix</strong></p>
+    <p>Your training log, told in plain English and graded. Open source, and it runs on your own machine.</p>
+  </div>
+  <nav aria-label="Get Epochix">
+    <p>Get Epochix</p>
+    <ul>
+      <li><a href="{{ 'try/index.html' | url }}">Try it in your browser</a></li>
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=epochix.epochix">VS Code extension</a></li>
+      <li><a href="https://pypi.org/project/epochix/">Python package</a></li>
+      <li><a href="{{ 'parsers/' | url }}">Supported frameworks</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Docs">
+    <p>Docs</p>
+    <ul>
+      <li><a href="{{ 'quickstart/' | url }}">Get started</a></li>
+      <li><a href="{{ 'cli/' | url }}">CLI</a></li>
+      <li><a href="{{ 'config/' | url }}">Configuration</a></li>
+      <li><a href="{{ 'api/' | url }}">Python SDK</a></li>
+    </ul>
+  </nav>
+  <nav aria-label="Project">
+    <p>Project</p>
+    <ul>
+      <li><a href="{{ repo }}">GitHub</a></li>
+      <li><a href="{{ repo }}/releases">Releases</a></li>
+      <li><a href="{{ repo }}/blob/main/ROADMAP.md">Roadmap</a></li>
+      <li><a href="{{ repo }}/issues">Report a problem</a></li>
+    </ul>
+  </nav>
+</div>
+<div class="md-copyright">
+  <span class="md-copyright__highlight">{{ config.copyright }}</span>
+  <span>Made with <a href="https://squidfunk.github.io/mkdocs-material/">Material for MkDocs</a></span>
+</div>
