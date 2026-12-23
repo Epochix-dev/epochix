@@ -104,6 +104,16 @@ _EN: dict[str, str] = {
     "md.warnings": "Warnings",
     # A comparison's count of readings, where its runs do not all count epochs.
     "cmp.readings": "Readings",
+    # A message sent by `epochix run --notify` (notify.py)
+    "notify.unnamed": "Training run",
+    "notify.ended": "{name} has ended",
+    "notify.stopped": "{name} stopped on an error",
+    "notify.diverged": "{name} has diverged",
+    "notify.quiet": "{name} has gone quiet",
+    "notify.grade": ": grade {grade}",
+    "notify.quiet_message": "No new line has reached the log for {minutes} minutes. "
+    "The run may have finished, stopped or hung.",
+    "notify.nothing_read": "No metric was read from its log.",
 }
 
 _FA: dict[str, str] = {
@@ -182,6 +192,16 @@ _FA: dict[str, str] = {
     "md.final_value": "مقدار نهایی",
     "md.milestones": "نقاط عطف",
     "md.warnings": "هشدارها",
+    # A message sent by `epochix run --notify` (notify.py)
+    "notify.unnamed": "اجرای آموزش",
+    "notify.ended": "{name} به پایان رسید",
+    "notify.stopped": "{name} با یک خطا متوقف شد",
+    "notify.diverged": "{name} واگرا شد",
+    "notify.quiet": "{name} ساکت شده است",
+    "notify.grade": "؛ نمره {grade}",
+    "notify.quiet_message": "{minutes} دقیقه است که خط تازه‌ای به گزارش نرسیده. "
+    "شاید اجرا تمام شده، متوقف شده یا گیر کرده باشد.",
+    "notify.nothing_read": "هیچ سنجه‌ای از گزارش آن خوانده نشد.",
 }
 
 _FR: dict[str, str] = {
@@ -263,6 +283,16 @@ _FR: dict[str, str] = {
     "md.milestones": "Jalons",
     "md.warnings": "Avertissements",
     "cmp.readings": "Mesures",
+    # A message sent by `epochix run --notify` (notify.py)
+    "notify.unnamed": "Entraînement",
+    "notify.ended": "{name} est terminé",
+    "notify.stopped": "{name} s'est arrêté sur une erreur",
+    "notify.diverged": "{name} a divergé",
+    "notify.quiet": "{name} ne donne plus de nouvelles",
+    "notify.grade": " : note {grade}",
+    "notify.quiet_message": "Aucune nouvelle ligne dans le journal depuis {minutes} minutes. "
+    "L'entraînement est peut-être terminé, arrêté ou bloqué.",
+    "notify.nothing_read": "Aucune métrique n'a été lue dans son journal.",
 }
 
 _LOCALES: dict[str, dict[str, str]] = {"en": _EN, "fa": _FA, "fr": _FR}

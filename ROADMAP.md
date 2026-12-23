@@ -129,14 +129,6 @@ one and compare two through a Model Context Protocol server. epochix has the
 answers (`run_summary.py`, `compare`) and no such door. It would be an extra
 (`epochix[mcp]`), read-only, over stdio, so nothing listens on a port.
 
-### 5. Nobody is told when a run ends
-
-A run can diverge at 2 a.m. and the dashboard says so to an empty room.
-`knockknock`, the usual answer, was last changed in 2023. `--notify <url>`
-would post one message when a live run diverges, dies or ends. The address is
-the user's, off unless given, and what is sent is the run's name, grade and
-sentence, never log lines.
-
 ---
 
 ## Decided — not doing
