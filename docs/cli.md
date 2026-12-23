@@ -29,7 +29,7 @@ Useful options:
 | Option | What it does |
 |---|---|
 | `--headless` | Do not open a browser. Use in CI. |
-| `--export html\|pdf\|md\|json` | Write a report (requires `--headless`). |
+| <code>--export html&#124;pdf&#124;md&#124;json</code> | Write a report (requires `--headless`). |
 | `--output`, `-o` | Where to write that report. Parent directories are created. Defaults to `<run_id>.<format>` in the current directory. |
 | `--port`, `-p` | Server port (default: `EPOCHIX_PORT`, or `7860`). |
 | `--task`, `-t` | Force the task type instead of detecting it. |

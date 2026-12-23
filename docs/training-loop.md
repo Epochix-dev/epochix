@@ -172,9 +172,38 @@ task was inferred, and what to add. It stores nothing and serves nothing — it
 only explains. Reach for it before assuming something is broken; an empty
 dashboard is nearly always a log whose metrics were not in a recognised shape.
 
-## If you would rather call an API
+## Report from Python instead
 
-There is a Python SDK for logging directly from inside your code, including
-live reporting while a run is in progress — see the
-[Python SDK reference](api.md). It is strictly optional; printing is the
-supported path and nothing about it is second class.
+Printing is the supported path and nothing about it is second class. If you
+would rather call an API, `LiveReporter` tells a run from inside your code while
+it is in progress:
+
+```python
+from epochix.sdk import LiveReporter
+
+with LiveReporter(task="classification") as reporter:
+    for epoch in range(50):
+        # ... your training loop ...
+        reporter.log(train_loss=loss.item(), val_accuracy=acc)
+```
+
+Pass `model=` to draw the **real** architecture in the Network State panel, and
+add `capture_activations=True` to drive the panel's node brightness and dead
+nodes from **real** per-layer activation magnitudes captured live during
+training (mean `|activation|`, zero-unit fraction, and — via backward hooks —
+gradient magnitude). It is off by default, and samples at most `activation_hz`
+times a second (2 by default):
+
+```python
+with LiveReporter(
+    task="gaze",
+    model=model,                  # real layer names / types / params
+    capture_activations=True,     # real node activity (default off)
+    activation_hz=2.0,            # sampling cap; .item() forces a GPU sync
+) as reporter:
+    for epoch in range(50):
+        # ... train (model.train()) ...
+        reporter.log(train_loss=tr_loss, val_loss=va_loss, val_mae_cm=mae)
+```
+
+The [Python SDK reference](api.md) has the rest.

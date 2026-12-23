@@ -1,258 +1,248 @@
 ---
-description: "Get a live Epochix dashboard for your training run: in VS Code with no Python, or from a terminal with one pipe."
+description: "Get a live Epochix dashboard for your training run: in VS Code with no Python, from a terminal with one pipe, or in a notebook."
+hide:
+  - toc
 ---
 
-# Quickstart
+# Get started
 
-Get a live dashboard for your training run, from VS Code or a terminal.
-Nothing at hand to train? [Try a recorded run in your browser](try/index.html).
+See your training run told in plain English, with a grade and a live dashboard.
+Pick where you train. Nothing to train yet?
+[Try a recorded run in your browser](try/index.html).
 
----
+## Tell your first run
 
-## In VS Code, no Python needed
+=== "VS Code"
 
-1. Install [**Epochix** from the Marketplace](https://marketplace.visualstudio.com/items?itemName=epochix.epochix).
-2. Click the **E** icon in the left sidebar → **▶ Try a Demo Run** — an
-   animated dashboard opens on a bundled training run.
-3. Run your own training in the integrated terminal — the dashboard opens by
-   itself the moment Epochix recognises training output.
+    <div class="ex-steps" markdown>
 
-That's the whole flow. The Python package below is optional here: the
-extension uses it, once installed, for run history, comparison and exports.
+    1.  **Install the extension**
 
----
+        Get it from the
+        [Marketplace](https://marketplace.visualstudio.com/items?itemName=epochix.epochix),
+        or run this command. Python isn't needed.
 
-## From a terminal
+        ```bash title="Terminal"
+        code --install-extension epochix.epochix
+        ```
 
-### Install
+    2.  **Open a demo run**
 
-```bash
-pip install epochix
-```
+        Click the **E** icon in the sidebar, then **▶ Try a Demo Run**. The
+        dashboard opens on a recorded training run.
 
-The [framework callbacks](#common-patterns) are extras: `"epochix[lightning]"`,
-`"epochix[hf]"`, or `"epochix[all]"` for both.
+    3.  **Train as you always do**
 
-### Watch a run as it trains
+        Run your script in the integrated terminal. The dashboard opens by
+        itself as soon as Epochix recognises training output.
 
-```bash
-python train.py 2>&1 | epochix --live
-```
+        ```bash title="Integrated terminal"
+        python train.py
+        ```
 
-Your browser opens automatically. The dashboard updates in real time.
+    </div>
 
-### Read a finished log
+    The Python package is optional here. Once it is installed, the extension
+    uses it for run history, comparison and exports.
 
-```bash
-epochix train.log
-```
+=== "Terminal"
 
----
+    <div class="ex-steps" markdown>
 
-## Common patterns
+    1.  **Install the package**
 
-### PyTorch Lightning
+        Epochix runs on your own machine and needs no account.
 
-```python
-from epochix.integrations.lightning import StoryCallback
-import lightning as pl
+        ```bash title="Terminal"
+        pip install epochix
+        ```
 
-trainer = pl.Trainer(callbacks=[StoryCallback()])
-trainer.fit(model, datamodule=dm)
-```
+    2.  **Watch a run as it trains**
 
-### HuggingFace Trainer
+        Pipe your script's output into Epochix. Your browser opens on a
+        dashboard that updates as the log prints.
 
-```python
-from epochix.integrations.hf import StoryCallback
-from transformers import Trainer, TrainingArguments
+        ```bash title="Terminal"
+        python train.py 2>&1 | epochix --live
+        ```
 
-trainer = Trainer(
-    model=model,
-    args=TrainingArguments(...),
-    callbacks=[StoryCallback(primary_metric="eval_f1")],
-)
-trainer.train()
-```
+    3.  **Or read a finished log**
 
-### Jupyter / Colab
+        Point it at a log you already have. With none at hand, `epochix demo`
+        plays a recorded one.
 
-```python
-%load_ext epochix
+        ```bash title="Terminal"
+        epochix train.log
+        ```
 
-# Parse a finished log:
-%epochix train.log
+    </div>
 
-# Live mode — runs this cell and tells its output as it prints:
-%%epochix --live
-!python train.py
-```
+    The [CLI reference](cli.md) has every command.
 
-The dashboard appears under the cell and stays up for as long as the kernel
-runs; both magics share it, on port 7860 unless `--port` says otherwise. A
-`%%epochix` cell runs as its own process: either Python, every line, or `!`
-shell commands, every line, with `{variables}` from the notebook expanded in
-them. It runs until the process ends, and interrupting the kernel stops it.
-The story is told from whatever was printed up to then.
+=== "Jupyter and Colab"
 
-### Python SDK
+    <div class="ex-steps" markdown>
 
-```python
-from epochix.sdk import LiveReporter
+    1.  **Install the package**
 
-with LiveReporter(task="classification") as reporter:
-    for epoch in range(50):
-        # ... your training loop ...
-        reporter.log(train_loss=loss.item(), val_accuracy=acc)
-```
+        Run this once in the notebook.
 
-Pass `model=` to draw the **real** architecture in the Network State panel, and
-add `capture_activations=True` to drive the panel's node brightness and dead
-nodes from **real** per-layer activation magnitudes captured live during
-training (mean `|activation|`, zero-unit fraction, and — via backward hooks —
-gradient magnitude). It's opt-in and wall-clock throttled (`activation_hz`,
-2 Hz default), so overhead is negligible:
+        ```python title="Cell"
+        %pip install epochix
+        ```
 
-```python
-with LiveReporter(
-    task="gaze",
-    model=model,                  # real layer names / types / params
-    capture_activations=True,     # real node activity (default off)
-    activation_hz=2.0,            # sampling cap; .item() forces a GPU sync
-) as reporter:
-    for epoch in range(50):
-        # ... train (model.train()) ...
-        reporter.log(train_loss=tr_loss, val_loss=va_loss, val_mae_cm=mae)
-```
+    2.  **Read a finished log**
 
----
+        The dashboard appears under the cell.
 
-## CLI reference
+        ```python title="Cell"
+        %load_ext epochix
+        %epochix train.log
+        ```
 
-```
-epochix --help
-```
+    3.  **Or follow a cell as it runs**
 
-| Command | Description |
-|--|--|
-| `epochix <file>` | Parse a finished log file |
-| `epochix check <file>` | Say what epochix can read from a log — and what to add |
-| `epochix --live` | Pipe stdin in live mode |
-| `epochix serve` | Start the dashboard server only |
-| `epochix list` | List all saved runs |
-| `epochix export <id> --format html` | Export a run |
-| `epochix compare <id1> <id2>` | Side-by-side run comparison, as Markdown |
-| `epochix race <id1> <id2>` | The comparison as an animated GIF |
-| `epochix prune --older-than 30d` | Delete old runs |
+        Epochix runs the cell and tells its output as it prints.
 
----
+        ```python title="Cell"
+        %%epochix --live
+        !python train.py
+        ```
 
-## Dashboard looks empty or the grade looks wrong?
+    </div>
 
-Ask epochix what it can see:
+    ??? note "How the notebook commands behave"
 
-```bash
+        The dashboard stays up for as long as the kernel runs. Both commands
+        share it, on port 7860 unless `--port` says otherwise.
+
+        A `%%epochix` cell runs as its own process: either Python, every line,
+        or `!` shell commands, every line, with `{variables}` from the notebook
+        expanded in them. It runs until the process ends, and interrupting the
+        kernel stops it. The story is told from whatever was printed up to then.
+
+## What you'll see
+
+The dashboard on a real run, a small Keras network learning handwritten digits:
+the grade, the sentence that explains it, and any warning with the numbers
+behind it.
+
+![The Epochix dashboard on the Keras demo run: a warning that progress has slowed, the network's layers, the grade and the story](_assets/dashboard-light.webp#only-light){ .ex-shot width="2040" height="1275" loading=lazy }
+![The Epochix dashboard on the Keras demo run: a warning that progress has slowed, the network's layers, the grade and the story](_assets/dashboard-dark.webp#only-dark){ .ex-shot width="2040" height="1275" loading=lazy }
+
+## Report from your code instead
+
+Reading the log is enough for most runs. If you would rather not pipe it, add a
+callback or call Epochix from your loop.
+
+=== "PyTorch Lightning"
+
+    ```bash title="Terminal"
+    pip install "epochix[lightning]"
+    ```
+
+    ```python title="train.py"
+    from epochix.integrations.lightning import StoryCallback
+    import lightning as pl
+
+    trainer = pl.Trainer(callbacks=[StoryCallback()])
+    trainer.fit(model, datamodule=dm)
+    ```
+
+=== "Hugging Face Trainer"
+
+    ```bash title="Terminal"
+    pip install "epochix[hf]"
+    ```
+
+    ```python title="train.py"
+    from epochix.integrations.hf import StoryCallback
+    from transformers import Trainer, TrainingArguments
+
+    trainer = Trainer(
+        model=model,
+        args=TrainingArguments(...),
+        callbacks=[StoryCallback(primary_metric="eval_f1")],
+    )
+    trainer.train()
+    ```
+
+=== "Your own loop"
+
+    ```bash title="Terminal"
+    pip install epochix
+    ```
+
+    ```python title="train.py"
+    from epochix.sdk import LiveReporter
+
+    with LiveReporter(task="classification") as reporter:
+        for epoch in range(50):
+            # ... your training loop ...
+            reporter.log(train_loss=loss.item(), val_accuracy=acc)
+    ```
+
+    `LiveReporter` can also show your
+    [model's real layers and activity](training-loop.md#report-from-python-instead).
+
+## If the dashboard looks empty
+
+Ask Epochix what it could read. It names the metrics it found, the task it
+inferred, and what to print to get the rest.
+
+```bash title="Terminal"
 epochix check train.log
 ```
 
-It reports which parser matched, which metrics it found (and their range), the
-task it inferred, and — the useful part — exactly what's missing:
+??? example "What it prints for a log with only losses"
 
-```
-  parser        universal
-  task          custom
-  epochs seen   5
+    ```text
+      parser        universal
+      task          custom
+      epochs seen   5
 
-  metrics found
-    train_loss          5 values   0.4 -> 0.28
-    val_loss            5 values   0.207 -> 0.187
+      metrics found
+        train_loss          5 values   0.4 -> 0.28
+        val_loss            5 values   0.207 -> 0.187
 
-  thresholds    built-in
+      thresholds    built-in
 
-  to improve this run
-    ! No task-defining metric (accuracy / AUC / mAP50 / R2 / perplexity ...),
-      so the run is told by val_loss and graded on how much it improved
-      rather than on a fixed scale. Log one for a grade that says how
-      good the model is, e.g.
-        print(f"Epoch {epoch}/{total} train_loss={loss:.4f} val_accuracy={acc:.4f}")
-    ! No model architecture - the Network panel will stay empty.
-      Either print the model summary once at the start ...
-```
+      to improve this run
+        ! No task-defining metric (accuracy / AUC / mAP50 / R2 / perplexity ...),
+          so the run is told by val_loss and graded on how much it improved
+          rather than on a fixed scale. Log one for a grade that says how
+          good the model is, e.g.
+            print(f"Epoch {epoch}/{total} train_loss={loss:.4f} val_accuracy={acc:.4f}")
+        ! No model architecture - the Network panel will stay empty.
+          Either print the model summary once at the start ...
+    ```
 
-**Writing your own training loop?** One `print` per epoch is all epochix needs:
+## Where to go next
 
-```python
-print(f"Epoch {epoch}/{total} train_loss={loss:.4f} val_accuracy={acc:.4f}", flush=True)
-```
+<div class="ex-cards" markdown>
 
-Include the epoch (`Epoch 3/20` or `epoch=3`) so the progress bar advances, and
-print your model summary once at the start (Keras `model.summary()`, torchinfo,
-or plain `print(model)`) to fill the Network panel.
+-   [Your own training loop](training-loop.md)
 
----
+    What to print, one line per epoch, for a full story and a grade.
 
-## LLM fallback for unknown log formats (opt-in)
+-   [Supported frameworks](parsers.md)
 
-If none of the built-in parsers recognise your log format, epochix can ask a
-local Ollama (or OpenAI) to extract the metrics. It is off by default, fires
-only at end of stream, and only when the regex parsers found **nothing** — a
-normal run never touches it.
+    Every framework and metrics file Epochix reads.
 
-```bash
-EPOCHIX_LLM_ENABLED=true EPOCHIX_LLM_MODEL=qwen2.5:7b epochix weird.log
-```
+-   [Coming from W&B or TensorBoard](existing-runs.md)
 
-- **Ollama** (default provider): talks to `EPOCHIX_OLLAMA_URL`
-  (default `http://127.0.0.1:11434`).
-- **OpenAI**: set `EPOCHIX_LLM_PROVIDER=openai` and `EPOCHIX_LLM_KEY=sk-…`.
-- `--no-llm` disables it for a single run.
-- LLM-extracted metrics are marked with lower confidence than regex parses,
-  and non-numeric or non-finite hallucinations are dropped.
+    Tell runs you already have, and keep your tracker.
 
----
+-   [Configuration](config.md)
 
-## Remote & reverse-proxy deployment
+    Settings, your own grade thresholds, and a model for unusual logs.
 
-`epochix serve` is a single-origin app; it works well behind a TLS-terminating
-reverse proxy **as long as the app is served at the root of its origin** (a
-dedicated host/subdomain), because the dashboard references assets, the API and
-the WebSocket with absolute-from-root paths (`/assets`, `/api`, `/ws/live`).
+-   [CLI reference](cli.md)
 
-- **Bind address**: `epochix serve --host 0.0.0.0 --port 7860` to accept
-  non-localhost connections (only do this on a trusted network or behind a
-  proxy).
-- **TLS**: terminate HTTPS at the proxy. The dashboard detects `https://` and
-  automatically upgrades the live feed to `wss://` — no config needed.
-- **WebSocket**: the proxy must forward the WebSocket upgrade for `/ws/live/*`
-  (e.g. nginx `proxy_set_header Upgrade $http_upgrade; proxy_set_header
-  Connection "upgrade";`). If the proxy refuses the upgrade, the dashboard
-  falls back to Server-Sent Events at `/sse/live/*` after two refused
-  attempts (about a second), and stays live over plain HTTP. The proxy must
-  not buffer that response: epochix sends `X-Accel-Buffering: no` for nginx.
-- **Auth**: set `EPOCHIX_AUTH_TOKEN` to require a token on the API (as
-  `Authorization: Bearer <token>`) and on the WS/SSE feed (as `?token=<token>`),
-  and to reveal the API docs at `/api/docs`; leave it unset for localhost-only
-  use. In a browser, open any dashboard page once with the token added to its
-  address, e.g. `https://story.example.com/?token=<token>`. The page takes it
-  out of the address bar at once, keeps it for that tab until the tab is
-  closed (a tab opened afresh needs `?token=` again), and sends it on every
-  request — as the Bearer header to the API and as `?token=` on the live feed
-  only. No link on the page carries it and no export contains it. It does
-  appear in the access log of the server and the proxy for that first page
-  load and for each live-feed request, so serve over HTTPS and keep those logs
-  private. Opened without the token, the page says that it needs one. See
-  [Deployment](deployment.md#team-server-lan).
-- **CORS**: `EPOCHIX_CORS_ORIGINS` (comma-separated) opts into cross-origin API
-  access; the default is same-origin only.
+    Every command: export, compare, check and more.
 
-**Not supported:** serving under a URL sub-path (e.g. `https://host/epochix/`).
-The dashboard assumes it lives at the origin root — proxy it at the root of a
-(sub)domain instead.
+-   [Deployment](deployment.md)
 
----
+    Share one dashboard with your team, or put it behind a proxy.
 
-## Next steps
-
-- [Supported frameworks](parsers.md) — see all supported log formats
-- [Deployment](deployment.md) — share with your team
-- [Plugins](plugins.md) — add support for custom frameworks
+</div>
