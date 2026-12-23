@@ -156,6 +156,7 @@ html .md-footer-meta.md-typeset a:hover { color: var(--ex-teal); }
 .md-typeset table:not([class]) td { border-top-color: var(--ex-rule); }
 /* A setting's or command's name stays whole; a wide table scrolls instead. */
 .md-typeset table:not([class]) td:first-child code { white-space: nowrap; }
+.md-typeset table:not([class]) td:last-child { min-width: 11rem; }
 .md-typeset .admonition,
 .md-typeset details { border-width: 1px; border-radius: var(--ex-radius); box-shadow: none; }
 
