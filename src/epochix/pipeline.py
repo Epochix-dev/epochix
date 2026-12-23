@@ -457,6 +457,7 @@ async def run_pipeline(
     locale: str = "en",
     keep_raw_lines: bool = False,
     architecture: list[dict[str, object]] | None = None,
+    llm_enabled: bool | None = None,
 ) -> Run:
     """Drive the full ingestion pipeline for one run.
 
@@ -483,6 +484,9 @@ async def run_pipeline(
         Language code for narrative templates (default ``"en"``).
     keep_raw_lines:
         Whether to persist raw log lines to the store.
+    llm_enabled:
+        Whether the LLM fallback may read this run. ``None`` → the
+        ``EPOCHIX_LLM_ENABLED`` setting.
 
     Returns
     -------
@@ -492,6 +496,9 @@ async def run_pipeline(
     from epochix.config import get_settings
 
     settings = get_settings()
+    # `--no-llm` once changed a Settings object only the CLI held. This one is
+    # read afresh, so the flag did nothing and the lines were still sent.
+    use_llm = settings.llm_enabled if llm_enabled is None else llm_enabled
 
     # --- Parser auto-detection (sniff first N lines) -------------------
     sample_lines: list[str] = []
@@ -706,7 +713,7 @@ async def run_pipeline(
         # read the line as printed, so no metric can change.
         outbound = scrub_secrets(clean_text) if settings.scrub_secrets else clean_text
 
-        if settings.llm_enabled and clean_text.strip() and len(llm_lines) < _LLM_MAX_LINES:
+        if use_llm and clean_text.strip() and len(llm_lines) < _LLM_MAX_LINES:
             llm_lines.append((final_seq, outbound))
 
         if len(arch_scan_lines) < _ARCH_SCAN_LIMIT:

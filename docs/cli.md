@@ -28,7 +28,8 @@ Useful options:
 
 | Option | What it does |
 |---|---|
-| `--headless` | Do not open a browser. Use in CI. |
+| `--headless` | Do not open a browser. Use in CI. A log file is read without starting a server, so any number can be read at once. |
+| `--json` | Print the run as one JSON document and nothing else on stdout: see [below](#for-scripts-and-coding-agents). |
 | <code>--export html&#124;pdf&#124;md&#124;json</code> | Write a report (requires `--headless`). |
 | `--output`, `-o` | Where to write that report. Parent directories are created. Defaults to `<run_id>.<format>` in the current directory. |
 | `--port`, `-p` | Server port (default: `EPOCHIX_PORT`, or `7860`). |
@@ -46,6 +47,30 @@ python train.py | epochix --live
 
 To follow a file that is still being written, or a log on another machine, see
 `--tail` and `--ssh` in `epochix run --help`.
+
+### For scripts and coding agents
+
+```bash
+epochix run train.log --json
+```
+
+The document says what the run came to, so a sweep, a CI job or a coding agent
+can decide what to do next without reading the log:
+
+| Field | What it holds |
+|---|---|
+| `final_grade`, `grade_basis`, `phase` | The grade, whether it came from `thresholds` or from `improvement`, and the phase. |
+| `primary_metric`, `lower_is_better` | The metric the run is told on and which way is better; `null` when nothing says. |
+| `latest`, `best` | A `value` and its `epoch`. `counter` says what that number counts: `epoch`, `step`, `iteration` or `round`. |
+| `diverged` | `true` when the loss blew up or became NaN and did not recover. |
+| `stopped_on_error` | The name of the error the log ends on, such as `KeyboardInterrupt`, or `null`. |
+| `warnings` | The warnings still true at the end, each with its `kind`, `epoch` and `message`. |
+| `metrics` | The last value of every metric read. |
+| `story_summary` | The run in words. |
+
+It also carries `id`, `name` and `task`. A field the log gives no answer for is
+`null`, never zero. Piped input works too, with `python train.py | epochix
+--json`; if the dashboard's port is taken, the run is read without one.
 
 ## `epochix demo`
 
