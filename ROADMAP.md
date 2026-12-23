@@ -41,7 +41,7 @@ on a GPU. Everything the first coverage run found unexecuted runs in a test,
 and the dashboard, its browser tests and the VS Code extension are measured
 the same way. The parser docs have a section for every registered parser, and
 the PDF report lists a run's milestones. What is left needs hardware we do not
-have (above), or is the item below.
+have (above), or is an item below.
 
 Two kinds of evidence appear in an item, and they are not the same:
 
@@ -73,6 +73,41 @@ job at 30 minutes and pytest prints every thread's stack after 300 s
 (`faulthandler_timeout`), so the next occurrence says where it waited. That
 stack decides the fix. Bounding the read itself is not one: a real training
 cell runs for hours.
+
+### 2. Move epochix.dev off Material for MkDocs before 5 May 2027
+
+The site's theme gets critical fixes and security updates until that date and
+none after it; every docs build prints the notice. Its successor, Zensical, is
+by the same team and reads `mkdocs.yml`. Look again in March 2027: Zensical
+was at 0.1.7 on 2026-12-22, its first 0.1 release is from 2026-11-05, and its
+docs say interfaces may still change before 1.0.
+
+**Measured** on 2026-12-22: Zensical 0.1.7 on a copy of the redesigned site
+(#308). As it stands the site does not work there, because Zensical has no
+`hooks`, and `scripts/docs_hooks.py` supplies the landing page's replay. With
+the changes below it built in strict mode with the same pages, addresses,
+headings and sitemap as MkDocs. The docs-site and try-it browser tests passed
+on it in Edge (Firefox and WebKit were not run), search worked, and a broken
+link or section link still failed the build.
+
+What the move needs:
+
+- **The replay written before the build.** A step runs the hook's `replay()`
+  and writes a partial that `overrides/home.html` imports. MkDocs built the
+  same copy with it, so this can land first, on its own.
+- **`page.is_homepage` replaced in `overrides/main.html`.** Zensical leaves it
+  undefined without an error, and link previews of the homepage were titled
+  "Home · Epochix". Comparing `page.canonical_url` with `site_url` is right in
+  both.
+- **`variant: classic`** under `theme`, for the look the site's CSS is written
+  against.
+- **CSS for the search button**, whose markup is new; it is grey in the light
+  scheme.
+- **The commands**: the `docs` extra in `pyproject.toml`, `docs.yml` and
+  `browser.yml`.
+
+A plugin Zensical does not support is ignored without a warning, so a green
+build is not proof: compare the two builds page by page again.
 
 ---
 
