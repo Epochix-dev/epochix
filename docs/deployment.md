@@ -74,6 +74,14 @@ header out makes every visitor look like a same-machine caller, so anyone who
 can reach the proxy can create and delete runs. Set `EPOCHIX_AUTH_TOKEN` as
 well for anything reachable from outside.
 
+The dashboard sees `https://` and moves the live feed to `wss://` by itself. If
+the proxy refuses the WebSocket upgrade, it falls back to Server-Sent Events at
+`/sse/live/*` after two refused attempts and stays live over plain HTTP.
+
+The API answers its own origin only. `EPOCHIX_CORS_ORIGINS`, a comma-separated
+list, opens it to others. With `EPOCHIX_AUTH_TOKEN` set, the API's docs are at
+`/api/docs`.
+
 ### Nginx
 
 ```nginx

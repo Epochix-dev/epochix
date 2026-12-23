@@ -73,7 +73,7 @@ def test_the_replay_plays_scrubs_and_survives_navigation(site: str, browser_name
             # Instant navigation: the content is swapped, not the page.
             page.evaluate("window.samePage = true")
             page.click(".md-tabs__link:has-text('Get started')")
-            page.wait_for_selector("h1:has-text('Quickstart')")
+            page.wait_for_selector("h1:has-text('Get started')")
             page.click(".md-tabs__link:has-text('Home')")
             page.wait_for_selector("[data-controls]:not([hidden])")
             same = page.evaluate("window.samePage === true")
@@ -161,6 +161,88 @@ def test_the_newest_line_stays_in_view_when_the_fonts_arrive_late(site: str) -> 
         finally:
             browser.close()
     assert hidden <= 1, f"{hidden}px of the newest log line is out of view"
+
+
+@pytest.mark.parametrize("browser_name", BROWSERS)
+def test_get_started_shows_the_steps_for_the_place_picked(site: str, browser_name: str) -> None:  # noqa: F811
+    first = {
+        "VS Code": "code --install-extension epochix.epochix",
+        "Terminal": "pip install epochix",
+        "Jupyter and Colab": "%pip install epochix",
+    }
+    shown: dict[str, list[str]] = {}
+    with sync_playwright() as pw:
+        browser = _launch(pw, browser_name)
+        try:
+            page = browser.new_page(viewport={"width": 1300, "height": 900})
+            page.goto(f"{site}/quickstart/")
+            for place in first:
+                page.click(f".tabbed-labels label:has-text('{place}')")
+                page.wait_for_timeout(100)
+                shown[place] = [
+                    text.strip()
+                    for text in page.locator(".ex-steps pre code:visible").all_inner_texts()
+                ]
+            step = page.locator(".ex-steps li:visible").first
+            text = step.locator("p").last.bounding_box()
+            code = step.locator(".highlight").bounding_box()
+            sideways = {}
+            for width in (1024, 768, 390, 320):
+                page.set_viewport_size({"width": width, "height": 800})
+                sideways[width] = page.evaluate(
+                    "document.documentElement.scrollWidth - document.documentElement.clientWidth"
+                )
+        finally:
+            browser.close()
+    assert {place: codes[0] for place, codes in shown.items()} == first
+    assert text and code
+    assert code["x"] >= text["x"] + text["width"], "the code sits beside its step"
+    assert all(px <= 0 for px in sideways.values()), sideways
+
+
+@pytest.mark.parametrize("width", [1440, 390])
+def test_the_try_page_s_header_is_the_site_s(site: str, width: int) -> None:  # noqa: F811
+    with sync_playwright() as pw:
+        browser = _launch(pw, "chromium")
+        try:
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            page.goto(f"{site}/quickstart/")
+            docs = page.locator(".md-tabs__link").evaluate_all(
+                "links => links.map(a => [a.textContent.trim(), new URL(a.href).pathname])"
+            )
+            page.goto(f"{site}/try/")
+            here = page.locator(".tabs a").evaluate_all(
+                "links => links.map(a => [a.textContent.trim(), new URL(a.href).pathname])"
+            )
+            page.evaluate("document.fonts.ready.then(() => {})")
+            own = page.locator(".tabs [aria-current]").bounding_box()
+            strip = page.locator(".tabs").bounding_box()
+        finally:
+            browser.close()
+    assert len(docs) == 5, docs
+    assert here == docs
+    assert own and strip
+    hidden = own["x"] + own["width"] - (strip["x"] + strip["width"])
+    assert hidden <= 1, f"{hidden}px of this page's own tab is out of view"
+
+
+def test_a_theme_chosen_on_the_try_page_holds_in_the_docs(site: str) -> None:  # noqa: F811
+    with sync_playwright() as pw:
+        browser = _launch(pw, "chromium")
+        try:
+            context = browser.new_context(color_scheme="light")
+            page = context.new_page()
+            page.goto(f"{site}/try/")
+            page.click("button[aria-label='Switch to dark mode']")
+            here = page.evaluate("document.documentElement.dataset.theme")
+            page.goto(f"{site}/quickstart/")
+            docs = page.evaluate("document.body.dataset.mdColorScheme")
+            page.click("label[title='Switch to light mode']")
+            page.goto(f"{site}/try/")
+            back = page.evaluate("document.documentElement.dataset.theme")
+        finally:
+            browser.close()
+    assert (here, docs, back) == ("dark", "slate", "light")
 
 
 def test_the_try_page_follows_the_site_s_theme(site: str) -> None:  # noqa: F811

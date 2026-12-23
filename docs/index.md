@@ -1,6 +1,5 @@
 ---
 template: home.html
-title: Epochix
 description: Epochix reads the training log you already have and tells it in plain English, with a letter grade and a live dashboard. No code changes; it runs on your machine.
 hide:
   - navigation
@@ -15,9 +14,13 @@ hide:
 <div markdown>
 ### VS Code
 
-Install the [Epochix extension](https://marketplace.visualstudio.com/items?itemName=epochix.epochix),
-click the **E** icon in the sidebar and choose **▶ Try a Demo Run**. When you
-train in the integrated terminal, the dashboard opens by itself. Python isn't
+```bash
+code --install-extension epochix.epochix
+```
+
+Or get it from the
+[Marketplace](https://marketplace.visualstudio.com/items?itemName=epochix.epochix).
+Train in the integrated terminal and the dashboard opens by itself. Python isn't
 needed.
 </div>
 
@@ -47,11 +50,15 @@ runs.
 <div markdown>
 ### Your browser
 
-[Paste a log into the try-it page](try/index.html) and see its grade, story and
-learning curve with nothing installed. The log never leaves your browser.
+Paste a log and see its grade, story and learning curve with nothing installed.
+The log never leaves your browser.
+
+[Try it on a log](try/index.html){ .md-button }
 </div>
 
 </div>
+
+[Get started](quickstart.md) has the steps for each.
 
 ## Everything behind the grade
 
@@ -116,4 +123,4 @@ compare them later. Epochix explains one run in words. It can
 [read runs you already have in W&B and TensorBoard](existing-runs.md), so you
 can use both.
 
-[Read the quickstart](quickstart.md){ .md-button .md-button--primary }
+[Get started](quickstart.md){ .md-button .md-button--primary }

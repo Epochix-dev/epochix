@@ -69,6 +69,15 @@ model is unreachable, the run still completes.
 | `EPOCHIX_OLLAMA_URL` | `http://127.0.0.1:11434` | Local Ollama endpoint. |
 | `EPOCHIX_LLM_KEY` | empty | API key, for providers that need one. |
 
+```bash
+EPOCHIX_LLM_ENABLED=true EPOCHIX_LLM_MODEL=qwen2.5:7b epochix weird.log
+```
+
+It fires only at the end of a log. For OpenAI, set
+`EPOCHIX_LLM_PROVIDER=openai` and `EPOCHIX_LLM_KEY`. `--no-llm` turns it off for
+one run. Metrics read this way are marked with lower confidence than the
+parsers' own, and a value that is not a finite number is dropped.
+
 !!! note "What gets sent"
 
     With the fallback enabled, up to 400 cleaned log lines may be sent to the

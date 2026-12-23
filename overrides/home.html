@@ -9,6 +9,10 @@
   It lives in the content block, not Material's `hero` block, because instant
   navigation replaces the content and leaves the hero of the last page behind.
 #}
+{% block htmltitle %}
+  <title>Epochix: your training log, told in plain English and graded</title>
+{% endblock %}
+
 {% block content %}
 {% set last = replay.last %}
 <div class="ex-intro">
