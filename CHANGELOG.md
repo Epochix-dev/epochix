@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **`epochix run --json` says what a run came to.** The document held a grade
+  and a sentence. It now has the latest and the best value with their epochs,
+  which way the metric is better, whether the run diverged, the error it died
+  on, the warnings still standing and the last value of every metric, for a
+  sweep, a CI job or a coding agent to act on. A field the log gives no answer
+  for is `null`.
+
+### Fixed
+
+- **Several logs can be read at once.** `run --json` and `run --headless`
+  started a web server nobody had asked for, so of five started together four
+  stopped on "Port 7860 is already in use", and one beside an open dashboard
+  did too. A log file with no browser to open is now read without a server. A
+  run piped into `--json` keeps its live dashboard, and is read without one
+  when the port is taken; it used to exit, which closed the pipe on the
+  training writing to it.
+- **`--no-llm` does what it says.** It changed a setting nothing read, so with
+  `EPOCHIX_LLM_ENABLED=true` a log no parser could read was sent to the model
+  all the same.
+
 ## [0.7.47] — 2026-12-20
 
 ### Fixed

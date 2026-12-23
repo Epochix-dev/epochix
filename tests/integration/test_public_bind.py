@@ -137,8 +137,9 @@ def test_the_warning_goes_to_stderr_so_json_output_still_parses(tmp_path: Path) 
     port = free_port()
     proc = _run(
         tmp_path,
-        [str(LOG), "--json"],
+        ["--live", "--json"],
         _env(tmp_path, EPOCHIX_HOST="0.0.0.0", EPOCHIX_PORT=str(port)),  # noqa: S104
+        stdin=LIVE_LINES,
     )
     assert proc.returncode == 0, proc.stderr
     assert WARNING in proc.stderr, proc.stderr

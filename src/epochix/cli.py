@@ -42,6 +42,8 @@ from epochix.enums import TaskType
 from epochix.i18n import SUPPORTED_LOCALES
 
 if TYPE_CHECKING:
+    from fastapi import FastAPI
+
     from epochix.store.sqlite_store import RunStore
 
 app = typer.Typer(
@@ -191,8 +193,6 @@ def cmd_run(  # noqa: C901
     """Parse a training log and visualize it in the browser (the default action)."""
     _configure_logging(log_level)
     settings = get_settings()
-    if no_llm:
-        settings = Settings(**{**settings.model_dump(), "llm_enabled": False})
 
     effective_task = _task_from_str(task)
 
@@ -272,6 +272,7 @@ def cmd_run(  # noqa: C901
             # --json is for automation, which has no browser to open.
             headless=headless or json_out,
             json_out=json_out,
+            no_llm=no_llm,
             export_format=export_format,
             export_output=output,
             ssh_target=ssh_target_host,
@@ -294,6 +295,7 @@ async def _run_batch_or_live(
     port: int,
     headless: bool,
     json_out: bool,
+    no_llm: bool = False,
     export_format: str | None,
     export_output: Path | None = None,
     ssh_target: str | None = None,
@@ -303,6 +305,7 @@ async def _run_batch_or_live(
 ) -> None:
     from epochix.ingester import make_ingester
     from epochix.pipeline import run_pipeline
+    from epochix.run_summary import summarize_run
     from epochix.server.app import create_app
     from epochix.server.hub import Hub
     from epochix.store.sqlite_store import RunStore
@@ -326,25 +329,17 @@ async def _run_batch_or_live(
         ssh_opts=ssh_opts,
     )
 
-    # Start the uvicorn server in a background task
-    _warn_if_exposed(settings, settings.host, port)
-    _require_free_port(settings.host, port)
-    config = uvicorn.Config(
-        _app,
-        host=settings.host,
-        port=port,
-        log_level="warning",
-        lifespan="off",  # we manage the lifespan manually
-    )
-    server = uvicorn.Server(config)
-
-    async def _serve() -> None:
-        await server.serve()
-
-    server_task = asyncio.create_task(_serve())
-
-    # Give the server a moment to start before opening the browser
-    await asyncio.sleep(0.5)
+    # A log read to its end with no browser to open has nobody to serve. The
+    # server started anyway, so a second `run --json` — a sweep, a CI job, a
+    # coding agent — or one beside an open dashboard failed on "port in use".
+    server: uvicorn.Server | None = None
+    server_task: asyncio.Task[None] | None = None
+    if not headless or source != "file":
+        server = _start_server(_app, settings, port, required=not json_out)
+    if server is not None:
+        server_task = asyncio.create_task(server.serve())
+        # Give the server a moment to start before opening the browser
+        await asyncio.sleep(0.5)
 
     if not headless:
         _open_browser(port, run_id)
@@ -362,16 +357,18 @@ async def _run_batch_or_live(
             run_name=run_name,
             locale=locale,
             task=task,
+            llm_enabled=False if no_llm else None,
         )
     finally:
-        server.should_exit = True
-        server.force_exit = True  # don't wait for in-flight connections
-        try:
-            await asyncio.wait_for(server_task, timeout=3.0)
-        except (TimeoutError, asyncio.CancelledError):
-            server_task.cancel()
-            with contextlib.suppress(asyncio.CancelledError, Exception):
-                await server_task
+        if server is not None and server_task is not None:
+            server.should_exit = True
+            server.force_exit = True  # don't wait for in-flight connections
+            try:
+                await asyncio.wait_for(server_task, timeout=3.0)
+            except (TimeoutError, asyncio.CancelledError):
+                server_task.cancel()
+                with contextlib.suppress(asyncio.CancelledError, Exception):
+                    await server_task
 
     grade = finished_run.final_grade
 
@@ -380,14 +377,7 @@ async def _run_batch_or_live(
         # this straight into `json.load`. The GitHub Action does exactly that.
         typer.echo(
             json.dumps(
-                {
-                    "id": finished_run.id,
-                    "name": finished_run.name,
-                    "final_grade": grade.value if grade else None,
-                    "task": finished_run.task_type.value,
-                    "primary_metric": finished_run.primary_metric,
-                    "story_summary": finished_run.story_summary,
-                },
+                summarize_run(finished_run, store),
                 # ASCII escapes, not raw characters. typer.echo hands the string
                 # to stdout, which encodes with the process locale — cp1252 on
                 # Windows, where the em dash the narratives are full of becomes
@@ -418,6 +408,39 @@ async def _run_batch_or_live(
             outfile=export_output,
             quiet=json_out,
         )
+
+
+def _start_server(
+    server_app: FastAPI, settings: Settings, port: int, *, required: bool
+) -> uvicorn.Server | None:
+    """The dashboard's server for a run, not yet serving.
+
+    With `--json` the document is what was asked for and the dashboard an
+    extra (*required* is False). A piped run whose port was taken stopped
+    there, which closes the pipe on the training that writes to it; it is now
+    read without a dashboard, and says so.
+    """
+    if not required:
+        try:
+            _bind_as_the_server_will(settings.host, port)
+        except OSError:
+            typer.echo(
+                f"Cannot listen on {settings.host} port {port}: "
+                "reading the run without a live dashboard.",
+                err=True,
+            )
+            return None
+    _warn_if_exposed(settings, settings.host, port)
+    _require_free_port(settings.host, port)
+    return uvicorn.Server(
+        uvicorn.Config(
+            server_app,
+            host=settings.host,
+            port=port,
+            log_level="warning",
+            lifespan="off",  # we manage the lifespan manually
+        )
+    )
 
 
 def _bind_as_the_server_will(host: str, port: int) -> None:

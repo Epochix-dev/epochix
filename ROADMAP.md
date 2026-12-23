@@ -109,6 +109,41 @@ What the move needs:
 A plugin Zensical does not support is ignored without a warning, so a green
 build is not proof: compare the two builds page by page again.
 
+From a look at what other tools do and at runs epochix had not been tried on
+(2026-12-23):
+
+### 3. Reinforcement fine-tuning is told by its loss
+
+**Probe.** Thirty rows in the layout of TRL's `GRPOTrainer` were read, every
+metric of them, and the story was told by `train_loss`: noise around zero,
+graded I, while `reward` rose from 0.25 to 0.96. In GRPO the loss is not a
+measure of progress. Rows in `DPOTrainer`'s layout were told by the loss too,
+with `rewards/accuracies` read and unused. Start with a recording of each on a
+small model; then `reward` needs a direction and a place in a task's preferred
+keys, as `ep_rew_mean` has for Stable-Baselines3.
+
+### 4. A loss that spikes and recovers is not mentioned
+
+**Probe.** A validation loss that jumped to six times its value for one epoch
+and came back was told "Far along", with no warning. The divergence detector
+asks for ten times the best. A spike is worth a sentence that states its size
+and epoch, and must not fire on a noisy loss: hold it to every corpus log.
+
+### 5. A coding agent cannot ask about a run
+
+`run --json` answers for one log. W&B and Trackio let an agent list runs, read
+one and compare two through a Model Context Protocol server. epochix has the
+answers (`run_summary.py`, `compare`) and no such door. It would be an extra
+(`epochix[mcp]`), read-only, over stdio, so nothing listens on a port.
+
+### 6. Nobody is told when a run ends
+
+A run can diverge at 2 a.m. and the dashboard says so to an empty room.
+`knockknock`, the usual answer, was last changed in 2023. `--notify <url>`
+would post one message when a live run diverges, dies or ends. The address is
+the user's, off unless given, and what is sent is the run's name, grade and
+sentence, never log lines.
+
 ---
 
 ## Decided — not doing
