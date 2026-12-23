@@ -247,6 +247,79 @@ def test_the_try_page_s_header_is_the_site_s(site: str, width: int) -> None:  # 
     assert hidden <= 1, f"{hidden}px of this page's own tab is out of view"
 
 
+def test_every_page_ends_with_the_same_links_and_ours_open(site: str) -> None:  # noqa: F811
+    links = "links => links.map(a => [a.textContent.trim(), new URL(a.href).href])"
+    with sync_playwright() as pw:
+        browser = _launch(pw, "chromium")
+        try:
+            page = browser.new_page()
+            page.goto(f"{site}/cli/")
+            docs = page.locator(".ex-foot a").evaluate_all(links)
+            page.goto(f"{site}/try/")
+            here = page.locator(".foot a").evaluate_all(links)
+            ours = [url for _, url in docs if url.startswith(site)]
+            answers = {url: page.request.get(url).status for url in ours}
+        finally:
+            browser.close()
+    assert [name for name, _ in docs] == [name for name, _ in here]
+    assert {u.removesuffix("index.html") for _, u in docs} == {u for _, u in here}
+    assert len(ours) == 6, ours
+    assert set(answers.values()) == {200}, answers
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_each_feature_shows_its_panel_in_the_theme_in_use(site: str, scheme: str) -> None:  # noqa: F811
+    with sync_playwright() as pw:
+        browser = _launch(pw, "chromium")
+        try:
+            page = browser.new_context(color_scheme=scheme).new_page()
+            page.goto(f"{site}/")
+            shown = []
+            for picture in page.locator(".ex-bento img").all():
+                if not picture.is_visible():
+                    continue
+                picture.scroll_into_view_if_needed()
+                picture.evaluate("img => img.decode()")
+                shown.append(picture.get_attribute("src"))
+        finally:
+            browser.close()
+    assert len(shown) == 5, shown
+    assert all(f"-{scheme}.webp" in str(src) for src in shown), shown
+
+
+@pytest.mark.parametrize("width", [1220, 1440, 1920])
+def test_the_header_is_one_row_and_nothing_in_it_overlaps(site: str, width: int) -> None:  # noqa: F811
+    with sync_playwright() as pw:
+        browser = _launch(pw, "chromium")
+        try:
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            page.goto(f"{site}/cli/")
+            page.evaluate("document.fonts.ready.then(() => {})")
+            page.evaluate("scrollTo(0, 900)")
+            page.wait_for_timeout(500)
+            boxes = [
+                page.locator(f".md-header {part}").first.bounding_box()
+                for part in (
+                    ".md-logo",
+                    ".md-header__topic .md-ellipsis",
+                    ".md-tabs__list",
+                    ".md-header__option",
+                    ".md-search__form",
+                    ".md-source",
+                )
+            ]
+            page.click(".md-tabs__link:text('Get started')")
+            page.wait_for_url("**/quickstart/")
+        finally:
+            browser.close()
+    assert all(boxes)
+    ends = [(b["x"], b["x"] + b["width"], b["y"] + b["height"] / 2) for b in boxes if b]
+    for left, right in zip(ends, ends[1:], strict=False):
+        assert left[1] <= right[0] + 1, ends
+    middles = [middle for _, _, middle in ends]
+    assert max(middles) - min(middles) <= 4, ends
+
+
 def test_a_theme_chosen_on_the_try_page_holds_in_the_docs(site: str) -> None:  # noqa: F811
     with sync_playwright() as pw:
         browser = _launch(pw, "chromium")
