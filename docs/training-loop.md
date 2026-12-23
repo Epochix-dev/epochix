@@ -1,3 +1,7 @@
+---
+description: "What a hand-written training loop needs to print for Epochix to read it, and which metric names decide the task and grade."
+---
+
 # Writing your own training loop
 
 You do not need to integrate with epochix. If your loop prints its metrics —

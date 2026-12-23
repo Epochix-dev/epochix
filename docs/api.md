@@ -1,3 +1,7 @@
+---
+description: "The Epochix Python SDK: parse a log, report a live run, compare runs and export reports."
+---
+
 # Python SDK reference
 
 Everything below is importable straight from the top-level package:

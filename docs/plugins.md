@@ -1,3 +1,7 @@
+---
+description: "Write a custom parser or exporter for Epochix and register it as a Python entry point."
+---
+
 # Plugins
 
 epochix reads plugins through Python entry points: install a package that

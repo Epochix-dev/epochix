@@ -144,6 +144,55 @@ def test_a_demo_is_told_as_the_corpus_says_without_a_request(site: str, browser_
 
 
 @pytest.mark.parametrize("browser_name", BROWSERS)
+def test_the_story_can_be_stepped_back_to_its_first_reading(site: str, browser_name: str) -> None:
+    want = _TRUTH["keras_image_classifier.log"]
+    with sync_playwright() as pw:
+        browser, tp = _open(pw, browser_name, site)
+        try:
+            waiting_before = tp.page.is_visible("#waiting")
+            tp.page.click("button[data-demo=keras]")
+            tp.page.wait_for_selector("[data-testid=grade]", timeout=10000)
+            waiting_after = tp.page.is_visible("#waiting")
+            pressed = tp.page.get_attribute("button[data-demo=keras]", "aria-pressed")
+            last = tp.page.inner_text("#result .metric")
+            tp.page.focus("#step")
+            tp.page.keyboard.press("Home")
+            first = tp.page.inner_text("#result .metric")
+            grade = tp.page.inner_text("[data-testid=grade]")
+            now = tp.page.locator(".dot.now")
+            marked = now.count(), now.locator("title").first.text_content()
+            tp.page.fill("#log", "my own")
+            released = tp.page.get_attribute("button[data-demo=keras]", "aria-pressed")
+        finally:
+            browser.close()
+
+    assert waiting_before and not waiting_after
+    assert (pressed, released) == ("true", "false")
+    assert last == f"Val accuracy {want['last_value']:.1%} at epoch {want['frames']}"
+    # 0.2933 is the log's first validation reading.
+    assert first == "Val accuracy 29.3% at epoch 1"
+    assert grade == "F"
+    assert marked == (1, "epoch 1: 29.3%")
+    assert not tp.errors, f"{browser_name}: errors on the page: {tp.errors}"
+    assert not tp.after_load(), f"{browser_name}: requests after load: {tp.after_load()}"
+
+
+@pytest.mark.parametrize("browser_name", BROWSERS)
+def test_ctrl_enter_tells_the_log(site: str, browser_name: str) -> None:
+    log = "\n".join(f"Epoch {i}/4 val_accuracy={0.5 + i / 10:.2f}" for i in range(1, 5))
+    with sync_playwright() as pw:
+        browser, tp = _open(pw, browser_name, site)
+        try:
+            tp.page.fill("#log", log)
+            tp.page.press("#log", "Control+Enter")
+            tp.page.wait_for_selector("[data-testid=grade]", timeout=10000)
+            metric = tp.page.inner_text("#result .metric")
+        finally:
+            browser.close()
+    assert metric == "Val accuracy 90.0% at epoch 4"
+
+
+@pytest.mark.parametrize("browser_name", BROWSERS)
 def test_an_unreadable_log_gets_check_s_explanation_not_a_story(
     site: str, browser_name: str
 ) -> None:

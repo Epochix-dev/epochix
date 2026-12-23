@@ -1,10 +1,15 @@
+---
+description: "Get a live Epochix dashboard for your training run: in VS Code with no Python, or from a terminal with one pipe."
+---
+
 # Quickstart
 
-Get a live dashboard for your training run in under 60 seconds.
+Get a live dashboard for your training run, from VS Code or a terminal.
+Nothing at hand to train? [Try a recorded run in your browser](try/index.html).
 
 ---
 
-## 0. Easiest: the VS Code extension (no Python needed)
+## In VS Code, no Python needed
 
 1. Install [**Epochix** from the Marketplace](https://marketplace.visualstudio.com/items?itemName=epochix.epochix).
 2. Click the **E** icon in the left sidebar → **▶ Try a Demo Run** — an
@@ -12,20 +17,23 @@ Get a live dashboard for your training run in under 60 seconds.
 3. Run your own training in the integrated terminal — the dashboard opens by
    itself the moment Epochix recognises training output.
 
-That's the whole flow. The steps below add the Python package, which the
-extension uses automatically for run history, comparison and exports.
+That's the whole flow. The Python package below is optional here: the
+extension uses it, once installed, for run history, comparison and exports.
 
 ---
 
-## 1. Install
+## From a terminal
+
+### Install
 
 ```bash
 pip install epochix
 ```
 
----
+The [framework callbacks](#common-patterns) are extras: `"epochix[lightning]"`,
+`"epochix[hf]"`, or `"epochix[all]"` for both.
 
-## 2. Pipe your training script
+### Watch a run as it trains
 
 ```bash
 python train.py 2>&1 | epochix --live
@@ -33,9 +41,7 @@ python train.py 2>&1 | epochix --live
 
 Your browser opens automatically. The dashboard updates in real time.
 
----
-
-## 3. Parse an existing log file
+### Read a finished log
 
 ```bash
 epochix train.log
