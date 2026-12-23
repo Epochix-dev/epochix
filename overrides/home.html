@@ -1,0 +1,74 @@
+{% extends "main.html" %}
+
+{#
+  The landing page. `replay` comes from scripts/docs_hooks.py, which runs the
+  recorded Keras demo through Epochix while the site builds: nothing in the
+  panel below is typed here. The page is complete without JavaScript (it shows
+  the finished run); docs/_assets/replay.js adds the playback.
+
+  It lives in the content block, not Material's `hero` block, because instant
+  navigation replaces the content and leaves the hero of the last page behind.
+#}
+{% block content %}
+{% set last = replay.last %}
+<div class="ex-intro">
+  <h1>Your training log, told in plain English and graded.</h1>
+  <div class="ex-intro__side">
+    <p>Epochix reads what your script already prints and tells you what the run
+      reached, when it stopped improving and how good the result is. There is
+      no code to change, and it runs on your own machine.</p>
+    <div class="ex-actions">
+      <a class="md-button md-button--primary" href="{{ 'try/index.html' | url }}">Try it in your browser</a>
+      <a class="md-button" href="https://marketplace.visualstudio.com/items?itemName=epochix.epochix">Get the VS Code extension</a>
+    </div>
+  </div>
+</div>
+
+{# The steps sit in an attribute, not a script element: instant navigation
+   recreates every script in the content and drops its attributes and type. #}
+<section class="ex-replay" data-replay data-steps='{{ replay.steps | tojson }}' aria-label="A recorded training run, replayed">
+  <div class="ex-replay__panes">
+    <div class="ex-log" data-log tabindex="0" role="region" aria-label="Training log">
+      <h2>What Keras printed</h2>
+      <ol>
+        {% for s in replay.steps %}
+        <li{% if loop.last %} class="is-now"{% endif %}><b>{{ s.header }}</b>
+<span>{{ s.before }}<mark>{{ s.reading }}</mark>{{ s.after }}</span></li>
+        {% endfor %}
+      </ol>
+    </div>
+
+    <div class="ex-report">
+      <h2>What Epochix says</h2>
+      <div class="ex-report__head">
+        <p class="ex-grade" data-grade="{{ last.grade }}"><span class="ex-sr">Grade </span><span data-out="grade">{{ last.grade }}</span></p>
+        <dl>
+          <div><dt>Phase</dt><dd data-out="phase">{{ last.phase }}</dd></div>
+          <div><dt>{{ replay.metric | capitalize }}</dt><dd data-out="value">{{ last.value }}</dd></div>
+        </dl>
+      </div>
+      <p class="ex-story" data-out="story">{{ last.story }}</p>
+      <svg class="ex-curve" viewBox="0 0 {{ replay.curve.width }} {{ replay.curve.height }}" role="img" aria-label="{{ replay.metric | capitalize }} at each of the {{ replay.steps | length }} epochs, from {{ replay.steps[0].value }} to {{ last.value }}">
+        {% for g in replay.gridlines %}
+        <line x1="{{ replay.curve.left }}" x2="{{ replay.curve.width - replay.curve.right }}" y1="{{ g.y }}" y2="{{ g.y }}"/>
+        <text x="{{ replay.curve.left - 8 }}" y="{{ g.y + 4 }}" text-anchor="end">{{ g.label }}</text>
+        {% endfor %}
+        <polyline data-line points="{% for s in replay.steps %}{{ s.x }},{{ s.y }} {% endfor %}"/>
+        <circle data-dot cx="{{ last.x }}" cy="{{ last.y }}" r="5"/>
+      </svg>
+      <p class="ex-note" data-out="note">{{ last.note }}</p>
+    </div>
+  </div>
+
+  <div class="ex-controls" data-controls hidden>
+    <button type="button" data-play>Play</button>
+    <label for="ex-epoch">Epoch <output data-out="epoch">{{ last.epoch }}</output> of {{ last.epoch }}</label>
+    <input id="ex-epoch" type="range" min="1" max="{{ last.epoch }}" value="{{ last.epoch }}" step="1">
+  </div>
+</section>
+<p class="ex-source">A real run: a small Keras network learning handwritten digits, from
+  <a href="https://github.com/epochix-dev/epochix/blob/main/demo/keras_image_classifier_source.py">this script</a>.
+  Epochix read the log and wrote the grades and sentences while this page was built.</p>
+
+{{ page.content }}
+{% endblock %}

@@ -1,3 +1,7 @@
+---
+description: "Run the Epochix dashboard for yourself, for a team on your network, or behind a reverse proxy."
+---
+
 # Deployment
 
 epochix runs fully offline by default. This page describes options for

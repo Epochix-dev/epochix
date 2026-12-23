@@ -1,3 +1,7 @@
+---
+description: "Point Epochix at runs you already have in Weights & Biases, TensorBoard or a plain log file, and keep your tracker."
+---
+
 # Already using W&B, TensorBoard, or plain logs?
 
 Epochix isn't a replacement for your experiment tracker. It answers a different

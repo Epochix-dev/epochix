@@ -41,9 +41,9 @@ export function tell(text: string): Told {
 
 /** Only recordings of real runs (demo/README.md), never a format sample. */
 export const DEMOS: ReadonlyArray<{ id: string; label: string; text: string }> = [
-  { id: "keras", label: "Keras CNN on handwritten digits, 20 epochs", text: kerasLog },
-  { id: "seq2seq", label: "PyTorch Lightning seq2seq translation, 20 epochs", text: seq2seqLog },
-  { id: "yolo", label: "Ultralytics YOLOv8n on COCO128, 30 epochs", text: yoloLog },
+  { id: "keras", label: "Keras: handwritten digits, 20 epochs", text: kerasLog },
+  { id: "seq2seq", label: "Lightning: translation, 20 epochs", text: seq2seqLog },
+  { id: "yolo", label: "YOLOv8n: COCO128, 30 epochs", text: yoloLog },
 ];
 
 export { CHECK_ADVICE };
@@ -84,12 +84,12 @@ function svg(tag: string, attrs: Record<string, string | number>): SVGElement {
  * The story metric's readings, in the order they were logged. Nothing is
  * smoothed, interpolated or extended: a point is a reading.
  */
-function curve(told: Told, key: string): HTMLElement {
+function curve(told: Told, key: string): { box: HTMLElement; mark: (epoch: number | null, value: number) => void } {
   const readings = told.metrics.filter((m) => m.canonical_key === key && Number.isFinite(m.value));
   const box = el("figure", "curve");
   if (readings.length < 2) {
     box.append(el("figcaption", "", `${readings.length} reading of ${metricDisplayLabel(key)} — no curve to draw.`));
-    return box;
+    return { box, mark: () => {} };
   }
   const W = 640, H = 220, L = 56, R = 12, T = 12, B = 28;
   const values = readings.map((r) => r.value);
@@ -108,36 +108,93 @@ function curve(told: Told, key: string): HTMLElement {
   }
   const d = readings.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(r.value).toFixed(1)}`).join(" ");
   chart.append(svg("path", { d, class: "line" }));
-  readings.forEach((r, i) => chart.append(svg("circle", { cx: x(i), cy: y(r.value), r: 2.5, class: "dot" })));
+  const dots = readings.map((r, i) => {
+    const dot = svg("circle", { cx: x(i), cy: y(r.value), r: 2.5, class: "dot" });
+    const name = svg("title", {});
+    name.textContent = `${r.epoch !== null ? `epoch ${r.epoch}: ` : ""}${formatPrimaryMetric(key, r.value).text}`;
+    dot.append(name);
+    return dot;
+  });
+  chart.append(...dots);
 
   const epochs = readings.map((r) => r.epoch).filter((e): e is number => e !== null);
   const span = epochs.length
     ? `, epoch ${Math.min(...epochs)} to ${Math.max(...epochs)}`
     : "";
   box.append(chart, el("figcaption", "", `${metricDisplayLabel(key)}: ${readings.length} readings in the order logged${span}.`));
-  return box;
+
+  // Which reading the story is on. Matched on the epoch and the value the
+  // frame itself carries; with no such reading, nothing is marked.
+  const mark = (epoch: number | null, value: number): void => {
+    let at = -1;
+    readings.forEach((r, i) => { if (r.epoch === epoch && r.value === value) at = i; });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("now", i === at);
+      dot.setAttribute("r", i === at ? "5" : "2.5");
+    });
+  };
+  return { box, mark };
 }
 
+function gradeClass(grade: string): string {
+  return `grade grade-${grade.toLowerCase().replace(/-$/, "-minus").replace("+", "-plus")}`;
+}
+
+/**
+ * The story at its last reading, and a slider back through the ones before it.
+ * Every step is a frame the engine told as the log was read.
+ */
 function showStory(out: HTMLElement, told: Told): void {
-  const last = told.frames[told.frames.length - 1];
+  const count = told.frames.length;
+  const last = told.frames[count - 1];
   const card = el("div", "card");
-  const gradeClass = last.grade.toLowerCase().replace(/-$/, "-minus").replace("+", "-plus");
-  const grade = el("div", `grade grade-${gradeClass}`, last.grade);
+  const grade = el("div");
   grade.dataset.testid = "grade";
   const facts = el("div", "facts");
-  const phase = el("p", "phase", phases[last.phase] ?? last.phase);
+  const phase = el("p", "phase");
   phase.dataset.testid = "phase";
-  const value = formatPrimaryMetric(last.primaryMetric, last.primaryMetricValue);
-  const epoch = last.epoch !== null ? ` at epoch ${last.epoch}` : "";
-  facts.append(phase, el("p", "metric", `${value.label} ${value.text}${epoch}`));
+  const metric = el("p", "metric");
+  facts.append(phase, metric);
   card.append(grade, facts);
 
-  const story = el("p", "story", last.narrative);
+  const story = el("p", "story");
   story.dataset.testid = "story";
   const small = el("div", "caveats");
-  small.append(el("p", "", caveatFor(last)));
-  if (last.gradeNote) small.append(el("p", "", notes[last.gradeNote] ?? ""));
-  out.append(card, story, curve(told, last.primaryMetric), small);
+  const { box, mark } = curve(told, last.primaryMetric);
+
+  const steps = el("div", "steps");
+  const where = el("label");
+  where.htmlFor = "step";
+  const range = el("input");
+  range.id = "step";
+  range.type = "range";
+  range.min = "1";
+  range.max = String(count);
+  range.value = String(count);
+  steps.append(where, range);
+  steps.hidden = count < 2;
+
+  const show = (i: number): void => {
+    const frame = told.frames[i];
+    grade.className = gradeClass(frame.grade);
+    grade.textContent = frame.grade;
+    phase.textContent = phases[frame.phase] ?? frame.phase;
+    const value = formatPrimaryMetric(frame.primaryMetric, frame.primaryMetricValue);
+    const epoch = frame.epoch !== null ? ` at epoch ${frame.epoch}` : "";
+    metric.textContent = `${value.label} ${value.text}${epoch}`;
+    story.textContent = frame.narrative;
+    small.replaceChildren(el("p", "", caveatFor(frame)));
+    if (frame.gradeNote) small.append(el("p", "", notes[frame.gradeNote] ?? ""));
+    // The curve is of the metric the story ended on; an early frame can be
+    // about another one, and then it has no point here.
+    if (frame.primaryMetric === last.primaryMetric) mark(frame.epoch, frame.primaryMetricValue);
+    else mark(null, NaN);
+    where.textContent = `Step ${i + 1} of ${count} in the story`;
+    range.setAttribute("aria-valuetext", `Step ${i + 1}: grade ${frame.grade}, ${metric.textContent}`);
+  };
+  range.addEventListener("input", () => show(Number(range.value) - 1));
+  show(count - 1);
+  out.append(card, story, box, steps, small);
 }
 
 /** No frame: say why, as `epochix check` does — never an example story. */
@@ -164,6 +221,13 @@ function render(out: HTMLElement, text: string): void {
   if (told.frames.length > 0) showStory(out, told);
   else showNothing(out, text, told);
   out.hidden = false;
+  const waiting = document.getElementById("waiting");
+  if (waiting) waiting.hidden = true;
+  // Where the two halves are stacked, the answer is below the fold.
+  if (out.getBoundingClientRect().top > window.innerHeight * 0.6) {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    out.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }
 }
 
 function mount(): void {
@@ -174,27 +238,60 @@ function mount(): void {
   const file = document.getElementById("file") as HTMLInputElement | null;
   if (!input || !out || !go || !demos || !file) return;
 
+  /** Marks which recorded run is being told, or none for the visitor's own. */
+  const picked = (id: string | null): void => {
+    demos.querySelectorAll<HTMLButtonElement>("button").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.demo === id));
+    });
+  };
+  const read = (chosen: File): void => {
+    // FileReader reads the file in the page; nothing is uploaded.
+    const reader = new FileReader();
+    reader.onload = () => {
+      input.value = String(reader.result ?? "");
+      picked(null);
+      render(out, input.value);
+    };
+    reader.readAsText(chosen);
+  };
+
   go.addEventListener("click", () => render(out, input.value));
+  input.addEventListener("input", () => picked(null));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      render(out, input.value);
+    }
+  });
+  input.addEventListener("dragover", (e) => {
+    if (!e.dataTransfer?.types.includes("Files")) return;
+    e.preventDefault();
+    input.classList.add("dropping");
+  });
+  input.addEventListener("dragleave", () => input.classList.remove("dropping"));
+  input.addEventListener("drop", (e) => {
+    input.classList.remove("dropping");
+    const dropped = e.dataTransfer?.files[0];
+    if (!dropped) return;
+    e.preventDefault();
+    read(dropped);
+  });
   for (const demo of DEMOS) {
     const button = el("button", "demo", demo.label);
     button.type = "button";
     button.dataset.demo = demo.id;
+    button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", () => {
       input.value = demo.text;
+      picked(demo.id);
       render(out, demo.text);
     });
     demos.append(button);
   }
-  // FileReader reads the file in the page; nothing is uploaded.
   file.addEventListener("change", () => {
     const chosen = file.files?.[0];
-    if (!chosen) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      input.value = String(reader.result ?? "");
-      render(out, input.value);
-    };
-    reader.readAsText(chosen);
+    if (chosen) read(chosen);
+    file.value = ""; // so opening the same file again reads it again
   });
 }
 

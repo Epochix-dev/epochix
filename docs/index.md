@@ -1,71 +1,119 @@
-# Epochix
+---
+template: home.html
+title: Epochix
+description: Epochix reads the training log you already have and tells it in plain English, with a letter grade and a live dashboard. No code changes; it runs on your machine.
+hide:
+  - navigation
+  - toc
+  - footer
+---
 
-**See what your model is actually doing — training logs become a plain-English story with a letter grade.**
+## Start where you already work
 
-![Epochix turns a training log into an animated dashboard with a plain-English story and a letter grade](https://raw.githubusercontent.com/epochix-dev/epochix/main/asset/epochix_demo.gif)
+<div class="ex-ways" markdown>
 
-Turn raw terminal output from any ML framework into an animated, plain-English narrative — with a letter grade, a live brain visualization, and an exportable HTML report. No code changes required.
+<div markdown>
+### VS Code
 
-**Easiest — in VS Code, no setup:** install the
-[Epochix extension](https://marketplace.visualstudio.com/items?itemName=epochix.epochix),
-click the **E** icon in the sidebar, and hit **▶ Try a Demo Run**. Training you
-run in the integrated terminal is detected automatically.
+Install the [Epochix extension](https://marketplace.visualstudio.com/items?itemName=epochix.epochix),
+click the **E** icon in the sidebar and choose **▶ Try a Demo Run**. When you
+train in the integrated terminal, the dashboard opens by itself. Python isn't
+needed.
+</div>
 
-**Or nothing to install:** [paste a log into the try-it page](try/index.html)
-and see its grade, phase, story and learning curve, worked out in your browser.
-The log never leaves it.
-
-**Or from a terminal:**
+<div markdown>
+### Terminal
 
 ```bash
 pip install epochix
 python train.py 2>&1 | epochix --live
 ```
 
----
+Finished training already? `epochix train.log` reads the file.
+</div>
 
-## Why epochix?
+<div markdown>
+### Jupyter and Colab
 
-Existing tools (TensorBoard, W&B, MLflow) are designed for ML engineers. epochix is designed for *everyone*:
+```python
+%load_ext epochix
+%epochix train.log
+```
 
-| | epochix | W&B / TensorBoard |
-|--|--|--|
-| Non-technical narrative + letter grade | ✓ | ✗ |
-| Animated living visuals (not just charts) | ✓ | ✗ |
-| Zero code changes — parses stdout | ✓ | ✗ |
-| Standalone shareable HTML | ✓ | partial |
-| Local-first, no account required | ✓ | ✗ |
+The dashboard appears under the cell. `%%epochix --live` follows a cell as it
+runs.
+</div>
 
----
+<div markdown>
+### Your browser
 
-## Quick links
+[Paste a log into the try-it page](try/index.html) and see its grade, story and
+learning curve with nothing installed. The log never leaves your browser.
+</div>
 
-- [Quickstart](quickstart.md) — up and running in under 60 seconds
-- [Supported frameworks](parsers.md) — PyTorch Lightning, Keras, HuggingFace, YOLO, FastAI, Accelerate, and more
-- [Python SDK](api.md) — `LiveReporter`, `parse()`, `compare()`
-- [Plugins](plugins.md) — write a custom parser or exporter
-- [Deployment](deployment.md) — local server, team server, reverse proxy
+</div>
 
----
+## Everything behind the grade
 
-## Installation
+![The Epochix dashboard on the Keras demo run: a warning that progress has slowed, the network's layers, the grade and the story](_assets/dashboard-light.webp#only-light){ .ex-shot width="2040" height="1275" loading=lazy }
+![The Epochix dashboard on the Keras demo run: a warning that progress has slowed, the network's layers, the grade and the story](_assets/dashboard-dark.webp#only-dark){ .ex-shot width="2040" height="1275" loading=lazy }
 
-=== "pip"
-    ```bash
-    pip install epochix
-    ```
+<div class="ex-facts" markdown>
 
-=== "with Lightning"
-    ```bash
-    pip install "epochix[lightning]"
-    ```
+- **A grade that shows its reasoning.** It says whether the letter comes from
+  fixed thresholds or from how much the run improved. You can
+  [set your own thresholds](config.md#grade-thresholds).
+- **Warnings with their measurement.** A plateau warning states how little the
+  metric moved and over how many readings, and is withdrawn when progress
+  resumes.
+- **Your model's layers.** If the log prints a model summary, the network panel
+  shows its real layers and parameter counts.
+- **Reports to send on.** Export a run as HTML, PDF, Markdown, JSON or an
+  animated GIF.
 
-=== "with HuggingFace"
-    ```bash
-    pip install "epochix[hf]"
-    ```
+</div>
 
-=== "everything"
-    ```bash
-    pip install "epochix[all]"
-    ```
+## Reads what your framework prints
+
+<div class="ex-frameworks" markdown>
+
+- [PyTorch Lightning](parsers.md#pytorch-lightning)
+- [Keras and TensorFlow](parsers.md#keras-tensorflow)
+- [Hugging Face Transformers](parsers.md#huggingface-transformers)
+- [Ultralytics YOLO](parsers.md#ultralytics-yolo)
+- [fastai](parsers.md#fastai)
+- [Accelerate](parsers.md#accelerate)
+- [timm](parsers.md#timms-trainpy)
+- [MMEngine](parsers.md#mmengine)
+- [Detectron2](parsers.md#detectron2)
+- [MLX-LM](parsers.md#mlx-lm)
+- [Stable-Baselines3](parsers.md#stable-baselines3)
+- [XGBoost, LightGBM and CatBoost](parsers.md#gradient-boosting-xgboost-lightgbm-catboost)
+- [scikit-learn](parsers.md#scikit-learns-searches-and-cross-validation)
+- [CSV and JSON metrics files](parsers.md#metrics-files)
+
+</div>
+
+Wrote your own loop? One `print` per epoch with named metrics is enough. See
+[your own training loop](training-loop.md).
+
+## It tells you when it can't tell
+
+If a value isn't in the log, Epochix leaves it out instead of guessing. When a
+dashboard looks emptier than you expected, ask what it could read:
+
+```bash
+epochix check train.log
+```
+
+It lists the metrics it found and the task it inferred, then says what to print
+to get the rest.
+
+## Keep your experiment tracker
+
+A tracker such as W&B, MLflow or TensorBoard records many runs so you can
+compare them later. Epochix explains one run in words. It can
+[read runs you already have in W&B and TensorBoard](existing-runs.md), so you
+can use both.
+
+[Read the quickstart](quickstart.md){ .md-button .md-button--primary }

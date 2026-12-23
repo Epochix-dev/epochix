@@ -4,49 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- No connection of any kind is allowed: the log cannot be sent anywhere
-     from this page, and nothing is fetched after it loads. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+     from this page, and nothing is fetched after it loads. The fonts are this
+     site's own files, used by the page's first paint so they load with it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Try Epochix in your browser</title>
 <meta name="description" content="Paste a training log and see its grade, phase, story and learning curve, computed in your browser. The log never leaves it.">
 <link rel="icon" href="data:,">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../_assets/fonts.css">
 <link rel="stylesheet" href="try.css">
 </head>
 <body>
+<nav class="bar" aria-label="Site">
+  <a class="home" href="../">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M410 102H102v307h117M102 256h213"/></svg>
+    Epochix</a>
+  <a href="../quickstart/">Quickstart</a>
+  <a href="../parsers/">Frameworks</a>
+</nav>
+
 <header>
-  <a class="home" href="../">Epochix</a>
-  <h1>Tell a training log's story</h1>
-  <p class="lede">Paste a training log, or open one, and see the grade, the phase,
-    the story and the learning curve Epochix gives it.</p>
-  <p class="private" data-testid="private"><strong>Your log never leaves your browser.</strong>
-    It is read by the script on this page, which is the engine of the Epochix
-    VS Code extension built for the browser. The page makes no network request
-    after it loads, has no analytics and loads no third-party scripts or fonts;
-    its security policy forbids it from connecting anywhere.</p>
+  <h1>Try it on a training log</h1>
+  <p class="lede">Paste a log, open one, or pick a recorded run. You get the grade,
+    the phase, the story and the learning curve Epochix gives it.</p>
 </header>
 
 <main>
-  <section class="input">
+  <section class="input" aria-label="Your log">
+    <p class="demos-label" id="demos-label">Recorded runs</p>
+    <div id="demos" class="demos" role="group" aria-labelledby="demos-label"></div>
     <label for="log">Training log</label>
-    <textarea id="log" spellcheck="false" placeholder="Epoch 1/20 ... loss: 0.69 - accuracy: 0.52 - val_loss: 0.64 - val_accuracy: 0.61"></textarea>
+    <textarea id="log" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste a log here, or drop a file.
+
+Epoch 1/20 ... loss: 0.69 - accuracy: 0.52 - val_loss: 0.64 - val_accuracy: 0.61"></textarea>
     <div class="actions">
       <button id="tell" type="button" class="primary">Tell its story</button>
-      <label class="file">Open a log file… <input id="file" type="file" accept=".log,.txt,.out,text/*"></label>
+      <label class="file"><input id="file" type="file" accept=".log,.txt,.out,text/*">Open a log file…</label>
+      <span class="hint">or press Ctrl/⌘ + Enter</span>
     </div>
-    <p class="demos-label">Or try a recorded run:</p>
-    <div id="demos" class="demos"></div>
+    <div class="private" data-testid="private">
+      <p><strong>Your log never leaves your browser.</strong> The script on this page
+        reads it, and the page's security policy forbids it from connecting anywhere.</p>
+      <details>
+        <summary>How that works</summary>
+        <p>The script is the engine of the Epochix VS Code extension, built for the
+          browser. The page makes no network request after it loads, has no analytics
+          and loads no third-party scripts or fonts.</p>
+      </details>
+    </div>
   </section>
 
-  <section id="result" class="result" aria-live="polite" hidden></section>
-
-  <section class="about">
-    <p>This page shows the start of the story only. The full dashboard, run
-      history and exports come with
-      <a href="../quickstart/"><code>pip install epochix</code></a> or the VS Code
-      extension. If a log gives nothing here, <code>epochix check your.log</code>
-      explains what it could and could not read.</p>
-  </section>
+  <div class="answer">
+    <p id="waiting" class="waiting">The grade and the story will appear here.</p>
+    <section id="result" class="result" aria-live="polite" aria-label="The story" hidden></section>
+  </div>
 </main>
+
+<footer>
+  <p>The live dashboard, run history, comparison and exports come with
+    <a href="../quickstart/"><code>pip install epochix</code></a> or the VS Code
+    extension. If a log gives nothing here, <code>epochix check your.log</code>
+    explains what it could and could not read.</p>
+</footer>
 
 <script src="try.js"></script>
 </body>

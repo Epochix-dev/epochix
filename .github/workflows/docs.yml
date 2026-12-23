@@ -11,6 +11,7 @@ on:
     paths:
       - "docs/**"
       - "overrides/**" # link-preview tags (theme override)
+      - "scripts/docs_hooks.py" # tells the landing page's demo run
       - "mkdocs.yml"
       - "src/epochix/**/*.py" # mkdocstrings renders API docs from source
       - ".github/workflows/docs.yml"
@@ -30,6 +31,7 @@ on:
     paths:
       - "docs/**"
       - "overrides/**"
+      - "scripts/docs_hooks.py"
       - "mkdocs.yml"
       - "src/epochix/check_advice.py"
       - ".github/workflows/docs.yml"

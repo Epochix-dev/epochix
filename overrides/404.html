@@ -1,0 +1,11 @@
+{% extends "main.html" %}
+{% block content %}
+<h1>This page doesn't exist</h1>
+<p>The address may have changed or been mistyped. Search from the bar at the top, or go to:</p>
+<ul>
+  <li><a href="{{ 'quickstart/' | url }}">Quickstart</a>, to get a dashboard for your own run</li>
+  <li><a href="{{ 'parsers/' | url }}">Supported frameworks</a>, to see what Epochix can read</li>
+  <li><a href="{{ 'cli/' | url }}">CLI reference</a>, for every command and option</li>
+  <li><a href="{{ '.' | url }}">The home page</a></li>
+</ul>
+{% endblock %}

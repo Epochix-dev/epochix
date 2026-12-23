@@ -12,26 +12,47 @@ theme:
   logo: _assets/epochix_mark.png
   favicon: _assets/epochix_appicon.png
   palette:
-    - scheme: default
-      primary: deep purple
-      accent: purple
+    # The visitor's system decides until they press the toggle.
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    - scheme: slate
-      primary: deep purple
-      accent: purple
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+  # No Google Fonts: docs/_assets/fonts.css serves the dashboard's own.
+  font: false
   features:
     - navigation.instant
     - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
-    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
     - search.highlight
     - content.code.copy
     - content.tabs.link
+
+extra_css:
+  - _assets/fonts.css
+  - _assets/site.css
+
+extra_javascript:
+  - _assets/replay.js
+
+# Tells the landing page's demo run while the site builds.
+hooks:
+  - scripts/docs_hooks.py
 
 plugins:
   - search
@@ -42,22 +63,29 @@ plugins:
             docstring_style: numpy
             show_source: true
             show_root_heading: true
+            show_root_full_path: false
+            separate_signature: true
 
 nav:
   - Home: index.md
-  - Quickstart: quickstart.md
-  - Try it in your browser: try/index.html
-  - Your own training loop: training-loop.md
-  - Coming from W&B / TensorBoard: existing-runs.md
-  - CLI reference: cli.md
-  - Configuration: config.md
-  - Parsers: parsers.md
-  - Plugins: plugins.md
-  - Python SDK: api.md
-  - Deployment: deployment.md
+  - Get started:
+      - Quickstart: quickstart.md
+      - Your own training loop: training-loop.md
+      - Coming from W&B / TensorBoard: existing-runs.md
+      - Supported frameworks: parsers.md
+  - Reference:
+      - CLI: cli.md
+      - Configuration: config.md
+      - Python SDK: api.md
+  - Extend and deploy:
+      - Plugins: plugins.md
+      - Deployment: deployment.md
+  - Try it: try/index.html
 
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.superfences

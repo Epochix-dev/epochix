@@ -1,3 +1,7 @@
+---
+description: "Every Epochix setting: environment variables, grade thresholds in .epochix.yaml, and what each one changes."
+---
+
 # Configuration
 
 Every setting is read from an environment variable prefixed `EPOCHIX_`, or from

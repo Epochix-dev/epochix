@@ -1,3 +1,7 @@
+---
+description: "Every epochix command and its options, from reading a log to exporting, comparing and pruning runs."
+---
+
 # CLI reference
 
 Every command below is real and current — run `epochix <command> --help` for the

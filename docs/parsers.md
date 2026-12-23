@@ -1,3 +1,7 @@
+---
+description: "The training frameworks and metrics files Epochix reads, with the lines it looks for in each."
+---
+
 # Supported Frameworks
 
 epochix auto-detects the framework from your log output.
