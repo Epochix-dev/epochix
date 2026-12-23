@@ -21,6 +21,8 @@ const MILESTONE_EMOJIS = {
   lr_drop:           '📉',
   divergence:        '💥',
   divergence_cleared: '✅',
+  loss_spike:        '📈',
+  loss_spike_cleared: '✅',
   training_complete: '🎓',
   training_stopped:  '⛔',
 };

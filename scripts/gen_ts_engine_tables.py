@@ -585,6 +585,8 @@ def render_grading() -> str:
         f"export const PLATEAU_WINDOW = {warnings_mod._PLATEAU_WINDOW};",
         f"export const PLATEAU_DELTA = {_num(warnings_mod._PLATEAU_DELTA)};",
         f"export const DIVERGE_GROWTH = {_num(warnings_mod._DIVERGE_GROWTH)};",
+        f"export const SPIKE_GROWTH = {_num(warnings_mod._SPIKE_GROWTH)};",
+        f"export const SPIKE_WINDOW = {warnings_mod._SPIKE_WINDOW};",
         f"export const LR_DROP_RATIO = {_num(warnings_mod._LR_DROP_RATIO)};",
         "",
         "/** When one reading cannot be set against another (story_engine/steadiness.py). */",

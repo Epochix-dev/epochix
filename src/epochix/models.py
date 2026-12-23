@@ -78,6 +78,8 @@ class Warning(BaseModel):
         "plateau_cleared",
         "divergence",
         "divergence_cleared",
+        "loss_spike",
+        "loss_spike_cleared",
         "lr_drop",
     ]
     epoch: float | None = None

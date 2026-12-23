@@ -411,6 +411,8 @@
   "tests/fixtures/logs/lightgbm_real_classifier.log": [],
   "tests/fixtures/logs/lightgbm_real_early_stopping.log": [],
   "tests/fixtures/logs/lightning_csvlogger_real.log": [],
+  "tests/fixtures/logs/loss_spike_data_real.log": [],
+  "tests/fixtures/logs/loss_spike_lr_real.log": [],
   "tests/fixtures/logs/mixed_frameworks.log": [],
   "tests/fixtures/logs/mlx_lm_real.log": [],
   "tests/fixtures/logs/mmengine_iter_real.log": [],

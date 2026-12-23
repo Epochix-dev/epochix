@@ -29285,6 +29285,1786 @@
     ]
    }
   },
+  "loss_spike_data_real.log": {
+   "en": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Awakening: accuracy 51.3% at epoch 1.",
+       "Epoch 1: accuracy 51.3%, in the Awakening phase.",
+       "Awakening: accuracy 51.3% at epoch 1.",
+       "Epoch 1: accuracy 51.3%, in the Awakening phase."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Awakening: accuracy 68.7% at epoch 2.",
+       "Epoch 2: accuracy 68.7%, in the Awakening phase.",
+       "Awakening: accuracy 68.7% at epoch 2.",
+       "Epoch 2: accuracy 68.7%, in the Awakening phase."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "The run is under way: accuracy 82.7% at epoch 3, at or within 1% of its best so far.",
+       "Epoch 3: accuracy 82.7%, a change of +14.0 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 82.7% at epoch 3 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 82.7% at epoch 3, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "The run is under way: accuracy 89.8% at epoch 4, at or within 1% of its best so far.",
+       "Epoch 4: accuracy 89.8%, a change of +7.1 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 89.8% at epoch 4 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 89.8% at epoch 4, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "The run is under way: accuracy 90.4% at epoch 5, at or within 1% of its best so far.",
+       "Epoch 5: accuracy 90.4%, a change of +0.7 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 90.4% at epoch 5 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 90.4% at epoch 5, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "The run is under way: accuracy 89.6% at epoch 6, at or within 1% of its best so far.",
+       "Epoch 6: accuracy 89.6%, a change of -0.9 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 89.6% at epoch 6 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 89.6% at epoch 6, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "The run is under way: accuracy 90.2% at epoch 7, at or within 1% of its best so far.",
+       "Epoch 7: accuracy 90.2%, a change of +0.7 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 90.2% at epoch 7 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 90.2% at epoch 7, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "The run is under way: accuracy 91.8% at epoch 8, at or within 1% of its best so far.",
+       "Epoch 8: accuracy 91.8%, a change of +1.6 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 91.8% at epoch 8 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 91.8% at epoch 8, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "The run is under way: accuracy 91.8% at epoch 9, at or within 1% of its best so far.",
+       "Epoch 9: accuracy 91.8%, a change of 0 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 91.8% at epoch 9 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 91.8% at epoch 9, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "The run is under way: accuracy 92.2% at epoch 10, at or within 1% of its best so far.",
+       "Epoch 10: accuracy 92.2%, a change of +0.4 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 92.2% at epoch 10 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 92.2% at epoch 10, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "The run is under way: accuracy 92.4% at epoch 11, at or within 1% of its best so far.",
+       "Epoch 11: accuracy 92.4%, a change of +0.2 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 92.4% at epoch 11 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 92.4% at epoch 11, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "The run is taking shape: accuracy 92.9% at epoch 12, at or within 1% of its best so far.",
+       "Epoch 12: accuracy 92.9%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 92.9% at epoch 12 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 92.9% at epoch 12, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "The run is taking shape: accuracy 93.6% at epoch 13, at or within 1% of its best so far.",
+       "Epoch 13: accuracy 93.6%, a change of +0.7 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 93.6% at epoch 13 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 93.6% at epoch 13, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "The run is taking shape: accuracy 94.2% at epoch 14, at or within 1% of its best so far.",
+       "Epoch 14: accuracy 94.2%, a change of +0.7 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.2% at epoch 14 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.2% at epoch 14, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "The run is taking shape: accuracy 93.8% at epoch 15, at or within 1% of its best so far.",
+       "Epoch 15: accuracy 93.8%, a change of -0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 93.8% at epoch 15 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 93.8% at epoch 15, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "The run is taking shape: accuracy 94.2% at epoch 16, at or within 1% of its best so far.",
+       "Epoch 16: accuracy 94.2%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.2% at epoch 16 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.2% at epoch 16, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "The run is taking shape: accuracy 94.0% at epoch 17, at or within 1% of its best so far.",
+       "Epoch 17: accuracy 94.0%, a change of -0.2 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.0% at epoch 17 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.0% at epoch 17, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "The run is taking shape: accuracy 94.9% at epoch 18, at or within 1% of its best so far.",
+       "Epoch 18: accuracy 94.9%, a change of +0.9 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.9% at epoch 18 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.9% at epoch 18, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "The run is taking shape: accuracy 94.9% at epoch 19, at or within 1% of its best so far.",
+       "Epoch 19: accuracy 94.9%, a change of 0 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.9% at epoch 19 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.9% at epoch 19, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "The run is taking shape: accuracy 95.3% at epoch 20, at or within 1% of its best so far.",
+       "Epoch 20: accuracy 95.3%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 95.3% at epoch 20 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 95.3% at epoch 20, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "Mastering: accuracy 95.8% at epoch 21 — three quarters of the way to a perfect score, or more.",
+       "Epoch 21: accuracy 95.8%, a change of +0.4 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 95.8% at epoch 21, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 95.8% at epoch 21 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "Mastering: accuracy 95.6% at epoch 22 — three quarters of the way to a perfect score, or more.",
+       "Epoch 22: accuracy 95.6%, a change of -0.2 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 95.6% at epoch 22, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 95.6% at epoch 22 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "Mastering: accuracy 95.6% at epoch 23 — three quarters of the way to a perfect score, or more.",
+       "Epoch 23: accuracy 95.6%, a change of 0 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 95.6% at epoch 23, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 95.6% at epoch 23 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "Mastering: accuracy 95.3% at epoch 24 — three quarters of the way to a perfect score, or more.",
+       "Epoch 24: accuracy 95.3%, a change of -0.2 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 95.3% at epoch 24, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 95.3% at epoch 24 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "Mastering: accuracy 95.8% at epoch 25 — three quarters of the way to a perfect score, or more.",
+       "Epoch 25: accuracy 95.8%, a change of +0.4 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 95.8% at epoch 25, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 95.8% at epoch 25 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "Mastering: accuracy 95.8% at epoch 26 — three quarters of the way to a perfect score, or more.",
+       "Epoch 26: accuracy 95.8%, a change of 0 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 95.8% at epoch 26, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 95.8% at epoch 26 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "Mastering: accuracy 96.2% at epoch 27 — three quarters of the way to a perfect score, or more.",
+       "Epoch 27: accuracy 96.2%, a change of +0.4 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 96.2% at epoch 27, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 96.2% at epoch 27 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "Mastering: accuracy 96.2% at epoch 28 — three quarters of the way to a perfect score, or more.",
+       "Epoch 28: accuracy 96.2%, a change of 0 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 96.2% at epoch 28, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 96.2% at epoch 28 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "Mastering: accuracy 95.6% at epoch 29 — three quarters of the way to a perfect score, or more.",
+       "Epoch 29: accuracy 95.6%, a change of -0.7 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 95.6% at epoch 29, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 95.6% at epoch 29 — three quarters of the way to a perfect score, or more."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "Mastering: accuracy 96.0% at epoch 30 — three quarters of the way to a perfect score, or more.",
+       "Epoch 30: accuracy 96.0%, a change of +0.4 points since the previous reading. Most of the distance to a perfect score is behind this run.",
+       "Far along: accuracy 96.0% at epoch 30, at or within 1% of the best this run has reached.",
+       "Mastering: accuracy 96.0% at epoch 30 — three quarters of the way to a perfect score, or more."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      17.0,
+      "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+     ],
+     [
+      "loss_spike",
+      18.0,
+      "Training loss jumped from 0.2493 to 0.6178 in one reading, more than 1.5 times the highest of the 5 readings before it (0.3268). Next step: check the data and the learning rate at that point; gradient clipping limits such jumps."
+     ],
+     [
+      "plateau_cleared",
+      18.0,
+      "The metric is moving again: at least 1% over the last 5 readings."
+     ],
+     [
+      "loss_spike_cleared",
+      19.0,
+      "Training loss is back at 0.226, no higher than the 0.3268 it reached before the jump, so the jump did not last."
+     ],
+     [
+      "plateau",
+      22.0,
+      "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      1.0,
+      [
+       "بیداری: دقت 51.3% در دوره 1.",
+       "دوره 1: دقت 51.3%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 51.3% در دوره 1.",
+       "دوره 1: دقت 51.3%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "بیداری: دقت 68.7% در دوره 2.",
+       "دوره 2: دقت 68.7%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 68.7% در دوره 2.",
+       "دوره 2: دقت 68.7%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "آموزش در جریان است: دقت 82.7% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 82.7%، با تغییر +14.0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 82.7% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 82.7%، با تغییر +14.0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "آموزش در جریان است: دقت 89.8% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 89.8%، با تغییر +7.1 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 89.8% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 89.8%، با تغییر +7.1 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "آموزش در جریان است: دقت 90.4% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 90.4%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 90.4% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 90.4%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "آموزش در جریان است: دقت 89.6% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 89.6%، با تغییر -0.9 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 89.6% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 89.6%، با تغییر -0.9 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "آموزش در جریان است: دقت 90.2% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 90.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 90.2% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 90.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "آموزش در جریان است: دقت 91.8% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: دقت 91.8%، با تغییر +1.6 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 91.8% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: دقت 91.8%، با تغییر +1.6 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "آموزش در جریان است: دقت 91.8% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: دقت 91.8%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 91.8% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: دقت 91.8%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "آموزش در جریان است: دقت 92.2% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: دقت 92.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 92.2% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: دقت 92.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "آموزش در جریان است: دقت 92.4% در دوره 11؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 11: دقت 92.4%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 92.4% در دوره 11؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 11: دقت 92.4%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 92.9% در دوره 12؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 12: دقت 92.9%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 92.9% در دوره 12؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 12: دقت 92.9%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 93.6% در دوره 13؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 13: دقت 93.6%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 93.6% در دوره 13؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 13: دقت 93.6%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.2% در دوره 14؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 14: دقت 94.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.2% در دوره 14؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 14: دقت 94.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 93.8% در دوره 15؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 15: دقت 93.8%، با تغییر -0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 93.8% در دوره 15؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 15: دقت 93.8%، با تغییر -0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.2% در دوره 16؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 16: دقت 94.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.2% در دوره 16؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 16: دقت 94.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.0% در دوره 17؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 17: دقت 94.0%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.0% در دوره 17؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 17: دقت 94.0%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.9% در دوره 18؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 18: دقت 94.9%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.9% در دوره 18؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 18: دقت 94.9%، با تغییر +0.9 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.9% در دوره 19؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 19: دقت 94.9%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.9% در دوره 19؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 19: دقت 94.9%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 95.3% در دوره 20؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 20: دقت 95.3%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 95.3% در دوره 20؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 20: دقت 95.3%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "تسلط: دقت 95.8% در دوره 21 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 21: دقت 95.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 95.8% در دوره 21 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 21: دقت 95.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "تسلط: دقت 95.6% در دوره 22 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 22: دقت 95.6%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 95.6% در دوره 22 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 22: دقت 95.6%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "تسلط: دقت 95.6% در دوره 23 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 23: دقت 95.6%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 95.6% در دوره 23 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 23: دقت 95.6%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "تسلط: دقت 95.3% در دوره 24 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 24: دقت 95.3%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 95.3% در دوره 24 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 24: دقت 95.3%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "تسلط: دقت 95.8% در دوره 25 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 25: دقت 95.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 95.8% در دوره 25 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 25: دقت 95.8%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "تسلط: دقت 95.8% در دوره 26 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 26: دقت 95.8%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 95.8% در دوره 26 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 26: دقت 95.8%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "تسلط: دقت 96.2% در دوره 27 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 27: دقت 96.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 96.2% در دوره 27 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 27: دقت 96.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "تسلط: دقت 96.2% در دوره 28 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 28: دقت 96.2%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 96.2% در دوره 28 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 28: دقت 96.2%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "تسلط: دقت 95.6% در دوره 29 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 29: دقت 95.6%، با تغییر -0.7 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 95.6% در دوره 29 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 29: دقت 95.6%، با تغییر -0.7 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "تسلط: دقت 96.0% در دوره 30 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 30: دقت 96.0%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است.",
+       "تسلط: دقت 96.0% در دوره 30 — دست‌کم سه‌چهارم راه تا نمرهٔ کامل پیموده شده است.",
+       "دوره 30: دقت 96.0%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. بیشترِ راه تا نمرهٔ کامل طی شده است."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      17.0,
+      "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
+     ],
+     [
+      "loss_spike",
+      18.0,
+      "خطای آموزش در یک اندازه‌گیری از 0.2493 به 0.6178 جهید، بیش از ۱٫۵ برابر بالاترین مقدار ۵ اندازه‌گیری پیش از آن (0.3268). گام بعدی: داده‌ها و نرخ یادگیری را در آن نقطه بررسی کنید؛ برش گرادیان چنین جهش‌هایی را محدود می‌کند."
+     ],
+     [
+      "plateau_cleared",
+      18.0,
+      "سنجه دوباره در حال تغییر است: دست‌کم ۱٪ در ۵ اندازه‌گیری اخیر."
+     ],
+     [
+      "loss_spike_cleared",
+      19.0,
+      "خطای آموزش به 0.226 بازگشت، نه بالاتر از 0.3268 که پیش از جهش به آن رسیده بود؛ پس جهش دوام نیاورد."
+     ],
+     [
+      "plateau",
+      22.0,
+      "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Éveil : précision 51.3% à l'époque 1.",
+       "Époque 1 : précision 51.3%, en phase d'éveil.",
+       "Éveil : précision 51.3% à l'époque 1.",
+       "Époque 1 : précision 51.3%, en phase d'éveil."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Éveil : précision 68.7% à l'époque 2.",
+       "Époque 2 : précision 68.7%, en phase d'éveil.",
+       "Éveil : précision 68.7% à l'époque 2.",
+       "Époque 2 : précision 68.7%, en phase d'éveil."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "L'entraînement est en cours : précision 82.7% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 82.7%, soit +14.0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 82.7% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 82.7%, soit +14.0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "L'entraînement est en cours : précision 89.8% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 89.8%, soit +7.1 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 89.8% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 89.8%, soit +7.1 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "L'entraînement est en cours : précision 90.4% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 90.4%, soit +0.7 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 90.4% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 90.4%, soit +0.7 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "L'entraînement est en cours : précision 89.6% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 89.6%, soit -0.9 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 89.6% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 89.6%, soit -0.9 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "L'entraînement est en cours : précision 90.2% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 90.2%, soit +0.7 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 90.2% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 90.2%, soit +0.7 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "L'entraînement est en cours : précision 91.8% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : précision 91.8%, soit +1.6 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 91.8% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : précision 91.8%, soit +1.6 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "L'entraînement est en cours : précision 91.8% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : précision 91.8%, soit 0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 91.8% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : précision 91.8%, soit 0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "L'entraînement est en cours : précision 92.2% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : précision 92.2%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 92.2% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : précision 92.2%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "L'entraînement est en cours : précision 92.4% à l'époque 11, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 11 : précision 92.4%, soit +0.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 92.4% à l'époque 11, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 11 : précision 92.4%, soit +0.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "L'entraînement prend forme : précision 92.9% à l'époque 12, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 12 : précision 92.9%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 92.9% à l'époque 12, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 12 : précision 92.9%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "L'entraînement prend forme : précision 93.6% à l'époque 13, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 13 : précision 93.6%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 93.6% à l'époque 13, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 13 : précision 93.6%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "L'entraînement prend forme : précision 94.2% à l'époque 14, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 14 : précision 94.2%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.2% à l'époque 14, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 14 : précision 94.2%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "L'entraînement prend forme : précision 93.8% à l'époque 15, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 15 : précision 93.8%, soit -0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 93.8% à l'époque 15, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 15 : précision 93.8%, soit -0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "L'entraînement prend forme : précision 94.2% à l'époque 16, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 16 : précision 94.2%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.2% à l'époque 16, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 16 : précision 94.2%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "L'entraînement prend forme : précision 94.0% à l'époque 17, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 17 : précision 94.0%, soit -0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.0% à l'époque 17, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 17 : précision 94.0%, soit -0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "L'entraînement prend forme : précision 94.9% à l'époque 18, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 18 : précision 94.9%, soit +0.9 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.9% à l'époque 18, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 18 : précision 94.9%, soit +0.9 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "L'entraînement prend forme : précision 94.9% à l'époque 19, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 19 : précision 94.9%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.9% à l'époque 19, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 19 : précision 94.9%, soit 0 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "L'entraînement prend forme : précision 95.3% à l'époque 20, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 20 : précision 95.3%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 95.3% à l'époque 20, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 20 : précision 95.3%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "Maîtrise : précision 95.8% à l'époque 21 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 21 : précision 95.8%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 95.8% à l'époque 21 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 21 : précision 95.8%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "Maîtrise : précision 95.6% à l'époque 22 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 22 : précision 95.6%, soit -0.2 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 95.6% à l'époque 22 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 22 : précision 95.6%, soit -0.2 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "Maîtrise : précision 95.6% à l'époque 23 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 23 : précision 95.6%, soit 0 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 95.6% à l'époque 23 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 23 : précision 95.6%, soit 0 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "Maîtrise : précision 95.3% à l'époque 24 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 24 : précision 95.3%, soit -0.2 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 95.3% à l'époque 24 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 24 : précision 95.3%, soit -0.2 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "Maîtrise : précision 95.8% à l'époque 25 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 25 : précision 95.8%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 95.8% à l'époque 25 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 25 : précision 95.8%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "Maîtrise : précision 95.8% à l'époque 26 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 26 : précision 95.8%, soit 0 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 95.8% à l'époque 26 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 26 : précision 95.8%, soit 0 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "Maîtrise : précision 96.2% à l'époque 27 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 27 : précision 96.2%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 96.2% à l'époque 27 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 27 : précision 96.2%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "Maîtrise : précision 96.2% à l'époque 28 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 28 : précision 96.2%, soit 0 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 96.2% à l'époque 28 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 28 : précision 96.2%, soit 0 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "Maîtrise : précision 95.6% à l'époque 29 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 29 : précision 95.6%, soit -0.7 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 95.6% à l'époque 29 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 29 : précision 95.6%, soit -0.7 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "Maîtrise : précision 96.0% à l'époque 30 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 30 : précision 96.0%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru.",
+       "Maîtrise : précision 96.0% à l'époque 30 — au moins les trois quarts du chemin vers un score parfait.",
+       "Époque 30 : précision 96.0%, soit +0.4 points par rapport à la mesure précédente. L'essentiel du chemin vers un score parfait est parcouru."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      17.0,
+      "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
+     ],
+     [
+      "loss_spike",
+      18.0,
+      "La perte d'entraînement a bondi de 0.2493 à 0.6178 en une mesure, soit plus de 1,5 fois la plus haute des 5 mesures précédentes (0.3268). Étape suivante : vérifier les données et le taux d'apprentissage à ce moment ; l'écrêtage des gradients limite ces bonds."
+     ],
+     [
+      "plateau_cleared",
+      18.0,
+      "La métrique évolue de nouveau : au moins 1 % sur les 5 dernières mesures."
+     ],
+     [
+      "loss_spike_cleared",
+      19.0,
+      "La perte d'entraînement est revenue à 0.226, pas plus haut que les 0.3268 atteints avant le bond : le bond n'a pas duré."
+     ],
+     [
+      "plateau",
+      22.0,
+      "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
+     ]
+    ]
+   }
+  },
+  "loss_spike_lr_real.log": {
+   "en": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Awakening: accuracy 51.3% at epoch 1.",
+       "Epoch 1: accuracy 51.3%, in the Awakening phase.",
+       "Awakening: accuracy 51.3% at epoch 1.",
+       "Epoch 1: accuracy 51.3%, in the Awakening phase."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Awakening: accuracy 68.7% at epoch 2.",
+       "Epoch 2: accuracy 68.7%, in the Awakening phase.",
+       "Awakening: accuracy 68.7% at epoch 2.",
+       "Epoch 2: accuracy 68.7%, in the Awakening phase."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "The run is under way: accuracy 82.7% at epoch 3, at or within 1% of its best so far.",
+       "Epoch 3: accuracy 82.7%, a change of +14.0 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 82.7% at epoch 3 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 82.7% at epoch 3, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "The run is under way: accuracy 89.8% at epoch 4, at or within 1% of its best so far.",
+       "Epoch 4: accuracy 89.8%, a change of +7.1 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 89.8% at epoch 4 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 89.8% at epoch 4, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "The run is under way: accuracy 90.4% at epoch 5, at or within 1% of its best so far.",
+       "Epoch 5: accuracy 90.4%, a change of +0.7 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 90.4% at epoch 5 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 90.4% at epoch 5, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "The run is under way: accuracy 89.6% at epoch 6, at or within 1% of its best so far.",
+       "Epoch 6: accuracy 89.6%, a change of -0.9 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 89.6% at epoch 6 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 89.6% at epoch 6, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "The run is under way: accuracy 90.2% at epoch 7, at or within 1% of its best so far.",
+       "Epoch 7: accuracy 90.2%, a change of +0.7 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 90.2% at epoch 7 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 90.2% at epoch 7, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "The run is under way: accuracy 91.8% at epoch 8, at or within 1% of its best so far.",
+       "Epoch 8: accuracy 91.8%, a change of +1.6 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 91.8% at epoch 8 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 91.8% at epoch 8, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "The run is under way: accuracy 91.8% at epoch 9, at or within 1% of its best so far.",
+       "Epoch 9: accuracy 91.8%, a change of 0 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 91.8% at epoch 9 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 91.8% at epoch 9, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "The run is under way: accuracy 92.2% at epoch 10, at or within 1% of its best so far.",
+       "Epoch 10: accuracy 92.2%, a change of +0.4 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 92.2% at epoch 10 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 92.2% at epoch 10, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "The run is under way: accuracy 92.4% at epoch 11, at or within 1% of its best so far.",
+       "Epoch 11: accuracy 92.4%, a change of +0.2 points since the previous reading. The learning phase continues.",
+       "Learning: accuracy 92.4% at epoch 11 — the best this run has reached, or within 1% of it.",
+       "The run is under way: accuracy 92.4% at epoch 11, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "The run is taking shape: accuracy 92.9% at epoch 12, at or within 1% of its best so far.",
+       "Epoch 12: accuracy 92.9%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 92.9% at epoch 12 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 92.9% at epoch 12, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "The run is taking shape: accuracy 93.6% at epoch 13, at or within 1% of its best so far.",
+       "Epoch 13: accuracy 93.6%, a change of +0.7 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 93.6% at epoch 13 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 93.6% at epoch 13, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "The run is taking shape: accuracy 94.2% at epoch 14, at or within 1% of its best so far.",
+       "Epoch 14: accuracy 94.2%, a change of +0.7 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.2% at epoch 14 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.2% at epoch 14, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "The run is taking shape: accuracy 93.8% at epoch 15, at or within 1% of its best so far.",
+       "Epoch 15: accuracy 93.8%, a change of -0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 93.8% at epoch 15 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 93.8% at epoch 15, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "The run is taking shape: accuracy 94.2% at epoch 16, at or within 1% of its best so far.",
+       "Epoch 16: accuracy 94.2%, a change of +0.4 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.2% at epoch 16 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.2% at epoch 16, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "The run is taking shape: accuracy 94.0% at epoch 17, at or within 1% of its best so far.",
+       "Epoch 17: accuracy 94.0%, a change of -0.2 points since the previous reading. The run has reached its understanding phase.",
+       "Understanding: accuracy 94.0% at epoch 17 — holding at, or within 1% of, the best this run has reached.",
+       "The run is taking shape: accuracy 94.0% at epoch 17, at or within 1% of its best so far."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "Epoch 18: 0.1067, more than 1% off the best of 0.9422 at epoch 14.",
+       "0.1067 at epoch 18, more than 1% off the best of 0.9422 (epoch 14).",
+       "Epoch 18: 0.1067, more than 1% off the best of 0.9422 at epoch 14.",
+       "0.1067 at epoch 18, more than 1% off the best of 0.9422 (epoch 14)."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "Epoch 19: 0.2067, more than 1% off the best of 0.9422 at epoch 14.",
+       "0.2067 at epoch 19, more than 1% off the best of 0.9422 (epoch 14).",
+       "Epoch 19: 0.2067, more than 1% off the best of 0.9422 at epoch 14.",
+       "0.2067 at epoch 19, more than 1% off the best of 0.9422 (epoch 14)."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "Epoch 20: 0.1822, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.1822. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 20: performance has slipped from 0.9422 (epoch 14) to 0.1822, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 20: 0.1822, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "Epoch 21: 0.2467, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.2467. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 21: performance has slipped from 0.9422 (epoch 14) to 0.2467, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 21: 0.2467, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "Epoch 22: 0.2778, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.2778. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 22: performance has slipped from 0.9422 (epoch 14) to 0.2778, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 22: 0.2778, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "Epoch 23: 0.3022, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.3022. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 23: performance has slipped from 0.9422 (epoch 14) to 0.3022, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 23: 0.3022, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "Epoch 24: 0.3178, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.3178. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 24: performance has slipped from 0.9422 (epoch 14) to 0.3178, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 24: 0.3178, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "Epoch 25: 0.3356, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.3356. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 25: performance has slipped from 0.9422 (epoch 14) to 0.3356, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 25: 0.3356, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "Epoch 26: 0.3733, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.3733. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 26: performance has slipped from 0.9422 (epoch 14) to 0.3733, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 26: 0.3733, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "Epoch 27: 0.4489, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.4489. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 27: performance has slipped from 0.9422 (epoch 14) to 0.4489, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 27: 0.4489, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "Epoch 28: 0.4422, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.4422. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 28: performance has slipped from 0.9422 (epoch 14) to 0.4422, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 28: 0.4422, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "Epoch 29: 0.4822, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.4822. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 29: performance has slipped from 0.9422 (epoch 14) to 0.4822, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 29: 0.4822, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "Epoch 30: 0.4733, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Past its best: 0.9422 at epoch 14, now 0.4733. None of the last three epochs has come within 1% of it. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 30: performance has slipped from 0.9422 (epoch 14) to 0.4733, and has stayed more than 1% below that best for the last three epochs. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there.",
+       "Epoch 30: 0.4733, worse than the best of 0.9422 at epoch 14. The run is below its best, by more than 1% for the last three epochs — the earlier checkpoint is the better one so far. Next step: keep the checkpoint from epoch 14 if one was saved, and use early stopping on this metric so the next run ends there."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      17.0,
+      "Progress has slowed: the metric moved less than 1% over the last 5 readings. Next step: a lower learning rate (for example a reduce-on-plateau schedule) may restart progress; otherwise more epochs at this rate may add little."
+     ],
+     [
+      "loss_spike",
+      18.0,
+      "Training loss jumped from 0.2493 to 2.433 in one reading, more than 1.5 times the highest of the 5 readings before it (0.3268). Next step: check the data and the learning rate at that point; gradient clipping limits such jumps."
+     ],
+     [
+      "plateau_cleared",
+      18.0,
+      "The metric is moving again: at least 1% over the last 5 readings."
+     ]
+    ]
+   },
+   "fa": {
+    "frames": [
+     [
+      1.0,
+      [
+       "بیداری: دقت 51.3% در دوره 1.",
+       "دوره 1: دقت 51.3%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 51.3% در دوره 1.",
+       "دوره 1: دقت 51.3%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "بیداری: دقت 68.7% در دوره 2.",
+       "دوره 2: دقت 68.7%، در مرحلهٔ بیداری.",
+       "بیداری: دقت 68.7% در دوره 2.",
+       "دوره 2: دقت 68.7%، در مرحلهٔ بیداری."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "آموزش در جریان است: دقت 82.7% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 82.7%، با تغییر +14.0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 82.7% در دوره 3؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 3: دقت 82.7%، با تغییر +14.0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "آموزش در جریان است: دقت 89.8% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 89.8%، با تغییر +7.1 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 89.8% در دوره 4؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 4: دقت 89.8%، با تغییر +7.1 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "آموزش در جریان است: دقت 90.4% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 90.4%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 90.4% در دوره 5؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 5: دقت 90.4%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "آموزش در جریان است: دقت 89.6% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 89.6%، با تغییر -0.9 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 89.6% در دوره 6؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 6: دقت 89.6%، با تغییر -0.9 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "آموزش در جریان است: دقت 90.2% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 90.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 90.2% در دوره 7؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 7: دقت 90.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "آموزش در جریان است: دقت 91.8% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: دقت 91.8%، با تغییر +1.6 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 91.8% در دوره 8؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 8: دقت 91.8%، با تغییر +1.6 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "آموزش در جریان است: دقت 91.8% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: دقت 91.8%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 91.8% در دوره 9؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 9: دقت 91.8%، با تغییر 0 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "آموزش در جریان است: دقت 92.2% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: دقت 92.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 92.2% در دوره 10؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 10: دقت 92.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "آموزش در جریان است: دقت 92.4% در دوره 11؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 11: دقت 92.4%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد.",
+       "آموزش در جریان است: دقت 92.4% در دوره 11؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 11: دقت 92.4%، با تغییر +0.2 واحد درصد نسبت به اندازه‌گیری قبلی. مرحلهٔ یادگیری ادامه دارد."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 92.9% در دوره 12؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 12: دقت 92.9%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 92.9% در دوره 12؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 12: دقت 92.9%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 93.6% در دوره 13؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 13: دقت 93.6%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 93.6% در دوره 13؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 13: دقت 93.6%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.2% در دوره 14؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 14: دقت 94.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.2% در دوره 14؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 14: دقت 94.2%، با تغییر +0.7 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 93.8% در دوره 15؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 15: دقت 93.8%، با تغییر -0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 93.8% در دوره 15؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 15: دقت 93.8%، با تغییر -0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.2% در دوره 16؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 16: دقت 94.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.2% در دوره 16؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 16: دقت 94.2%، با تغییر +0.4 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "آموزش شکل می‌گیرد: دقت 94.0% در دوره 17؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 17: دقت 94.0%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است.",
+       "آموزش شکل می‌گیرد: دقت 94.0% در دوره 17؛ برابر با بهترین مقدار تاکنون یا در فاصلهٔ ۱٪ از آن.",
+       "دوره 17: دقت 94.0%، با تغییر -0.2 واحد درصد نسبت به اندازه‌گیری قبلی. آموزش به مرحلهٔ درک رسیده است."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "دوره 18: 0.1067، بیش از ۱٪ دور از بهترین مقدار 0.9422 در دوره 14.",
+       "0.1067 در دوره 18، بیش از ۱٪ دور از بهترین مقدار 0.9422 (دوره 14).",
+       "دوره 18: 0.1067، بیش از ۱٪ دور از بهترین مقدار 0.9422 در دوره 14.",
+       "0.1067 در دوره 18، بیش از ۱٪ دور از بهترین مقدار 0.9422 (دوره 14)."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "دوره 19: 0.2067، بیش از ۱٪ دور از بهترین مقدار 0.9422 در دوره 14.",
+       "0.2067 در دوره 19، بیش از ۱٪ دور از بهترین مقدار 0.9422 (دوره 14).",
+       "دوره 19: 0.2067، بیش از ۱٪ دور از بهترین مقدار 0.9422 در دوره 14.",
+       "0.2067 در دوره 19، بیش از ۱٪ دور از بهترین مقدار 0.9422 (دوره 14)."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "دوره 20: 0.1822، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.1822. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 20: عملکرد از 0.9422 (دوره 14) به 0.1822 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 20: 0.1822، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "دوره 21: 0.2467، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.2467. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 21: عملکرد از 0.9422 (دوره 14) به 0.2467 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 21: 0.2467، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "دوره 22: 0.2778، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.2778. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 22: عملکرد از 0.9422 (دوره 14) به 0.2778 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 22: 0.2778، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "دوره 23: 0.3022، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.3022. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 23: عملکرد از 0.9422 (دوره 14) به 0.3022 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 23: 0.3022، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "دوره 24: 0.3178، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.3178. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 24: عملکرد از 0.9422 (دوره 14) به 0.3178 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 24: 0.3178، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "دوره 25: 0.3356، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.3356. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 25: عملکرد از 0.9422 (دوره 14) به 0.3356 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 25: 0.3356، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "دوره 26: 0.3733، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.3733. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 26: عملکرد از 0.9422 (دوره 14) به 0.3733 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 26: 0.3733، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "دوره 27: 0.4489، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.4489. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 27: عملکرد از 0.9422 (دوره 14) به 0.4489 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 27: 0.4489، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "دوره 28: 0.4422، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.4422. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 28: عملکرد از 0.9422 (دوره 14) به 0.4422 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 28: 0.4422، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "دوره 29: 0.4822، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.4822. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 29: عملکرد از 0.9422 (دوره 14) به 0.4822 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 29: 0.4822، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "دوره 30: 0.4733، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "از بهترین حالت گذشته: 0.9422 در دوره 14، اکنون 0.4733. دوره‌های بعدی به آن نرسیده‌اند و هیچ‌یک از سه دوره اخیر به فاصلهٔ ۱٪ از آن نیامده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 30: عملکرد از 0.9422 (دوره 14) به 0.4733 افت کرده و در سه دوره اخیر بیش از ۱٪ پایین‌تر از آن بهترین مقدار مانده است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود.",
+       "دوره 30: 0.4733، بدتر از بهترین مقدار 0.9422 در دوره 14. آموزش در سه دوره اخیر بیش از ۱٪ پایین‌تر از بهترین مقدار خود بوده است — نقطهٔ ذخیرهٔ قبلی تا اینجا بهتر است. گام بعدی: اگر نقطهٔ ذخیرهٔ دوره 14 را دارید همان را نگه دارید، و برای این سنجه توقف زودهنگام (early stopping) بگذارید تا اجرای بعدی همان‌جا متوقف شود."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      17.0,
+      "پیشرفت کند شده است: سنجه در ۵ اندازه‌گیری اخیر کمتر از ۱٪ تغییر کرده است. گام بعدی: کاهش نرخ یادگیری (مثلاً با زمان‌بندی reduce-on-plateau) ممکن است پیشرفت را از سر بگیرد؛ وگرنه ادامهٔ آموزش با همین نرخ شاید چیز زیادی اضافه نکند."
+     ],
+     [
+      "loss_spike",
+      18.0,
+      "خطای آموزش در یک اندازه‌گیری از 0.2493 به 2.433 جهید، بیش از ۱٫۵ برابر بالاترین مقدار ۵ اندازه‌گیری پیش از آن (0.3268). گام بعدی: داده‌ها و نرخ یادگیری را در آن نقطه بررسی کنید؛ برش گرادیان چنین جهش‌هایی را محدود می‌کند."
+     ],
+     [
+      "plateau_cleared",
+      18.0,
+      "سنجه دوباره در حال تغییر است: دست‌کم ۱٪ در ۵ اندازه‌گیری اخیر."
+     ]
+    ]
+   },
+   "fr": {
+    "frames": [
+     [
+      1.0,
+      [
+       "Éveil : précision 51.3% à l'époque 1.",
+       "Époque 1 : précision 51.3%, en phase d'éveil.",
+       "Éveil : précision 51.3% à l'époque 1.",
+       "Époque 1 : précision 51.3%, en phase d'éveil."
+      ]
+     ],
+     [
+      2.0,
+      [
+       "Éveil : précision 68.7% à l'époque 2.",
+       "Époque 2 : précision 68.7%, en phase d'éveil.",
+       "Éveil : précision 68.7% à l'époque 2.",
+       "Époque 2 : précision 68.7%, en phase d'éveil."
+      ]
+     ],
+     [
+      3.0,
+      [
+       "L'entraînement est en cours : précision 82.7% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 82.7%, soit +14.0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 82.7% à l'époque 3, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 3 : précision 82.7%, soit +14.0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      4.0,
+      [
+       "L'entraînement est en cours : précision 89.8% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 89.8%, soit +7.1 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 89.8% à l'époque 4, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 4 : précision 89.8%, soit +7.1 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      5.0,
+      [
+       "L'entraînement est en cours : précision 90.4% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 90.4%, soit +0.7 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 90.4% à l'époque 5, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 5 : précision 90.4%, soit +0.7 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      6.0,
+      [
+       "L'entraînement est en cours : précision 89.6% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 89.6%, soit -0.9 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 89.6% à l'époque 6, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 6 : précision 89.6%, soit -0.9 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      7.0,
+      [
+       "L'entraînement est en cours : précision 90.2% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 90.2%, soit +0.7 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 90.2% à l'époque 7, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 7 : précision 90.2%, soit +0.7 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      8.0,
+      [
+       "L'entraînement est en cours : précision 91.8% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : précision 91.8%, soit +1.6 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 91.8% à l'époque 8, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 8 : précision 91.8%, soit +1.6 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      9.0,
+      [
+       "L'entraînement est en cours : précision 91.8% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : précision 91.8%, soit 0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 91.8% à l'époque 9, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 9 : précision 91.8%, soit 0 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      10.0,
+      [
+       "L'entraînement est en cours : précision 92.2% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : précision 92.2%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 92.2% à l'époque 10, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 10 : précision 92.2%, soit +0.4 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      11.0,
+      [
+       "L'entraînement est en cours : précision 92.4% à l'époque 11, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 11 : précision 92.4%, soit +0.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit.",
+       "L'entraînement est en cours : précision 92.4% à l'époque 11, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 11 : précision 92.4%, soit +0.2 points par rapport à la mesure précédente. La phase d'apprentissage se poursuit."
+      ]
+     ],
+     [
+      12.0,
+      [
+       "L'entraînement prend forme : précision 92.9% à l'époque 12, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 12 : précision 92.9%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 92.9% à l'époque 12, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 12 : précision 92.9%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      13.0,
+      [
+       "L'entraînement prend forme : précision 93.6% à l'époque 13, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 13 : précision 93.6%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 93.6% à l'époque 13, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 13 : précision 93.6%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      14.0,
+      [
+       "L'entraînement prend forme : précision 94.2% à l'époque 14, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 14 : précision 94.2%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.2% à l'époque 14, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 14 : précision 94.2%, soit +0.7 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      15.0,
+      [
+       "L'entraînement prend forme : précision 93.8% à l'époque 15, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 15 : précision 93.8%, soit -0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 93.8% à l'époque 15, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 15 : précision 93.8%, soit -0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      16.0,
+      [
+       "L'entraînement prend forme : précision 94.2% à l'époque 16, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 16 : précision 94.2%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.2% à l'époque 16, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 16 : précision 94.2%, soit +0.4 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      17.0,
+      [
+       "L'entraînement prend forme : précision 94.0% à l'époque 17, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 17 : précision 94.0%, soit -0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension.",
+       "L'entraînement prend forme : précision 94.0% à l'époque 17, à 1 % près de son meilleur niveau jusqu'ici.",
+       "Époque 17 : précision 94.0%, soit -0.2 points par rapport à la mesure précédente. L'entraînement atteint sa phase de compréhension."
+      ]
+     ],
+     [
+      18.0,
+      [
+       "Époque 18 : 0.1067, à plus de 1 % du meilleur score de 0.9422 à l'époque 14.",
+       "0.1067 à l'époque 18, à plus de 1 % du meilleur score de 0.9422 (époque 14).",
+       "Époque 18 : 0.1067, à plus de 1 % du meilleur score de 0.9422 à l'époque 14.",
+       "0.1067 à l'époque 18, à plus de 1 % du meilleur score de 0.9422 (époque 14)."
+      ]
+     ],
+     [
+      19.0,
+      [
+       "Époque 19 : 0.2067, à plus de 1 % du meilleur score de 0.9422 à l'époque 14.",
+       "0.2067 à l'époque 19, à plus de 1 % du meilleur score de 0.9422 (époque 14).",
+       "Époque 19 : 0.2067, à plus de 1 % du meilleur score de 0.9422 à l'époque 14.",
+       "0.2067 à l'époque 19, à plus de 1 % du meilleur score de 0.9422 (époque 14)."
+      ]
+     ],
+     [
+      20.0,
+      [
+       "Époque 20 : 0.1822, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.1822. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 20 : la performance est passée de 0.9422 (époque 14) à 0.1822, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 20 : 0.1822, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      21.0,
+      [
+       "Époque 21 : 0.2467, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.2467. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 21 : la performance est passée de 0.9422 (époque 14) à 0.2467, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 21 : 0.2467, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      22.0,
+      [
+       "Époque 22 : 0.2778, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.2778. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 22 : la performance est passée de 0.9422 (époque 14) à 0.2778, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 22 : 0.2778, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      23.0,
+      [
+       "Époque 23 : 0.3022, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.3022. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 23 : la performance est passée de 0.9422 (époque 14) à 0.3022, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 23 : 0.3022, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      24.0,
+      [
+       "Époque 24 : 0.3178, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.3178. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 24 : la performance est passée de 0.9422 (époque 14) à 0.3178, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 24 : 0.3178, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      25.0,
+      [
+       "Époque 25 : 0.3356, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.3356. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 25 : la performance est passée de 0.9422 (époque 14) à 0.3356, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 25 : 0.3356, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      26.0,
+      [
+       "Époque 26 : 0.3733, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.3733. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 26 : la performance est passée de 0.9422 (époque 14) à 0.3733, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 26 : 0.3733, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      27.0,
+      [
+       "Époque 27 : 0.4489, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.4489. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 27 : la performance est passée de 0.9422 (époque 14) à 0.4489, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 27 : 0.4489, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      28.0,
+      [
+       "Époque 28 : 0.4422, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.4422. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 28 : la performance est passée de 0.9422 (époque 14) à 0.4422, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 28 : 0.4422, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      29.0,
+      [
+       "Époque 29 : 0.4822, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.4822. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 29 : la performance est passée de 0.9422 (époque 14) à 0.4822, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 29 : 0.4822, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ],
+     [
+      30.0,
+      [
+       "Époque 30 : 0.4733, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Au-delà de son maximum : 0.9422 à l'époque 14, maintenant 0.4733. Les époques suivantes ne l'ont pas égalé : aucune des trois dernières époques n'en est revenue à 1 % près. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 30 : la performance est passée de 0.9422 (époque 14) à 0.4733, et reste à plus de 1 % sous ce meilleur score sur les trois dernières époques. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là.",
+       "Époque 30 : 0.4733, moins bon que le meilleur score de 0.9422 à l'époque 14. L'entraînement est sous son meilleur niveau, à plus de 1 % sur les trois dernières époques — le point de contrôle antérieur reste le meilleur pour l'instant. Étape suivante : conservez le point de contrôle de l'époque 14 s'il a été enregistré, et activez l'arrêt anticipé (early stopping) sur cette métrique pour que la prochaine exécution s'arrête là."
+      ]
+     ]
+    ],
+    "warnings": [
+     [
+      "plateau",
+      17.0,
+      "La progression ralentit : la métrique a varié de moins de 1 % sur les 5 dernières mesures. Étape suivante : baisser le taux d'apprentissage (par exemple un planificateur reduce-on-plateau) peut relancer la progression ; sinon, d'autres époques à ce taux risquent d'apporter peu."
+     ],
+     [
+      "loss_spike",
+      18.0,
+      "La perte d'entraînement a bondi de 0.2493 à 2.433 en une mesure, soit plus de 1,5 fois la plus haute des 5 mesures précédentes (0.3268). Étape suivante : vérifier les données et le taux d'apprentissage à ce moment ; l'écrêtage des gradients limite ces bonds."
+     ],
+     [
+      "plateau_cleared",
+      18.0,
+      "La métrique évolue de nouveau : au moins 1 % sur les 5 dernières mesures."
+     ]
+    ]
+   }
+  },
   "mixed_frameworks.log": {
    "en": {
     "frames": [

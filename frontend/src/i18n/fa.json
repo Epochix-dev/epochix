@@ -20,6 +20,8 @@
     "lr_drop": "کاهش نرخ یادگیری",
     "divergence": "واگرایی آموزش",
     "divergence_cleared": "خطا دوباره کاهش یافت",
+    "loss_spike": "جهش خطا",
+    "loss_spike_cleared": "خطا به حالت پیش از جهش بازگشت",
     "training_stopped": "آموزش متوقف شد",
     "training_complete": "آموزش کامل شد"
   },

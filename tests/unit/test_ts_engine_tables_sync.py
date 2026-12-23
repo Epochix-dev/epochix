@@ -181,6 +181,7 @@ def test_stories_golden_tells_the_whole_corpus() -> None:
     # Guards: an emptied golden would pass the extension's replay.
     assert len(frames) > 3000
     assert {"lr_drop", "overfit", "overfit_cleared", "plateau", "plateau_cleared"} <= kinds
+    assert {"loss_spike", "loss_spike_cleared"} <= kinds
 
 
 def test_format_golden_is_current() -> None:
