@@ -36,6 +36,7 @@ Useful options:
 | `--task`, `-t` | Force the task type instead of detecting it. |
 | `--name`, `-n` | Give the run a readable name. |
 | `--no-llm` | Disable the optional LLM fallback parser. |
+| `--notify URL` | Post a message when the run ends or goes wrong. See [below](#be-told-when-a-run-ends). |
 
 Watch a run as it trains by piping into epochix. Piped input is detected
 automatically, and `--live` forces it:
@@ -71,6 +72,39 @@ can decide what to do next without reading the log:
 It also carries `id`, `name` and `task`. A field the log gives no answer for is
 `null`, never zero. Piped input works too, with `python train.py | epochix
 --json`; if the dashboard's port is taken, the run is read without one.
+
+### Be told when a run ends
+
+Give `--notify` an address, and Epochix posts one message to it when the run
+ends, with its grade and the sentence that sums it up:
+
+```bash
+python train.py | epochix --notify https://ntfy.sh/my-secret-topic
+```
+
+A live run also sends a message:
+
+- **when it diverges**, as it happens, once;
+- **when its log goes quiet**: no new line for 30 minutes, which may mean it
+  finished, stopped or hung. Change the wait with `--notify-quiet MINUTES`; `0`
+  turns it off. A log followed with `--tail` has no end Epochix can see, so
+  there this is the message that says the run is over.
+
+A run that crashed is named as such, with its error, if the traceback reached
+the log. Add `2>&1` before the pipe so that it does.
+
+| Address | What is posted |
+|---|---|
+| A [Slack webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) | A message in its channel |
+| A [Discord webhook](https://docs.discord.com/developers/resources/webhook) | A message in its channel, which can mention nobody |
+| An [ntfy.sh](https://docs.ntfy.sh/publish/) topic | A notification on your phone. For a server of your own, write `ntfy+https://ntfy.example.org/topic` |
+| Anything else | JSON with `text`, `event` (`ended`, `stopped`, `diverged` or `quiet`), `title`, `message`, `run` and `grade` |
+
+Nothing is sent unless you ask for it. What is sent is the run's name, its
+grade, the sentence Epochix tells and the name of the error, never a line of
+your log. Anyone who knows an ntfy.sh topic can read it, so pick a name nobody
+would guess. A message that cannot be sent is reported in the terminal and
+changes nothing else.
 
 ## `epochix demo`
 

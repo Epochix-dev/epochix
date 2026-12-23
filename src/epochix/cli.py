@@ -44,6 +44,7 @@ from epochix.i18n import SUPPORTED_LOCALES
 if TYPE_CHECKING:
     from fastapi import FastAPI
 
+    from epochix.notify import Notifier
     from epochix.store.sqlite_store import RunStore
 
 app = typer.Typer(
@@ -188,6 +189,21 @@ def cmd_run(  # noqa: C901
         "-L",
         help="Language for the story and exports (en, fa, fr).",
     ),
+    notify: str | None = typer.Option(
+        None,
+        "--notify",
+        metavar="URL",
+        help="Post a message here when the run ends, diverges or goes quiet: "
+        "a Slack or Discord webhook, an ntfy topic, or any address that takes JSON.",
+        show_default=False,
+    ),
+    notify_quiet: int = typer.Option(
+        30,
+        "--notify-quiet",
+        min=0,
+        metavar="MINUTES",
+        help="With --notify, how long a live log may be silent before saying so (0: never).",
+    ),
     log_level: str = typer.Option("INFO", "--log-level", help="Logging level."),
 ) -> None:
     """Parse a training log and visualize it in the browser (the default action)."""
@@ -205,6 +221,18 @@ def cmd_run(  # noqa: C901
             err=True,
         )
         raise typer.Exit(2)
+
+    # Before anything is read: an address with a typo in it would otherwise be
+    # found out when the run ends, hours later.
+    notify = _plain(notify, "") or None
+    if notify is not None:
+        from epochix.notify import check_url
+
+        try:
+            check_url(notify)
+        except ValueError as exc:
+            typer.echo(f"Error: --notify: {exc}.", err=True)
+            raise typer.Exit(2) from None
 
     ssh_target_host: str | None = None
     ssh_remote_path: str | None = None
@@ -279,6 +307,8 @@ def cmd_run(  # noqa: C901
             ssh_port=ssh_port,
             ssh_identity=ssh_identity,
             ssh_opts=tuple(ssh_opt),
+            notify=notify,
+            notify_quiet=notify_quiet,
         )
     )
 
@@ -302,6 +332,8 @@ async def _run_batch_or_live(
     ssh_port: int | None = None,
     ssh_identity: str | None = None,
     ssh_opts: tuple[str, ...] = (),
+    notify: str | None = None,
+    notify_quiet: int = 30,
 ) -> None:
     from epochix.ingester import make_ingester
     from epochix.pipeline import run_pipeline
@@ -312,6 +344,20 @@ async def _run_batch_or_live(
 
     store = RunStore(db_path=settings.db)
     hub = Hub()
+    notifier: Notifier | None = None
+    if notify is not None:
+        from epochix.notify import Notifier
+
+        notifier = Notifier(
+            notify,
+            name=run_name or (Path(source_path).stem if source_path else None),
+            locale=locale,
+            live=source != "file",
+            quiet_minutes=notify_quiet,
+            # stderr, so `--json` keeps stdout to its one document.
+            complain=lambda reason: typer.echo(f"  Notification not sent: {reason}.", err=True),
+        )
+        hub = notifier.hub
 
     _app = create_app(settings=settings)
     # Override the app state with our pre-built store and hub
@@ -350,7 +396,7 @@ async def _run_batch_or_live(
 
     try:
         finished_run = await run_pipeline(
-            ingester=ingester,
+            ingester=notifier.watch(ingester) if notifier is not None else ingester,
             run_id=run_id,
             store=store,
             hub=hub,
@@ -359,7 +405,11 @@ async def _run_batch_or_live(
             task=task,
             llm_enabled=False if no_llm else None,
         )
+        if notifier is not None:
+            await notifier.ended(finished_run, store)
     finally:
+        if notifier is not None:
+            await notifier.close()
         if server is not None and server_task is not None:
             server.should_exit = True
             server.force_exit = True  # don't wait for in-flight connections

@@ -26,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   It is withdrawn once the loss is back where it was. A loss that swings from
   one reading to the next as a matter of course raises none; over every
   steady loss in the recorded logs, the largest ordinary rise is 1.27 times.
+- **A message when a run ends or goes wrong.** `epochix run --notify <url>`
+  posts to a Slack or Discord webhook, an ntfy topic, or any address that
+  takes JSON: when the run ends, with its grade; when a live run diverges, as
+  it happens; when it stops on an error; and when nothing new has reached its
+  log for 30 minutes (`--notify-quiet`). It is off unless the flag is given,
+  and sends the run's name, grade and sentence, never a line of the log.
 
 ### Fixed
 
