@@ -20,6 +20,11 @@
     let at = steps.length - 1;
     let timer = null;
 
+    // Keep the newest printed line in view.
+    function follow() {
+      log.scrollTop = log.scrollHeight;
+    }
+
     function show(i) {
       at = i;
       const step = steps[i];
@@ -32,7 +37,7 @@
         li.hidden = n > i;
         li.classList.toggle("is-now", n === i);
       });
-      log.scrollTop = log.scrollHeight;
+      follow();
       range.value = String(step.epoch);
       range.setAttribute("aria-valuetext", `Epoch ${step.epoch}: grade ${step.grade}, ${step.value}`);
     }
@@ -51,6 +56,8 @@
         out.style.minHeight = `${tallest}px`;
         out.textContent = steps[at][name];
       }
+      // New widths or fonts change the log's height too.
+      follow();
     }
 
     function pause() {

@@ -16,7 +16,7 @@ import pytest
 from tests.browser.test_try_page import _REPO, _SITE, BROWSERS, _launch, site, sync_playwright
 
 if TYPE_CHECKING:
-    from playwright.sync_api import Page
+    from playwright.sync_api import Page, Route
 
 __all__ = ["site"]  # the fixture, shared with the try-it page's tests
 
@@ -48,8 +48,8 @@ def test_the_replay_plays_scrubs_and_survives_navigation(site: str, browser_name
             # The theme navigates instantly only to addresses in the sitemap,
             # which names epochix.dev; here the site is at another address.
             sitemap = (_SITE / "sitemap.xml").read_text("utf-8")
-            assert "https://epochix.dev/" in sitemap
             local = sitemap.replace("https://epochix.dev", site)
+            assert local != sitemap, "premise: the sitemap names the live site"
             page.route(
                 "**/sitemap.xml",
                 lambda route: route.fulfill(body=local, content_type="application/xml"),
@@ -132,6 +132,35 @@ def test_the_page_fits_and_holds_still_at_every_step(
     assert overflow <= 0, f"the page scrolls sideways by {overflow}px at {width}px"
     assert len(heights) == _LAST
     assert len(set(heights)) == 1, f"the panel changes height while it plays: {heights}"
+
+
+def test_the_newest_line_stays_in_view_when_the_fonts_arrive_late(site: str) -> None:  # noqa: F811
+    with sync_playwright() as pw:
+        browser = _launch(pw, "chromium")
+        try:
+            context = browser.new_context(
+                viewport={"width": 1440, "height": 900}, reduced_motion="reduce"
+            )
+            page = context.new_page()
+            held: list[Route] = []
+            page.route("**/*.woff2", held.append)
+            page.goto(f"{site}/", wait_until="domcontentloaded")
+            page.wait_for_selector("[data-controls]:not([hidden])")
+            page.wait_for_timeout(300)
+            assert held, "premise: the page was drawn before its fonts"
+            for route in held:
+                route.continue_()
+            page.unroute("**/*.woff2")
+            page.evaluate("document.fonts.ready.then(() => new Promise(requestAnimationFrame))")
+            hidden = page.evaluate(
+                """() => {
+                  const log = document.querySelector('[data-log]');
+                  return log.scrollHeight - log.clientHeight - log.scrollTop;
+                }"""
+            )
+        finally:
+            browser.close()
+    assert hidden <= 1, f"{hidden}px of the newest log line is out of view"
 
 
 def test_the_try_page_follows_the_site_s_theme(site: str) -> None:  # noqa: F811
