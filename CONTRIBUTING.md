@@ -58,7 +58,7 @@ PR. macOS runs off the PR path (`.github/workflows/macos.yml`: the Python
 tests, the dashboard in WebKit and the VS Code extension): after a change
 lands on `main`, weekly, on demand, and on a PR labelled `macos`. Add the label
 when a change may behave differently on a Mac (paths, sockets, terminals,
-browsers). A patch is mergeable when every check passes locally and in CI.
+browsers). The workflows use Node 24. A patch is mergeable when every check passes locally and in CI.
 
 ## Pull-request checklist
 

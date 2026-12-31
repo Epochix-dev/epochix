@@ -9,7 +9,8 @@ name: Newest dependencies (macOS)
 # So a red run here means one of two things, and it says which:
 #
 #   - a test failed on a Mac: the `report` job opens an issue, or adds to it;
-#   - no Mac was free: no issue, and the `waited` job names what never ran.
+#   - no Mac was free: no issue, the `waited` job names what never ran, and
+#     mac-retry.yml runs those jobs again.
 on:
   schedule:
     - cron: "41 5 * * 6"

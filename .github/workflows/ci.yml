@@ -13,6 +13,12 @@ on:
 permissions:
   contents: read
 
+env:
+  # A package that does not support the Node in use fails the install. npm
+  # only warns otherwise, so @vscode/test-electron 4 (Node 24.5 or newer) came
+  # up green on Node 22.
+  npm_config_engine_strict: "true"
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -86,12 +92,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          # jsdom 30 pulls undici, which calls webidl.util.markAsUncloneable —
-          # absent in Node 20, so the test workers fail to start. The frontend is
-          # only built here, so this is a build-time choice. The extension jobs
-          # deliberately stay on 20: that is what VS Code 1.92 ships, and testing
-          # against a newer runtime would validate API users do not have.
-          node-version: "22"
+          # Node only builds and starts things here. The extension's own code runs
+          # on the Node inside the VS Code its tests download, not on this one.
+          node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: cd frontend && npm ci
@@ -136,7 +139,7 @@ jobs:
       - run: uv sync --frozen
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
           cache-dependency-path: epochix-vscode/package-lock.json
       - run: cd epochix-vscode && npm ci
@@ -401,7 +404,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: cd frontend && npm ci && npm run build
@@ -488,12 +491,9 @@ jobs:
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          # jsdom 30 pulls undici, which calls webidl.util.markAsUncloneable —
-          # absent in Node 20, so the test workers fail to start. The frontend is
-          # only built here, so this is a build-time choice. The extension jobs
-          # deliberately stay on 20: that is what VS Code 1.92 ships, and testing
-          # against a newer runtime would validate API users do not have.
-          node-version: "22"
+          # Node only builds and starts things here. The extension's own code runs
+          # on the Node inside the VS Code its tests download, not on this one.
+          node-version: "24"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 

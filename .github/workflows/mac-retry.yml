@@ -1,0 +1,56 @@
+name: Retry jobs that never got a Mac
+
+# GitHub cancels a job that waits too long for a Mac, before its first step, and
+# that turns the run red with nothing tested. The VS Code extension's tests
+# missed five macOS runs on main in a row that way (2026-12-23 to 12-30), and
+# would have run only if somebody pressed "Re-run failed jobs". This presses it,
+# at most twice for a run, and leaves alone:
+#
+#   - a run in which a test failed: a re-run could hide the failure;
+#   - a push that main has moved past: the newer push tests the same code, and
+#     two runs would compete for the same Macs;
+#   - a run cancelled by hand, which ends as `cancelled` and not `failure`;
+#   - a pull request's run, which its author is watching.
+#
+# It checks nothing out. GitHub starts it from the copy on main only.
+on:
+  workflow_run:
+    workflows: ["macOS", "Newest dependencies (macOS)"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: >-
+      github.event.workflow_run.conclusion == 'failure'
+      && github.event.workflow_run.event != 'pull_request'
+      && github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+      EVENT: ${{ github.event.workflow_run.event }}
+      SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Run them again, if that is all that went wrong
+        run: |
+          say() { echo "$1"; echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
+          jobs=$(gh api "repos/$GH_REPO/actions/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion != "success" and .conclusion != "skipped") | (if .conclusion == "cancelled" and (.steps | length) == 0 then "waited" else "broke" end) + " " + .name')
+          if [ -z "$jobs" ]; then
+            say "No job was left unfinished."
+          elif printf '%s\n' "$jobs" | grep -q '^broke '; then
+            say "Not run again: a job started and did not pass."
+          elif [ "$EVENT" = "push" ] && [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$SHA" ]; then
+            say "Not run again: main has moved on, and its newer run tests this too."
+          else
+            gh run rerun "$RUN" --failed
+            say "Running again what never got a Mac (attempt $((ATTEMPT + 1)) of 3):"
+            printf '%s\n' "$jobs" | sed 's/^waited /- /' | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
