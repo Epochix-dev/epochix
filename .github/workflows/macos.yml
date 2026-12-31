@@ -14,8 +14,8 @@ name: macOS
 #     (paths, sockets, terminals, browsers), and on a PR that changes this file.
 #
 # A test that fails outside a PR opens one issue, or adds to the open one. A run
-# is also red when GitHub had no Mac for a job: that opens no issue, and the
-# `waited` job names what never ran.
+# is also red when GitHub had no Mac for a job: that opens no issue, the
+# `waited` job names what never ran, and mac-retry.yml runs those jobs again.
 on:
   push:
     branches: [main]
@@ -110,7 +110,7 @@ jobs:
       - run: uv sync --frozen
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: "22"
+          node-version: "24"
           cache: npm
           cache-dependency-path: epochix-vscode/package-lock.json
       - run: cd epochix-vscode && npm ci

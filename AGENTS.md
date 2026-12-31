@@ -223,7 +223,13 @@ npm --prefix epochix-vscode test    # launches a real VS Code host
   `test_macos_workflow.py` keeps each macOS job running ci.yml's command.
   A red macOS run that opened no issue usually means GitHub had no Mac free:
   its summary names the jobs that never got a machine (`waited.yml`, shared by
-  both macOS workflows).
+  both macOS workflows), and `mac-retry.yml` runs them again, twice at most. It
+  leaves a run alone when a test failed in it.
+- **One Node, and a package that does not support it fails the install.** npm
+  only warns, so `@vscode/test-electron` 4, which needs Node 24.5, passed every
+  check on Node 22. `ci.yml` sets `npm_config_engine_strict`, and
+  `test_node_version.py` holds every workflow to one Node version. The
+  extension's `@types/node` stays at the Node its oldest VS Code ships.
 - **Throughput from separate CI runs cannot be compared.** GitHub's runners come
   in at least two speeds: the same code reads ~30k or ~45k lines/sec on the
   universal parser depending on which it got. `scripts/compare_benchmarks.py`

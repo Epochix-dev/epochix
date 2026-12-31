@@ -35,6 +35,7 @@ CI = _load("ci.yml")
 MAC = _load("macos.yml")
 BROWSER = _load("browser.yml")
 WAITED = _load("waited.yml")
+RETRY = _load("mac-retry.yml")
 
 
 def _pytest_runs(job: dict[str, Any]) -> list[str]:
@@ -258,3 +259,117 @@ def test_the_summary_names_what_never_ran(tmp_path: Path, waited: str) -> None:
     for name in waited.splitlines():
         assert f"- {name}\n" in told
         assert name in done.stdout
+
+
+# ── running them again ────────────────────────────────────────────────────────
+
+
+def test_both_mac_workflows_are_retried_and_a_pr_is_not() -> None:
+    names = {_load(f"{name}.yml")["name"] for name in ("macos", "newest-deps-macos")}
+    assert set(RETRY["on"]["workflow_run"]["workflows"]) == names
+    assert RETRY["on"]["workflow_run"]["types"] == ["completed"]
+    (job,) = RETRY["jobs"].values()
+    # A run cancelled by hand concludes `cancelled`; one that lacked a Mac, `failure`.
+    assert "workflow_run.conclusion == 'failure'" in job["if"]
+    assert "workflow_run.event != 'pull_request'" in job["if"]
+    assert "workflow_run.run_attempt < 3" in job["if"]
+    assert RETRY["permissions"] == {"actions": "write"}
+    # It holds a token that can start runs, so it runs nothing from a checkout.
+    assert not any("uses" in step for step in job["steps"])
+
+
+NEVER = {"name": "vscode (macos-latest)", "conclusion": "cancelled", "steps": []}
+PASSED = {"name": "test (macos-latest, 3.11)", "conclusion": "success", "steps": [{}]}
+SKIPPED = {"name": "report", "conclusion": "skipped", "steps": []}
+FAILED = {"name": "test (macos-latest, 3.13)", "conclusion": "failure", "steps": [{}]}
+TIMED_OUT = {"name": "browser / browser", "conclusion": "cancelled", "steps": [{}]}
+
+
+def _retry(
+    tmp_path: Path, jobs: list[dict[str, Any]], *, event: str = "push", tip: str = "abc"
+) -> tuple[str, str]:
+    """Run the step on *jobs*; what `gh run rerun` was asked, and the summary."""
+    bash, jq = _bash(), shutil.which("jq")
+    if bash is None or jq is None:
+        # The step's own filter is what decides, so CI may not skip it.
+        assert "CI" not in os.environ or os.name == "nt", "no bash or jq to run the step with"
+        pytest.skip("no bash or jq to run the step with")
+    (job,) = RETRY["jobs"].values()
+    (step,) = job["steps"]
+    script = tmp_path / "retry.sh"
+    script.write_text(step["run"], encoding="utf-8", newline="\n")
+    (tmp_path / "jobs.json").write_text(json.dumps({"jobs": jobs}), encoding="utf-8")
+    fake = tmp_path / "bin"
+    fake.mkdir()
+    # GitHub's answers, through the step's own --jq filters.
+    (fake / "gh").write_text(
+        "#!/bin/sh\n"
+        'case "$1 $2" in\n'
+        '  "run rerun") echo "$*" >> asked ;;\n'
+        '  *"/attempts/1/jobs"*) jq -r "$4" jobs.json ;;\n'
+        '  *"/commits/main") echo "$TIP" ;;\n'
+        '  *) echo "unexpected: $*" >&2; exit 1 ;;\n'
+        "esac\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    (fake / "gh").chmod(0o755)
+    env = {
+        **os.environ,
+        "PATH": f"{fake}{os.pathsep}{os.environ['PATH']}",
+        "GH_REPO": "o/r",
+        "RUN": "7",
+        "ATTEMPT": "1",
+        "EVENT": event,
+        "SHA": "abc",
+        "TIP": tip,
+        "GITHUB_STEP_SUMMARY": "summary",
+    }
+    done = subprocess.run(  # noqa: S603
+        [bash, "-e", str(script)],
+        env=env,
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    asked = tmp_path / "asked"
+    return (
+        asked.read_text(encoding="utf-8").strip() if asked.exists() else "",
+        (tmp_path / "summary").read_text(encoding="utf-8"),
+    )
+
+
+@pytest.mark.parametrize("event", ["push", "schedule"])
+def test_a_job_that_never_got_a_mac_is_run_again(tmp_path: Path, event: str) -> None:
+    asked, told = _retry(tmp_path, [PASSED, NEVER, SKIPPED], event=event)
+    assert asked == "run rerun 7 --failed"
+    assert "attempt 2 of 3" in told
+    assert "- vscode (macos-latest)\n" in told
+    assert "3.11" not in told
+
+
+@pytest.mark.parametrize("broke", [FAILED, TIMED_OUT], ids=["failed", "timed out"])
+def test_a_run_in_which_a_test_failed_is_left_alone(tmp_path: Path, broke: dict[str, Any]) -> None:
+    asked, told = _retry(tmp_path, [NEVER, broke])
+    assert asked == ""
+    assert "a job started and did not pass" in told
+
+
+def test_a_push_main_has_moved_past_is_left_alone(tmp_path: Path) -> None:
+    asked, told = _retry(tmp_path, [NEVER], tip="def")
+    assert asked == ""
+    assert "main has moved on" in told
+
+
+def test_a_weekly_run_is_retried_wherever_main_is(tmp_path: Path) -> None:
+    asked, _ = _retry(tmp_path, [NEVER], event="schedule", tip="def")
+    assert asked == "run rerun 7 --failed"
+
+
+def test_a_run_with_nothing_left_over_is_left_alone(tmp_path: Path) -> None:
+    asked, told = _retry(tmp_path, [PASSED, SKIPPED])
+    assert asked == ""
+    assert "No job was left unfinished" in told
