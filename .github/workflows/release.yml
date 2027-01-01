@@ -153,7 +153,7 @@ jobs:
         run: python scripts/release_notes.py "${GITHUB_REF_NAME}" > release-notes.md
 
       - name: Attach SBOM and notes to GitHub Release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           files: sbom.cyclonedx.json
           body_path: release-notes.md
